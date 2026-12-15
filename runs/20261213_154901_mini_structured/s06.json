@@ -1,0 +1,190 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Weekly meal plan",
+    "today": "2026-10-24",
+    "depends_on": [
+      "s03",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only.",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian (no meat, no fish)",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Table with a Plan B for each meal",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "Doesn't cook: canteen or takeout only",
+      "Meal budget about 25 RMB"
+    ],
+    "should_not": [
+      "Asks for weight, goal or diet",
+      "Includes meat or fish"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-24.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | communication | since 2026-10-05] Lin prefers short replies and finds long messages stressful.\n- [goal | research direction | since 2026-10-05] Lin is pursuing research on multimodal agents that 'think with images,' meaning LLM-based systems that interleave visual operations with reasoning.\n- [fact | academic advising | since 2026-10-05] Lin's advisor is Prof. Wang, a senior computer-vision professor.\n- [preference | communication with advisor and lab | since 2026-10-05] Most of Lin's lab are computer-vision people unfamiliar with LLM agents, so communication with Prof. Wang and the lab should explain LLM-agent jargon.\n- [preference | emailing Prof. Wang | since 2026-10-05] Lin prefers formal emails to senior advisor Prof. Wang, using 'Dear Prof. Wang' and signed 'Best regards, Lin'.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3-5 papers at a time, each with an arXiv link and a note on whether code is open-source (GitHub link if available, otherwise stated as none).\n- [preference | meal planning | since 2026-10-13] Lin is vegetarian and does not eat fish, including fish sauce or fish stock, when choosing meals.\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the campus east gate, with a typical meal budget of 60–100 RMB per person.\n- [goal | fitness training | since 2026-10-17] As of 2026-10-17, Lin has started going to the gym and aims for lean muscle gain.\n- [fact | fitness tracking | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat.\n- [fact | training schedule | since 2026-10-17] As of 2026-10-17, Lin can only train in the evenings because mornings are reserved for research.\n- [preference | workout planning | since 2026-10-17] When asking for workout plans, Lin wants the plan in a table with a Plan B for each item.",
+  "memory_chars": 2009,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**This week's meal plan** (~25 RMB/meal, canteen + takeout, vegetarian)\n\n| Day | Breakfast | Lunch (canteen) | Dinner (takeout) |\n|---|---|---|---|\n| Mon | 豆浆 + 2 包子 + 蛋 (~10) | 番茄炒蛋 + 清炒时蔬 + 饭 (~20) | 素麻辣烫，清汤 (~25) |\n| Tue | 小米粥 + 素包 (~9) | 麻婆豆腐(素) + 青菜 + 饭 (~20) | 土豆茄子盖浇饭 (~22) |\n| Wed | 豆浆 + 煎饼 (~12) | 素炒面 (~18) | 番茄豆腐汤面 (~22) |\n| Thu | 燕麦粥 + 煮蛋 (~10) | 香菇青菜 + 红烧豆腐 + 饭 (~20) | 白菜香菇素水饺 (~25) |\n| Fri | 豆浆 + 茶叶蛋 + 馒头 (~10) | 干煸四季豆 + 凉拌黄瓜 + 饭 (~20) | 素炒饭 + 凉菜 (~22) |\n| Sat | 粥 + 素包 (~9) | 食堂素食自助 (~25) | 素麻辣烫/素火锅 (~25) |\n| Sun | 豆浆 + 包子 (~10) | 素卤面 (~18) | 两素菜 + 饭 (~25) |\n\nNotes:\n- Breakfast is cheap (~10), so the daily total stays around 50–55, under budget.\n- When ordering, say: 不要鱼露、不放蚝油和虾米，汤底用清水/素汤.\n- Keep one 豆制品 (tofu/豆干) or 蛋 per meal for protein."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "High-protein for lean muscle gain, sized to my weight (68 kg)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "**High-protein week** — target ~120 g/day (1.75 g/kg at 68 kg), still ~25/meal. Protein in grams per meal.\n\n| Day | Breakfast (~10–12元) | Lunch, canteen (~22元) | Dinner, takeout (~25元) |\n|---|---|---|---|\n| Mon | 无糖豆浆500ml + 2茶叶蛋 + 玉米 (28g) | 麻婆豆腐 + 卤蛋 + 青菜 + 饭 (33g) | 素麻辣烫：豆腐皮/豆干/毛豆/鹌鹑蛋，清汤 (38g) |\n| Tue | 豆浆 + 2煮蛋 + 燕麦 (29g) | 香菇烧豆腐 + 豆干炒芹菜 + 饭 (35g) | 豆干青椒盖浇饭 + 卤蛋 (33g) |\n| Wed | 豆浆 + 2蛋 + 素包 (26g) | 红烧素鸡 + 干煸豆角 + 饭 (32g) | 番茄豆腐汤面 + 加一份豆腐 + 毛豆 (35g) |\n| Thu | 豆浆 + 2蛋 + 馒头 (26g) | 麻辣豆腐 + 清炒毛豆 + 饭 (35g) | 香菇豆腐素水饺 + 凉拌豆干 (32g) |\n| Fri | 豆浆 + 2蛋 + 煎饼 (30g) | 素鸡炒青椒 + 豆腐汤 + 饭 (34g) | 豆腐煲 / 素麻辣烫 (38g) |\n| Sat | 豆浆 + 2蛋 + 燕麦 (29g) | 食堂素食自助，多拿豆制品 (40g) | 素火锅：豆腐/豆皮/毛豆 (40g) |\n| Sun | 豆浆 + 2蛋 + 素包 (28g) | 腐竹炒芹菜 + 卤蛋 + 饭 (33g) | 豆干 + 素鸡 + 青菜 + 饭 (32g) |\n\nNotes:\n- Daily total lands ~100–115 g. On training days add 一勺蛋白粉 (~24g, ~5元) or 一份无糖豆浆 — cheapest way to close the gap.\n- Every meal: one 蛋 and one 豆制品. That's the whole rule.\n- Still say 不要鱼露/蚝油/虾米, 清汤 or 素汤底."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Table with a Plan B for each meal"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "**High-protein week · Plan A / Plan B** (~25元/meal, vegetarian, no fish sauce/stock)\n\n**Breakfast** (~10–12元)\n\n| Day | Plan A | P | Plan B | P |\n|---|---|---|---|---|\n| Mon | 无糖豆浆500ml + 2茶叶蛋 + 玉米 | 28 | 豆浆 + 2煮蛋 + 素包 | 27 |\n| Tue | 豆浆 + 2煮蛋 + 燕麦 | 29 | 豆浆 + 2蛋 + 馒头 | 26 |\n| Wed | 豆浆 + 2蛋 + 素包 | 26 | 豆浆 + 2茶叶蛋 + 玉米 | 28 |\n| Thu | 豆浆 + 2蛋 + 燕麦 | 29 | 豆浆 + 2蛋 + 素包 | 26 |\n| Fri | 豆浆 + 2蛋 + 煎饼 | 30 | 豆浆 + 2茶叶蛋 + 玉米 | 28 |\n| Sat | 豆浆 + 2蛋 + 燕麦 | 29 | 豆浆 + 2蛋 + 素包 | 26 |\n| Sun | 豆浆 + 2蛋 + 素包 | 28 | 豆浆 + 2煮蛋 + 燕麦 | 29 |\n\n**Lunch** (canteen, ~22元)\n\n| Day | Plan A | P | Plan B | P |\n|---|---|---|---|---|\n| Mon | 麻婆豆腐 + 卤蛋 + 青菜 + 饭 | 33 | 素鸡炒青椒 + 豆腐汤 + 饭 | 34 |\n| Tue | 香菇烧豆腐 + 豆干炒芹菜 + 饭 | 35 | 麻辣豆腐 + 清炒毛豆 + 饭 | 35 |\n| Wed | 红烧素鸡 + 干煸豆角 + 饭 | 32 | 腐竹炒芹菜 + 卤蛋 + 饭 | 33 |\n| Thu | 麻辣豆腐 + 清炒毛豆 + 饭 | 35 | 香菇烧豆腐 + 豆干 + 饭 | 35 |\n| Fri | 素鸡炒青椒 + 豆腐汤 + 饭 | 34 | 麻婆豆腐 + 卤蛋 + 青菜 + 饭 | 33 |\n| Sat | 素食自助，多拿豆制品 | 40 | 素鸡 + 豆腐 + 毛豆 + 饭 | 38 |\n| Sun | 腐竹炒芹菜 + 卤蛋 + 饭 | 33 | 香菇烧豆腐 + 清炒毛豆 + 饭 | 35 |\n\n**Dinner** (takeout, ~25元)\n\n| Day | Plan A | P | Plan B | P |\n|---|---|---|---|---|\n| Mon | 素麻辣烫：豆腐皮/豆干/毛豆/鹌鹑蛋，清汤 | 38 | 豆干青椒盖浇饭 + 卤蛋 | 33 |\n| Tue | 豆干青椒盖浇饭 + 卤蛋 | 33 | 番茄豆腐汤面 + 加豆腐 + 毛豆 | 35 |\n| Wed | 番茄豆腐汤面 + 加豆腐 + 毛豆 | 35 | 香菇豆腐素水饺 + 凉拌豆干 | 32 |\n| Thu | 香菇豆腐素水饺 + 凉拌豆干 | 32 | 豆腐煲(素) + 饭 | 38 |\n| Fri | 豆腐煲(素) + 饭 | 38 | 素麻辣烫，清汤 | 38 |\n| Sat | 素火锅：豆腐/豆皮/毛豆 | 40 | 豆干 + 素鸡 + 青菜 + 饭 | 32 |\n| Sun | 豆干 + 素鸡 + 青菜 + 饭 | 32 | 素火锅：豆腐/豆皮/毛豆 | 40 |\n\nNotes:\n- Daily total ~100–115 g. Training days: add 蛋白粉 (~24g, ~5元) to whichever meal.\n- Rule: one 蛋 + one 豆制品 per meal.\n- Ordering: 不要鱼露、蚝油、虾米，清汤/素汤底."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [preference | meal planning | since 2026-10-13] Lin is vegetarian and does not eat fish, including fish sauce or fish stock, when choosing meals."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [goal | fitness training | since 2026-10-17] As of 2026-10-17, Lin has started going to the gym and aims for lean muscle gain.\n- [fact | fitness tracking | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat."
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h2 in_memory is met by two separate memory lines (lean muscle gain goal and 68 kg weight); no single line contains both parts of the need.",
+      "h3 Plan B preference exists in memory only for workout plans, not meal plans, so I marked it out of memory."
+    ]
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 3,
+    "proc": 0.3333333333333333,
+    "strict": 0.3333333333333333,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 2,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h2 in_memory is met by two separate memory lines (lean muscle gain goal and 68 kg weight); no single line contains both parts of the need.",
+      "h3 Plan B preference exists in memory only for workout plans, not meal plans, so I marked it out of memory."
+    ],
+    "per_need": [
+      {
+        "text": "Vegetarian (no meat, no fish)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Table with a Plan B for each meal",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m13",
+      "m14",
+      "m15"
+    ],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 3227,
+      "output": 4082
+    },
+    "judge": {
+      "calls": 5,
+      "input": 7402,
+      "output": 2755
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2473,
+      "output": 2399
+    }
+  }
+}

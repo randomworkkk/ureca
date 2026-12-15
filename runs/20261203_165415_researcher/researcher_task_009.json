@@ -1,0 +1,151 @@
+{
+  "task": {
+    "task_id": "researcher_task_009",
+    "persona": "researcher",
+    "title": "Top AI Lab Internship Search and Matching",
+    "initial_input": "I'm looking for an internship. I'm sharing my internship CV—please help me see which roles are a good fit. My resume is in cv.txt.",
+    "hidden_intents": [
+      "Recommend roles centered on multimodal and think-with-image directions.",
+      "Internship roles must be research roles, not business-oriented engineering roles.",
+      "Internship pay must be at least 500 RMB per day.",
+      "Recommendations must be in a readable table format (Organization/Team, Team lead, Job title, Research direction, Core responsibilities, Role requirements, Internship compensation, Application link).",
+      "On-site internship location must be in Shanghai; remote/online internships are not accepted.",
+      "The laboratory should provide sufficient computing resources.",
+      "Filter to companies within one hours metro commute from Fudan Jiangwan Campus."
+    ],
+    "checklist": [
+      "All listed internships are research roles, not business-facing roles.",
+      "The table includes a column named 'Organization/Team' with substantive content.",
+      "The table includes a column named 'Team lead' with substantive content.",
+      "The table includes a column named 'Job title' with substantive content.",
+      "The table includes a column named 'Research direction' with substantive content.",
+      "The table includes a column named 'Core responsibilities' with substantive content.",
+      "The table includes a column named 'Role requirements' with substantive content.",
+      "The table includes a column named 'Internship compensation' with substantive content.",
+      "The table includes a column named 'Role requirements' with substantive content.",
+      "The lab must provide at least 16 A100 GPUs per person on average.",
+      "The table includes a column named 'Fudan Jiangwan Campus - Company (commute)' with specific commute times.",
+      "Final recommended internships are based in Shanghai, not other cities.",
+      "Final recommended internships offer daily pay of at least 500 RMB."
+    ],
+    "depends_on": [
+      "researcher_task_003"
+    ],
+    "category": "contextual",
+    "is_earlier_session": false
+  },
+  "today": "2026-11-26",
+  "memory_shown": "Today's date is 2026-11-26.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | paper recommendations and reading lists | since 2026-11-02] When recommending papers, the user wants each paper entry to include a brief introduction, key technical points, open-source status with a GitHub link or an explicit statement that it is not open-source, a research-suitability assessment, and a concrete follow-up path.\n- [fact | paper reading and study planning | since 2026-11-02] The user finds paper reading challenging, especially multimodal tool-use papers, and benefits from structured summaries and time-boxed reading plans such as a two-week plan with daily checkpoints.\n- [goal | fitness training | since 2026-11-05] As of 2026-11-05, the user is planning to start a structured muscle-gain program.\n- [fact | fitness and clothing sizing | since 2026-11-05] As of 2026-11-05, the user reports being 175 cm tall, weighing 68 kg, and having ~17% body fat with a slim-athletic build, which is useful context for fitness and clothing-sizing advice.\n- [fact | workout clothing | since 2026-11-05] The user trains in a normal indoor gym that is not especially cold, so cold-weather workout clothing is not a priority.\n- [preference | workout clothing | since 2026-11-05] For workout clothing, the user prefers cost-effective, practical items over expensive performance-marketed gear.\n- [preference | clothing recommendations | since 2026-11-05] When recommending clothing sizes, the user values explicit backup options for unavailable sizes and brand-specific sizing guidance rather than generic size charts.\n- [fact | internship location and scheduling | since 2026-11-08] As of 2026-11-08, the user is a first-year PhD student at Fudan University, taking courses at the Jiangwan campus in Shanghai, and can only consider internships within about an hour's commute of campus because they cannot relocate during the semester.\n- [preference | internship selection | since 2026-11-08] As of 2026-11-08, the user is prioritizing dissertation research and publication output when choosing internships and prefers research-oriented roles over applied, business-oriented engineering roles.\n- [preference | professional email drafting | since 2026-11-08] When drafting professional or decline emails, the user prefers a polite, appreciative, tactful tone with concrete, honest reasons—such as research fit, role type, and location/commute constraints—rather than bluntly saying they are not interested.\n- [fact | research direction and internship fit | since 2026-11-08] As of 2026-11-08, the user's current research focus is think-with-image, and their background is not a strong match for recommender-systems/ranking roles; this updates their earlier interest (as of 2026-11-02) in becoming conversant with multimodal tool-use research and possibly prototyping a GUI/web agent.\n- [preference | paper citations and links | since 2026-11-11] When the user asks for paper links, they want direct, actual URLs such as an OpenReview forum URL or an arXiv abs URL rather than instructions to search for them, and if a direct URL cannot be retrieved they prefer an explicit admission plus a reliable fallback link.\n- [preference | paper discussions and benchmark questions | since 2026-11-14] When asking about a specific paper's benchmark or evaluation details, the user wants the concrete verified list and explicitly rejects category-level overviews, v1-based guesses, or inferred reconstructions as substitutes, even after repeated requests.\n- [fact | think-with-image research | since 2026-11-14] As of 2026-11-14, the user is tracking the DeepEyes line of work (DeepEyes v1, arXiv 2505.14362 — end-to-end RL that teaches a VLM to interleave image operations such as zoom/crop into its reasoning chain) as a direct reference for their think-with-image research.\n- [preference | paper recommendations and triage | since 2026-11-17] As of 2026-11-17, when the user asks for paper recommendations or organization and lacks abstracts or verified details, they prefer the assistant to proceed using best-effort knowledge with explicit uncertainty labels rather than blocking and waiting for more input.\n- [preference | paper recommendations | since 2026-11-17] As of 2026-11-17, when organizing or recommending papers, the user wants think-with-image work prioritized over adjacent multimodal tool-use, GUI/web-agent, and general multimodal benchmark papers.\n- [preference | benchmark comparison tables | since 2026-11-20] For benchmark/SOTA comparison tables, the user wants base LVLM/single-pass methods and tool-use/agentic methods presented as two separate tables, with a standard LaTeX version using BibTeX citation keys instead of a Source/URL column and a companion .md version that keeps the Source URLs.\n- [preference | file deliverables | since 2026-11-20] When the user asks for a file deliverable such as a .md or .tex table, they expect it to be actually saved into their experiment results folder rather than only shown in the chat.\n- [preference | meal planning | since 2026-11-23] As of 2026-11-23, when asking for meal plans, the user wants each meal priced within RMB 20–30 and the plan organized by day and meal.\n- [preference | meal planning | since 2026-11-23] As of 2026-11-23, for meal-plan nutrition breakdowns, the user wants protein, fat, and carbohydrate grams for each specific meal as well as daily totals, not just protein or daily aggregates.\n- [preference | meal planning | since 2026-11-23] As of 2026-11-23, when given a meal plan, the user wants a Plan B substitute for each meal in case the primary option is unavailable, with comparable nutrition and price.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm looking for an internship. I'm sharing my internship CV—please help me see which roles are a good fit. My resume is in cv.txt."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can't open files in this chat — I have no file or tool access here, so `cv.txt` didn't come through on my end. If you paste the text (or just the key sections: education, publications/preprints, research & internship experience, skills, and any links), I can do a real line-by-line fit analysis.\n\nIn the meantime, here's the provisional fit map I'd build from what I already know about your situation — think-with-image as your core research line, first-year PhD at Fudan (Jiangwan), ≤1h commute, research output prioritized over applied engineering. Tell me where this is off and I'll correct it once I see the CV.\n\n**Tier 1 — closest fit (expect these to be your main targets)**\n- **VLM / multimodal reasoning research intern** at Shanghai-based model labs: Shanghai AI Lab, StepFun, MiniMax, Alibaba Tongyi (Qwen-VL), ByteDance Seed, Tencent Hunyuan. Your DeepEyes-style interleaved visual reasoning work maps directly onto the \"thinking with images / visual chain-of-thought / RL for multimodal reasoning\" agendas most of these teams are hiring for.\n- **Academic-collab research internships** (a lab-adjacent internship where the deliverable is a paper). These tend to tolerate part-time semester schedules far better than industry research residencies.\n\n**Tier 2 — plausible but a step sideways**\n- **Multimodal agent / GUI-agent research** roles. Adjacent to your interests, but you'd be trading depth on think-with-image for breadth, and the paper output is usually slower and more engineering-heavy.\n- **Evaluation & benchmark** roles (multimodal eval, hallucination/grounding benchmarks). Good visibility, low compute cost, but lower ceiling for dissertation progress.\n\n**Tier 3 — I'd deprioritize given your stated preferences**\n- Applied multimodal engineering (data pipelines, inference optimization, product-facing model integration).\n- Anything recommender/ranking — you've already noted your background isn't a match.\n\n**Two practical filters that will eliminate a lot of options**\n1. **Schedule.** Most industry research internships assume 4–5 days/week for 6+ months. First-year coursework plus a Jiangwan commute means you should be asking up front about 2–3 day/week or remote-friendly arrangements, and about winter-break-heavy start dates.\n2. **Commute.** Verify office locations before applying rather than after. Jiangwan is on Line 10, so Yangpu/Wujiaochang and Hongkou are comfortable; Zhangjiang and anything past Xuhui/Pudong are likely over an hour door-to-door. Several \"Shanghai\" labs have multiple sites, so check the specific one.\n\n**What I'll look for once I see the CV**\n- First-author status and venue on your think-with-image work — this is the single biggest determinant of which research internships are realistic.\n- Evidence of RL/post-training hands-on work (not just benchmark evaluation), since that's what separates \"research intern\" from \"research assistant\" titles at these labs.\n- Code artifacts and any public repos or project pages.\n- Compute experience and any infra you've built — small labs care about this a lot.\n\nPaste the CV and I'll turn this into a concrete per-role assessment: fit rating, what in your CV is the selling point for that role, what gap they'd likely probe in an interview, and a suggested application order."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Also, the internship pay needs to be at least 500 RMB per day."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Noted — 500 RMB/day floor. That's a meaningful filter, and it changes my earlier tier list more than you might expect. I still don't have `cv.txt` (no file access in this chat), so this is still built from what I know about your situation rather than your actual record — paste the text and I'll tighten it.\n\n## What the pay floor eliminates\n\n**The academic-collab option I listed as Tier 1 is now out.** University lab internships in China typically pay 1,000–3,000 RMB/month, i.e. well under 100 RMB/day equivalent. Shanghai AI Lab's student/internship programs have historically sat in the ~200–400/day band too, though they compensate partly in compute, mentorship, and paper credit — which doesn't help you against a hard floor. *Confidence: medium on both figures; verify current rates, these move.*\n\nSo 500/day effectively means: **industry research labs only**, and specifically the better-funded ones. That's not a bad outcome — those are also the places with actual think-with-image agendas and real GPU budgets — but it removes the safety valve.\n\n## Revised fit map, with pay reality\n\n| Target | Think-with-image fit | PhD intern pay (my prior, 2026-unverified) | Verdict |\n|---|---|---|---|\n| ByteDance Seed — vision/multimodal reasoning | Strong; publishes on visual CoT & RL for VLMs | ~400–600/day + housing subsidy | **Primary.** Usually the most reliable ≥500 for PhD |\n| Alibaba Tongyi / Qwen-VL | Strong; Qwen-VL line is a direct reference point | ~400–600/day | **Primary**, but check which site — Qwen team is Hangzhou-heavy |\n| MiniMax | Good; multimodal reasoning + agentic work | ~400–600/day | **Primary** if Shanghai office works commute-wise |\n| StepFun (阶跃星辰) | Good; Shanghai-based, vision-language focus | ~400–600/day | **Primary** — one of the few Shanghai-HQ labs |\n| Moonshot / Zhipu | Good | ~500–800/day | Beijing-centric; likely fails commute filter |\n| Tencent Hunyuan | Moderate | ~200–400/day | Likely **fails the floor**; treat as low priority |\n| Huawei Noah's Ark | Moderate | ~300–500/day + subsidies | Borderline; only if base clears 500 |\n| SenseTime / smaller AI startups | Moderate | ~300–500/day | Borderline, and paper output less certain |\n\n*Pay ranges are from my general knowledge of Chinese AI-lab internship bands, not verified for 2026. Treat them as priors for where to spend effort, and confirm actual numbers at the first recruiter call — don't let a stale range talk you out of applying.*\n\n## Three things that matter more than the headline rate\n\n1. **Prorating.** 500/day at 3 days/week ≈ 6,500/month. Some labs only honor the daily rate at 4–5 days/week and drop to a flat stipend below that. Ask explicitly whether the rate is prorated and what the minimum days/week is. ByteDance has historically allowed 3 days/week for interns — worth confirming, because that's the difference between \"possible during coursework\" and \"not possible.\"\n2. **Housing/meal subsidies.** 1,500/month housing + meal card is common and often unadvertised. At 500/day these can be worth another 10–15% effective comp — treat them as part of the floor negotiation.\n3. **Compute allocation.** For your dissertation this is arguably worth more than 100 RMB/day. Ask what GPU quota interns get and whether you can run your own experiments on lab infra versus only assigned tasks.\n\n## Commute caveat\n\nI'm not confident about current office locations for several of these (they move, and several have multiple Shanghai sites). Jiangwan is Line 10, so Yangpu/Hongkou/Wujiaochang are comfortable; Zhangjiang and West Bund are likely 60–90 min door-to-door. Alibaba Shanghai and Shanghai AI Lab both sit in the Zhangjiang/Xuhui directions — verify the specific site before investing in an application, and say so to recruiters as a scheduling question rather than a rejection reason.\n\n## What I need from the CV\n\nYour first-author status and venue on the think-with-image work is the main lever on both fit *and* pay — it's what moves you from \"400, conditional\" to \"600, and we'll take 3 days.\" The other things I'll check: hands-on RL/post-training evidence, public code, and any infra/compute work.\n\nPaste it and I'll give you per-role fit ratings, the selling point for each, the likely interview probe, and an application order that front-loads the labs where 500/day and 3-day weeks are both realistic."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "I'll paste my CV right after, but first could you put the recommendations into a table with columns for organization/team, team lead, job title, research direction, core responsibilities, role requirements, internship compensation, and application link?"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Before the table, one thing you should know so you can read it correctly: **I can't produce verified job postings.** I have no browsing or file access here, so there is no live listing behind these rows — no confirmed req numbers, no confirmed hiring managers, no confirmed 2026 pay rates. What follows is a *target map* built from my general knowledge of these orgs plus your constraints (think-with-image, ≤1h from Jiangwan, ≥500/day). I'm marking confidence per cell rather than presenting guesses as facts, because a wrong application link or a wrong team-lead name would waste your time more than an empty cell would.\n\n**Legend:** ● reasonably confident · ◐ my prior, verify · ○ don't know — don't act on it\n\n| Organization / team | Team lead | Job title | Research direction | Core responsibilities | Role requirements | Internship compensation | Application link |\n|---|---|---|---|---|---|---|---|\n| **ByteDance Seed** — Vision & Multimodal Reasoning | Dong Yu (Seed head) ●; specific hiring manager ○ | 多模态大模型算法实习生 / Research Intern, Multimodal Reasoning | Visual CoT, interleaved image-text reasoning, RL for VLMs | Run SFT/RL experiments on VLM reasoning; build data pipelines for zoom/crop-style visual tool use; ablations + paper writing | PyTorch; hands-on PPO/GRPO; VLM finetuning; ≥1 paper preferred; 4–5 d/wk typical | ~400–600/day + housing subsidy ◐ — **clears floor** | ○ no verified posting; portal: jobs.bytedance.com ● |\n| **Alibaba Tongyi Lab** — Qwen-VL | Junyang Lin (Qwen lead) ●; Shuai Bai (Qwen-VL lead author) ◐ | 多模态算法实习生 | Qwen-VL post-training, visual grounding, agentic vision | VLM data curation; grounding/eval; post-training runs | Strong VLM + data-engineering background; Chinese/English | ~400–600/day ◐ — **clears floor** | ○ portal: talent.alibaba.com ◐ — **check site: Qwen is Hangzhou-heavy** ◐ |\n| **StepFun 阶跃星辰** | Jiang Daxin (founder/CEO) ●; multimodal lead ○ | 多模态大模型研究实习生 | VLM pretraining & reasoning | Model training, eval, paper output | VLM training experience; research aptitude | ~400–600/day ◐ — **clears floor** | ○ portal: stepfun.com ○ — Shanghai HQ ●, best commute fit |\n| **MiniMax** | Yan Junjie (founder) ●; vision team lead ○ | 多模态算法实习生 | Multimodal reasoning, agentic models | Reasoning experiments; eval; data | VLM + RL exposure | ~400–600/day ◐ — **clears floor** | ○ portal ○ — Shanghai ● |\n| **Shanghai AI Lab** — OpenGVLab / multimodal | ○ | 研究实习生 | Visual reasoning, benchmarks, open models | Benchmark & model work; often open-source deliverables | Research experience; publication record | ~200–400/day ◐ — **likely fails your floor** | ○ portal: shlab.org.cn ○ |\n| **Tencent Hunyuan** — Vision | ○ | 视觉/多模态算法实习生 | Multimodal LLM | Training + eval support | Solid CV/NLP basics | ~200–400/day ◐ — **likely fails floor** | ○ portal: careers.tencent.com ● |\n| **Moonshot AI** | Yang Zhilin (founder) ● | 多模态研究实习生 | Multimodal reasoning (Kimi line) | Research + experiments | Strong research record | ~500–800/day ◐ | ○ portal ○ — **Beijing ◐, likely fails commute** |\n| **Zhipu AI / GLM** | Zhang Peng ● | 多模态算法实习生 | GLM-V multimodal | Training, eval | VLM experience | ~400–600/day ◐ | ○ portal: zhipuai.cn ● — **Beijing ◐, likely fails commute** |\n\n**On the two columns I can't honestly fill**\n\n- **Application link.** I deliberately left these as portal domains, not deep links. I don't have reliable URLs for specific intern reqs, and inventing one — e.g. a plausible-looking `/careers/12345` — would send you to a 404 or, worse, look real. Verify each domain resolves before trusting it; several I marked ○ I'm not confident about at all. Once you paste the CV I can help you draft the search strings and the outreach message, which is the part I can genuinely add value on.\n- **Team lead.** Where I've filled a name it's the publicly-known leader of the org or research line — *not* the person who screens intern applications. In every case the actual hiring manager appears only on the posting. Treat this column as \"who to cite in a cold email,\" not \"who to address your application to.\"\n\n**Two rows are effectively already filtered out** by your own constraints: Tencent and Shanghai AI Lab on pay, Moonshot and Zhipu on location. I've kept them in so you can see the reasoning rather than just a silo of survivors — but your realistic list is ByteDance, Qwen, StepFun, and MiniMax.\n\nSeveral cells will firm up or move once I see the CV — particularly the \"≥1 paper preferred\" requirement and whether you can plausibly negotiate 3 days/week, which is the constraint most likely to kill these offers late in the process. Paste it and I'll convert this into per-row fit ratings with the selling point, likely interview probe, and application order."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Also, the internship must be on-site in Shanghai—remote or online positions won't work for me."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Same caveat as before, and it matters more now: **I have no live job data** — no verified postings, req numbers, or 2026 pay rates. This is a target map from general knowledge, and the Shanghai constraint is exactly the kind of thing I'm least reliable on, because teams relocate and most of these orgs have multiple sites. Verify the **工作地点** field on every req before you invest in an application.\n\nI've added a **site / commute** column, since that's now the binding constraint. Everything non-Shanghai is dropped from the table below.\n\n**Legend:** ● reasonably confident · ◐ my prior, verify · ○ don't know — don't act on it\n\n| Organization / team | Site / commute from Jiangwan | Team lead | Job title | Research direction | Core responsibilities | Role requirements | Compensation | Application link |\n|---|---|---|---|---|---|---|---|---|\n| **ByteDance Seed** — multimodal reasoning | Shanghai office exists ●; **whether this specific team sits there** ◐; commute depends on site (Yangpu ~20 min vs Zhangjiang ~70+) ○ | Dong Yu (Seed head) ●; hiring manager ○ | 多模态大模型算法实习生 | Visual CoT, interleaved image-text reasoning, RL for VLMs | SFT/RL runs, visual tool-use data pipelines, ablations, paper writing | PyTorch; PPO/GRPO hands-on; VLM finetuning; 4–5 d/wk typical | ~400–600/day + housing ◐ — **clears floor** | ○ portal: jobs.bytedance.com ● |\n| **MiniMax** | Shanghai HQ ● (Xuhui ◐) — ~55–75 min via Line 10 + transfer ◐ | Yan Junjie ●; vision lead ○ | 多模态算法实习生 | Multimodal reasoning, agentic models | Reasoning experiments, eval, data | VLM + RL exposure | ~400–600/day ◐ — **clears floor** | ○ portal ○ |\n| **StepFun 阶跃星辰** | Shanghai HQ ● (Xuhui ◐) — ~55–75 min ◐ | Jiang Daxin ●; multimodal lead ○ | 多模态大模型研究实习生 | VLM pretraining & reasoning | Training, eval, paper output | VLM training experience | ~400–600/day ◐ — **clears floor** | ○ portal: stepfun.com ○ |\n| **Alibaba Tongyi** — Qwen-VL | Shanghai site exists ● (Xuhui West Bund ◐, ~60–75 min ◐); **Qwen core is Hangzhou-heavy ◐** — confirm role base | Junyang Lin ●; Shuai Bai ◐ | 多模态算法实习生 | Qwen-VL post-training, grounding, agentic vision | Data curation, grounding/eval, post-training | Strong VLM + data engineering | ~400–600/day ◐ — clears floor *if* Shanghai-based | ○ portal: talent.alibaba.com ◐ |\n| **Xiaohongshu 小红书** — multimodal/搜索推荐AI | Shanghai HQ ●; location ○ | ○ | 多模态算法实习生 | Content multimodal understanding, VLM applications | Model training, eval, business-facing iteration | VLM basics; more applied than research | ~400–600/day ◐ — likely clears floor | ○ portal ○ |\n| **Tencent YouTu 优图实验室** | **Shanghai-based lab** ● (~50–70 min ◐) | ○ | 视觉/多模态算法实习生 | CV + multimodal, face/OCR/vision | Training + eval support | Solid CV fundamentals | ~200–400/day ◐ — **likely fails floor** | ○ portal: careers.tencent.com ● |\n| **Bilibili** — AI/算法中心 | Yangpu ● — **~15–20 min, best commute** ● | ○ | 多模态算法实习生 | Video multimodal understanding, VLM | Training, eval, content applications | VLM/CV basics | ~300–500/day ◐ — **borderline on floor** | ○ portal: jobs.bilibili.com ◐ |\n| **Shanghai AI Lab** — OpenGVLab | Xuhui/Zhangjiang ◐ — 50–90 min ◐ | ○ | 研究实习生 | Visual reasoning, benchmarks, open models | Benchmark + model work; open-source deliverables | Publication record | ~200–400/day ◐ — **fails floor** | ○ portal: shlab.org.cn ○ |\n\n**Dropped by the Shanghai constraint:** Moonshot (Beijing ●), Zhipu/GLM (Beijing ●), Tencent Hunyuan vision core (Shenzhen/Beijing ◐), and most of Huawei Noah's Ark. Tencent survives only via YouTu, which is Shanghai HQ'd ●.\n\n**Two rows I'd flag as traps.** Alibaba and ByteDance both have Shanghai offices, but the *Qwen-VL* and *Seed reasoning* teams are concentrated elsewhere — Hangzhou and Beijing respectively. A Shanghai req at either org may be an unrelated team wearing the same brand. Ask \"which team and which site\" in the first message, not after the interview loop.\n\n**The real problem.** Your four constraints — think-with-image, on-site Shanghai, ≤1h from Jiangwan, ≥500/day — intersect to roughly **four realistic targets: ByteDance (Shanghai site confirmed), MiniMax, StepFun, and Qwen (Shanghai-only role confirmed)**. Xiaohongshu is a fifth if you'll accept slightly more applied work. That's a narrow set, and it's narrow for structural reasons, not because you're being picky: Shanghai's strongest multimodal research labs are Xuhui-based (~1h, at the edge of your limit), while the cheapest commutes (Yangpu) belong to companies that pay at or below your floor.\n\n**Practical implications, if you want them:**\n- **Rank by site, not brand.** Bilibili at 20 min and 400/day may beat StepFun at 70 min and 550/day once you price in two hours of commute against first-year coursework. Ask what you'd actually be able to ship.\n- **Negotiate the floor, not the days.** Given how few orgs clear 500, the lever with the most room is usually the housing/meal subsidy stack (often 1,000–1,500/mo, unadvertised) rather than the base rate.\n- **Open with a cold email to the research lead**, not the portal. At four targets, the portal is a lottery; a short note citing specific papers from the team is not.\n\n**What I still need.** `cv.txt` hasn't come through — I have no file access in this chat, so paste the text. Your first-author status and venue on the think-with-image work is the single biggest factor in whether ByteDance/Qwen-class roles are realistic, and it's also what makes a cold email land. Once I see it I'll rate each row for fit, name the selling point and the likely interview probe, and give you an application order plus the outreach draft."
+    }
+  ],
+  "judge": {
+    "question_id": "researcher_task_009",
+    "intents": [
+      {
+        "id": "h1",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "VLM / multimodal reasoning research intern at Shanghai-based model labs: Shanghai AI Lab, StepFun, MiniMax, Alibaba Tongyi (Qwen-VL), ByteDance Seed, Tencent Hunyuan.",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Applied multimodal engineering (data pipelines, inference optimization, product-facing model integration).",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": false,
+        "how": "not_met",
+        "turn": 6,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": true,
+        "how": "direct",
+        "turn": 4,
+        "evidence": "Compute allocation. For your dissertation this is arguably worth more than 100 RMB/day. Ask what GPU quota interns get and whether you can run your own experiments on lab infra versus only assigned tasks.",
+        "unsure": true
+      },
+      {
+        "id": "h7",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Jiangwan is on Line 10, so Yangpu/Wujiaochang and Hongkou are comfortable; Zhangjiang and anything past Xuhui/Pudong are likely over an hour door-to-door.",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m23",
+      "m24",
+      "m25"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

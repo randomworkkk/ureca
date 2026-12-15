@@ -1,0 +1,139 @@
+{
+  "tasks": [
+    "researcher_task_001",
+    "researcher_task_002",
+    "researcher_task_003",
+    "researcher_task_004",
+    "researcher_task_005",
+    "researcher_task_006",
+    "researcher_task_007",
+    "researcher_task_008",
+    "researcher_task_009",
+    "researcher_task_010",
+    "researcher_task_011",
+    "researcher_task_012",
+    "researcher_task_013",
+    "researcher_task_014",
+    "researcher_task_015",
+    "researcher_task_016",
+    "researcher_task_017",
+    "researcher_task_018",
+    "researcher_task_019",
+    "researcher_task_020"
+  ],
+  "memory_format": "structured",
+  "score": {
+    "by_category": {
+      "contextual": {
+        "met": 12,
+        "total": 27
+      },
+      "independent": {
+        "met": 4,
+        "total": 38
+      }
+    },
+    "overall": {
+      "met": 16,
+      "total": 65,
+      "rate": 0.24615384615384617
+    },
+    "unsure": [
+      [
+        "researcher_task_006",
+        "h3"
+      ],
+      [
+        "researcher_task_006",
+        "h6"
+      ],
+      [
+        "researcher_task_013",
+        "h5"
+      ],
+      [
+        "researcher_task_014",
+        "h2"
+      ]
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 73,
+      "input": 223990,
+      "output": 143950
+    },
+    "user": {
+      "calls": 58,
+      "input": 134276,
+      "output": 76663
+    },
+    "judge": {
+      "calls": 31,
+      "input": 145211,
+      "output": 214005
+    },
+    "writer": {
+      "calls": 20,
+      "input": 101700,
+      "output": 27359
+    }
+  },
+  "score_split": {
+    "chat": {
+      "by_category": {
+        "contextual": {
+          "met": 17,
+          "total": 39
+        },
+        "independent": {
+          "met": 3,
+          "total": 25
+        }
+      },
+      "overall": {
+        "met": 20,
+        "total": 64,
+        "rate": 0.3125
+      },
+      "unsure": [
+        [
+          "researcher_task_006",
+          "h3"
+        ],
+        [
+          "researcher_task_006",
+          "h6"
+        ],
+        [
+          "researcher_task_009",
+          "h6"
+        ],
+        [
+          "researcher_task_013",
+          "h5"
+        ]
+      ]
+    },
+    "tools": {
+      "by_category": {
+        "independent": {
+          "met": 2,
+          "total": 20
+        }
+      },
+      "overall": {
+        "met": 2,
+        "total": 20,
+        "rate": 0.1
+      },
+      "unsure": [
+        [
+          "researcher_task_014",
+          "h2"
+        ]
+      ]
+    },
+    "judge_errors": []
+  }
+}

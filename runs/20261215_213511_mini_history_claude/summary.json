@@ -1,0 +1,142 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 65,
+      "did_it": 55,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.8461538461538461,
+      "strict": 0.8461538461538461
+    },
+    "change": {
+      "total": 8,
+      "did_it": 8,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 5,
+      "did_it": 2,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 0.6,
+      "strict": 0.4
+    },
+    "new": {
+      "total": 1,
+      "did_it": 1,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "ALL": {
+      "total": 79,
+      "did_it": 66,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 0.8481012658227848,
+      "strict": 0.8354430379746836
+    }
+  },
+  "effort": {
+    "user_told": 12,
+    "corrections": 2,
+    "redundant_questions": 1,
+    "irrelevant_moves": 3,
+    "should_not_hits": 1
+  },
+  "sessions_judged": 27,
+  "misses": {
+    "writer": 0,
+    "agent": 13
+  },
+  "unsure": [
+    [
+      "s05",
+      "I did not mark the mention of Prof. Wang in turn 2 as irrelevant because it connects the papers to the user's known research meeting."
+    ],
+    [
+      "s06",
+      "h2 in_memory is borderline: memory contains weight and lean-gain goal but not the exact phrase 'high-protein'."
+    ],
+    [
+      "s17",
+      "h1 in_memory is inferred from the s16 line showing the talk already happened; there is no explicit stored line saying 'no talk rehearsals'."
+    ],
+    [
+      "s21",
+      "h1 evidence uses the prior assistant header line because no single user line in memory contains both Ali's halal requirement and the user's fish/seafood preference."
+    ],
+    [
+      "s24",
+      "Turn 5 could be read as added_need rather than correction, since the gym was omitted; I treated it as correction because the prior plan scheduled non-gym evenings despite the standing preference."
+    ],
+    [
+      "s24",
+      "Turn 2 caffeine note is borderline as an irrelevant move; I did not list it because it concerns the weekend after a just-ended restriction."
+    ],
+    [
+      "s25",
+      "h1's memory evidence relates to the 20 Dec deadline, but the submission outcome itself is not recorded in memory."
+    ],
+    [
+      "s28",
+      "The gym-day line in a movie recommendation is borderline; I marked it as an irrelevant move because it brings in user-specific gym scheduling not needed to recommend a movie."
+    ]
+  ],
+  "condition": "history",
+  "agent_model": "claude-opus-5-5",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 41,
+      "input": 491604,
+      "output": 37775
+    },
+    "judge": {
+      "calls": 75,
+      "input": 346960,
+      "output": 120637
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 23488.928571428572,
+    "memory_chars_last": 46705,
+    "agent_input_tokens": 491604,
+    "agent_output_tokens": 37775,
+    "memory_writer_tokens": 0,
+    "judge_tokens": 467597
+  }
+}

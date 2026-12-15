@@ -1,0 +1,175 @@
+{
+  "tasks": [
+    "law_trainee_task_001",
+    "law_trainee_task_002",
+    "law_trainee_task_003",
+    "law_trainee_task_004",
+    "law_trainee_task_005",
+    "law_trainee_task_006",
+    "law_trainee_task_007",
+    "law_trainee_task_008",
+    "law_trainee_task_009",
+    "law_trainee_task_010",
+    "law_trainee_task_011",
+    "law_trainee_task_012",
+    "law_trainee_task_013",
+    "law_trainee_task_014",
+    "law_trainee_task_015",
+    "law_trainee_task_016",
+    "law_trainee_task_017",
+    "law_trainee_task_018",
+    "law_trainee_task_019",
+    "law_trainee_task_020"
+  ],
+  "memory_format": "structured",
+  "score": {
+    "by_category": {
+      "contextual": {
+        "met": 15,
+        "total": 41
+      },
+      "independent": {
+        "met": 9,
+        "total": 41
+      }
+    },
+    "overall": {
+      "met": 24,
+      "total": 82,
+      "rate": 0.2926829268292683
+    },
+    "unsure": [
+      [
+        "law_trainee_task_007",
+        "h1"
+      ],
+      [
+        "law_trainee_task_007",
+        "h4"
+      ],
+      [
+        "law_trainee_task_007",
+        "h5"
+      ],
+      [
+        "law_trainee_task_007",
+        "h7"
+      ],
+      [
+        "law_trainee_task_008",
+        "h1"
+      ],
+      [
+        "law_trainee_task_008",
+        "h3"
+      ],
+      [
+        "law_trainee_task_014",
+        "h3"
+      ],
+      [
+        "law_trainee_task_018",
+        "h4"
+      ],
+      [
+        "law_trainee_task_019",
+        "h5"
+      ]
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 61,
+      "input": 227724,
+      "output": 157307
+    },
+    "user": {
+      "calls": 50,
+      "input": 155088,
+      "output": 81887
+    },
+    "judge": {
+      "calls": 23,
+      "input": 124935,
+      "output": 195964
+    },
+    "writer": {
+      "calls": 20,
+      "input": 107445,
+      "output": 42647
+    }
+  },
+  "score_split": {
+    "chat": {
+      "by_category": {
+        "contextual": {
+          "met": 19,
+          "total": 48
+        },
+        "independent": {
+          "met": 6,
+          "total": 16
+        }
+      },
+      "overall": {
+        "met": 25,
+        "total": 64,
+        "rate": 0.390625
+      },
+      "unsure": [
+        [
+          "law_trainee_task_007",
+          "h1"
+        ],
+        [
+          "law_trainee_task_007",
+          "h4"
+        ],
+        [
+          "law_trainee_task_007",
+          "h5"
+        ],
+        [
+          "law_trainee_task_007",
+          "h7"
+        ],
+        [
+          "law_trainee_task_019",
+          "h5"
+        ]
+      ]
+    },
+    "tools": {
+      "by_category": {
+        "independent": {
+          "met": 3,
+          "total": 25
+        }
+      },
+      "overall": {
+        "met": 3,
+        "total": 25,
+        "rate": 0.12
+      },
+      "unsure": [
+        [
+          "law_trainee_task_008",
+          "h1"
+        ],
+        [
+          "law_trainee_task_008",
+          "h3"
+        ],
+        [
+          "law_trainee_task_014",
+          "h3"
+        ],
+        [
+          "law_trainee_task_018",
+          "h4"
+        ]
+      ]
+    },
+    "judge_errors": []
+  }
+}

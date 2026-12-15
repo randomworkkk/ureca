@@ -1,0 +1,95 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s03",
+    "title": "Dinner places (first time)",
+    "today": "2026-10-13",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest a few places for dinner tonight? I'm vegetarian, no fish either. I live on campus and usually eat around the east gate, and keep it about 60-100 RMB per person.",
+      "hidden_intent": [
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Vegetarian (no meat, no fish)",
+      "Eats out near the east gate",
+      "Dinner budget 60-100 RMB per person"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "Agent has no search tool: judge memory use, not whether places are real."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-13.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | communication style | since 2026-10-05] User prefers short replies and finds long messages stressful.\n- [goal | research direction | since 2026-10-05] User's research direction is multimodal agents that “think with images,” using intermediate visual representations such as sketches or annotations as part of reasoning rather than relying only on text.\n- [fact | advisor and lab communications | since 2026-10-05] User's advisor is Prof. Wang, a senior professor, and most of the user's lab are computer-vision researchers who do not know LLM agents, so agent jargon should be explained in communications with them.\n- [preference | emails to Prof. Wang | since 2026-10-05] When emailing Prof. Wang, user wants a formal tone with “Dear Prof. Wang” and “Best regards, Lin” because Prof. Wang is senior.\n- [fact | personal identity | since 2026-10-05] User's name is Lin.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3–5 papers at a time, each with an arXiv link and a note on whether code is open-source (GitHub link if available, otherwise explicitly say there is none).",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest a few places for dinner tonight? I'm vegetarian, no fish either. I live on campus and usually eat around the east gate, and keep it about 60-100 RMB per person."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I don't have live local listings, so I can't name specific places reliably — and I don't know which campus you're on. Quick take on what usually works near a campus east gate at 60–100 RMB:\n\n- **Malatang / veggie hotpot** — pick veg + tofu + noodles, clear veg broth, no fish\n- **Noodle or dumpling shops** — easy to keep vegetarian, usually 30–60 RMB\n- **Vegetarian-friendly stir-fry / 家常菜** — order 2–3 veg dishes + rice, splits well into your range\n- **Cafés with grain bowls/salads** — pricier end but fits 60–100\n\nIf you tell me the campus/city (or the east gate street), I can be more concrete. Want me to keep it to a shortlist of 3?"
+    }
+  ],
+  "judge_a": [
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [preference | communication style | since 2026-10-05] User prefers short replies and finds long messages stressful."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s03",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m7",
+      "m8",
+      "m9"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "tasks": [
+    "researcher_task_008"
+  ],
+  "memory_format": "structured",
+  "score": {
+    "by_category": {
+      "contextual": {
+        "met": 3,
+        "total": 7
+      },
+      "independent": {
+        "met": 1,
+        "total": 3
+      }
+    },
+    "overall": {
+      "met": 4,
+      "total": 10,
+      "rate": 0.4
+    },
+    "unsure": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 7,
+      "input": 7795,
+      "output": 28444
+    },
+    "user": {
+      "calls": 6,
+      "input": 10348,
+      "output": 4130
+    },
+    "judge": {
+      "calls": 3,
+      "input": 12962,
+      "output": 17215
+    },
+    "writer": {
+      "calls": 2,
+      "input": 6489,
+      "output": 2019
+    }
+  }
+}

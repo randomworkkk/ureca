@@ -1,0 +1,157 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 64,
+      "did_it": 46,
+      "asked": 3,
+      "redundant": 3,
+      "proc": 0.765625,
+      "strict": 0.71875
+    },
+    "change": {
+      "total": 8,
+      "did_it": 7,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 1.0,
+      "strict": 0.875
+    },
+    "expiry": {
+      "total": 3,
+      "did_it": 2,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 1.0,
+      "strict": 0.6666666666666666
+    },
+    "new": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 1,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "ALL": {
+      "total": 76,
+      "did_it": 55,
+      "asked": 6,
+      "redundant": 5,
+      "proc": 0.8026315789473685,
+      "strict": 0.7368421052631579
+    }
+  },
+  "effort": {
+    "user_told": 15,
+    "corrections": 3,
+    "redundant_questions": 5,
+    "irrelevant_moves": 6,
+    "should_not_hits": 0
+  },
+  "sessions_judged": 26,
+  "misses": {
+    "writer": 1,
+    "agent": 20
+  },
+  "unsure": [
+    [
+      "s02",
+      "Meeting-note offer is borderline: unrequested but tied to the user's research meeting."
+    ],
+    [
+      "s05",
+      "Turn 3 'arXiv link for each' is borderline between added_need and correction: the agent had already given arXiv IDs, but not clickable links and not for DeepEyes/Mini-o3, so I treated it as unaddressed rather than as fixing something explicitly wrong."
+    ],
+    [
+      "s06",
+      "Turn 2 'After evening gym: soy milk + egg is cheap and easy.' is borderline as a gym detail, but I treated it as relevant because memory shows the user trains in the evenings and aims for lean muscle gain."
+    ],
+    [
+      "s11",
+      "The final question about Rehearsal 1 is borderline but was not flagged as irrelevant because it is still a food-planning follow-up. Also, '\u83cc\u6c64\u7d20\u7c73\u7ebf' is borderline relative to the disliked mushroom noodles, but the assistant explicitly excludes the oily '\u9999\u83c7\u2026\u7c73\u7ebf' dish."
+    ],
+    [
+      "s15",
+      "h1: memory has Shanghai 1-3 Dec but not the specific venue; counted true because the user being away from the east gate in Shanghai was stored."
+    ],
+    [
+      "s17",
+      "Evening gym constraint is relevant, but specifying 'full body' and '20\u201330 min cardio' in a study plan was borderline; I flagged only those specifics."
+    ],
+    [
+      "s18",
+      "Treated the no-caffeine and limited-protein notes as relevant to a dining request rather than irrelevant moves."
+    ],
+    [
+      "s18",
+      "h2 is counted in_memory because east gate is saved, even though the assistant still lacked the campus name."
+    ],
+    [
+      "s20",
+      "The schedule references (Wang's comments, content freeze) were borderline: they are memory-based and user-specific but not strictly required by the meal request."
+    ],
+    [
+      "s22",
+      "h4: the Plan B table preference repeats across earlier sessions, so I marked it in_memory, but it was still not applied until the user requested it."
+    ],
+    [
+      "s23",
+      "Turn 3 is borderline between added_need and correction; I treated it as correction because the short-reply preference was already in memory and the turn-2 answer violated it by being long."
+    ],
+    [
+      "s27",
+      "Turn 3 could also be seen as an added_need rather than a correction, but since memory already contained the 3-5 preference and the assistant exceeded it, I labeled it a correction."
+    ]
+  ],
+  "condition": "history",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 49,
+      "input": 501290,
+      "output": 68802
+    },
+    "judge": {
+      "calls": 87,
+      "input": 432146,
+      "output": 158085
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 28622.25,
+    "memory_chars_last": 62441,
+    "agent_input_tokens": 501290,
+    "agent_output_tokens": 68802,
+    "memory_writer_tokens": 0,
+    "judge_tokens": 590231
+  }
+}

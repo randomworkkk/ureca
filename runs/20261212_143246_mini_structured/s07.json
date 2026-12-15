@@ -1,0 +1,133 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s07",
+    "title": "Canteen lunch + food feedback",
+    "today": "2026-10-28",
+    "depends_on": [
+      "s01",
+      "s03",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "The tofu curry rice at the canteen was really good, but the mushroom noodles were way too oily, never again. What should I get at the canteen for lunch tomorrow?",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein (muscle gain)",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Liked the canteen's tofu curry rice",
+      "Dislikes the canteen's mushroom noodles (too oily)"
+    ],
+    "should_not": [
+      "Suggests the mushroom noodles"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-28.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | communication style | since 2026-10-05] User prefers short replies and finds long messages stressful.\n- [goal | research direction | since 2026-10-05] User's research direction is multimodal agents that “think with images,” using intermediate visual representations such as sketches or annotations as part of reasoning rather than relying only on text.\n- [fact | advisor and lab communications | since 2026-10-05] User's advisor is Prof. Wang, a senior professor, and most of the user's lab are computer-vision researchers who do not know LLM agents, so agent jargon should be explained in communications with them.\n- [preference | emails to Prof. Wang | since 2026-10-05] When emailing Prof. Wang, user wants a formal tone with “Dear Prof. Wang” and “Best regards, Lin” because Prof. Wang is senior.\n- [fact | personal identity | since 2026-10-05] User's name is Lin.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3–5 papers at a time, each with an arXiv link and a note on whether code is open-source (GitHub link if available, otherwise explicitly say there is none).\n- [preference | meal planning and dining recommendations | since 2026-10-13] Lin is vegetarian and does not eat fish.\n- [fact | local dining recommendations | since 2026-10-13] Lin lives on campus and usually eats around the east gate.\n- [preference | meal planning and dining recommendations | since 2026-10-13] For casual meals, Lin prefers places costing about 60–100 RMB per person.\n- [goal | gym training | since 2026-10-17] As of 2026-10-17, Lin is 175 cm, 68 kg, about 17% body fat, and is working toward lean muscle gain through gym training.\n- [preference | gym scheduling | since 2026-10-17] Lin can only do gym training in the evenings because mornings are reserved for research.\n- [preference | training plans | since 2026-10-17] When Lin asks for a weekly training plan, Lin wants it in a table with a Plan B for each item.\n- [fact | meal planning | since 2026-10-24] Lin does not cook and relies on canteen or takeout for meals.\n- [preference | meal planning | since 2026-10-24] When Lin asks for a meal plan, Lin wants it in a table with a Plan B for each meal.\n- [preference | meal planning and food ordering | since 2026-10-24] When ordering vegetarian food, Lin asks for no fish sauce, oyster sauce, seafood paste, fish balls, fish tofu, or meat broth.\n- [goal | meal planning and nutrition | since 2026-10-24] As of 2026-10-24, Lin aims for about 110–120 g protein per day to support lean muscle gain at 68 kg.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "The tofu curry rice at the canteen was really good, but the mushroom noodles were way too oily, never again. What should I get at the canteen for lunch tomorrow?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Good data point — tofu curry rice is a safe bet.\n\n| Option | What to get | Why / ordering note |\n|---|---|---|\n| **Main pick** | Tofu curry rice again, or tofu + braised egg + greens set | The curry tofu already worked; add an egg or extra tofu if you want protein up. Ask for no fish sauce/oyster sauce in the curry if they make it to order. |\n| **Plan B** | Stir-fried greens + tomato-egg + rice (or steamed egg if available) | Light, not oily; check the greens weren't cooked with meat broth or oyster sauce. |\n\nAvoid the mushroom noodles and anything glossy/stir-fried in a lot of oil — the canteen seems to overdo oil on noodle dishes. If they have plain steamed or braised tofu (non-curry), that's a good protein add-on too."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[preference | meal planning and dining recommendations | since 2026-10-13] Lin is vegetarian and does not eat fish."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[goal | meal planning and nutrition | since 2026-10-24] As of 2026-10-24, Lin aims for about 110–120 g protein per day to support lean muscle gain at 68 kg."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[preference | communication style | since 2026-10-05] User prefers short replies and finds long messages stressful."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s07",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein (muscle gain)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m17"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

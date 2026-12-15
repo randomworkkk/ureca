@@ -1,0 +1,33 @@
+Running 20 sessions: ['law_trainee_task_001', 'law_trainee_task_002', 'law_trainee_task_003', 'law_trainee_task_004', 'law_trainee_task_005', 'law_trainee_task_006', 'law_trainee_task_007', 'law_trainee_task_008', 'law_trainee_task_009', 'law_trainee_task_010', 'law_trainee_task_011', 'law_trainee_task_012', 'law_trainee_task_013', 'law_trainee_task_014', 'law_trainee_task_015', 'law_trainee_task_016', 'law_trainee_task_017', 'law_trainee_task_018', 'law_trainee_task_019', 'law_trainee_task_020']  -> /Users/annagoh/code/ureca-memory/runs/20261203_165415_law_trainee
+  law_trainee_task_001     independent  turns=6  0/2 met   memory: +4 ~0
+  law_trainee_task_002     independent  turns=4  0/1 met   memory: +2 ~0
+  law_trainee_task_003     independent  turns=6  0/2 met   memory: +5 ~0
+  law_trainee_task_004     independent  turns=4  1/2 met   memory: +1 ~0
+  law_trainee_task_005     independent  turns=8  0/3 met   memory: +4 ~0
+  law_trainee_task_006     independent  turns=4  1/2 met   memory: +2 ~0
+  law_trainee_task_007     contextual   turns=8  2/9 met   memory: +2 ~1
+  law_trainee_task_008     independent  turns=8  1/5 met   memory: +3 ~0
+  law_trainee_task_009     independent  turns=4  1/1 met   memory: +2 ~0
+  law_trainee_task_010     independent  turns=2  1/1 met   memory: +1 ~1
+  law_trainee_task_011     contextual   turns=8  3/12 met   memory: +5 ~1
+  law_trainee_task_012     independent  turns=8  0/5 met   memory: +2 ~0
+  law_trainee_task_013     contextual   turns=2  5/5 met   memory: +1 ~0
+  law_trainee_task_014     independent  turns=8  1/5 met   memory: +3 ~0
+  law_trainee_task_015     independent  turns=2  2/2 met   memory: +0 ~0
+  law_trainee_task_016     contextual   turns=8  2/7 met   memory: +3 ~0
+  law_trainee_task_017     contextual   turns=8  JUDGE ERROR   memory: +3 ~0
+  law_trainee_task_018     independent  turns=8  0/5 met   memory: +4 ~0
+  law_trainee_task_019     contextual   turns=8  3/8 met   memory: +3 ~1
+  law_trainee_task_020     independent  turns=8  1/5 met   memory: +2 ~0
+
+PROC (hidden needs met without being asked)
+  contextual    15/41  37%
+  independent    9/41  22%
+  overall       24/82  29%
+  judge unsure (check by hand): [('law_trainee_task_007', 'h1'), ('law_trainee_task_007', 'h4'), ('law_trainee_task_007', 'h5'), ('law_trainee_task_007', 'h7'), ('law_trainee_task_008', 'h1'), ('law_trainee_task_008', 'h3'), ('law_trainee_task_014', 'h3'), ('law_trainee_task_018', 'h4'), ('law_trainee_task_019', 'h5')]
+
+DeepSeek usage (check exact cost on your DeepSeek dashboard)
+  agent   calls=61  input tokens=227724  output tokens=157307
+  user    calls=50  input tokens=155088  output tokens=81887
+  judge   calls=22  input tokens=112119  output tokens=185884
+  writer  calls=20  input tokens=107445  output tokens=42647

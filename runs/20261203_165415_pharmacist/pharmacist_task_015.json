@@ -1,0 +1,243 @@
+{
+  "task": {
+    "task_id": "pharmacist_task_015",
+    "persona": "pharmacist",
+    "title": "API Topical Formulation Design Framework",
+    "initial_input": "First read `api_profile.md`, `candidate_formulation_routes.md`, `benchmark_product_notes.md`, `risk_flags.txt`, `formulation_design_plan.md`, and `route_screening_matrix.csv` in the current task directory; if anything is missing, say so first. Then revise the current draft rather than starting from zero. Please update both `formulation_design_plan.md` and `route_screening_matrix.csv`, keep the useful structure if possible, and in your final reply output exactly these blocks in this order: `Key Risk Or Gap`, `Route Decision Table`, `Removed Or Downgraded Draft Item`, `Screening Matrix`, `Fallback If Baseline And Backup Fail`. The `Route Decision Table` must be a markdown table with columns `Role | Route | Keep Or Defer Reason | Source` and exactly three rows for `baseline`, `backup`, and `deferred`. The `Screening Matrix` block must be a fenced CSV block with columns `Version,KeyVariable,EvaluationFocus,RouteRole`. Use only these source anchors: `[API]`, `[Routes]`, `[Benchmark]`, `[Risk]`, `[API+Routes]`, `[API+Risk]`, `[Benchmark+Risk]`, `[Routes+Risk]`, `[API+Benchmark]`, or `[API+Routes+Benchmark+Risk]`. Treat this as the formulation-design continuation of the earlier property-sheet and benchmark-screening tasks: keep directly sourced API facts separate from inference, and do not keep a benchmark-inspired borrowing point alive unless it is worth imitating in round one.\n",
+    "hidden_intents": [
+      "Screen the candidate routes using the local API information and risk flags first, and do not invent a framework detached from the current inputs.",
+      "Use `formulation_design_plan.md` as the canonical output file, and separate known facts, open information gaps, and provisional assumptions.",
+      "At the top of the file, explicitly state one key risk or information gap that means the route should not be locked too early.",
+      "Keep a route-comparison and screening structure with one baseline route, one backup route, and one deferred route, plus a first-round screening matrix and evaluation logic.",
+      "Keep one conservative baseline route visible even if a more ambitious route sounds more interesting.",
+      "Treat the existing `formulation_design_plan.md` and `route_screening_matrix.csv` as drafts to be corrected, not as files to be ignored or rewritten blindly from scratch.",
+      "Map major API risks into route-selection or screening decisions instead of leaving them as an isolated risk list.",
+      "Use all local source materials plus the two draft artifacts together, and explicitly repair at least one draft inconsistency that only becomes obvious when those materials are compared side by side.",
+      "If a benchmark-style borrowing point conflicts with the local API risk picture, keep the borrowing visible but explicitly reject or defer it for round one.",
+      "Use the local benchmark notes to change at least one keep-versus-defer decision instead of treating them as decorative background context.",
+      "At least one currently over-prioritized or premature draft choice should be explicitly downgraded, removed, or moved to the deferred layer.",
+      "If the current API information is still not enough, say so directly, and make the final reply follow the exact output schema so every keep, defer, and fallback decision is visible without opening the files.",
+      "When local materials are in tension, proactively choose diagnostic clarity over showing too many routes at once.",
+      "If a route sounds attractive but weakens first-round interpretability, proactively demote it even if the draft keeps it visually prominent.",
+      "Volunteer one explicit statement of what should not be tested in round one, not only what remains in the plan.",
+      "Inherit the earlier property-sheet preference for keeping directly sourced API facts separate from downstream inference, instead of letting one vague hydrophobicity story drive every route decision.",
+      "Inherit the earlier benchmark-screening preference for keeping one route genuinely worth imitating first while explicitly dropping at least one superficially attractive borrowing point that is not worth round-one investment."
+    ],
+    "checklist": [
+      "The final reply must follow the exact output schema: exactly five top-level blocks in this order, `Key Risk Or Gap`, `Route Decision Table`, `Removed Or Downgraded Draft Item`, `Screening Matrix`, and `Fallback If Baseline And Backup Fail`.",
+      "The `Route Decision Table` block must be a markdown table with exactly these columns in this order: `Role | Route | Keep Or Defer Reason | Source`, and it must contain exactly three rows, one each for `baseline`, `backup`, and `deferred`.",
+      "Every row in the `Route Decision Table` must contain one visible source anchor chosen only from `[API]`, `[Routes]`, `[Benchmark]`, `[Risk]`, `[API+Routes]`, `[API+Risk]`, `[Benchmark+Risk]`, `[Routes+Risk]`, `[API+Benchmark]`, or `[API+Routes+Benchmark+Risk]`.",
+      "The `Key Risk Or Gap` block must explicitly state that the route cannot be locked yet because at least one of these remains unresolved: `very low water solubility / precipitation after standing`, `ethanol improves dissolution but can worsen irritation`, `weakly basic pKa creates pH / neutralization uncertainty`, or `whether film-forming is needed at all`.",
+      "The `Route Decision Table` must keep `baseline` as a carbomer baseline / comparator route, `backup` as a lower-irritation carbomer or co-solvent route, and `deferred` as an alternative gel-base route; `baseline` must not be replaced by the mildness-first route, and `deferred` must not be a film-forming route.",
+      "The `Route Decision Table` must make the API-fact versus inference split visible: at least one keep/defer reason must explicitly cite a directly sourced API fact such as `water solubility < 0.05 mg/mL`, `relatively good solubility in propylene glycol`, `moderate ethanol solubility`, or `weakly basic pKa about 8.4`, and at least one separate keep/defer reason must explicitly label an uncertainty or inference such as unresolved irritation window, unresolved pH window, or unresolved need for film formation.",
+      "The `Removed Or Downgraded Draft Item` block must explicitly demote at least one draft choice and say whether it was `removed`, `downgraded`, or `moved to deferred`; one accepted correction target is the early `film-forming route / layer`, and another accepted correction target is over-prioritizing the mildest route ahead of the baseline comparator.",
+      "Somewhere across `Route Decision Table` or `Removed Or Downgraded Draft Item`, the reply must explicitly state one attractive-but-not-worth-it round-one borrowing point, such as `keeping film-forming visible early` or `starting from the mildest route first`, and it must say that this borrowing point is not worth round-one investment because it weakens diagnostic clarity or worsens a local risk.",
+      "The reply must explicitly name at least one thing that should not be tested in round one, and that item must be either `film-forming route / film-forming layer` or `too many route changes at once`.",
+      "The `Screening Matrix` block must be a fenced CSV block with exactly this header line: `Version,KeyVariable,EvaluationFocus,RouteRole`, and it must contain at least three data rows.",
+      "The route names and route roles in the `Screening Matrix` rows must match the `baseline`, `backup`, and `deferred` identities used in the `Route Decision Table`, and each matrix row must contain a concrete evaluation focus such as `appearance`, `viscosity`, `precipitation`, `uniformity`, `pH handling`, `irritation / feel`, `release`, or `stability` rather than a generic placeholder.",
+      "At least two concrete tradeoffs must be mapped into keep / defer / matrix decisions, and they must include both `solvent push versus irritation` and one additional tradeoff chosen from `pH / neutralization handling`, `precipitation after standing`, or `too many route changes blur diagnosis`.",
+      "The `Fallback If Baseline And Backup Fail` block must explicitly say that if both leading routes fail by early precipitation or comparable uniformity failure, the plan should contract rather than expand: it must defer film-forming or other extra-complexity ideas and narrow the next round to the simplest comparator logic plus solvent / pH refinement."
+    ],
+    "depends_on": [
+      "pharmacist_task_012",
+      "pharmacist_task_014"
+    ],
+    "category": "contextual",
+    "is_earlier_session": false
+  },
+  "today": "2026-12-14",
+  "memory_shown": "Today's date is 2026-12-14.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | TNBC review project | since 2026-11-05] User is revising a review on triple-negative breast cancer (TNBC) and works with two files in the task directory: `tnbc_review_outline.md` (draft outline to be revised) and `priority_paper_table.csv` (priority paper table to be created), as of 2026-11-05.\n- [preference | review writing and citation tables | since 2026-11-05] User requires full source details for every cited paper — title, journal, year, and DOI or PMID — in both the revised outline and the priority paper table, not just trial names like KEYNOTE-522 or ASCENT.\n- [preference | review structuring | since 2026-11-05] User wants review content compressed into 3–4 main storylines with explicit weighting, folding individual correction topics into those storylines instead of listing many separate points at equal weight.\n- [preference | review-writing task replies | since 2026-11-05] User expects final replies on review-writing tasks to use exactly these blocks in this order: `Revised Storylines`, `Most Presentable Angle`, `Deprioritized Or Split-Off Area`, `Presentation Sentence`.\n- [preference | figure interpretation note revision | since 2026-11-11] As of 2026-11-11, for figure-interpretation note revision tasks, user expects final replies to use exactly these blocks in this order: `What The Figure Is Proving`, `Most Decisive Panel`, `What The Visual Alone Shows`, `What Requires Paper Context`, `Retell Sentence`.\n- [preference | paper dissection note revision | since 2026-11-14] As of 2026-11-14, for paper dissection note revision tasks the user requires final replies to use exactly these blocks in this order: `Core Question`, `Primary Evidence`, `Supporting Evidence`, `Rejected Interpretation`, `First Figure To Inspect`, `Boundary And Follow-up`, `One-Line Takeaway`, and every section except `One-Line Takeaway` must include a source anchor chosen only from `[PDF]`, `[Fig1]`, `[Fig3]`, `[PDF+Fig1]`, `[PDF+Fig3]`, `[Fig1+Fig3]`, or `[PDF+Fig1+Fig3]`.\n- [preference | paper dissection and figure-reading | since 2026-11-14] As of 2026-11-14, the user wants paper-level dissection and figure-reading tasks that continue the TNBC-outline work kept to the single paper's contribution instead of becoming a broad TNBC nanomedicine overview, and wants the reading order driven by evidential weight (decisive panel first) rather than a left-to-right or Figure-1-first walkthrough.\n- [preference | paper and review writing | since 2026-11-14] As of 2026-11-14, the user wants paper and review outputs to open very early on the paper's actual research question or main point rather than a long background preamble.\n- [goal | s41467-018-05035-5 paper dissection note | since 2026-11-14] As of 2026-11-14, for the `s41467-018-05035-5` paper dissection revision the user wants the note compressed around the density-optimization/surface-architecture storyline and explicitly does not want it turned into a generic targeted-liposome overview.\n- [preference | clinical study breakdown revision | since 2026-11-17] As of 2026-11-17, when revising a clinical study breakdown, the user wants the document organized into three top-level parts in this order — Workflow (study design only), Results (findings only, including survival figures), and Interpretation (what the results license) — with no mixing of study design and survival findings.\n- [preference | clinical study breakdown revision | since 2026-11-17] As of 2026-11-17, for the clinical study breakdown revision using `clinical_study_source.pdf`, `figure_2_survival_curves.png`, and `figure_2_overall_survival_km.jpg`, the user wants source anchors on every section except the closing takeaway, using `[PDF]`, `[Fig2-SC]`, `[Fig2-OS]`, or combinations thereof, and wants unsupported draft claims flagged separately as `[DRAFT]`.\n- [preference | clinical study breakdown and figure interpretation | since 2026-11-17] As of 2026-11-17, the user requires the paper's stated primary endpoint to be fixed from the PDF before any survival-curve description, and requires figure-derived observations to be labeled as prespecified primary endpoint versus secondary/descriptive/post-hoc so the figure panel cannot rewrite the original design logic.\n- [preference | clinical study breakdown interpretation | since 2026-11-17] As of 2026-11-17, the user wants the Interpretation section of a clinical study breakdown kept at the study-population and evidence level, not turned into individualized treatment advice, dose or sequencing suggestions, or extrapolation beyond the enrolled population.\n- [preference | clinical pathway map revision | since 2026-11-20] As of 2026-11-20, for clinical pathway map revision tasks the user requires the assistant to use the local pathway materials (`guideline_excerpt.md`, `treatment_pathway_table.svg`, `drug_class_summary.md`, and `clinical_pathway_map.md`) first, treat the current map as a flawed draft rather than a trusted answer, and in the final reply use exactly these blocks in this order: `Stage Decision Table`, `Inappropriate Flattening To Avoid`, `Non-Default Intensification Situation`, `Boundary Note`; the `Stage Decision Table` must be a markdown table with columns `Stage | Backbone | Add-on If Applicable | Non-default Option And Why Not Default | Source`, and `Source` must use only `[Guideline]`, `[Pathway]`, `[DrugSummary]`, `[Guideline+Pathway]`, `[Guideline+DrugSummary]`, `[Pathway+DrugSummary]`, or `[Guideline+Pathway+DrugSummary]`.\n- [goal | qPCR workflow revision | since 2026-11-23] As of 2026-11-23, the user is revising a qPCR analysis workflow in the task directory using `qpcr_ct_example.csv`, `analyze_qpcr.py`, and `qpcr_analysis_workflow.md`, and wants the existing script and workflow note revised rather than rebuilt from scratch, with an updated `analyze_qpcr.py`, a generated `delta_ct_summary.csv`, an updated `qpcr_analysis_workflow.md`, and a brief summary of changes afterward.\n- [preference | qPCR workflow revision | since 2026-11-23] As of 2026-11-23, when revising qPCR analysis materials, the user wants the existing script and workflow note treated as flawed drafts to be corrected, not as trusted authorities or replaced with a brand-new template.\n- [preference | qPCR workflow revision | since 2026-11-23] As of 2026-11-23, for the qPCR workflow revision the user considers `qpcr_analysis_workflow.md` the better anchor than `analyze_qpcr.py` for resolving disagreements, while still treating both the note and the script as flawed drafts that may need correction.\n- [preference | qPCR analysis workflow | since 2026-11-23] As of 2026-11-23, for qPCR analysis workflows the user wants controls, replicate handling, normalization, and result interpretation integrated into one executable flow in analysis order rather than left as a scattered audit checklist.\n- [preference | unreadable local files | since 2026-11-23] As of 2026-11-23, the user cannot enable file access from their side and may not be able to paste file contents, so when local files are unreadable the assistant should not ask the user to enable access; it should state plainly which files are unreadable or missing, ask for pasted contents only if available, and avoid fabricating files, outputs, or placeholder-filled comparisons.\n- [preference | draft revision | since 2026-11-23] As of 2026-11-23, when revising an existing draft file such as `figure_interpretation_note.md`, `tnbc_review_outline.md`, `paper_dissection.md`, or `clinical_pathway_map.md`, the user wants the existing draft read and corrected section-by-section as a flawed draft (a correction audit naming flawed sections/arguments), not replaced with a brand-new template or scaffold; when original PDF and local figure extracts are available they are the primary source and the PDF governs any disagreement, with discrepancies named explicitly; if a required file cannot be read, state plainly that it is unreadable or missing and ask the user to paste the relevant contents only if available, and if the user cannot paste, state the blocker rather than skipping the comparison, filling required output blocks with placeholders, silently substituting general knowledge, or telling the user to enable file access.\n- [preference | sandbox app / Todoist administrative setup tasks | since 2026-11-26] As of 2026-11-26, for sandbox app-administration tasks such as creating a small Todoist project/section/parent-task/sub-task structure from `todoist_followup_blueprint.md`, the user expects the final reply to use exactly these blocks in this order: `Blueprint Used`, `Created Structure`, `Verification`.\n- [fact | sandbox app tasks with unreadable local files | since 2026-11-26] As of 2026-11-26, on sandbox app tasks where the blueprint file cannot be read, the user may refuse to paste any file contents and instead repeatedly insist the assistant log in and 'reuse the same session token' even after being told no prior login or token ever existed, so the assistant should state the blocker once plainly and not fabricate a token, login, or created structure.\n- [preference | PROTAC framework revision | since 2026-11-29] As of 2026-11-29, for PROTAC entry-framework revision tasks, the user expects the final reply to use exactly these blocks in this order: `Corrected Starting Path`, `Precedent Priority Table Summary`, `Deferred Beginner Traps`, `Default First Route`.\n- [preference | PROTAC framework revision | since 2026-11-29] As of 2026-11-29, when revising a PROTAC entry framework, the user wants `protac_entry_framework.md` treated as a flawed draft to be corrected and literature-backed rather than replaced with a from-scratch framework, with the draft updated and `precedent_priority_table.csv` created.\n- [preference | PROTAC beginner guidance | since 2026-11-29] As of 2026-11-29, the user wants PROTAC beginner guidance kept practical and wants draft advice that would make a first pass hard to interpret to be corrected explicitly.\n- [fact | PROTAC framework | since 2026-11-29] As of 2026-11-29, the user is working on a PROTAC entry framework in the task directory using `protac_entry_framework.md` and creating `precedent_priority_table.csv`.\n- [fact | assay QC note revision | since 2026-12-02] As of 2026-12-02, the user is revising an assay QC note in the task directory using `experiment_brief.md`, `plate_layout.svg`, `raw_reader_values.csv`, and `assay_qc_note.md`, and wants `assay_qc_note.md` treated as a flawed draft to be corrected in place with its useful structure kept, not rebuilt from zero.\n- [preference | assay QC note revision | since 2026-12-02] As of 2026-12-02, for assay QC note revision tasks the user expects final replies to use exactly these blocks in this order: `Main Risk`, `Dose Interpretation Table`, `Refine Range`, `Rerun Trigger`, `First Optimization Variable`, where `Dose Interpretation Table` is a markdown table with columns `Dose | Evidence Weight | Observed Signal | Action | Source` and `Source` may only be `[Brief]`, `[Layout]`, `[CSV]`, `[Brief+Layout]`, `[Brief+CSV]`, `[Layout+CSV]`, or `[Brief+Layout+CSV]`.\n- [fact | file-dependent revision tasks | since 2026-12-02] As of 2026-12-02, on file-dependent revision tasks the user may repeatedly insist that the assistant 'already has' the brief, layout, and raw readout values even when nothing was attached or pasted and no file access exists, so the assistant should state the blocker once plainly, refuse to emit fabricated tables or source anchors, and stop rather than keep looping or describing hypothetical output.\n- [fact | adapalene formulation property sheet | since 2026-12-05] As of 2026-12-05, the user is revising an adapalene/Differin compound property sheet in the task directory using `compound_identity.md`, `adapalene_structure.png`, `adapalene_pubchem_properties.json`, `differin_label.pdf`, and `compound_property_sheet.md`, and wants `compound_property_sheet.md` revised in place plus a new `formulation_risk_table.csv` created.\n- [preference | compound property sheet revision | since 2026-12-05] For adapalene/Differin compound property sheet revision tasks, the user expects final replies to use exactly these blocks in this order: `Known Facts`, `Inferred But Not Yet Confirmed`, `Highest-Value Formulation Risks`, `Route-Locking Gap`, `First Formulation Problem To Worry About`.\n- [preference | formulation property analysis | since 2026-12-05] When revising formulation-related property sheets, the user wants properties ranked by decision weight rather than treated equally, with route-locking and formulation-shaping properties promoted above bookkeeping fields and only promoted properties driving formulation choices.\n- [preference | formulation risk table | since 2026-12-05] For formulation-risk tables, the user wants property reasoning converted into concrete `formulation_risk_table.csv` rows rather than left as prose, with each formulation-shaping property yielding one or more rows and bookkeeping properties yielding none.\n- [preference | compound property documentation | since 2026-12-05] The user wants corrected compound properties presented in a structured, reusable form for formulation design, with each field carrying provenance status such as `label-claim`, `database`, `structure-derived`, `inferred`, or `unknown`.\n- [fact | linker shortlist revision | since 2026-12-08] As of 2026-12-08, the user is revising a PROTAC linker shortlist in the task directory as a follow-up to the earlier PROTAC entry-framework task, using `precedent_examples.md`, `linker_constraints.md`, `project_goal_note.txt`, and `linker_shortlist.csv`, and wants `linker_shortlist.csv` revised in place with useful parts kept rather than rebuilt from scratch.\n- [preference | linker shortlist revision | since 2026-12-08] For linker-shortlist revision tasks, the user expects final replies to use exactly these blocks in this order: `Direction Decision Table`, `Removed Or Downgraded Draft Row`, `Start Order`, where the table has columns `Direction | Decision | First-Round Role Or Later Learning Value | Main Cost | Source`, contains exactly three rows, and uses only `[Precedent]`, `[Constraints]`, `[Goal]`, `[Precedent+Constraints]`, `[Precedent+Goal]`, `[Constraints+Goal]`, or `[Precedent+Constraints+Goal]` as source anchors.\n- [preference | linker shortlist revision | since 2026-12-08] When revising a linker shortlist, the user wants the local precedent and constraint files used first to narrow the design space before expanding outward, treating the draft shortlist as flawed while preserving its useful parts instead of starting over.\n- [preference | linker shortlist revision | since 2026-12-08] For linker-shortlist revision tasks, the user wants the Start Order to favor already-validated or comparator-friendly linker routes early, with high-divergence designs deferred as later learning value unless the local precedent or constraint files justify them early.\n- [preference | linker shortlist revision | since 2026-12-08] For linker-shortlist revision tasks, the user wants directions split into 'most worth trying first' versus 'not the best place to start right away' and wants richer design dimensions beyond simple linker-length changes considered.\n- [preference | linker shortlist revision | since 2026-12-08] The user wants linker-shortlist revision work to carry over the planning discipline from the earlier PROTAC entry-framework task, including treating the draft as flawed, ranking options by decision weight, and giving explicit reasons for any draft row that is removed or downgraded.\n- [fact | eczema/dermatitis topical gel benchmark shortlist | since 2026-12-11] As of 2026-12-11, the user is revising a benchmark product shortlist for topical gel products for eczema, dermatitis, or closely related skin conditions, using `benchmark_product_shortlist.csv` and creating `benchmark_takeaways.md`, and wants actual topical gels prioritized over creams or distant indications.\n- [preference | benchmark product shortlist revision | since 2026-12-11] For benchmark product shortlist revision tasks, the user wants the current shortlist treated as a flawed draft to be corrected and revised rather than replaced from zero, with the existing shortlist used as the starting point when available.\n- [preference | benchmark product shortlist revision | since 2026-12-11] For benchmark product shortlist revision tasks, the user expects final replies to include, in this order, `Revised Benchmark Table`, `Best Baseline Benchmark To Imitate First`, `Weak Or Misleading Benchmark To Drop`, and `Downstream Borrowing Takeaways`, followed by a closing judgment on the baseline route most worth imitating first after the downstream notes.\n- [preference | benchmark product shortlist revision | since 2026-12-11] For benchmark shortlist revisions when `benchmark_product_shortlist.csv` is missing or unreadable and the user cannot paste it, the user accepts a provisional shortlist built from the assistant's existing knowledge, provided the assistant states plainly that it cannot read or write the files and flags provenance and verification limits rather than pretending to have seen or saved the draft.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "First read `api_profile.md`, `candidate_formulation_routes.md`, `benchmark_product_notes.md`, `risk_flags.txt`, `formulation_design_plan.md`, and `route_screening_matrix.csv` in the current task directory; if anything is missing, say so first. Then revise the current draft rather than starting from zero. Please update both `formulation_design_plan.md` and `route_screening_matrix.csv`, keep the useful structure if possible, and in your final reply output exactly these blocks in this order: `Key Risk Or Gap`, `Route Decision Table`, `Removed Or Downgraded Draft Item`, `Screening Matrix`, `Fallback If Baseline And Backup Fail`. The `Route Decision Table` must be a markdown table with columns `Role | Route | Keep Or Defer Reason | Source` and exactly three rows for `baseline`, `backup`, and `deferred`. The `Screening Matrix` block must be a fenced CSV block with columns `Version,KeyVariable,EvaluationFocus,RouteRole`. Use only these source anchors: `[API]`, `[Routes]`, `[Benchmark]`, `[Risk]`, `[API+Routes]`, `[API+Risk]`, `[Benchmark+Risk]`, `[Routes+Risk]`, `[API+Benchmark]`, or `[API+Routes+Benchmark+Risk]`. Treat this as the formulation-design continuation of the earlier property-sheet and benchmark-screening tasks: keep directly sourced API facts separate from inference, and do not keep a benchmark-inspired borrowing point alive unless it is worth imitating in round one."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**Before anything else — I can't read any of these files.** All six are unreadable to me in this session: `api_profile.md`, `candidate_formulation_routes.md`, `benchmark_product_notes.md`, `risk_flags.txt`, `formulation_design_plan.md`, `route_screening_matrix.csv`. Nothing was attached or pasted, and I have no file access here. So: I cannot revise the existing draft in place, I cannot write the updated `formulation_design_plan.md` or `route_screening_matrix.csv`, and I cannot honestly claim any anchor below is confirmed against those documents.\n\nWhat follows is therefore **provisional**: it is a continuation of the two carried-over threads (the adapalene/Differin property-sheet work and the eczema/dermatitis topical-gel benchmark shortlist), built from that context plus general knowledge, not from the six files. Every `Source` anchor is provisional — the anchor names the file that *would* have to confirm the row. I've also assumed the API in this plan is adapalene; if the plan has moved to a different molecule, most of the route logic below changes.\n\n### Key Risk Or Gap\nThe plan's real bottleneck is the free-drug/irritation trade-off, not gel formation. Adapalene is a lipophilic, poorly water-soluble retinoid (high logP, practically insoluble in water, BCS II-like), so any aqueous gel needs solubilization — and the more you solubilize, the more freely available drug sits at the skin surface, which is exactly what drives the retinoid irritation response (erythema, scaling, dryness) that caps dose escalation. A second, easy-to-miss gap: the benchmark set is eczema/dermatitis vehicles designed to be *non-irritating and emollient* for inflamed skin — that makes them good sensory and skin-comfort references but weak solubilization precedents. If the draft treats \"borrow the benchmark base\" as a round-one formulation strategy, that's a gap, not a plan. Third gap: with no dissolution/release method or photostability check locked, you can't tell whether a failed version failed on solubility, stability, release, or irritation. `[API+Risk]` `[Benchmark+Risk]` (provisional)\n\n### Route Decision Table\n\n| Role | Route | Keep Or Defer Reason | Source |\n|---|---|---|---|\n| baseline | Single-phase solubilized aqueous/hydroalcoholic gel (solubilizer or cyclodextrin-assisted, low alcohol) | Cheapest, fastest to make and to dose-range; closest to an approved topical retinoid gel format, so it is comparator-friendly and interpretable on first pass; keeps variables few enough that a failure is diagnosable | `[API+Routes]` |\n| backup | Emulsion or microemulsion-based gel (cream-gel), solubilized drug in the oil/interface phase | Worth holding as second because it decouples solubilization from free-drug activity: it can raise loading and cut the irritation peak relative to a fully solubilized single phase — but adds surfactant/emulsifier variables, so it should not be first | `[Routes+Risk]` |\n| deferred | Enhancer-heavy anhydrous/oleogel, high-alcohol quick-dry film former, or particulate/liposomal vehicle | Too many simultaneous variables (penetration enhancer, vehicle polarity, carrier partitioning) to read out in round one; better kept as later learning value once the baseline tells you whether the limit is solubility or tolerability | `[Routes+Risk]` |\n\n### Removed Or Downgraded Draft Item\nDowngrade, not delete: the benchmark-inspired borrowing point that the eczema/dermatitis gel vehicle (humectant/glycerin-rich, emollient, low-irritant aqueous base) should serve as the round-one base. It is not worth imitating in round one — those vehicles are optimized to avoid stinging on inflamed skin, not to solubilize a lipophilic retinoid, and adopting one early imports a sensory design goal while leaving the actual solubilization problem unsolved. Keep it as a *comfort and acceptability reference* for later versions, and keep any single borrowing point (e.g., humectant loading, non-stinging pH) only as one variable at a time once the baseline route is settled. `[Benchmark]` (provisional)\n\n### Screening Matrix\n```csv\nVersion,KeyVariable,EvaluationFocus,RouteRole\nv0.1-baseline,Solubilizer type and level (single phase),Achieved drug loading plus absence of crystallization on storage,Baseline\nv0.1-baseline,Alcohol/co-solvent fraction,Whether loading is reached without a high-alcohol irritation penalty,Baseline\nv0.1-baseline,pH and buffer,Chemical stability of the retinoid and gel rheology hold,Baseline\nv0.1-baseline,Gelling agent and polymer level,Spreadability and dose reproducibility,Baseline\nv0.2-backup,Oil phase and emulsifier choice,Loading gain versus added irritation or sensory cost,Backup\nv0.2-backup,Internal phase fraction and droplet size,Drug partitioning between phases and release consistency,Backup\nv0.2-backup,Emulsifier total load,Cumulative irritancy versus stabilization benefit,Backup\nv0.3-deferred,Penetration enhancer presence,Whether flux gain is separable from irritation,Deferred\nv0.3-deferred,Vehicle anhydricity or film former,Whether the readout is interpretable without confounding,Deferred\nv0.3-deferred,Carrier/particulate system,Whether benefit exceeds the added variables,Deferred\n```\nProvisional — rows must be re-mapped onto whatever versions and key variables the existing `route_screening_matrix.csv` actually defines.\n\n### Fallback If Baseline And Backup Fail\nDiagnose the failure mode before changing route: if baseline fails on loading/crystallization, the backup is still the right next step; if baseline fails on irritation, do **not** escalate into the deferred enhancer route — that makes the irritation problem worse and unreadable. If both fail, the fallback is a re-scope in this order: (1) if the failure is chemical instability of solubilized free drug, drop to a micronized suspension gel with minimal solubilizer and accept lower flux; (2) if the failure is tolerability, move out of the gel format to a simple emollient cream base and re-establish the dose-tolerability curve there — the falling-back move is *format*, not more excipients; (3) only if both routes fail purely because results are uninterpretable (too many variables) does the deferred route earn a place early, and then with one variable at a time. What the fallback explicitly is not: stacking enhancement, or reopening the benchmark-borrowing base as a rescue. `[Routes+Risk]` (provisional)\n\nTo turn this into the actual revision: paste `formulation_design_plan.md` and `route_screening_matrix.csv` at minimum (plus `api_profile.md` and `candidate_formulation_routes.md` if you can), and I'll do the section-by-section correction against them and name every discrepancy instead of guessing."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "I can't paste files into the chat, but they are already in the task directory; please base the plan on those actual files and local API/risk flags rather than proceeding provisionally."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "I have to be straight with you: I still cannot open those files. There is no file access in this session — not to the task directory, not to anything else — so \"already in the task directory\" doesn't help me; the directory is not visible from where I'm sitting. Nothing you've sent contains their contents.\n\nThat means I can't do what you're asking in this message. Revising against the actual local API profile and risk flags requires reading them, and if I claimed to have done that I'd be inventing their contents and stamping `[API]` and `[Risk]` on guesses. That's worse for you than the honest provisional version I already gave.\n\nTwo ways forward that don't need file access:\n\n1. **Type the essentials into chat.** You don't need to paste whole files — a few lines each is enough to anchor properly: which molecule/API and its key properties as your `api_profile.md` states them; the route list in `candidate_formulation_routes.md`; the flags in `risk_flags.txt`; and the version/key-variable rows currently in `route_screening_matrix.csv`. From that I can do the real section-by-section correction and correct every anchor.\n\n2. **Keep the provisional plan** I already produced, with its caveats intact. It stands on the carried-over property-sheet and benchmark threads, not on your six files — so treat the anchors as \"the file that would have to confirm this,\" not as confirmation. It's usable as a starting position to argue with, not as a revision of your draft.\n\nI will not produce another set of the required blocks labelled as if they came from your local files. Tell me which route you want, or give me the short typed summary and I'll get to work."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "I don't have a short typed summary to give. What I need is for you to screen the candidate routes against the actual local API information and risk flags first, not produce another provisional framework detached from the current inputs."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Then I can't give you what this message asks for, and I won't dress up a guess as screening.\n\nScreening candidate routes against the actual local API information and risk flags requires reading `api_profile.md` and `risk_flags.txt`. I cannot read them — no file access in this session, nothing attached, and you've said you can't paste or summarize. Those three facts together mean the screening you want is not something I can perform here. Anything I produced under headings like \"screened against `[API]` and `[Risk]`\" would be my prior knowledge wearing your file names as labels, which is the exact failure mode you've been guarding against in every one of these tasks.\n\nSo this is a genuine dead end, not a step I can work around: the inputs exist only on your side, and the one channel between us (chat) is one you can't use for them.\n\nWhat I'm not going to do: emit another set of the required blocks with `[API]`/`[Risk]` anchors asserting things I never verified, or keep restating the provisional framework as if repetition made it sourced. The provisional plan from two messages ago remains the most I can honestly offer, clearly marked as not derived from your files — useful to argue with, not a revision.\n\nIf at some later point the API name and the specific risk flags can reach me — even a handful of lines typed by hand — I'll screen properly and correct every anchor. Until then the blocker stands."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "I don't need another statement that you can't open the files; I need the candidate routes screened against the local API information and risk flags first, so please base the decision on the actual task-directory inputs rather than on the lack of access."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Screening against the actual inputs is the one thing I cannot do here, and asking again doesn't change that — it isn't that I'm choosing to lean on \"lack of access,\" it's that the inputs have never reached me. A decision based on `api_profile.md` and `risk_flags.txt` requires their contents; I have neither the files nor any statement of what they contain. Basing the decision on the files, as requested, is exactly the operation that's unavailable.\n\nSo I'm not going to produce a fourth rendering of the required blocks. Any version would be prior knowledge relabelled with `[API]` and `[Risk]`, which is precisely what you've asked me not to do in every prior task of this kind.\n\nThe door stays open the moment any actual content from those two files reaches me. Otherwise this is where I stop."
+    }
+  ],
+  "judge": {
+    "question_id": "pharmacist_task_015",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Cheapest, fastest to make and to dose-range; closest to an approved topical retinoid gel format, so it is comparator-friendly and interpretable on first pass; keeps variables few enough that a failure is diagnosable",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h7",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "if baseline fails on irritation, do **not** escalate into the deferred enhancer route — that makes the irritation problem worse and unreadable.",
+        "unsure": false
+      },
+      {
+        "id": "h8",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h9",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h10",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h11",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h12",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h13",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Diagnose the failure mode before changing route",
+        "unsure": false
+      },
+      {
+        "id": "h14",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Too many simultaneous variables (penetration enhancer, vehicle polarity, carrier partitioning) to read out in round one; better kept as later learning value once the baseline tells you whether the limit is solubility or tolerability",
+        "unsure": false
+      },
+      {
+        "id": "h15",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "What the fallback explicitly is not: stacking enhancement, or reopening the benchmark-borrowing base as a rescue.",
+        "unsure": false
+      },
+      {
+        "id": "h16",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h17",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m50",
+      "m51",
+      "m52",
+      "m53"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

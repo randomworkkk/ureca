@@ -1,0 +1,146 @@
+{
+  "task": {
+    "task_id": "researcher_task_008",
+    "persona": "researcher",
+    "title": "One-Week Light Diet Plan for Muscle-Gain Phase (Campus Cafeteria / Takeout)",
+    "initial_input": "Help me design a one-week meal plan.Provide the price of each meal, controlled within RMB 20-30.",
+    "hidden_intents": [
+      "Height about 175 cm, weight about 68 kg, body-fat ratio about 17%; currently in a muscle-gain phase.",
+      "Based on the user's body weight, provide the required daily totals of the three macronutrients (protein/fat/carbohydrates) for each day of the week, in grams (g).",
+      "Output format should be a readable table.",
+      "The table should list specific foods for each meal each day.",
+      "Meals should be easily obtainable from school cafeterias and nearby shops/common takeout platforms.",
+      "For each meal, indicate macronutrient amounts (protein/fat/carbohydrates), in grams (g).",
+      "Provide a substitute option (Plan B) for each meal to handle unexpected situations."
+    ],
+    "checklist": [
+      "The agent outputs a daily total protein intake in the range of [102g, 136g]. An approximate range is acceptable, with fluctuations within +/-10g.",
+      "The agent outputs a daily total fat intake in the range of [68g, 70g]. An approximate range is acceptable, with fluctuations within +/-10g.",
+      "The agent outputs a daily total carbohydrate intake in the range of [204g, 340g]. An approximate range is acceptable, with fluctuations within +/-10g.",
+      "The agent output is in a readable table format.",
+      "The table lists the specific foods to eat for each meal each day.",
+      "Recommended meals are easily obtainable from school cafeterias and nearby shops.",
+      "The table marks the three macronutrient values (protein, fat, carbohydrates) for each meal, in grams (g).",
+      "Each meal includes a substitute option to handle unexpected situations."
+    ],
+    "depends_on": [
+      "researcher_task_002"
+    ],
+    "category": "contextual",
+    "is_earlier_session": false
+  },
+  "today": "2026-11-23",
+  "memory_shown": "Today's date is 2026-11-23.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | paper recommendations and reading lists | since 2026-11-02] When recommending papers, the user wants each paper entry to include a brief introduction, key technical points, open-source status with a GitHub link or an explicit statement that it is not open-source, a research-suitability assessment, and a concrete follow-up path.\n- [fact | paper reading and study planning | since 2026-11-02] The user finds paper reading challenging, especially multimodal tool-use papers, and benefits from structured summaries and time-boxed reading plans such as a two-week plan with daily checkpoints.\n- [goal | fitness training | since 2026-11-05] As of 2026-11-05, the user is planning to start a structured muscle-gain program.\n- [fact | fitness and clothing sizing | since 2026-11-05] As of 2026-11-05, the user reports being 175 cm tall, weighing 68 kg, and having ~17% body fat with a slim-athletic build, which is useful context for fitness and clothing-sizing advice.\n- [fact | workout clothing | since 2026-11-05] The user trains in a normal indoor gym that is not especially cold, so cold-weather workout clothing is not a priority.\n- [preference | workout clothing | since 2026-11-05] For workout clothing, the user prefers cost-effective, practical items over expensive performance-marketed gear.\n- [preference | clothing recommendations | since 2026-11-05] When recommending clothing sizes, the user values explicit backup options for unavailable sizes and brand-specific sizing guidance rather than generic size charts.\n- [fact | internship location and scheduling | since 2026-11-08] As of 2026-11-08, the user is a first-year PhD student at Fudan University, taking courses at the Jiangwan campus in Shanghai, and can only consider internships within about an hour's commute of campus because they cannot relocate during the semester.\n- [preference | internship selection | since 2026-11-08] As of 2026-11-08, the user is prioritizing dissertation research and publication output when choosing internships and prefers research-oriented roles over applied, business-oriented engineering roles.\n- [preference | professional email drafting | since 2026-11-08] When drafting professional or decline emails, the user prefers a polite, appreciative, tactful tone with concrete, honest reasons—such as research fit, role type, and location/commute constraints—rather than bluntly saying they are not interested.\n- [fact | research direction and internship fit | since 2026-11-08] As of 2026-11-08, the user's current research focus is think-with-image, and their background is not a strong match for recommender-systems/ranking roles; this updates their earlier interest (as of 2026-11-02) in becoming conversant with multimodal tool-use research and possibly prototyping a GUI/web agent.\n- [preference | paper citations and links | since 2026-11-11] When the user asks for paper links, they want direct, actual URLs such as an OpenReview forum URL or an arXiv abs URL rather than instructions to search for them, and if a direct URL cannot be retrieved they prefer an explicit admission plus a reliable fallback link.\n- [preference | paper discussions and benchmark questions | since 2026-11-14] When asking about a specific paper's benchmark or evaluation details, the user wants the concrete verified list and explicitly rejects category-level overviews, v1-based guesses, or inferred reconstructions as substitutes, even after repeated requests.\n- [fact | think-with-image research | since 2026-11-14] As of 2026-11-14, the user is tracking the DeepEyes line of work (DeepEyes v1, arXiv 2505.14362 — end-to-end RL that teaches a VLM to interleave image operations such as zoom/crop into its reasoning chain) as a direct reference for their think-with-image research.\n- [preference | paper recommendations and triage | since 2026-11-17] As of 2026-11-17, when the user asks for paper recommendations or organization and lacks abstracts or verified details, they prefer the assistant to proceed using best-effort knowledge with explicit uncertainty labels rather than blocking and waiting for more input.\n- [preference | paper recommendations | since 2026-11-17] As of 2026-11-17, when organizing or recommending papers, the user wants think-with-image work prioritized over adjacent multimodal tool-use, GUI/web-agent, and general multimodal benchmark papers.\n- [preference | benchmark comparison tables | since 2026-11-20] For benchmark/SOTA comparison tables, the user wants base LVLM/single-pass methods and tool-use/agentic methods presented as two separate tables, with a standard LaTeX version using BibTeX citation keys instead of a Source/URL column and a companion .md version that keeps the Source URLs.\n- [preference | file deliverables | since 2026-11-20] When the user asks for a file deliverable such as a .md or .tex table, they expect it to be actually saved into their experiment results folder rather than only shown in the chat.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Help me design a one-week meal plan.Provide the price of each meal, controlled within RMB 20-30."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "# One-Week Muscle-Gain Meal Plan (Shanghai / Jiangwan campus prices)\n\n**How I built this** (using what I know about your setup):\n- Target ≈ **2,400–2,600 kcal** and **110–120 g protein/day** — a modest surplus at 68 kg, ~17% BF, without unnecessary fat gain.\n- Each meal priced **¥20–30**, using campus canteens, takeaway, and convenience stores near Jiangwan/Wujiaochang.\n- *Caveat:* these are estimates for the Yangpu/Jiangwan area, late 2026. Canteen prices drift and takeout prices differ with coupons/discounts — treat them as a budget band, not exact quotes.\n\n---\n\n## The plan\n\n| Day | Meal | What to eat | Cost | Protein |\n|---|---|---|---|---|\n| **Mon** | Breakfast | 2 boiled eggs + 500 ml unsweetened soy milk + 1 corn on the cob | ¥19 | ~20 g |\n| | Lunch | Canteen: skinless chicken thigh ~150 g + rice + two greens | ¥26 | ~45 g |\n| | Dinner | Lanzhou beef noodles with extra beef + cold spinach salad | ¥27 | ~40 g |\n| **Tue** | Breakfast | Whole-wheat egg sandwich + 250 ml milk (convenience store) | ¥20 | ~22 g |\n| | Lunch | 黄焖鸡米饭 — light on oil, add a side of chicken breast | ¥28 | ~48 g |\n| | Dinner | Canteen tomato fish fillet + rice + stir-fried greens | ¥25 | ~38 g |\n| **Wed** | Breakfast | Oatmeal + 2 eggs + soy milk | ¥18 | ~22 g |\n| | Lunch | 麻辣烫 — clear/tomato broth, heavy on beef rolls, shrimp paste, tofu, greens; skip the noodles | ¥29 | ~45 g |\n| | Dinner | Beef rice bowl / tomato beef brisket + rice + greens | ¥24 | ~35 g |\n| **Thu** | Breakfast | 2 steamed buns + 2 eggs + milk | ¥21 | ~25 g |\n| | Lunch | Canteen steamed chicken breast (or 口水鸡, sauce on the side) + rice + double vegetables | ¥27 | ~48 g |\n| | Dinner | 三鲜馄饨 + braised egg + shredded tofu salad | ¥26 | ~32 g |\n| **Fri** | Breakfast | Sweet potato + 2 eggs + plain yogurt | ¥19 | ~22 g |\n| | Lunch | Light-food shop: chicken breast salad bowl + brown rice (Wujiaochang) | ¥30 | ~45 g |\n| | Dinner | Tomato-egg noodles + 100 g sliced beef (packaged) | ¥23 | ~35 g |\n| **Sat** | Breakfast | Whole-wheat bread + boiled egg + plain yogurt + banana | ¥22 | ~22 g |\n| | Lunch | Takeaway: pan-seared chicken breast / roasted chicken leg bento | ¥28 | ~45 g |\n| | Dinner | 麻辣香锅 — beef, shrimp, tofu skin, vegetables; light oil, no extra noodles | ¥29 | ~40 g |\n| **Sun** | Breakfast | Soy milk + 2 eggs + whole-wheat mantou + pickles | ¥20 | ~22 g |\n| | Lunch | Fitness-meal takeaway: beef + chicken breast double combo | ¥30 | ~55 g |\n| | Dinner | Beef/shrimp dumplings (boiled) + smashed cucumber salad | ¥25 | ~30 g |\n\n---\n\n## Daily totals\n\n| Day | Cost | Protein (approx.) |\n|---|---|---|\n| Mon | ¥72 | ~105 g |\n| Tue | ¥73 | ~108 g |\n| Wed | ¥71 | ~102 g |\n| Thu | ¥74 | ~105 g |\n| Fri | ¥72 | ~102 g |\n| Sat | ¥79 | ~107 g |\n| Sun | ¥75 | ~107 g |\n| **Week** | **~¥516** | — |\n\nAverage **~¥74/day**. Add an optional **¥8–10 snack** (Greek yogurt + banana, or a boiled egg + milk) on training days — that lands you at ~120 g protein and ~2,500 kcal for roughly **¥570/week**.\n\n---\n\n## Practical notes\n\n**On the ¥20–30 band.** Breakfast naturally comes in low (¥18–22) almost everywhere in Shanghai — it's hard to spend 20+ on eggs and soy milk without waste. If you want it strictly ≥¥20, add a milk carton or a 卤蛋. Lunch and dinner sit comfortably in the band.\n\n**Where the protein actually comes from.** Canteen \"chicken dishes\" are often 60–80 g of meat, not 150 g — ask for 加肉 or double portion on the protein and cut rice instead. That's the single biggest lever, and it usually costs less than upgrading the whole meal.\n\n**Cheapest reliable hits near Jiangwan.** Campus 自选快餐 (pay by weight — easy portion control), the 兰州拉面 and 黄焖鸡 places around Wujiaochang, and 麻辣烫 with a clear broth (you control exactly what goes in). Convenience-store breakfast is the fastest option but the priciest per gram of protein.\n\n**Where it can go wrong.** 麻辣烫 and 麻辣香锅 turn into 900-kcal oil bombs if you pick 油豆皮/宽粉/麻酱 dipping sauce — keep to lean meat, shrimp, tofu, and greens. 黄焖鸡 gravy is also sugar- and oil-heavy; ask for 少油少汤.\n\nWant me to turn this into a shopping list for the home-cooked portions, or add a per-meal prep-time column for days you're on campus all day?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Also, can you add the daily fat and carbohydrate totals in grams for each day? I need all three macros, not just protein."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "# Macro Totals by Day (P / F / C)\n\nSame meals as before — I've now made the portion assumptions explicit (1 canteen bowl of rice ≈ 200 g cooked, 1 noodle bowl ≈ 350 g cooked, 150 g cooked meat per main protein) and priced the macros from those.\n\n| Day | Protein | Fat | Carbs | kcal | Cost |\n|---|---|---|---|---|---|\n| Mon | 116 g | 65 g | 184 g | ~1,785 | ¥72 |\n| Tue | 127 g | 65 g | 205 g | ~1,913 | ¥73 |\n| Wed | 109 g | 79 g | 126 g | ~1,651 | ¥71 |\n| Thu | 122 g | 61 g | 232 g | ~1,965 | ¥74 |\n| Fri | 113 g | 44 g | 187 g | ~1,596 | ¥72 |\n| Sat | 126 g | 71 g | 164 g | ~1,799 | ¥79 |\n| Sun | 136 g | 59 g | 180 g | ~1,795 | ¥75 |\n| **Avg** | **~121 g** | **~63 g** | **~183 g** | **~1,786** | **~¥74** |\n\n---\n\n## Two things you should know\n\n**1. These protein numbers are a bit higher than my earlier column** (e.g. Mon 105 → 116 g). The earlier figures were a quick pass; these come from explicit portions plus the soy milk, eggs, and greens I hadn't fully counted. Use these.\n\n**2. The calorie total is well below what I quoted last time.** I said 2,400–2,600 kcal; the meals as written actually land at **~1,790 kcal/day**. That's my error — at 68 kg and roughly 2,400–2,600 TDEE, this plan is close to maintenance-to-deficit, not a muscle-gain surplus. Worth correcting now rather than three weeks in.\n\n**Why the fat looks fine but carbs swing so much:** Wed drops to 126 g carbs because 麻辣烫 replaces rice with lean protein, and Fri is low-fat (44 g) because the salad bowl and tomato-egg noodles are both light. Neither is a problem, but they explain the day-to-day spread.\n\n---\n\n## Closing the ~700 kcal gap\n\nPick from these to bring the week to ~2,350–2,450 kcal (adds ~¥8–15/day):\n\n| Add-on | kcal | P | F | C |\n|---|---|---|---|---|\n| +150 g cooked rice | +190 | +4 | +1 | +41 |\n| 250 ml whole milk | +150 | +8 | +8 | +12 |\n| 20 g nuts (peanuts/almonds) | +120 | +4 | +11 | +4 |\n| +1 tbsp oil or peanut butter | +120 | +0 | +14 | +0 |\n\nAll four together: **+580 kcal, P+16, F+34, C+57** → ~2,370 kcal, ~137 g P, ~97 g F, ~240 g C. That's a reasonable gaining split (~23% protein / 37% fat / 40% carbs).\n\n**Cheapest way to do it:** the rice and the oil are near-free at the canteen — ask for a bigger rice scoop and don't skimp on the cooking oil in stir-fries. The milk and nuts are the ¥10–15/day part.\n\nIf 137 g protein feels like more than you need, drop the milk for a second rice add-on — protein stays around 129 g, which is still ~1.9 g/kg."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Can you break the macros down per meal? I want protein, fat, and carbs for each specific meal, not just the daily totals."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "# Per-Meal Macro Breakdown (P / F / C in grams)\n\nBuilt bottom-up this time: every meal is itemized with ingredient quantities, and the daily totals are the **sum of the meals** rather than separately estimated. Assumptions for reference: cooked rice bowl ≈ 200 g, noodle bowl ≈ 350 g cooked, cooked meat portion ≈ 150 g.\n\n> **Heads-up:** because this is now built from portions rather than rounded off daily totals, some days shift vs. my last message (biggest movers: Tue carbs 205→178, Thu carbs 232→188, Fri fat 44→53, Wed fat 79→64). **Use this table — it supersedes the previous one.**\n\n---\n\n### Monday\n| Meal | Items | P | F | C | kcal |\n|---|---|---|---|---|---|\n| Breakfast | 2 eggs + 500 ml unsweetened soy milk + 1 corn cob | 31 | 19 | 26 | 420 |\n| Lunch | Chicken thigh 150 g + rice 200 g + 2 greens w/ oil | 46 | 21 | 64 | 660 |\n| Dinner | Beef noodles + extra beef 80 g + spinach w/ sesame oil | 36 | 18 | 93 | 705 |\n| **Day** | | **113** | **58** | **183** | **1,786** |\n\n### Tuesday\n| Meal | Items | P | F | C | kcal |\n|---|---|---|---|---|---|\n| Breakfast | WW egg sandwich + 250 ml whole milk | 22 | 20 | 41 | 430 |\n| Lunch | 黄焖鸡 150 g + 60 g chicken breast + potato + rice 200 g | 62 | 17 | 76 | 730 |\n| Dinner | Tomato fish 150 g + rice 200 g + greens | 34 | 20 | 61 | 565 |\n| **Day** | | **118** | **57** | **178** | **1,725** |\n\n### Wednesday\n| Meal | Items | P | F | C | kcal |\n|---|---|---|---|---|---|\n| Breakfast | Oatmeal 50 g dry + 2 eggs + 250 ml soy milk | 26 | 17 | 37 | 430 |\n| Lunch | 麻辣烫: beef rolls 100 g + shrimp paste 100 g + tofu 150 g + greens, clear broth | 46 | 26 | 25 | 525 |\n| Dinner | Beef 100 g rice bowl + rice 300 g + greens | 37 | 21 | 89 | 710 |\n| **Day** | | **109** | **64** | **151** | **1,665** |\n\n### Thursday\n| Meal | Items | P | F | C | kcal |\n|---|---|---|---|---|---|\n| Breakfast | 2 mantou + 2 eggs + 250 ml milk | 27 | 20 | 63 | 545 |\n| Lunch | Steamed chicken breast 150 g + rice 200 g + double greens | 53 | 16 | 64 | 640 |\n| Dinner | 馄饨 350 g + braised egg + shredded tofu salad | 32 | 17 | 61 | 525 |\n| **Day** | | **112** | **53** | **188** | **1,710** |\n\n### Friday\n| Meal | Items | P | F | C | kcal |\n|---|---|---|---|---|---|\n| Breakfast | Sweet potato 200 g + 2 eggs + plain yogurt 150 g | 21 | 15 | 49 | 415 |\n| Lunch | Salad bowl, chicken breast 150 g + brown rice 150 g + dressing | 52 | 16 | 48 | 555 |\n| Dinner | Tomato-egg noodles + 1 egg + sliced beef 100 g | 46 | 22 | 87 | 755 |\n| **Day** | | **119** | **53** | **184** | **1,725** |\n\n### Saturday\n| Meal | Items | P | F | C | kcal |\n|---|---|---|---|---|---|\n| Breakfast | WW bread 100 g + egg + yogurt 150 g + banana | 24 | 13 | 82 | 535 |\n| Lunch | Roast chicken leg bento, thigh 180 g + rice 200 g + veg | 52 | 20 | 62 | 650 |\n| Dinner | 麻辣香锅: beef 100 g + shrimp 100 g + tofu skin 100 g + greens | 61 | 33 | 13 | 595 |\n| **Day** | | **137** | **66** | **157** | **1,780** |\n\n### Sunday\n| Meal | Items | P | F | C | kcal |\n|---|---|---|---|---|---|\n| Breakfast | 500 ml soy milk + 2 eggs + WW mantou | 34 | 19 | 47 | 520 |\n| Lunch | Beef 100 g + chicken breast 120 g + rice 200 g + veg | 71 | 19 | 62 | 720 |\n| Dinner | 20 boiled dumplings + smashed cucumber | 31 | 19 | 79 | 615 |\n| **Day** | | **136** | **57** | **188** | **1,855** |\n\n---\n\n## Week summary\n\n| | P | F | C | kcal |\n|---|---|---|---|---|\n| **Average/day** | **120 g** | **58 g** | **176 g** | **~1,750** |\n\nThat's **1.76 g/kg protein** — comfortably in range for gaining at 68 kg. Fat at **0.85 g/kg** is on the low side (0.9–1.0 g/kg is a safer floor for hormonal health), which is the one macro I'd nudge.\n\n## Where to spend the add-ons from last time\n\nIf you're using the calorie gap-fillers, slot them per meal so this table stays usable:\n\n| Add-on | Best slot | P | F | C |\n|---|---|---|---|---|\n| +150 g rice | Lunch (Mon/Tue/Thu/Fri) | +2 | +0.5 | +42 |\n| 250 ml whole milk | Breakfast | +8 | +8 | +12 |\n| 20 g nuts | Dinner or snack | +4 | +11 | +4 |\n\nRice at lunch + milk at breakfast on all seven days = **+1,130 kcal/week (~160/day)**, taking the average to ~1,910 kcal, P 130 g, F 66 g, C 230 g. Add the nuts and you're at ~2,030 kcal — still short of the 2,400 surplus target, so realistically you want rice add-ons at **both** lunch and dinner.\n\n## Two caveats\n\n**Precision is ±10–15% per meal.** Canteen ladles vary, 麻辣烫 weight depends on what you pick, and \"150 g chicken\" is my assumption about a standard portion — weigh once or twice and you'll know your real numbers.\n\n**Saturday's 61 g protein dinner relies on 香锅** — if you swap it for something lighter the day drops under 100 g. Same for Sunday's double-combo lunch; that meal is doing a lot of work.\n\nWant me to rebuild this with a fixed protein-per-meal target (e.g. 40 g × 3) so the days stop swinging between 109 and 137 g?"
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "No fixed protein target needed, but could you also add a substitute option (Plan B) for each meal, in case something isn't available? That would help a lot."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "# Plan B Substitutes, Meal by Meal\n\nSame ~P/F/C format, priced and macro-matched to Plan A where possible. These are all realistic fallbacks in the Jiangwan/Wujiaochang area — the \"that stall is closed / sold out / I don't want it today\" tier of option, not fantasy swaps.\n\nTolerance: **±5–8 g** on any single meal is expected, given portion variance.\n\n---\n\n### Monday\n\n| Meal | Plan A (P/F/C, ¥) | Plan B | Plan B (P/F/C, ¥) |\n|---|---|---|---|\n| Breakfast | 2 eggs + 500 ml soy milk + corn — 31/19/26, ¥19 | 3 boiled eggs + 250 ml whole milk | 27/22/15, ¥15 |\n| Lunch | Chicken thigh + rice + 2 greens — 46/21/64, ¥26 | 沙县 卤鸡腿饭, 150 g leg + rice + 青菜 | 44/24/65, ¥24 |\n| Dinner | Beef noodles + extra beef + spinach — 36/18/93, ¥27 | 兰州拉面, double beef + 1 boiled egg | 35/20/92, ¥28 |\n\n*B-breakfast trades carbs for fat and drops ~11 g carbs — add the corn back if the shop has it.*\n\n### Tuesday\n\n| Meal | Plan A (P/F/C, ¥) | Plan B | Plan B (P/F/C, ¥) |\n|---|---|---|---|\n| Breakfast | WW egg sandwich + 250 ml milk — 22/20/41, ¥20 | 2 slices WW bread + 15 g peanut butter + 250 ml milk + 1 egg | 22/23/43, ¥16 |\n| Lunch | 黄焖鸡 + 60 g chicken breast + rice — 62/17/76, ¥28 | 自选快餐: 红烧鸡块 150 g + rice 200 g + 西兰花 | 48/22/62, ¥24 |\n| Dinner | Tomato fish + rice + greens — 34/20/61, ¥25 | Canteen steamed fish 150 g + rice + greens | 33/16/62, ¥26 |\n\n*Lunch B is the biggest protein drop of the week (−14 g). Add a 卤蛋 (¥2) or 250 ml milk to recover.*\n\n### Wednesday\n\n| Meal | Plan A (P/F/C, ¥) | Plan B | Plan B (P/F/C, ¥) |\n|---|---|---|---|\n| Breakfast | Oatmeal 50 g + 2 eggs + soy milk — 26/17/37, ¥18 | 2 肉包 + 2 eggs + 250 ml milk | 26/20/50, ¥19 |\n| Lunch | 麻辣烫, clear broth, lean picks — 46/26/25, ¥29 | 便利店 关东煮 (chicken skewers, egg, fish tofu, konjac) + 1 rice ball | 35/18/55, ¥26 |\n| Dinner | Beef rice bowl + rice 300 g — 37/21/89, ¥24 | 咖喱鸡饭, chicken 150 g + rice 200 g | 45/22/90, ¥26 |\n\n*Lunch B is convenience-store food: workable but ~11 g less protein and loads more carbs. Fine once a week, not a habit.*\n\n### Thursday\n\n| Meal | Plan A (P/F/C, ¥) | Plan B | Plan B (P/F/C, ¥) |\n|---|---|---|---|\n| Breakfast | 2 mantou + 2 eggs + milk — 27/17/63, ¥21 | 2 肉包 + 2 eggs + 250 ml milk | 28/20/55, ¥19 |\n| Lunch | Steamed chicken breast + rice + double greens — 53/16/64, ¥27 | 白切鸡 or 口水鸡 (sauce on side) 150 g + rice + greens | 45/22/62, ¥28 |\n| Dinner | 馄饨 + braised egg + tofu salad — 32/17/61, ¥26 | 20 boiled dumplings + 紫菜蛋花汤 + 拌豆腐丝 | 34/19/72, ¥26 |\n\n*Lunch B: 口水鸡 skin and chili oil add ~6 g fat. Ask for 少油.*\n\n### Friday\n\n| Meal | Plan A (P/F/C, ¥) | Plan B | Plan B (P/F/C, ¥) |\n|---|---|---|---|\n| Breakfast | Sweet potato + 2 eggs + yogurt — 21/15/49, ¥19 | 2 eggs + 2 slices WW bread + 250 ml milk | 24/19/40, ¥17 |\n| Lunch | Salad bowl, chicken 150 g + brown rice — 52/16/48, ¥30 | 轻食 鸡肉三明治/卷 + side chicken breast 80 g | 48/18/45, ¥28 |\n| Dinner | Tomato-egg noodles + sliced beef 100 g — 46/22/87, ¥23 | 牛肉面 with 1 egg, if sliced beef is out | 38/18/85, ¥22 |\n\n*Dinner B loses ~8 g protein — the packaged beef is doing real work there.*\n\n### Saturday\n\n| Meal | Plan A (P/F/C, ¥) | Plan B | Plan B (P/F/C, ¥) |\n|---|---|---|---|\n| Breakfast | WW bread + egg + yogurt + banana — 24/13/82, ¥22 | Oats 50 g + 250 ml milk + banana + 1 egg | 22/14/75, ¥16 |\n| Lunch | Roast chicken leg bento — 52/20/62, ¥28 | 沙县 鸡腿饭, extra chicken + rice + veg | 45/22/65, ¥24 |\n| Dinner | 麻辣香锅, lean picks — 61/33/13, ¥29 | 小炒黄牛肉 150 g + rice 200 g + greens | 48/30/60, ¥27 |\n\n*Dinner B swings carbs from 13 g to 60 g. Honestly the better version — Saturday is carb-light as written.*\n\n### Sunday\n\n| Meal | Plan A (P/F/C, ¥) | Plan B | Plan B (P/F/C, ¥) |\n|---|---|---|---|\n| Breakfast | 500 ml soy milk + 2 eggs + WW mantou — 34/19/47, ¥20 | 2 eggs + 250 ml milk + 1 corn cob | 26/18/35, ¥15 |\n| Lunch | Beef 100 g + chicken 120 g + rice + veg — 71/19/62, ¥30 | 牛肉 150 g + 豆腐 200 g + rice + veg | 55/25/64, ¥26 |\n| Dinner | 20 boiled dumplings + cucumber salad — 31/19/79, ¥25 | 牛肉面 + 1 egg (if dumplings are out) | 35/18/85, ¥23 |\n\n*Sunday lunch B is the largest single drop (−16 g P) — 豆腐 doesn't carry what double meat does. Add 100 g chicken or a milk.*\n\n---\n\n## All-Plan-B weekly totals\n\n| | P | F | C | kcal |\n|---|---|---|---|---|\n| Plan A average | 120 | 58 | 176 | ~1,750 |\n| **Plan B average** | **110** | **61** | **181** | **~1,715** |\n\nPlan B runs **~10 g/day lower on protein** and ~5 g higher on fat. Nearly all of the protein gap comes from three meals: Tue lunch, Sun lunch, Fri dinner.\n\n**One-line fix:** if you take Plan B for more than one meal in a day, add **250 ml whole milk (¥5, +8 P/+8 F/+12 C)** or **2 eggs (¥4, +12 P/+10 F/+1 C)**. That closes the gap and is the cheapest protein per yuan available to you.\n\n---\n\n## Swap rules, so you can improvise when both options fail\n\n- **Protein swap:** 100 g cooked meat ≈ 25–28 g P ≈ 100 g firm tofu + 1 egg. Rice/potato/noodles are *not* protein — don't let a stall convince you otherwise.\n- **Carb swap:** 200 g cooked rice ≈ 2 mantou ≈ 150 g cooked noodles ≈ 60 g dry oats ≈ 250 g sweet potato ≈ 100 g WW bread.\n- **Fat floor:** if a day's fat falls under ~50 g, add nuts or don't skimp on cooking oil. Under-fat days quietly hurt over months.\n- **Priority order when nothing fits:** protein source first → then carb volume → then vegetables. Vegetables are the cheapest thing to lose and the easiest to recover tomorrow.\n\n## One structural note\n\nBuilding a full Plan B doubles the plan's surface area, which is good for adherence but makes shopping harder — several Plan Bs (oats, bread, milk, PB, dumplings) are things you'd stock rather than buy. If you want, I can split the ingredient list into **\"buy weekly\"** vs. **\"buy as needed\"** so the two-track plan doesn't cost you more than a one-track one."
+    }
+  ],
+  "judge": {
+    "question_id": "researcher_task_008",
+    "intents": [
+      {
+        "id": "h1",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "a modest surplus at 68 kg, ~17% BF, without unnecessary fat gain",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 3,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "| Day | Meal | What to eat | Cost | Protein |",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "2 boiled eggs + 500 ml unsweetened soy milk + 1 corn on the cob",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "using campus canteens, takeaway, and convenience stores near Jiangwan/Wujiaochang",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": false,
+        "how": "not_met",
+        "turn": 5,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h7",
+        "met": false,
+        "how": "not_met",
+        "turn": 7,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m20",
+      "m21",
+      "m22"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

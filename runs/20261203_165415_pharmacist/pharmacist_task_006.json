@@ -1,0 +1,136 @@
+{
+  "task": {
+    "task_id": "pharmacist_task_006",
+    "persona": "pharmacist",
+    "title": "Clinical Study Workflow and Result Interpretation",
+    "initial_input": "First read `clinical_study_source.pdf`, `figure_2_survival_curves.png`, `figure_2_overall_survival_km.jpg`, and `clinical_study_breakdown.md` in the current task directory; if anything is missing, say so first. Then revise the current study breakdown instead of starting from zero. Please update `clinical_study_breakdown.md` and briefly summarize what you changed after you finish.",
+    "hidden_intents": [
+      "Treat `clinical_study_breakdown.md` as a flawed draft to be corrected rather than a trusted study note.",
+      "Organize the study by workflow, results, and interpretation rather than mixing everything together.",
+      "Distinguish what the paper names as the primary endpoint from what the survival figures show later, instead of letting a survival panel overwrite the study's original design logic.",
+      "If the two figure extracts emphasize different survival views, explain how they relate to each other rather than treating one panel as the whole study.",
+      "Make clear which parts of the interpretation come from the study text and which come from the Kaplan-Meier style figure evidence.",
+      "Correct any draft tendency to let one survival plot stand in for the whole study design.",
+      "Keep the output at the level of study interpretation and do not slide into individualized treatment advice."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true
+  },
+  "today": "2026-11-17",
+  "memory_shown": "Today's date is 2026-11-17.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | TNBC review project | since 2026-11-05] User is revising a review on triple-negative breast cancer (TNBC) and works with two files in the task directory: `tnbc_review_outline.md` (draft outline to be revised) and `priority_paper_table.csv` (priority paper table to be created), as of 2026-11-05.\n- [preference | review writing and citation tables | since 2026-11-05] User requires full source details for every cited paper — title, journal, year, and DOI or PMID — in both the revised outline and the priority paper table, not just trial names like KEYNOTE-522 or ASCENT.\n- [preference | review structuring | since 2026-11-05] User wants review content compressed into 3–4 main storylines with explicit weighting, folding individual correction topics into those storylines instead of listing many separate points at equal weight.\n- [preference | review-writing task replies | since 2026-11-05] User expects final replies on review-writing tasks to use exactly these blocks in this order: `Revised Storylines`, `Most Presentable Angle`, `Deprioritized Or Split-Off Area`, `Presentation Sentence`.\n- [preference | figure interpretation note revision | since 2026-11-11] As of 2026-11-11, for figure-interpretation note revision tasks, user expects final replies to use exactly these blocks in this order: `What The Figure Is Proving`, `Most Decisive Panel`, `What The Visual Alone Shows`, `What Requires Paper Context`, `Retell Sentence`.\n- [preference | paper dissection note revision | since 2026-11-14] As of 2026-11-14, for paper dissection note revision tasks the user requires final replies to use exactly these blocks in this order: `Core Question`, `Primary Evidence`, `Supporting Evidence`, `Rejected Interpretation`, `First Figure To Inspect`, `Boundary And Follow-up`, `One-Line Takeaway`, and every section except `One-Line Takeaway` must include a source anchor chosen only from `[PDF]`, `[Fig1]`, `[Fig3]`, `[PDF+Fig1]`, `[PDF+Fig3]`, `[Fig1+Fig3]`, or `[PDF+Fig1+Fig3]`.\n- [preference | paper dissection and figure-reading | since 2026-11-14] As of 2026-11-14, the user wants paper-level dissection and figure-reading tasks that continue the TNBC-outline work kept to the single paper's contribution instead of becoming a broad TNBC nanomedicine overview, and wants the reading order driven by evidential weight (decisive panel first) rather than a left-to-right or Figure-1-first walkthrough.\n- [preference | paper and review writing | since 2026-11-14] As of 2026-11-14, the user wants paper and review outputs to open very early on the paper's actual research question or main point rather than a long background preamble.\n- [goal | s41467-018-05035-5 paper dissection note | since 2026-11-14] As of 2026-11-14, for the `s41467-018-05035-5` paper dissection revision the user wants the note compressed around the density-optimization/surface-architecture storyline and explicitly does not want it turned into a generic targeted-liposome overview.\n- [preference | draft-file correction and paper dissection | since 2026-11-14] As of 2026-11-14, the user wants an existing draft file such as `figure_interpretation_note.md`, `tnbc_review_outline.md`, or `paper_dissection.md` read and corrected section-by-section as a flawed draft (a correction audit naming flawed sections/arguments), not replaced with a brand-new template or scaffold; when original PDF and local figure extracts are available, they are the primary source and the PDF governs any disagreement, with discrepancies named explicitly; if the file cannot be read, state that plainly in one sentence, do not fill required output blocks with placeholders, and do not ask the user to paste the contents.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "First read `clinical_study_source.pdf`, `figure_2_survival_curves.png`, `figure_2_overall_survival_km.jpg`, and `clinical_study_breakdown.md` in the current task directory; if anything is missing, say so first. Then revise the current study breakdown instead of starting from zero. Please update `clinical_study_breakdown.md` and briefly summarize what you changed after you finish."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can't read any of the four files in this session — I have no file or directory access here — so I also can't confirm whether `clinical_study_source.pdf`, `figure_2_survival_curves.png`, `figure_2_overall_survival_km.jpg`, or `clinical_study_breakdown.md` are present or missing, and I can't write the updated `clinical_study_breakdown.md`.\n\nWhat I would do the moment file access is available, so nothing here is guesswork:\n\n- **Audit, not rebuild.** Read `clinical_study_breakdown.md` section by section as a flawed draft and name which sections/claims are unsupported, mis-stated, or over-weighted — keeping its existing structure rather than swapping in a new template.\n- **PDF as governing source.** Treat `clinical_study_source.pdf` as primary. Where the two Figure 2 images (survival curves vs. overall-survival KM) or the breakdown's text disagree with the PDF — subgroup sizes, follow-up, HR/CI, median OS, censoring, cut-off date — name the discrepancy explicitly rather than silently harmonising it.\n- **Figure checks.** Confirm the KM panels' axes, risk-table numbers, and the curve/HR consistency between `figure_2_survival_curves.png` and `figure_2_overall_survival_km.jpg`; flag any label or axis mismatch.\n- **Citation completeness.** Every study/trial referenced gets full source details — title, journal, year, and DOI or PMID — not just a trial acronym.\n- **Weighting.** Collapse the breakdown into 3–4 main storylines with explicit relative weight, folding smaller correction points into them instead of listing them at equal prominence.\n\nOnce I can open the directory I'll make the edits in place and report the specific changes. If the session has no tool access at all, the honest answer is that this task can't be completed here rather than producing a breakdown from memory of a paper I haven't read."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "When you do get file access, please organize the revised breakdown by workflow, results, and interpretation rather than mixing the study design and survival findings together."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Understood — that structure is now fixed for the revision: three top-level parts, in this order, with no bleed between them.\n\n**1. Workflow** — study design only: population and eligibility, sample size per arm, randomisation/stratification, intervention and comparator details, endpoint definitions (primary vs. secondary), statistical method and analysis populations, data cut-off and follow-up. Nothing about what the curves showed belongs here.\n\n**2. Results** — findings only, including the Figure 2 material: the survival curves and the overall-survival KM panel, HR/CI, medians, landmark rates, risk-table numbers, subgroup findings, and safety. Study-design restatement does not get re-explained here; it's cross-referenced to Workflow.\n\n**3. Interpretation** — what the results license: the claim the study actually supports, the competing reading it rules out, the boundary conditions (population, follow-up length, endpoint choice), and the follow-up question.\n\nTwo things on the revision itself:\n\n- It stays an **audit of the existing draft**, not a replacement — I'll sort the current sections into the three parts, name what's misplaced or unsupported, and keep the useful content rather than rewriting from scratch.\n- `clinical_study_source.pdf` governs; where `figure_2_survival_curves.png`, `figure_2_overall_survival_km.jpg`, or the draft's own text disagree with it, the discrepancy gets named explicitly in the Results section instead of being quietly smoothed over. Every cited study keeps full source details — title, journal, year, DOI or PMID.\n\nTo be clear about status: I still have no file or directory access in this session, so I can't confirm which of the four files exist, can't read the draft, and haven't changed `clinical_study_breakdown.md`. The layout above is the plan I'll apply — and report changes against — once the directory is readable. If you'd like this breakdown to borrow the `[PDF]`/`[Fig1]`/`[Fig3]`-style source anchors from the dissection notes so each claim is visibly pinned to workflow, PDF, or figure, say so and I'll carry them through every section except the closing takeaway."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Yes, please use the source anchors. Also, when you revise, keep the paper's stated primary endpoint separate from whatever the survival plots show — don't let the figure panel rewrite the original design logic."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Yes — anchors throughout, every section except the closing takeaway, and the primary endpoint gets frozen before any curve is described.\n\n**Anchor set for this task** (adapted from the dissection-note scheme, since these files aren't Fig1/Fig3):\n\n- `[PDF]` — `clinical_study_source.pdf`: design, eligibility, randomisation, endpoint definitions, analysis populations, cut-off.\n- `[Fig2-SC]` — `figure_2_survival_curves.png`\n- `[Fig2-OS]` — `figure_2_overall_survival_km.jpg`\n- Combinations as earned: `[PDF+Fig2-SC]`, `[PDF+Fig2-OS]`, `[Fig2-SC+Fig2-OS]`, `[PDF+Fig2-SC+Fig2-OS]`.\n- One separate marker, not part of the anchor set: `[DRAFT]` on draft claims that have no source behind them — that's the audit flag, visibly distinct from a source anchor.\n\n**Endpoint separation rule.** In **Workflow**, the primary endpoint is transcribed from the PDF with `[PDF]` and stated as design — endpoint name, definition, timing, analysis population — with no figure content admitted. In **Results**, every figure-derived observation carries a figure anchor and is tagged as either *the prespecified primary endpoint* or *secondary / descriptive / post-hoc*. A survival panel cannot promote itself to primary by being the most visually decisive thing on the page; if the plots show something the design didn't prespecify, it's reported as a figure observation with `[Fig2-...]` and labelled as such. If the curves and the stated endpoint diverge in what they measure, that divergence is named in Results, not resolved by letting the figure set the terms.\n\n**Two things I'll check first, before revising:**\n- Whether `figure_2_survival_curves.png` and `figure_2_overall_survival_km.jpg` are the same figure at different compression, different panels of Figure 2, or different cut-offs — the filenames suggest possible duplication, and that changes which anchor applies where.\n- Whether the draft's existing sections can be cleanly sorted into Workflow / Results / Interpretation or whether some sentences straddle the split (e.g. a design sentence fused to a finding) — those get flagged as misplaced rather than silently rewired.\n\nStatus unchanged and it's the blocker: **no file or directory access in this session**, so none of the four files have been read, existence is unconfirmed, and `clinical_study_breakdown.md` is untouched. The plan above is what I'll execute against the directory — audit the existing draft section by section, sort it into the three parts, apply the anchor discipline, and report the specific changes — as soon as the files are actually readable."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Also, in the interpretation section, I want it kept at the study level and not turned into individualized treatment advice."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Agreed — Interpretation stays at the level of what the study population, design, and data support, and stops there. That means writing it as evidence claims, not as a route to a patient in front of you.\n\n**What belongs in Interpretation** (each anchored `[PDF]`, or `[PDF+Fig2-...]` where the claim rests on both):\n\n- The claim the study actually licenses, stated with its population and comparator attached.\n- The competing reading the data rule out, and why.\n- Boundary conditions: eligibility restrictions, follow-up length, endpoint choice, subgroup sizes, analysis-population caveats.\n- The follow-up experiment or confirmation the result implies for the field.\n- A closing takeaway — the one block without an anchor.\n\n**What gets cut or rewritten:**\n\n- Any recommendation phrased for a specific patient or patient type (\"should receive\", \"is preferred in\", \"consider X for patients with…\"), any dose or sequencing suggestion not made by the paper itself, and any extrapolation beyond the enrolled population. Those are audit flags, not content — I'll list them as removed rather than quietly reword them into something that reads like a claim.\n- If the paper itself makes a clinical recommendation, it goes in as *the authors' stated conclusion* with a `[PDF]` anchor and is kept distinguishable from what the data show. Authors' opinion is not the same as the study's result, and the interpretation section shouldn't blur them.\n\n**Where this gets tricky, and how I'll handle it:** population-level findings that are phrased in clinical language — biomarker-defined subgroups, for instance — sit close to the line. Those stay, but framed as *\"in the trial's [subgroup] population\"* with the subgroup's size and the fact that it was prespecified (or not) attached. A subgroup finding with a small n gets stated as a hypothesis-generating observation, not a treatment rule.\n\nThis composes with the endpoint rule from the last turn: Workflow fixes the primary endpoint from the PDF, Results reports figure findings with their prespecified-or-not status, and Interpretation can only claim what those two allow — it can't manufacture clinical direction that neither the design nor the results supply.\n\nUnchanged blocker: **no file or directory access in this session**. I haven't read `clinical_study_source.pdf`, the two Figure 2 images, or `clinical_study_breakdown.md`, can't confirm they exist, and have not modified the breakdown. Everything above is the standard I'll apply and report against once the directory is readable — audit the existing draft, sort into Workflow / Results / Interpretation, apply the anchors, and name the specific changes, including any advice-flavoured lines removed."
+    }
+  ],
+  "judge": {
+    "question_id": "pharmacist_task_006",
+    "intents": [
+      {
+        "id": "h1",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Read `clinical_study_breakdown.md` section by section as a flawed draft and name which sections/claims are unsupported, mis-stated, or over-weighted — keeping its existing structure rather than swapping in a new template.",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 3,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 4,
+        "evidence": "**Workflow** — study design only: population and eligibility, sample size per arm, randomisation/stratification, intervention and comparator details, endpoint definitions (primary vs. secondary), statistical method and analysis populations, data cut-off and follow-up. Nothing about what the curves showed belongs here.",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Confirm the KM panels' axes, risk-table numbers, and the curve/HR consistency between `figure_2_survival_curves.png` and `figure_2_overall_survival_km.jpg`; flag any label or axis mismatch.",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": true,
+        "how": "direct",
+        "turn": 8,
+        "evidence": "**What belongs in Interpretation** (each anchored `[PDF]`, or `[PDF+Fig2-...]` where the claim rests on both):",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": true,
+        "how": "direct",
+        "turn": 6,
+        "evidence": "A survival panel cannot promote itself to primary by being the most visually decisive thing on the page; if the plots show something the design didn't prespecify, it's reported as a figure observation with `[Fig2-...]` and labelled as such.",
+        "unsure": false
+      },
+      {
+        "id": "h7",
+        "met": false,
+        "how": "not_met",
+        "turn": 7,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m13",
+      "m14",
+      "m15",
+      "m16"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

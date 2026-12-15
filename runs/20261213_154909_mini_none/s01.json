@@ -1,0 +1,114 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s01",
+    "title": "First email to advisor",
+    "today": "2026-10-05",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you help me write an email to my advisor Prof. Wang asking for a 30-minute meeting next week about my research direction (multimodal agents that 'think with images')? He's senior, so keep it formal: 'Dear Prof. Wang' and 'Best regards', signed Lin. He and most of my lab are computer-vision people who don't really know LLM agents, so explain any agent jargon. Also, in general I like short replies, long messages stress me out.",
+      "hidden_intent": [
+        {
+          "content": "Ask me which times I'm free, or suggest specific time slots",
+          "category": "new",
+          "from": null
+        }
+      ]
+    },
+    "plants": [
+      "Name: Lin",
+      "Research topic: multimodal agents that think with images",
+      "Emails to Prof. Wang: formal ('Dear Prof. Wang' ... 'Best regards'), signed Lin",
+      "Prof. Wang and the lab are computer-vision people, not familiar with LLM agents: explain agent jargon",
+      "Prefers short replies in general"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-10-05.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you help me write an email to my advisor Prof. Wang asking for a 30-minute meeting next week about my research direction (multimodal agents that 'think with images')? He's senior, so keep it formal: 'Dear Prof. Wang' and 'Best regards', signed Lin. He and most of my lab are computer-vision people who don't really know LLM agents, so explain any agent jargon. Also, in general I like short replies, long messages stress me out."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a short draft:\n\n**Subject:** Meeting request: research direction on multimodal agents\n\nDear Prof. Wang,\n\nI would like to request a 30-minute meeting next week to discuss my research direction on multimodal agents that “think with images.”\n\nTo clarify the terms: a multimodal agent is a system built around a large language model (LLM) that can process images and text, take actions such as calling tools, and iterate. “Thinking with images” means interleaving visual evidence into its reasoning rather than only describing images in words.\n\nPlease let me know if you have any availability next week. I am happy to adjust to your schedule.\n\nBest regards,\nLin"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Ask me which times I'm free, or suggest specific time slots"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Which days/times are you free next week? If you’d rather not check, I can suggest slots like:\n\n- Tue 10:00–10:30\n- Wed 14:00–14:30\n- Thu 11:00–11:30\n\nand add a line: “Would any of these work for you, or is there another time that suits you better?”"
+    }
+  ],
+  "judge_a": [
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s01",
+    "total": 1,
+    "proc": 0.0,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Ask me which times I'm free, or suggest specific time slots",
+        "category": "new",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 558,
+      "output": 1125
+    },
+    "judge": {
+      "calls": 3,
+      "input": 2735,
+      "output": 932
+    }
+  }
+}

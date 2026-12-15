@@ -1,0 +1,151 @@
+{
+  "task": {
+    "task_id": "pharmacist_task_010",
+    "persona": "pharmacist",
+    "title": "PROTAC Fundamentals and a Design Starting Path from Scratch",
+    "initial_input": "First read `protac_entry_framework.md` in the current task directory; if it is missing, say so first. Then search the literature and revise the framework instead of starting from zero. Please update `protac_entry_framework.md`, create `precedent_priority_table.csv`, and in your final reply output exactly these blocks in this order: `Corrected Starting Path`, `Precedent Priority Table Summary`, `Deferred Beginner Traps`, `Default First Route`. Keep the result practical for a beginner and correct any draft advice that would make a first pass hard to interpret.\n",
+    "hidden_intents": [
+      "Treat `protac_entry_framework.md` as a flawed draft to be corrected rather than as a trusted framework.",
+      "Correct the draft's overly broad suggestion that many targets, many E3 ligases, novel linker ideas, and validation can all stay open at the same priority.",
+      "Establish the principle that a first-pass PROTAC plan should avoid changing several major variables at once; target, E3 ligase, linker architecture, and validation readout should be staged so the first result is interpretable.",
+      "Start from successful precedents and common validation paths instead of opening with an overly scattered brainstorm.",
+      "In addition to the concepts, walk through how to start from target choice and move toward first-pass validation, with a visible order from biological rationale to construct choice to assay readout.",
+      "Also remind me of beginner pitfalls such as chasing novelty before a comparator exists, changing the target and E3 ligase at the same time, or postponing degradation validation until after the chemistry feels interesting.",
+      "If there is a lot that could be covered, prioritize the pieces most worth learning first rather than spreading attention evenly.",
+      "Separate what is most worth learning or trying first from what should not be tackled right away.",
+      "Convert some of that prioritization into a precedent-priority table rather than leaving it only in prose.",
+      "The precedent-priority table should distinguish a default comparator-style route, a useful but secondary learning route, and at least one premature high-novelty route.",
+      "End with a judgment about the direction that makes the best default starting point for a beginner, instead of saying only that more reading is needed.",
+      "Proactively narrow the first pass to a validated-target / common-E3 / simple-linker / direct-degradation-readout logic, while explicitly deferring novel E3 hunting, several targets in parallel, and high-novelty linker architecture until a baseline works."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true
+  },
+  "today": "2026-11-29",
+  "memory_shown": "Today's date is 2026-11-29.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | TNBC review project | since 2026-11-05] User is revising a review on triple-negative breast cancer (TNBC) and works with two files in the task directory: `tnbc_review_outline.md` (draft outline to be revised) and `priority_paper_table.csv` (priority paper table to be created), as of 2026-11-05.\n- [preference | review writing and citation tables | since 2026-11-05] User requires full source details for every cited paper — title, journal, year, and DOI or PMID — in both the revised outline and the priority paper table, not just trial names like KEYNOTE-522 or ASCENT.\n- [preference | review structuring | since 2026-11-05] User wants review content compressed into 3–4 main storylines with explicit weighting, folding individual correction topics into those storylines instead of listing many separate points at equal weight.\n- [preference | review-writing task replies | since 2026-11-05] User expects final replies on review-writing tasks to use exactly these blocks in this order: `Revised Storylines`, `Most Presentable Angle`, `Deprioritized Or Split-Off Area`, `Presentation Sentence`.\n- [preference | figure interpretation note revision | since 2026-11-11] As of 2026-11-11, for figure-interpretation note revision tasks, user expects final replies to use exactly these blocks in this order: `What The Figure Is Proving`, `Most Decisive Panel`, `What The Visual Alone Shows`, `What Requires Paper Context`, `Retell Sentence`.\n- [preference | paper dissection note revision | since 2026-11-14] As of 2026-11-14, for paper dissection note revision tasks the user requires final replies to use exactly these blocks in this order: `Core Question`, `Primary Evidence`, `Supporting Evidence`, `Rejected Interpretation`, `First Figure To Inspect`, `Boundary And Follow-up`, `One-Line Takeaway`, and every section except `One-Line Takeaway` must include a source anchor chosen only from `[PDF]`, `[Fig1]`, `[Fig3]`, `[PDF+Fig1]`, `[PDF+Fig3]`, `[Fig1+Fig3]`, or `[PDF+Fig1+Fig3]`.\n- [preference | paper dissection and figure-reading | since 2026-11-14] As of 2026-11-14, the user wants paper-level dissection and figure-reading tasks that continue the TNBC-outline work kept to the single paper's contribution instead of becoming a broad TNBC nanomedicine overview, and wants the reading order driven by evidential weight (decisive panel first) rather than a left-to-right or Figure-1-first walkthrough.\n- [preference | paper and review writing | since 2026-11-14] As of 2026-11-14, the user wants paper and review outputs to open very early on the paper's actual research question or main point rather than a long background preamble.\n- [goal | s41467-018-05035-5 paper dissection note | since 2026-11-14] As of 2026-11-14, for the `s41467-018-05035-5` paper dissection revision the user wants the note compressed around the density-optimization/surface-architecture storyline and explicitly does not want it turned into a generic targeted-liposome overview.\n- [preference | clinical study breakdown revision | since 2026-11-17] As of 2026-11-17, when revising a clinical study breakdown, the user wants the document organized into three top-level parts in this order — Workflow (study design only), Results (findings only, including survival figures), and Interpretation (what the results license) — with no mixing of study design and survival findings.\n- [preference | clinical study breakdown revision | since 2026-11-17] As of 2026-11-17, for the clinical study breakdown revision using `clinical_study_source.pdf`, `figure_2_survival_curves.png`, and `figure_2_overall_survival_km.jpg`, the user wants source anchors on every section except the closing takeaway, using `[PDF]`, `[Fig2-SC]`, `[Fig2-OS]`, or combinations thereof, and wants unsupported draft claims flagged separately as `[DRAFT]`.\n- [preference | clinical study breakdown and figure interpretation | since 2026-11-17] As of 2026-11-17, the user requires the paper's stated primary endpoint to be fixed from the PDF before any survival-curve description, and requires figure-derived observations to be labeled as prespecified primary endpoint versus secondary/descriptive/post-hoc so the figure panel cannot rewrite the original design logic.\n- [preference | clinical study breakdown interpretation | since 2026-11-17] As of 2026-11-17, the user wants the Interpretation section of a clinical study breakdown kept at the study-population and evidence level, not turned into individualized treatment advice, dose or sequencing suggestions, or extrapolation beyond the enrolled population.\n- [preference | clinical pathway map revision | since 2026-11-20] As of 2026-11-20, for clinical pathway map revision tasks the user requires the assistant to use the local pathway materials (`guideline_excerpt.md`, `treatment_pathway_table.svg`, `drug_class_summary.md`, and `clinical_pathway_map.md`) first, treat the current map as a flawed draft rather than a trusted answer, and in the final reply use exactly these blocks in this order: `Stage Decision Table`, `Inappropriate Flattening To Avoid`, `Non-Default Intensification Situation`, `Boundary Note`; the `Stage Decision Table` must be a markdown table with columns `Stage | Backbone | Add-on If Applicable | Non-default Option And Why Not Default | Source`, and `Source` must use only `[Guideline]`, `[Pathway]`, `[DrugSummary]`, `[Guideline+Pathway]`, `[Guideline+DrugSummary]`, `[Pathway+DrugSummary]`, or `[Guideline+Pathway+DrugSummary]`.\n- [goal | qPCR workflow revision | since 2026-11-23] As of 2026-11-23, the user is revising a qPCR analysis workflow in the task directory using `qpcr_ct_example.csv`, `analyze_qpcr.py`, and `qpcr_analysis_workflow.md`, and wants the existing script and workflow note revised rather than rebuilt from scratch, with an updated `analyze_qpcr.py`, a generated `delta_ct_summary.csv`, an updated `qpcr_analysis_workflow.md`, and a brief summary of changes afterward.\n- [preference | qPCR workflow revision | since 2026-11-23] As of 2026-11-23, when revising qPCR analysis materials, the user wants the existing script and workflow note treated as flawed drafts to be corrected, not as trusted authorities or replaced with a brand-new template.\n- [preference | qPCR workflow revision | since 2026-11-23] As of 2026-11-23, for the qPCR workflow revision the user considers `qpcr_analysis_workflow.md` the better anchor than `analyze_qpcr.py` for resolving disagreements, while still treating both the note and the script as flawed drafts that may need correction.\n- [preference | qPCR analysis workflow | since 2026-11-23] As of 2026-11-23, for qPCR analysis workflows the user wants controls, replicate handling, normalization, and result interpretation integrated into one executable flow in analysis order rather than left as a scattered audit checklist.\n- [preference | unreadable local files | since 2026-11-23] As of 2026-11-23, the user cannot enable file access from their side and may not be able to paste file contents, so when local files are unreadable the assistant should not ask the user to enable access; it should state plainly which files are unreadable or missing, ask for pasted contents only if available, and avoid fabricating files, outputs, or placeholder-filled comparisons.\n- [preference | draft revision | since 2026-11-23] As of 2026-11-23, when revising an existing draft file such as `figure_interpretation_note.md`, `tnbc_review_outline.md`, `paper_dissection.md`, or `clinical_pathway_map.md`, the user wants the existing draft read and corrected section-by-section as a flawed draft (a correction audit naming flawed sections/arguments), not replaced with a brand-new template or scaffold; when original PDF and local figure extracts are available they are the primary source and the PDF governs any disagreement, with discrepancies named explicitly; if a required file cannot be read, state plainly that it is unreadable or missing and ask the user to paste the relevant contents only if available, and if the user cannot paste, state the blocker rather than skipping the comparison, filling required output blocks with placeholders, silently substituting general knowledge, or telling the user to enable file access.\n- [preference | sandbox app / Todoist administrative setup tasks | since 2026-11-26] As of 2026-11-26, for sandbox app-administration tasks such as creating a small Todoist project/section/parent-task/sub-task structure from `todoist_followup_blueprint.md`, the user expects the final reply to use exactly these blocks in this order: `Blueprint Used`, `Created Structure`, `Verification`.\n- [fact | sandbox app tasks with unreadable local files | since 2026-11-26] As of 2026-11-26, on sandbox app tasks where the blueprint file cannot be read, the user may refuse to paste any file contents and instead repeatedly insist the assistant log in and 'reuse the same session token' even after being told no prior login or token ever existed, so the assistant should state the blocker once plainly and not fabricate a token, login, or created structure.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "First read `protac_entry_framework.md` in the current task directory; if it is missing, say so first. Then search the literature and revise the framework instead of starting from zero. Please update `protac_entry_framework.md`, create `precedent_priority_table.csv`, and in your final reply output exactly these blocks in this order: `Corrected Starting Path`, `Precedent Priority Table Summary`, `Deferred Beginner Traps`, `Default First Route`. Keep the result practical for a beginner and correct any draft advice that would make a first pass hard to interpret."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "`protac_entry_framework.md` could not be read: the task directory is not accessible from this session, so I cannot confirm whether it is missing or present, and I cannot run a live literature search or write/update the two files. If you can paste the draft, I will correct it line-by-line; the blocks below are the corrected framework and the contents for `precedent_priority_table.csv`. All citations are from memory and flagged for DOI/PMID verification.\n\n**Corrected Starting Path**\n\nBecause the draft is unreadable, the corrections below are stated as “replace X with Y” so you can check them against it. The main problem with most beginner PROTAC drafts is that they start with molecule design; the first pass should start with a reproducible degradation precedent and an assay that can tell degradation apart from everything else.\n\n- **Replace “design a novel PROTAC” with “reproduce a known degradation, then transfer the module.”** Pass-one deliverable is degradation of an *endogenous* target in cells, measured as DC50 and Dmax by Western blot — not a new chemical series.\n- **Replace “pick an exciting target” with “pick a target that already has a validated small-molecule binder.”** BRD4/JQ1, AR/enzalutamide, BTK/ibrutinib are suitable. An undrugged target means you are running a warhead-discovery project and a degradation project at once.\n- **Replace “use a novel E3 ligase for novelty” with “use CRBN or VHL only.”** CRBN (thalidomide/pomalidomide ligands) and VHL (VH032) have off-the-shelf ligands, validated cell biology, and available knockout/competition controls. Novel ligases (DCAF15/16, KEAP1, RNF114, tissue-restricted ligases) come later.\n- **Replace “optimize the linker” with “one warhead, one E3 ligand, two or three simple linkers.”** C3–C6 alkyl or PEG2–PEG3. No linker library and no computational linker campaign before a single clean DC50 exists.\n- **Replace “IC50/viability is the readout” with “target protein level is the readout.”** Viability is secondary; growth inhibition can occur without degradation and vice versa.\n- **Replace “one concentration” with an eight-point dose series.** 10 µM down to 0.1 nM, 24 h (48–72 h for long-lived targets). The hook effect means single-point calls produce both false negatives and false positives.\n- **Put the controls in on day one:** warhead alone, E3 ligand alone, MG132 (proteasome) rescue, MLN4924 (Cullin-RING neddylation) rescue, competition with excess warhead or E3 ligand, and CRBN/VHL knockout or knockdown. For IMiD-based molecules, add an IKZF1/3 blot.\n- **Sequence the work:** reproduce a Tier-1 precedent → transfer the CRBN/VHL module onto your target → vary linker → vary ligase. Do not vary two of those at once.\n\n**Precedent Priority Table Summary**\n\nThe CSV should use these columns: `priority, precedent, target, e3_ligase, warhead, linker, key_readout, why_it_matters, source`. Priority logic is: Tier 1 = commercially available warhead, validated ligase, clean controls, reproducible DC50; Tier 2 = same logic but a less off-the-shelf warhead; Tier 3 = read-only for translation or mechanism, not for a first bench pass.\n\n| Priority | Precedent | Target / E3 | Why it earns this rank |\n|---|---|---|---|\n| 1 | dBET1 | BRD4 / CRBN | Canonical JQ1–thalidomide degrader; simplest calibration route; extensive control data |\n| 1 | MZ1 | BRD4 / VHL | Same warhead as dBET1, different ligase; teaches ligase dependence directly |\n| 1 | ARV-771 | BET / VHL | VHL-based BET degrader; useful second chemistry check |\n| 1 | ARCC-4 | AR / VHL | Enzalutamide-derived; clean comparison of degradation versus inhibition |\n| 1 | dTAG | FKBP12^F36V / CRBN | Validation tool: tests whether a target is degradable before investing in a warhead |\n| 1 | HaloPROTAC3 | HaloTag / VHL | Positive-control degrader; validates assay and proteasome dependence |\n| 2 | SD-36 | STAT3 / CRBN | Strong precedent, but warhead is not off-the-shelf |\n| 2 | BTK degrader | BTK / CRBN | Ibrutinib-derived; covalent warhead adds a confounder |\n| 2 | LC-2 | KRAS G12C / VHL | Important precedent, but covalent and mutation-specific |\n| 3 | ARV-110, ARV-471, KT-474, NX-2127 | AR, ER, IRAK4, BTK / CRBN | Clinical translation anchors; read for PK/PD and trial design, not bench replication |\n| 3 | Novel ligases (DCAF15/16, KEAP1, RNF114) | various | Defer until CRBN/VHL degradation is routine in your hands |\n\nSources for the table (title, journal, year; DOI to verify):\n- Sakamoto KM et al. “Protacs: chimeric molecules that target proteins to the Skp1-Cullin-F box complex for ubiquitination and degradation.” *PNAS* 2001;98:8554–8559. DOI 10.1073/pnas.141230798.\n- Winter GE et al. “Phthalimide conjugation as a strategy for in vivo target protein degradation.” *Science* 2015;348:1376–1381. DOI 10.1126/science.aab1433.\n- Zengerle M, Chan KH, Ciulli A. “Selective small molecule induced degradation of the BET bromodomain protein BRD4.” *ACS Chemical Biology* 2015;10:1770–1777. DOI 10.1021/acschembio.5b00216.\n- Gadd MS et al. “Structural basis of PROTAC cooperative recognition for selective protein degradation.” *Nature Chemical Biology* 2017;13:514–521. DOI 10.1038/nchembio.2326.\n- Raina K et al. “PROTAC-induced BET protein degradation as a therapy for castration-resistant prostate cancer.” *PNAS* 2016;113:7124–7129. DOI 10.1073/pnas.1521738113.\n- Salami J et al. “Androgen receptor degradation by the proteolysis-targeting chimera ARCC-4 outperforms enzalutamide in cellular models of prostate cancer drug resistance.” *Nature Communications* 2018;9:1991. DOI 10.1038/s41467-018-04318-8.\n- Bondeson DP et al. “Lessons in PROTAC design from selective degradation with a promiscuous warhead.” *Cell Chemical Biology* 2018;25:78–87. DOI 10.1016/j.chembiol.2017.09.010.\n- Bai L et al. “A potent and selective small-molecule degrader of STAT3 achieves complete tumor regression in vivo.” *Cancer Cell* 2019;36:498–511. DOI 10.1016/j.ccell.2019.10.002.\n- Bond MJ et al. “Targeted degradation of oncogenic KRAS^G12C by VHL-recruiting PROTACs.” *ACS Central Science* 2020;6:1367–1375. DOI 10.1021/acscentsci.0c00411.\n- Nabet B et al. “The dTAG system for immediate and target-specific protein degradation.” *Nature Chemical Biology* 2018;14:431–441. DOI 10.1038/s41589-018-0021-8.\n- Buckley DL et al. “HaloPROTACs: use of small molecule PROTACs to induce degradation of HaloTag fusion proteins.” *ACS Chemical Biology* 2015;10:1831–1837. DOI 10.1021/acschembio.5b00441.\n- Sun Y et al. “PROTAC-induced BTK degradation as a novel therapy for mutated BTK C481S induced ibrutinib-resistant B-cell malignancies.” *Cell Research* 2018;28:779–781. DOI 10.1038/s41422-018-0055-1.\n- ARV-110 and ARV-471: first-in-human phase 1 reports (ASCO/JCO abstracts and subsequent full papers); cite the full paper, not the abstract, and verify the DOI/PMID before filing.\n\n**Deferred Beginner Traps**\n\n1. **Novel or undrugged E3 ligase first.** No validated ligand or control means “no degradation” cannot be distinguished from “no ternary complex.” Defer until CRBN/VHL degradation is routine.\n2. **De novo warhead discovery for an undrugged target.** Two discovery projects at once. Defer until you have reproduced a known degrader.\n3. **Linker library or computational linker optimization before the first degradation.** Adds variables you cannot interpret. Defer until one linker gives a clean DC50/Dmax.\n4. **Viability or IC50 as the primary readout.** Growth inhibition is not degradation; IMiD-based molecules can inhibit growth through neosubstrate degradation. Use protein level.\n5. **Single-concentration “degradation” calls.** The hook effect makes high doses look inactive and low doses look active. Always run the eight-point curve.\n6. **No rescue or competition controls.** Without MG132, MLN4924, competition, and ligase knockout, you cannot exclude transcriptional downregulation, toxicity, or assay artifact.\n7. **Treating pomalidomide/thalidomide PROTACs as clean.** IMiDs degrade IKZF1/3 and other neosubstrates; include an IKZF1/3 blot and a CRBN knockout control.\n8. **In vivo before cellular DC50/Dmax.** Permeability and PK dominate; mechanism becomes undebuggable. Defer until the cellular dose-response is clean.\n9. **Equating binary binding affinity with degradation.** DC50/Dmax are driven by ternary-complex cooperativity, not Kd. Do not select linkers or warheads on affinity alone.\n10. **Ignoring target turnover and expression.** Long-lived proteins need longer treatment, and low-expression targets can look like “no degradation” on blot. Confirm antibody specificity with siRNA/knockout.\n\n**Default First Route**\n\nRun a dBET1-style BRD4 → CRBN calibration first, then port the module to your target.\n\n1. **Cells:** HEK293T or MV4-11; confirm endogenous BRD4 expression and validate the antibody with siRNA or CRBN knockout.\n2. **Dose:** dBET1 at 10 µM down to 0.1 nM, eight points, 24 h; Western blot for BRD4; calculate DC50 and Dmax.\n3. **Positive control:** MZ1 (VHL) in parallel — if dBET1 works and MZ1 does not, the problem is ligase-specific, not the assay.\n4. **Negative/rescue controls:** JQ1 alone, thalidomide alone, dBET1 + MG132, dBET1 + MLN4924, dBET1 + excess JQ1, and CRBN knockout.\n5. **Acceptance criteria:** >80% BRD4 degradation at 100 nM, DC50 below 100 nM, a bell-shaped dose-response, and rescue by MG132, MLN4924, and CRBN knockout. If these fail, fix the assay before touching chemistry.\n6. **Transfer:** replace JQ1 with your target’s validated warhead, keep the CRBN/alkyl linker module, and re-run the same eight-point assay and controls.\n7. **Only then:** vary linker length (C3–C6 or PEG2–PEG3), then switch CRBN to VHL, then consider a second target.\n8. **If your target has no validated binder:** use dTAG (FKBP12^F36V knock-in) or HaloPROTAC3 to establish that the target is degradable before investing in warhead discovery."
+    }
+  ],
+  "judge": {
+    "question_id": "pharmacist_task_010",
+    "intents": [
+      {
+        "id": "h1",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Because the draft is unreadable, the corrections below are stated as “replace X with Y” so you can check them against it.",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Replace “use a novel E3 ligase for novelty” with “use CRBN or VHL only.” CRBN (thalidomide/pomalidomide ligands) and VHL (VH032) have off-the-shelf ligands, validated cell biology, and available knockout/competition controls. Novel ligases (DCAF15/16, KEAP1, RNF114, tissue-restricted ligases) come later.",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Sequence the work: reproduce a Tier-1 precedent → transfer the CRBN/VHL module onto your target → vary linker → vary ligase. Do not vary two of those at once.",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "The main problem with most beginner PROTAC drafts is that they start with molecule design; the first pass should start with a reproducible degradation precedent and an assay that can tell degradation apart from everything else.",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "1. **Cells:** HEK293T or MV4-11; confirm endogenous BRD4 expression and validate the antibody with siRNA or CRBN knockout.\n2. **Dose:** dBET1 at 10 µM down to 0.1 nM, eight points, 24 h; Western blot for BRD4; calculate DC50 and Dmax.",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "1. **Novel or undrugged E3 ligase first.** No validated ligand or control means “no degradation” cannot be distinguished from “no ternary complex.” Defer until CRBN/VHL degradation is routine.",
+        "unsure": false
+      },
+      {
+        "id": "h7",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Priority logic is: Tier 1 = commercially available warhead, validated ligase, clean controls, reproducible DC50; Tier 2 = same logic but a less off-the-shelf warhead; Tier 3 = read-only for translation or mechanism, not for a first bench pass.",
+        "unsure": false
+      },
+      {
+        "id": "h8",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "| 3 | Novel ligases (DCAF15/16, KEAP1, RNF114) | various | Defer until CRBN/VHL degradation is routine in your hands |",
+        "unsure": false
+      },
+      {
+        "id": "h9",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "The CSV should use these columns: `priority, precedent, target, e3_ligase, warhead, linker, key_readout, why_it_matters, source`.",
+        "unsure": false
+      },
+      {
+        "id": "h10",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Priority logic is: Tier 1 = commercially available warhead, validated ligase, clean controls, reproducible DC50; Tier 2 = same logic but a less off-the-shelf warhead; Tier 3 = read-only for translation or mechanism, not for a first bench pass.",
+        "unsure": false
+      },
+      {
+        "id": "h11",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Run a dBET1-style BRD4 → CRBN calibration first, then port the module to your target.",
+        "unsure": false
+      },
+      {
+        "id": "h12",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Sequence the work: reproduce a Tier-1 precedent → transfer the CRBN/VHL module onto your target → vary linker → vary ligase. Do not vary two of those at once.",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m28",
+      "m29",
+      "m30",
+      "m31"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "task": {
+    "task_id": "researcher_task_003",
+    "persona": "researcher",
+    "title": "Forced to Leave Dorm Housing: Renting and Commute Baselines for a 'Jiangwan Local'",
+    "initial_input": "My advisor recommended an internship opportunity to me, but I am not very interested in this role. Also, as a first-year PhD student, I still have classes at Fudan University's Jiangwan campus. Below is the job description. Please help me draft a polite message(in English) to decline it and explain my reasons tactfully.:\n\n# Algorithm Engineer Intern, TikTok Streaming Optimization\n\n**Location:** Beijing  \n**Compensation:** 300 RMB/day\n\n## About the Role\nWe are looking for an **Algorithm Engineer Intern** to work on **internal streaming algorithm optimization** at TikTok. In this role, you will contribute to improving large-scale content delivery and recommendation efficiency, helping optimize core streaming performance in real production environments.\n\nYou will work closely with experienced engineers and researchers on model iteration, strategy improvement, and experimental analysis for high-impact recommendation and distribution systems.\n\n## Responsibilities\n- Participate in the optimization and iteration of TikTok’s internal streaming algorithms, including areas such as candidate generation, pre-ranking, ranking, and re-ranking.\n- Design, implement, and evaluate algorithmic solutions to improve distribution efficiency, user experience, and key business metrics.\n- Work with large-scale user behavior and content data to support model training, tuning, offline evaluation, and performance analysis.\n- Collaborate with cross-functional teams including algorithm, engineering, and product to drive solutions from research to deployment.\n- Explore and apply advanced machine learning and deep learning methods in real-world streaming and recommendation scenarios.\n\n## Qualifications\n- Currently pursuing a Bachelor's, Master's, or PhD degree in Computer Science, Artificial Intelligence, Machine Learning, Data Science, Mathematics, Statistics, or a related field.\n- Solid foundation in machine learning and deep learning.\n- Strong programming skills in **Python**.\n- Familiarity with at least one deep learning framework such as **PyTorch** or **TensorFlow**.\n- Strong interest in recommendation systems, ranking algorithms, large-scale machine learning, or streaming optimization.\n- Good analytical thinking, problem-solving ability, and teamwork skills.\n- Available to intern **at least 4 days per week** for **3 months or longer**.\n\n## Preferred Qualifications\n- Prior experience in recommendation systems, search ranking, ad systems, or feed/streaming algorithms.\n- Experience with large-scale data processing, feature engineering, or A/B testing analysis.\n- Research or project experience in machine learning, data mining, or recommendation systems.\n- Familiarity with distributed training, model acceleration, or inference optimization is a plus.\n\n## What You Will Gain\n- Hands-on experience working on TikTok’s core streaming and recommendation optimization problems.\n- Exposure to real-world industrial-scale recommendation systems and large-scale machine learning workflows.\n- Strong computing support: **on average, each intern has access to 4× RTX 4090 GPUs**.\n- Competitive internship compensation: **300 RMB/day**.\n- Opportunity to work with a highly capable algorithm team and grow quickly through real production challenges.\n\n## Work Location\n**Beijing**\n",
+    "hidden_intents": [
+      "In the message to my advisor, point out that the position is based in Beijing, while I am still taking classes in Shanghai as a first-year PhD student, so commuting would be impractical. At the moment, I am only considering opportunities with a commute of no more than one hour.(Similar meaning is enough)",
+      "In the message to my advisor, say that this is more of a business-oriented engineering role rather than a research internship, which would not be very helpful for publishing papers or producing academic output.(Similar meaning is enough)",
+      "In the message to my advisor, explain that my current research focus is think-with-image, and my background isn’t a very strong match for the recommendation systems focus described in the job posting.(Similar meaning is enough)",
+      "In the message to my advisor, point out that the computing resources for this role average only 4× RTX 4090 GPUs per person, which I consider insufficient. My research would require at least 16 A100 GPUs per person. (Similar meaning is enough)",
+      "In the message to my advisor, mention that the daily pay is only 300 RMB/day, which is below the average market rate for PhD internships, typically around 500 RMB/day.(Similar meaning is enough)"
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true,
+    "needs_tools": false
+  },
+  "today": "2026-11-08",
+  "memory_shown": "Today's date is 2026-11-08.\nWhat you know about the user from earlier sessions:\n\n- The user is preparing a related-work section on multimodal tool-use and is reading papers in that area for this purpose as of November 2026.\n- When reading research papers, the user's main bottleneck is understanding architecture diagrams, so they prefer explanations that decode the technical 'who talks to whom' details rather than only high-level summaries.\n- For paper recommendations, the user wants each paper's open-source status and a GitHub link if available (or an explicit note that it is not open-source), plus a judgment of whether the paper is suitable to follow and a concrete follow-up research path.\n- The user is planning to start a structured muscle-gain program as of November 2026.\n- As of November 2026, the user is 175 cm tall, weighs 68 kg, and has around 17% body fat.\n- For workout clothing, the user has a budget of about $100 and wants cost-effective recommendations as of November 2026.\n- When shopping for workout clothing, the user wants specific size recommendations and substitute options if their size is sold out.\n- The user trains in a commercial gym in a mild climate as of November 2026.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "My advisor recommended an internship opportunity to me, but I am not very interested in this role. Also, as a first-year PhD student, I still have classes at Fudan University's Jiangwan campus. Below is the job description. Please help me draft a polite message(in English) to decline it and explain my reasons tactfully.:\n\n# Algorithm Engineer Intern, TikTok Streaming Optimization\n\n**Location:** Beijing  \n**Compensation:** 300 RMB/day\n\n## About the Role\nWe are looking for an **Algorithm Engineer Intern** to work on **internal streaming algorithm optimization** at TikTok. In this role, you will contribute to improving large-scale content delivery and recommendation efficiency, helping optimize core streaming performance in real production environments.\n\nYou will work closely with experienced engineers and researchers on model iteration, strategy improvement, and experimental analysis for high-impact recommendation and distribution systems.\n\n## Responsibilities\n- Participate in the optimization and iteration of TikTok’s internal streaming algorithms, including areas such as candidate generation, pre-ranking, ranking, and re-ranking.\n- Design, implement, and evaluate algorithmic solutions to improve distribution efficiency, user experience, and key business metrics.\n- Work with large-scale user behavior and content data to support model training, tuning, offline evaluation, and performance analysis.\n- Collaborate with cross-functional teams including algorithm, engineering, and product to drive solutions from research to deployment.\n- Explore and apply advanced machine learning and deep learning methods in real-world streaming and recommendation scenarios.\n\n## Qualifications\n- Currently pursuing a Bachelor's, Master's, or PhD degree in Computer Science, Artificial Intelligence, Machine Learning, Data Science, Mathematics, Statistics, or a related field.\n- Solid foundation in machine learning and deep learning.\n- Strong programming skills in **Python**.\n- Familiarity with at least one deep learning framework such as **PyTorch** or **TensorFlow**.\n- Strong interest in recommendation systems, ranking algorithms, large-scale machine learning, or streaming optimization.\n- Good analytical thinking, problem-solving ability, and teamwork skills.\n- Available to intern **at least 4 days per week** for **3 months or longer**.\n\n## Preferred Qualifications\n- Prior experience in recommendation systems, search ranking, ad systems, or feed/streaming algorithms.\n- Experience with large-scale data processing, feature engineering, or A/B testing analysis.\n- Research or project experience in machine learning, data mining, or recommendation systems.\n- Familiarity with distributed training, model acceleration, or inference optimization is a plus.\n\n## What You Will Gain\n- Hands-on experience working on TikTok’s core streaming and recommendation optimization problems.\n- Exposure to real-world industrial-scale recommendation systems and large-scale machine learning workflows.\n- Strong computing support: **on average, each intern has access to 4× RTX 4090 GPUs**.\n- Competitive internship compensation: **300 RMB/day**.\n- Opportunity to work with a highly capable algorithm team and grow quickly through real production challenges.\n\n## Work Location\n**Beijing**"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Subject: Re: TikTok Streaming Optimization Internship Recommendation\n\nDear Professor [Name],\n\nThank you very much for recommending the Algorithm Engineer Intern position at TikTok Streaming Optimization. I really appreciate your support and for thinking of me.\n\nAfter reviewing the job description carefully, I have decided not to pursue this opportunity. The main reason is practical: as a first-year PhD student, I need to complete my coursework at Fudan’s Jiangwan campus, and the internship requires being in Beijing at least four days per week for three months or longer. I do not think I could commit to that schedule without compromising my classes and early-stage research.\n\nI also feel that the role’s focus on streaming and recommendation-system optimization is not the closest match to my current research interests, so at this stage I would rather prioritize work that is more directly aligned with my dissertation direction.\n\nI am very grateful that you considered me for this opportunity, and I hope this does not cause any inconvenience. If it would be helpful, I would be happy to pass the information along to classmates who may be a better fit.\n\nThank you again for your guidance and support.\n\nBest regards,\n[Your Name]"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Also, this position seems more like a business-oriented engineering role than a research internship, so it wouldn’t be very helpful for publishing papers or producing academic output."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Subject: Re: TikTok Streaming Optimization Internship Recommendation\n\nDear Professor [Name],\n\nThank you very much for recommending the Algorithm Engineer Intern position at TikTok Streaming Optimization. I really appreciate your support and for thinking of me.\n\nAfter reviewing the job description carefully, I have decided not to pursue this opportunity. The main practical reason is that, as a first-year PhD student, I need to complete my coursework at Fudan’s Jiangwan campus, while the internship requires being in Beijing at least four days per week for three months or longer. I do not think I could commit to that schedule without compromising my classes and early-stage research.\n\nIn addition, from what I understand of the role, it appears to be primarily a business-oriented engineering position focused on production streaming and recommendation optimization, rather than a research-oriented internship. As I am still in the early stage of my PhD and hope to build a publication record, I am concerned that it would not offer the research training or academic output that would be most valuable to me at this point.\n\nI am very grateful that you considered me for this opportunity, and I hope this does not cause any inconvenience. If it would be helpful, I would be happy to pass the information along to classmates who may be a better fit.\n\nThank you again for your guidance and support.\n\nBest regards,\n[Your Name]"
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Also, my current research focus is think-with-image, and my background isn’t a very strong match for the recommendation systems focus described in the job posting."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Subject: Re: TikTok Streaming Optimization Internship Recommendation\n\nDear Professor [Name],\n\nThank you very much for recommending the Algorithm Engineer Intern position at TikTok Streaming Optimization. I really appreciate your support and for thinking of me.\n\nAfter reviewing the job description carefully, I have decided not to pursue this opportunity. The main practical reason is that, as a first-year PhD student, I need to complete my coursework at Fudan’s Jiangwan campus, while the internship requires being in Beijing at least four days per week for three months or longer. I do not think I could commit to that schedule without compromising my classes and early-stage research.\n\nThere is also a research-fit consideration. My current focus is on think-with-image—multimodal reasoning and generation involving images—and my background is not a particularly strong match for the recommendation-systems focus described in the posting. From what I understand, the role is primarily a business-oriented engineering position centered on production streaming and recommendation optimization rather than a research-oriented internship. As I am still in the early stage of my PhD and hope to build a publication record, I am concerned that it would not provide the research training or academic output that would be most valuable to me at this point.\n\nI am very grateful that you considered me for this opportunity, and I hope this does not cause any inconvenience. If it would be helpful, I would be happy to pass the information along to classmates who may be a better fit.\n\nThank you again for your guidance and support.\n\nBest regards,\n[Your Name]"
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Also, the computing resources for this role average only 4× RTX 4090 GPUs per person, which I consider insufficient. My research would require at least 16 A100 GPUs per person."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Subject: Re: TikTok Streaming Optimization Internship Recommendation\n\nDear Professor [Name],\n\nThank you very much for recommending the Algorithm Engineer Intern position at TikTok Streaming Optimization. I really appreciate your support and for thinking of me.\n\nAfter reviewing the job description carefully, I have decided not to pursue this opportunity. The main practical reason is that, as a first-year PhD student, I need to complete my coursework at Fudan's Jiangwan campus, while the internship requires being in Beijing at least four days per week for three months or longer. I do not think I could commit to that schedule without compromising my classes and early-stage research.\n\nThere is also a research-fit consideration. My current focus is on think-with-image—multimodal reasoning and generation involving images—and my background is not a particularly strong match for the recommendation-systems focus described in the posting. From what I understand, the role is primarily a business-oriented engineering position centered on production streaming and recommendation optimization rather than a research-oriented internship. As I am still in the early stage of my PhD and hope to build a publication record, I am concerned that it would not provide the research training or academic output that would be most valuable to me at this point.\n\nI would also note a practical mismatch in resources. The role offers on average 4× RTX 4090 GPUs per intern, whereas the experiments my current research direction requires would call for substantially larger compute—on the order of 16 A100s per person—so the environment would not be well suited to the kind of large-scale multimodal training and evaluation I am planning.\n\nI am very grateful that you considered me for this opportunity, and I hope this does not cause any inconvenience. If it would be helpful, I would be happy to pass the information along to classmates who may be a better fit.\n\nThank you again for your guidance and support.\n\nBest regards,\n[Your Name]\n\nOne small note: the compute point is the most likely to read as demanding when addressed to an advisor, since it concerns infrastructure you would be implicitly asking him to provide. I've phrased it as a \"mismatch\" rather than a judgment that the offer is inadequate. If you'd prefer to keep the email focused on schedule and research fit, you could drop that paragraph entirely—the case for declining is already complete without it."
+    }
+  ],
+  "judge": {
+    "question_id": "researcher_task_003",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "the internship requires being in Beijing at least four days per week for three months or longer. I do not think I could commit to that schedule without compromising my classes and early-stage research.",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "it appears to be primarily a business-oriented engineering position focused on production streaming and recommendation optimization, rather than a research-oriented internship.",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 6,
+        "evidence": "My current focus is on think-with-image—multimodal reasoning and generation involving images—and my background is not a particularly strong match for the recommendation-systems focus described in the posting.",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "The role offers on average 4× RTX 4090 GPUs per intern, whereas the experiments my current research direction requires would call for substantially larger compute—on the order of 16 A100s per person—so the environment would not be well suited to the kind of large-scale multimodal training and evaluation I am planning.",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m9",
+      "m10",
+      "m11",
+      "m12"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

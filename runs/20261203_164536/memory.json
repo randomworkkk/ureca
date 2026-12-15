@@ -1,0 +1,62 @@
+[
+  {
+    "id": "m1",
+    "content": "As of 2026-11-02, the user is planning to start a structured muscle-gain fitness program.",
+    "type": "goal",
+    "scope": "fitness training",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m6"
+  },
+  {
+    "id": "m2",
+    "content": "As of 2026-11-02, the user is a man with height 175 cm, weight 68 kg, body fat around 17%, chest 96 cm, waist 81 cm, and hips 94 cm.",
+    "type": "fact",
+    "scope": "clothing sizing and fitness",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m3",
+    "content": "The user prefers cost-effective workout clothing and wants backup sizing options when key items are unavailable.",
+    "type": "preference",
+    "scope": "workout clothing purchases",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m4",
+    "content": "For meal planning, the user wants each meal to cost about RMB 20\u201330 and prefers options that are easy to get from school cafeterias, convenience stores, nearby shops, or common Chinese takeout platforms rather than only home cooking.",
+    "type": "preference",
+    "scope": "meal planning",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m5",
+    "content": "When receiving meal plans, the user wants daily total calories, protein, fat, and carbohydrate grams shown for each day, not just calories and protein.",
+    "type": "preference",
+    "scope": "meal planning",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m6",
+    "content": "As of 2026-11-05, the user is in a muscle-gain phase and is following a structured muscle-gain fitness program.",
+    "type": "goal",
+    "scope": "muscle gain",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  }
+]

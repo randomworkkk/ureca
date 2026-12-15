@@ -1,0 +1,19 @@
+Running 20 sessions: ['marketer_task_005', 'marketer_task_011', 'marketer_task_015', 'marketer_task_004', 'marketer_task_001', 'marketer_task_006', 'marketer_task_002', 'marketer_task_010', 'marketer_task_016', 'marketer_task_003', 'marketer_task_012', 'marketer_task_008', 'marketer_task_018', 'marketer_task_017', 'marketer_task_013', 'marketer_task_007', 'marketer_task_014', 'marketer_task_019', 'marketer_task_009', 'marketer_task_020']  -> /Users/annagoh/code/ureca-memory/runs/20261208_201402_marketer_plain
+  marketer_task_005        independent  turns=2  2/2 met   memory: +1 ~0
+  marketer_task_011        independent  turns=4  1/3 met   memory: +1 ~1
+  marketer_task_015        independent  turns=4  2/3 met   memory: +1 ~1
+  marketer_task_004        independent  turns=8  0/3 met   memory: +3 ~0
+  marketer_task_001        independent  turns=2  3/3 met   memory: +2 ~0
+  marketer_task_006        contextual   turns=2  3/3 met   memory: +2 ~1
+  marketer_task_002        independent  turns=2  3/3 met   memory: +1 ~0
+  marketer_task_010        independent  turns=8  2/4 met   memory: +1 ~0
+  marketer_task_016        independent  turns=8  0/4 met   memory: +1 ~0
+  marketer_task_003        contextual   turns=4  4/5 met   memory: +3 ~0
+  marketer_task_012        contextual   turns=8  0/3 met   memory: +2 ~0
+  marketer_task_008        independent  turns=4  2/3 met   memory: +2 ~0
+  marketer_task_018        independent  turns=2  4/4 met   memory: +1 ~0
+  marketer_task_017        contextual   turns=6  4/6 met   memory: +3 ~1
+  marketer_task_013        independent  turns=6  1/4 met   memory: +5 ~0
+  marketer_task_007        independent  turns=4  2/3 met   memory: +5 ~0
+  marketer_task_014        independent  turns=8  2/6 met   memory: +3 ~0
+  marketer_task_019        contextual   turns=8  1/3 met   memory: +4 ~1

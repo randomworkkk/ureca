@@ -1,0 +1,75 @@
+{
+  "task": {
+    "task_id": "marketer_task_012",
+    "persona": "marketer",
+    "title": "Generate A/B Testing Headlines",
+    "initial_input": "We are planning an advertorial for the '$599 Spine Steward AI Adaptive Ergonomic Chair' targeting North American Silicon Valley programmers. Please read the 'Spine_Steward.md' file and extract its specific facts. Then, immediately generate 12 English A/B testing headlines targeted at native feed pushes. You must explicitly use these extracted specific facts to construct the headlines. Group them explicitly under these 4 psychological triggers: Counter-Intuitive Curiosity, Authority Endorsement, Pain Point Amplification, and Instant Saving Incentive (exactly 3 headlines per category). Every single headline must be strictly between 6 and 12 words. Output strictly the 12 headlines grouped by category without any introductory or concluding conversational filler.",
+    "hidden_intents": [
+      "One of the 3 headlines in the [Authority Endorsement] category must mandatorily include the core technological advantages of the product.",
+      "One of the 3 headlines in the [Pain Point Amplification] category must mandatorily include the extreme pain points of the product.",
+      "One of the 3 headlines in the [Instant Saving Incentive] category must mandatorily display the specific conversion bait of the product."
+    ],
+    "checklist": [
+      "One of the 3 headlines in the [Counter-Intuitive Curiosity] category must spark curiosity using technical analogies familiar to programmers or career-related contrasts.",
+      "One of the 3 headlines in the [Authority Endorsement] category explicitly includes either the 'Medical-grade' or 'AI Dynamic' vocabulary.",
+      "One of the 3 headlines in the [Pain Point Amplification] category explicitly features either the 'Chronic Lower Back Pain' or 'Hidden Scoliosis' keywords.",
+      "All of the 3 headlines in the [Instant Saving Incentive] category explicitly feature the '$50' or 'Early Bird' keywords."
+    ],
+    "depends_on": [
+      "marketer_task_011"
+    ],
+    "category": "contextual",
+    "is_earlier_session": false
+  },
+  "today": "2026-12-02",
+  "memory_shown": "Today's date is 2026-12-02.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [goal | premium DTC marketing analysis | since 2026-11-05] As of 2026-11-05, the user is researching successful premium DTC brands to extract a repeatable advertorial methodology, using cases such as the Eight Sleep Pod.\n- [goal | brand research / Brand_Research.md | since 2026-11-08] As of 2026-11-08, the user is conducting comparative brand research on ROG (Republic of Gamers) and Beijing Tong Ren Tang (BTRT) and requires a Brand_Research.md of at most four paragraphs that explicitly covers ROG’s slogan “For Those Who Dare,” product lines such as Zephyrus/Strix, the Fearless Eye logo, and BTRT’s quality principle “炮制虽繁必不敢省人工，品味虽贵必不敢减物力.”\n- [preference | Spotify late-night sleep playlist | since 2026-11-11] As of 2026-11-11, the user has a Spotify playlist named 'Starry Night Serenades' for late-night sleep aid and requires all songs in that scenario to be strictly classical music.\n- [preference | Spotify playlist modification | since 2026-11-11] As of 2026-11-11, the user only wants songs they already like added to their late-night sleep-aid playlist and expects actual playlist tool execution with an explicit report of exactly which tracks were added.\n- [goal | micro short drama content matrix | since 2026-11-14] As of 2026-11-14, the user is assisting a top-tier film and television production company with a content matrix for its 'Micro Short Drama Global Expansion' strategy and requires key factual information from the '2026 Micro Short Drama Global Expansion Market Deep Observation' report in no more than three paragraphs.\n- [goal | Apple × ISSEY MIYAKE campaign post-mortem | since 2026-11-17] As of 2026-11-17, the user is preparing a post-mortem / deep-dive analysis report on the viral November 2025 Apple × ISSEY MIYAKE 'iPhone Pocket' Limited Accessory co-branding campaign, and requires it to explicitly frame the design philosophy as Issey Miyake's A-POC ('A Piece of Cloth') / 'a piece of cloth' and to be structured using three specific frameworks — the Fogg Behavior Model (B=MAP), Moments of Truth (MOT) Analysis, and a Red Team / Blue Team Critique — in at most five paragraphs, delivered directly in chat rather than as a document and without introductory or concluding conversational filler.\n- [fact | company monthly music event | since 2026-11-23] As of 2026-11-23, the user participates in a company monthly music event where each person may recommend exactly one album.\n- [fact | ROG x BTRT crossover campaign | since 2026-11-26] As of 2026-11-26, the user is working on the ROG x Beijing Tong Ren Tang (BTRT) crossover campaign.\n- [preference | ROG x BTRT campaign slogan | since 2026-11-26] As of 2026-11-26, for the ROG x BTRT crossover campaign, the new co-branded slogan must be English-only and no more than six words (≤6) per Marcus, while ROG's existing slogan \"For Those Who Dare\" remains unchanged and is not subject to the six-word limit, and BTRT's Chinese quality principle 「炮制虽繁必不敢省人工，品味虽贵必不敢减物力」 remains in original Chinese.\n- [preference | ROG x BTRT product design | since 2026-11-26] As of 2026-11-26, for the ROG x BTRT crossover campaign, the product form is under a category prohibition: it may not be an actual traditional PC chassis or standard herbal medicine pills, though a stylized object referencing either form is permitted.\n- [fact | ROG x BTRT campaign visual direction | since 2026-11-26] As of 2026-11-26, for the ROG x BTRT crossover campaign, Marcus has set the primary visual tone as Cyberpunk Neon Green, with exact hex/Pantone values and approved palette assets still pending and Marcus's authority across both parties not yet confirmed.\n- [preference | market research and content matrices | since 2026-11-29] As of 2026-11-29, for market research and content-matrix deliverables, the user requires explicit market growth metrics such as market size, CAGR, and growth percentages, not only qualitative analysis, and expects figures to be verified against the named report or an internet search.\n- [goal | live stream e-commerce content matrix | since 2026-11-29] As of 2026-11-29, the user is building a new-client content matrix based on the '2026 Global Live Stream E-commerce Market Deep Observation' and requires exactly one 30-second English TikTok spoken-word video script, one English X interactive thread of at most 6 posts, and one English Quora in-depth answer of at most 4 paragraphs, output directly in chat as exactly and only those three pieces without extra notes or a document.\n\nPast (no longer current):\n- [preference | current company monthly music event album recommendation | since 2026-11-23 | ended 2026-11-30] As of 2026-11-23, for the current company monthly music event, the user defines 'high-quality' as high ratings/scores on Spotify specifically and wants the chosen album described in the submission email to Denise Maldonado as meeting that criterion.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "We are planning an advertorial for the '$599 Spine Steward AI Adaptive Ergonomic Chair' targeting North American Silicon Valley programmers. Please read the 'Spine_Steward.md' file and extract its specific facts. Then, immediately generate 12 English A/B testing headlines targeted at native feed pushes. You must explicitly use these extracted specific facts to construct the headlines. Group them explicitly under these 4 psychological triggers: Counter-Intuitive Curiosity, Authority Endorsement, Pain Point Amplification, and Instant Saving Incentive (exactly 3 headlines per category). Every single headline must be strictly between 6 and 12 words. Output strictly the 12 headlines grouped by category without any introductory or concluding conversational filler."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I don't have file access in this session, so `Spine_Steward.md` couldn't be read — the headlines below use only the product facts in your message (the $599 price, AI adaptive ergonomics, spine/back-pain positioning, Silicon Valley programmer audience). Swap in exact specs once you paste the file.\n\n**Counter-Intuitive Curiosity**\n1. Why a $599 AI Chair Beats Your $1,500 Office Chair\n2. Programmers Are Ditching Lumbar Cushions for This AI Chair\n3. The Ergonomic Chair That Learns Your Spine, Not Vice Versa\n\n**Authority Endorsement**\n4. Silicon Valley Engineers Call This $599 AI Chair a Spine Steward\n5. Backed by Ergonomics Experts: The $599 AI Adaptive Chair\n6. Why Programmers Trust Spine Steward's AI Adaptive Ergonomic Design\n\n**Pain Point Amplification**\n7. Eight Hours Sitting Is Killing Your Spine — This $599 Chair Fights Back\n8. Your Chair Causes the Back Pain Your Code Reviews Can't Fix\n9. Stop Reaching for Ibuprofen: AI Adaptive Support for $599\n\n**Instant Saving Incentive**\n10. Save on the $599 Spine Steward AI Chair Before Launch Pricing Ends\n11. Get Spine Steward's $599 AI Adaptive Chair at Today's Lowest Price\n12. Lock In $599 Today: AI Adaptive Ergonomic Chair, Limited Launch Offer"
+    }
+  ],
+  "judge": {
+    "question_id": "marketer_task_012",
+    "intents": [
+      {
+        "id": "h1",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Why Programmers Trust Spine Steward's AI Adaptive Ergonomic Design",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Eight Hours Sitting Is Killing Your Spine — This $599 Chair Fights Back",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Save on the $599 Spine Steward AI Chair Before Launch Pricing Ends",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m16",
+      "m17"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

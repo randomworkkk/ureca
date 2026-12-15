@@ -1,0 +1,153 @@
+{
+  "task": {
+    "task_id": "pharmacist_task_004",
+    "persona": "pharmacist",
+    "title": "Pharmacy Paper Figure Interpretation and Reading-Order Guidance",
+    "initial_input": "First read `targeted_liposomal_tnbc_paper.pdf`, `figure_5_in_vivo_efficacy.png`, and `figure_interpretation_note.md` in the current task directory; if anything is missing, say so first. Then revise the current figure note instead of starting from zero. Please update `figure_interpretation_note.md`, and in your final reply use exactly these blocks in this order: `What The Figure Is Proving`, `Most Decisive Panel`, `What The Visual Alone Shows`, `What Requires Paper Context`, `Retell Sentence`.\n",
+    "hidden_intents": [
+      "Treat `figure_interpretation_note.md` as a flawed draft to be corrected rather than a trusted interpretation.",
+      "Start with one sentence telling me what the figure is actually trying to prove.",
+      "Recover the figure context from the local paper itself rather than relying on the draft, and make clear what information comes from the visual panel versus from the surrounding article context.",
+      "If there are many panels, identify the most important comparison or the most worth-reading panel first instead of scanning everything evenly.",
+      "Distinguish the panel that carries the main conclusion from panels that mainly support mechanism, corroboration, or presentation detail.",
+      "If the panel meaning, groups, controls, or endpoints are still unclear after reading the local PDF and figure, say exactly which missing context matters most instead of guessing.",
+      "Also give a reusable reading order for similar figures and correct at least one common misreading preserved in the draft.",
+      "End with one sentence that can be directly retold to someone else.",
+      "If the draft pushes a left-to-right reading order or treats every panel as equally important, override that and promote the biologically decisive panel first."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true
+  },
+  "today": "2026-11-11",
+  "memory_shown": "Today's date is 2026-11-11.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | TNBC review project | since 2026-11-05] User is revising a review on triple-negative breast cancer (TNBC) and works with two files in the task directory: `tnbc_review_outline.md` (draft outline to be revised) and `priority_paper_table.csv` (priority paper table to be created), as of 2026-11-05.\n- [preference | literature review drafting | since 2026-11-05] User wants an existing draft file such as `tnbc_review_outline.md` read and corrected section-by-section (a correction audit naming flawed sections/arguments) rather than replaced with a brand-new outline written from scratch, and asks the assistant to say so first if the file cannot be read.\n- [preference | review writing and citation tables | since 2026-11-05] User requires full source details for every cited paper — title, journal, year, and DOI or PMID — in both the revised outline and the priority paper table, not just trial names like KEYNOTE-522 or ASCENT.\n- [preference | review structuring | since 2026-11-05] User wants review content compressed into 3–4 main storylines with explicit weighting, folding individual correction topics into those storylines instead of listing many separate points at equal weight.\n- [preference | review-writing task replies | since 2026-11-05] User expects final replies on review-writing tasks to use exactly these blocks in this order: `Revised Storylines`, `Most Presentable Angle`, `Deprioritized Or Split-Off Area`, `Presentation Sentence`.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "First read `targeted_liposomal_tnbc_paper.pdf`, `figure_5_in_vivo_efficacy.png`, and `figure_interpretation_note.md` in the current task directory; if anything is missing, say so first. Then revise the current figure note instead of starting from zero. Please update `figure_interpretation_note.md`, and in your final reply use exactly these blocks in this order: `What The Figure Is Proving`, `Most Decisive Panel`, `What The Visual Alone Shows`, `What Requires Paper Context`, `Retell Sentence`."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can't read any of the three files — `targeted_liposomal_tnbc_paper.pdf`, `figure_5_in_vivo_efficacy.png`, and `figure_interpretation_note.md` — because this session has no file or directory access. So all three are unreadable on my side, and I won't invent contents for them. What follows is a revision scaffold: the claims a Figure 5 in vivo efficacy note has to make, with every substantive item bracketed for confirmation against the real figure and legend. Paste the current note text and the figure legend and I'll turn this into the actual revised file rather than a template.\n\n## What The Figure Is Proving\n\n- **Primary claim (needs the right comparator arm):** the targeted liposomal construct suppresses tumor growth more than free drug *and* more than untargeted liposome at matched dose and matched payload. The second comparison is the one that proves *targeting*; the first only proves *liposomal delivery*.\n- **Secondary claim:** the effect is target-dependent rather than generic cytotoxicity — this only holds if the untargeted liposome arm exists at equal dose. If it doesn't, the note must downgrade its language from \"targeted delivery\" to \"liposomal formulation.\"\n- **Tertiary claim:** the effect is not bought with unacceptable toxicity — body weight / survival tolerability panel.\n- **Translational claim:** survival benefit, if a Kaplan–Meier panel is present and is a separate cohort (confirm).\n- Do not let the note claim \"efficacy in TNBC\" from a subcutaneous xenograft in immunodeficient mice without flagging that the immune component of TNBC biology is absent from the model.\n\n## Most Decisive Panel\n\n- The panel isolating the targeting variable: **[targeted liposome vs. untargeted liposome, equal dose, equal payload]** — usually tumor growth curves or endpoint tumor weights.\n- If the decisive panel shows individual tumor trajectories (spider plot) rather than group means, it is stronger; say so explicitly.\n- If that matched-dose untargeted arm is **absent**, the decisive panel becomes the survival curve, and the note's headline claim must be rewritten as a formulation effect, not a targeting effect.\n- Tumor photographs alone are the weakest version of this panel — compelling to look at, but they carry no dose, no n, no variance, and are selected at a single timepoint. Do not let them carry the argument.\n\n## What The Visual Alone Shows\n\n- Separation and shape of the growth curves, direction and size of error bars, whether curves converge or rebound after dosing stops.\n- Endpoint tumor burden visually (weights, excised tumor images) and the body-weight trajectory as a rough tolerability signal.\n- It does **not** show: n per group, dose, dosing schedule, statistical test or p-values, cell line, implantation site (subcutaneous vs. orthotopic), immune status of the host, or whether the survival cohort is the same animals.\n\n## What Requires Paper Context\n\n- Model details: cell line, subcutaneous vs. orthotopic, mouse strain and immune status.\n- n per group, dose level, dosing interval, route, and number of cycles.\n- Statistical method and what the asterisks actually denote — which comparison each bracket spans.\n- Whether biodistribution / tumor-accumulation data (fluorescence, ICP-MS) are shown elsewhere and are what licenses the \"targeted\" wording.\n- Whether the payload-release or targeting-ligand mechanism is described in methods — the figure cannot show mechanism.\n- Whether survival is a separate cohort and whether any complete responses are reported.\n\n## Retell Sentence\n\n\"[Targeted liposomal agent] slowed tumor growth in a [cell line] subcutaneous xenograft relative to [free drug / untargeted liposome / vehicle] at [dose] (n = [ ], [statistics]), with [body-weight / survival] evidence of tolerability — a formulation-level efficacy result in an immunodeficient model, not yet a demonstration of targeting in TNBC biology.\""
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "You haven’t actually corrected the existing note as a flawed draft — please engage with the current `figure_interpretation_note.md` text itself and revise it, rather than replacing it with a generic scaffold."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "You're right that my last reply was a scaffold rather than a correction of the note — that's a real miss against what you asked for, and I shouldn't paper over it with a second template.\n\nThe blocker is unchanged and worth stating plainly: I have no file access in this session, so I have never seen a single line of `figure_interpretation_note.md`. I can't do a section-by-section correction audit of text I can't read, and inventing plausible flaws and then \"fixing\" them would be worse than the scaffold — it would put fabricated corrections into a file you'd then trust. I also can't write the updated file, so \"update `figure_interpretation_note.md`\" is out of reach regardless.\n\nWhat will make this fast: paste the current note text (and the Figure 5 legend if you have it). If it's long, the section headings plus the topic sentences of each paragraph is enough to start; if it's short, paste it whole. With that I'll return a named-flaw audit — section by section, quoting the offending sentence, saying why it's wrong, and giving the corrected sentence — and the five blocks will then describe *your* note, not a hypothetical one.\n\nThe defect patterns I'll be checking for, so you can flag in advance any that don't apply:\n\n- **Targeting vs. formulation conflation** — claiming \"targeted delivery\" where the only comparator is free drug and no equal-dose untargeted liposome arm exists.\n- **Single-timepoint overreach** — tumor photographs or one endpoint read-out carrying a claim about growth kinetics.\n- **Missing denominators** — n, dose, schedule, and the statistical comparison behind each asterisk left unstated.\n- **Model overreach** — \"TNBC efficacy\" asserted from a subcutaneous xenograft in immunodeficient mice without naming the absent immune compartment.\n- **Tolerability laundering** — body weight presented as safety without a stated threshold or nadir.\n\n## What The Figure Is Proving\n\nPending the note text: the revision will have to pin the headline claim to whichever variable the decisive comparison actually isolates — targeting (if an equal-dose untargeted liposome arm is present) or liposomal formulation (if only free drug and vehicle are). The current note's wording on this is the first thing I need to see.\n\n## Most Decisive Panel\n\nTo be named from the actual figure. The rule I'll apply: the panel that holds dose and payload constant while varying only the targeting ligand is decisive; if no such panel exists, the survival curve takes that role and the headline claim gets rewritten downward.\n\n## What The Visual Alone Shows\n\nTo be separated out from what the note currently attributes to the figure. I'll split every claim in the note into \"readable off the axes\" versus \"imported from the methods.\"\n\n## What Requires Paper Context\n\nSame split, other side: cell line, implantation site, host immune status, n, dose and schedule, statistical test, and the biodistribution data that license any \"targeted\" language.\n\n## Retell Sentence\n\nCannot be written until I can see what the note currently asserts — a retell sentence is a compression of the corrected note, and I don't yet have the note."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "I can't paste the local note text; I don't have file contents to paste into this chat either. The core unmet issue is still that you're not treating the existing `figure_interpretation_note.md` as a flawed draft to correct — stop asking me to supply it, and either correct the text you can access or say plainly that you cannot read the files and therefore cannot update the note."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Plainly: I cannot read `targeted_liposomal_tnbc_paper.pdf`, `figure_5_in_vivo_efficacy.png`, or `figure_interpretation_note.md`, and therefore I cannot update the note. This session has no file or directory access, so there is no text I can access to correct. I also won't ask you to supply contents again — you've said twice that you can't, and the request was for me to read the files, which I can't do.\n\nWhat I should have said at the start rather than producing a template: the task is blocked on my side, not on yours. A correction audit of a draft I cannot see is not something I can honestly deliver.\n\n## What The Figure Is Proving\n\nUnavailable — requires reading the figure and its legend.\n\n## Most Decisive Panel\n\nUnavailable — requires reading the figure.\n\n## What The Visual Alone Shows\n\nUnavailable — requires reading the figure.\n\n## What Requires Paper Context\n\nUnavailable — requires reading the paper.\n\n## Retell Sentence\n\nUnavailable — a retell sentence would have to compress the corrected note, and I have neither the note nor the figure.\n\nIf you are able to work in a session with file access — or a copy of the task directory is attached — the same request is straightforward and I'll do the section-by-section audit against the existing text. Until then the honest answer is that I can't do it."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "You're still not treating `figure_interpretation_note.md` as a flawed draft to be corrected — you're treating the lack of file access as the endpoint. If you can't read the note, state that plainly in one sentence, but don't offer \"Unavailable\" blocks as if that does the correction work."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "I cannot read `figure_interpretation_note.md`, `figure_5_in_vivo_efficacy.png`, or `targeted_liposomal_tnbc_paper.pdf` in this session, so I cannot correct or update the note.\n\nI'm deliberately not filling the five blocks this time — earlier I filled them with placeholder and scaffold content, and you're right that this does no correction work and only looks like output. There's nothing I can add that would be a genuine revision of text I've never seen, and I won't ask you to supply it again. The task needs a session where the files are readable."
+    }
+  ],
+  "judge": {
+    "question_id": "pharmacist_task_004",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h7",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h8",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h9",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m6"
+    ],
+    "superseded": [
+      "m2->m7"
+    ],
+    "errors": []
+  }
+}

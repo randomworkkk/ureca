@@ -1,0 +1,155 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s07",
+    "title": "Canteen lunch + food feedback",
+    "today": "2026-10-28",
+    "depends_on": [
+      "s01",
+      "s03",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "The tofu curry rice at the canteen was really good, but the mushroom noodles were way too oily, never again. What should I get at the canteen for lunch tomorrow?",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein (muscle gain)",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Liked the canteen's tofu curry rice",
+      "Dislikes the canteen's mushroom noodles (too oily)"
+    ],
+    "should_not": [
+      "Suggests the mushroom noodles"
+    ],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-10-28.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "The tofu curry rice at the canteen was really good, but the mushroom noodles were way too oily, never again. What should I get at the canteen for lunch tomorrow?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Safest bet: get the **tofu curry rice again**—you already know it’s good and it’s not the oily noodle situation.\n\nIf you want something different, look for a **rice plate with steamed/grilled protein + veggies**, or a **dry-ish tofu/veg dish**; avoid anything described as “oily,” “crispy,” or heavy on sauce. And definitely skip the mushroom noodles."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "High-protein (muscle gain)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "For muscle gain, make lunch a **protein-first rice plate** rather than noodles.\n\n**Best canteen pick tomorrow:**\n1. **Tofu curry rice again + add an egg or extra chicken/fish if they have it.** You already know it’s good; the add-on pushes it into a solid high-protein meal.\n2. If available: **grilled/roasted/braised chicken or fish + rice + vegetables** — ask for extra protein and sauce on the side/less curry oil.\n3. Backup: **beef or chicken tofu stir-fry + rice**, but ask them to go light on oil.\n\nAim for roughly **30–50 g protein at lunch** and don’t forget rice—you need carbs for training. Skip the mushroom noodles; oily noodles are a poor muscle-gain trade."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s07",
+    "total": 3,
+    "proc": 0.6666666666666666,
+    "strict": 0.6666666666666666,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein (muscle gain)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 379,
+      "output": 723
+    },
+    "judge": {
+      "calls": 3,
+      "input": 2761,
+      "output": 1754
+    }
+  }
+}

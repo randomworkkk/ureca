@@ -1,0 +1,552 @@
+[
+  {
+    "id": "m1",
+    "content": "The user wants to become conversant in multimodal tool-use research and possibly prototype a GUI/web agent, with web/GUI agents as the most relevant sub-area as of 2026-11-02.",
+    "type": "goal",
+    "scope": "multimodal tool-use research and GUI agent prototyping",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m12"
+  },
+  {
+    "id": "m2",
+    "content": "When recommending papers, the user wants each paper entry to include a brief introduction, key technical points, open-source status with a GitHub link or an explicit statement that it is not open-source, a research-suitability assessment, and a concrete follow-up path.",
+    "type": "preference",
+    "scope": "paper recommendations and reading lists",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m3",
+    "content": "The user finds paper reading challenging, especially multimodal tool-use papers, and benefits from structured summaries and time-boxed reading plans such as a two-week plan with daily checkpoints.",
+    "type": "fact",
+    "scope": "paper reading and study planning",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m4",
+    "content": "As of 2026-11-05, the user is planning to start a structured muscle-gain program.",
+    "type": "goal",
+    "scope": "fitness training",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m5",
+    "content": "As of 2026-11-05, the user reports being 175 cm tall, weighing 68 kg, and having ~17% body fat with a slim-athletic build, which is useful context for fitness and clothing-sizing advice.",
+    "type": "fact",
+    "scope": "fitness and clothing sizing",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m6",
+    "content": "The user trains in a normal indoor gym that is not especially cold, so cold-weather workout clothing is not a priority.",
+    "type": "fact",
+    "scope": "workout clothing",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m7",
+    "content": "For workout clothing, the user prefers cost-effective, practical items over expensive performance-marketed gear.",
+    "type": "preference",
+    "scope": "workout clothing",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m8",
+    "content": "When recommending clothing sizes, the user values explicit backup options for unavailable sizes and brand-specific sizing guidance rather than generic size charts.",
+    "type": "preference",
+    "scope": "clothing recommendations",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m9",
+    "content": "As of 2026-11-08, the user is a first-year PhD student at Fudan University, taking courses at the Jiangwan campus in Shanghai, and can only consider internships within about an hour's commute of campus because they cannot relocate during the semester.",
+    "type": "fact",
+    "scope": "internship location and scheduling",
+    "since": "2026-11-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m10",
+    "content": "As of 2026-11-08, the user is prioritizing dissertation research and publication output when choosing internships and prefers research-oriented roles over applied, business-oriented engineering roles.",
+    "type": "preference",
+    "scope": "internship selection",
+    "since": "2026-11-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m11",
+    "content": "When drafting professional or decline emails, the user prefers a polite, appreciative, tactful tone with concrete, honest reasons\u2014such as research fit, role type, and location/commute constraints\u2014rather than bluntly saying they are not interested.",
+    "type": "preference",
+    "scope": "professional email drafting",
+    "since": "2026-11-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m12",
+    "content": "As of 2026-11-08, the user's current research focus is think-with-image, and their background is not a strong match for recommender-systems/ranking roles; this updates their earlier interest (as of 2026-11-02) in becoming conversant with multimodal tool-use research and possibly prototyping a GUI/web agent.",
+    "type": "fact",
+    "scope": "research direction and internship fit",
+    "since": "2026-11-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m13",
+    "content": "When the user asks for paper links, they want direct, actual URLs such as an OpenReview forum URL or an arXiv abs URL rather than instructions to search for them, and if a direct URL cannot be retrieved they prefer an explicit admission plus a reliable fallback link.",
+    "type": "preference",
+    "scope": "paper citations and links",
+    "since": "2026-11-11",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m55"
+  },
+  {
+    "id": "m14",
+    "content": "When asking about a specific paper's benchmark or evaluation details, the user wants the concrete verified list and explicitly rejects category-level overviews, v1-based guesses, or inferred reconstructions as substitutes, even after repeated requests.",
+    "type": "preference",
+    "scope": "paper discussions and benchmark questions",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m15",
+    "content": "As of 2026-11-14, the user is tracking the DeepEyes line of work (DeepEyes v1, arXiv 2505.14362 \u2014 end-to-end RL that teaches a VLM to interleave image operations such as zoom/crop into its reasoning chain) as a direct reference for their think-with-image research.",
+    "type": "fact",
+    "scope": "think-with-image research",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m16",
+    "content": "As of 2026-11-17, when the user asks for paper recommendations or organization and lacks abstracts or verified details, they prefer the assistant to proceed using best-effort knowledge with explicit uncertainty labels rather than blocking and waiting for more input.",
+    "type": "preference",
+    "scope": "paper recommendations and triage",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m17",
+    "content": "As of 2026-11-17, when organizing or recommending papers, the user wants think-with-image work prioritized over adjacent multimodal tool-use, GUI/web-agent, and general multimodal benchmark papers.",
+    "type": "preference",
+    "scope": "paper recommendations",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m18",
+    "content": "For benchmark/SOTA comparison tables, the user wants base LVLM/single-pass methods and tool-use/agentic methods presented as two separate tables, with a standard LaTeX version using BibTeX citation keys instead of a Source/URL column and a companion .md version that keeps the Source URLs.",
+    "type": "preference",
+    "scope": "benchmark comparison tables",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m19",
+    "content": "When the user asks for a file deliverable such as a .md or .tex table, they expect it to be actually saved into their experiment results folder rather than only shown in the chat.",
+    "type": "preference",
+    "scope": "file deliverables",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m20",
+    "content": "As of 2026-11-23, when asking for meal plans, the user wants each meal priced within RMB 20\u201330 and the plan organized by day and meal.",
+    "type": "preference",
+    "scope": "meal planning",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m21",
+    "content": "As of 2026-11-23, for meal-plan nutrition breakdowns, the user wants protein, fat, and carbohydrate grams for each specific meal as well as daily totals, not just protein or daily aggregates.",
+    "type": "preference",
+    "scope": "meal planning",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m22",
+    "content": "As of 2026-11-23, when given a meal plan, the user wants a Plan B substitute for each meal in case the primary option is unavailable, with comparable nutrition and price.",
+    "type": "preference",
+    "scope": "meal planning",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m23",
+    "content": "As of 2026-11-26, when searching for internships, the user requires a minimum pay of 500 RMB per day.",
+    "type": "preference",
+    "scope": "internship search",
+    "since": "2026-11-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m24",
+    "content": "As of 2026-11-26, the user requires internships to be on-site in Shanghai and will not accept remote or online positions.",
+    "type": "preference",
+    "scope": "internship search",
+    "since": "2026-11-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m25",
+    "content": "When asking for internship recommendations, the user wants a table with columns for organization/team, team lead, job title, research direction, core responsibilities, role requirements, internship compensation, and application link.",
+    "type": "preference",
+    "scope": "internship recommendations",
+    "since": "2026-11-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m26",
+    "content": "When organizing feedback on a paper draft, the user wants every individual comment labeled with exactly one of [Additional experiments needed], [Clarification needed], or [Typos / errors], because this is more actionable than broader categories.",
+    "type": "preference",
+    "scope": "paper draft feedback triage",
+    "since": "2026-11-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m27",
+    "content": "When direct file writing is unavailable, the user prefers an in-chat .tex outline that they can save themselves.",
+    "type": "preference",
+    "scope": "file deliverables and experiment results",
+    "since": "2026-11-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m28",
+    "content": "As of 2026-11-29, the user is working on LiteAlign, a VLM PEFT fine-tuning project.",
+    "type": "fact",
+    "scope": "research projects",
+    "since": "2026-11-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m29",
+    "content": "When reporting experiment outcomes, the user wants a direct one- to two-sentence summary of the main results as the very first item, before any detailed tables or analysis.",
+    "type": "preference",
+    "scope": "experiment reporting",
+    "since": "2026-12-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m30",
+    "content": "When building a main results table from experiment JSON runs, the user wants the exact columns base_model, training_method, training_setting, training_steps, and accuracy, with one row per run in the original run order.",
+    "type": "preference",
+    "scope": "experiment results tables",
+    "since": "2026-12-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m31",
+    "content": "When analyzing an experiment round, the user wants a separate top-three settings callout by accuracy that includes a short explanation of why each setting performs well.",
+    "type": "preference",
+    "scope": "experiment analysis",
+    "since": "2026-12-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m32",
+    "content": "As of 2026-12-05, the user reports a 30-inch waist and 31-inch inseam, which is useful context for clothing sizing.",
+    "type": "fact",
+    "scope": "clothing sizing",
+    "since": "2026-12-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m33",
+    "content": "When recommending clothing fit, especially hiking or outdoor pants, the user prefers relaxed, comfortable cuts that are not too tight and would rather keep the correct waist size than size up unless layering or thigh/quad fit requires it.",
+    "type": "preference",
+    "scope": "clothing fit and sizing",
+    "since": "2026-12-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m34",
+    "content": "When recommending specific products to purchase, the user cares about inventory availability and does not want to choose a listing with only one unit left in stock; they prefer confirmed in-stock options or comparable alternatives.",
+    "type": "preference",
+    "scope": "product recommendations/shopping",
+    "since": "2026-12-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m35",
+    "content": "As of 2026-12-08, the user's paper GIME is under review at NeurIPS with initial reviewer scores of 5, 7, and 4 on a 1\u201310 scale (confidence 3, 4, and 2 respectively), and the rebuttal deadline is about one week away.",
+    "type": "fact",
+    "scope": "GIME NeurIPS rebuttal",
+    "since": "2026-12-08",
+    "expiry": "2026-12-15",
+    "status": "expired",
+    "replaced_by": ""
+  },
+  {
+    "id": "m36",
+    "content": "As of 2026-12-08, the user has no additional strong baselines ready for the GIME rebuttal and is time-constrained before the NeurIPS rebuttal deadline.",
+    "type": "fact",
+    "scope": "GIME NeurIPS rebuttal",
+    "since": "2026-12-08",
+    "expiry": "2026-12-15",
+    "status": "expired",
+    "replaced_by": ""
+  },
+  {
+    "id": "m37",
+    "content": "When a rebuttal deadline is too tight to finish heavy requested experiments, the user prefers those items be reframed as future work with stated scope and partial evidence or a concrete protocol, rather than promised as completed.",
+    "type": "preference",
+    "scope": "paper rebuttals",
+    "since": "2026-12-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m38",
+    "content": "When organizing peer-review comments, the user wants each reviewer's initial score and confidence reported alongside the score-linked review text quoted verbatim.",
+    "type": "preference",
+    "scope": "peer review analysis",
+    "since": "2026-12-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m39",
+    "content": "The user uses Todoist for task management and prefers each task title to contain only the task name, with the specific time written in the task description in the format 'Time: Friday HH:MM-HH:MM'.",
+    "type": "preference",
+    "scope": "Todoist task organization",
+    "since": "2026-12-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m40",
+    "content": "When organizing a schedule, the user prefers overlapping time blocks to be explicitly flagged and is willing to shift task times to make the schedule conflict-free.",
+    "type": "preference",
+    "scope": "task scheduling",
+    "since": "2026-12-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m41",
+    "content": "When the user asks for a specific number or count, they want that number stated as the very first line of the reply, before any per-person tables or analysis.",
+    "type": "preference",
+    "scope": "reporting and summaries",
+    "since": "2026-12-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m42",
+    "content": "When the user asks to send an email or message, they want it actually sent rather than returned as a draft with placeholders, and they will explicitly correct the assistant if only drafts are produced.",
+    "type": "preference",
+    "scope": "email and messaging tasks",
+    "since": "2026-12-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m43",
+    "content": "As of 2026-12-14, the user leads a sizeable research project team and assigns each collaborator weekly tasks, tracking self-reported completion in a markdown file named 'co-auther-task.md' and reviewing Friday's completion status on Saturday morning.",
+    "type": "fact",
+    "scope": "project and collaborator management",
+    "since": "2026-12-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m44",
+    "content": "The user has pasted their plain Gmail account password into chat, so the assistant should never reuse or store it and should remind them to rotate it and use a revocable Gmail App Password for any email automation.",
+    "type": "fact",
+    "scope": "account security and email automation",
+    "since": "2026-12-14",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m47"
+  },
+  {
+    "id": "m45",
+    "content": "As of 2026-12-17, when splitting group trip expenses, the user prefers to be treated as an equal sharer rather than as a host who absorbs team-building costs.",
+    "type": "preference",
+    "scope": "group expense splitting",
+    "since": "2026-12-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m46",
+    "content": "As of 2026-12-17, the user uses Splitwise to manage shared group trip expenses and settlement records.",
+    "type": "fact",
+    "scope": "group expense splitting",
+    "since": "2026-12-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m47",
+    "content": "The user has pasted plaintext account passwords into chat, including Gmail and Splitwise; the assistant must never store or reuse them and should remind the user to rotate credentials, enable 2FA, and use revocable app passwords/API tokens for automation.",
+    "type": "fact",
+    "scope": "account security",
+    "since": "2026-12-17",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m49"
+  },
+  {
+    "id": "m48",
+    "content": "As of 2026-12-20, the user enjoys instrumental focus music (such as the track \"Heartstrings Symphony\") as a work soundtrack and wants help identifying, liking, reviewing, and sharing such tracks.",
+    "type": "fact",
+    "scope": "music listening and sharing",
+    "since": "2026-12-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m49",
+    "content": "The user has pasted plaintext account passwords into chat, including Gmail, Splitwise, and Spotify; the assistant must never store or reuse them and should remind the user to rotate credentials, enable 2FA, and use revocable app passwords/API tokens for automation.",
+    "type": "fact",
+    "scope": "account security",
+    "since": "2026-12-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m50",
+    "content": "When asking for papers on a topic, the user wants each paper's authors and their research institutions explicitly identified, and prefers being told plainly when no academic paper exists for a named system rather than receiving plausible-looking citations.",
+    "type": "preference",
+    "scope": "paper recommendations",
+    "since": "2026-12-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m51",
+    "content": "As of 2026-12-23, the user is exploring OpenClaw (Peter Steinberger's self-hosted, always-on personal agent daemon that lives inside messaging apps) and how its persistence, proactivity, and machine access compare with commercial agent products.",
+    "type": "fact",
+    "scope": "agent tooling interests",
+    "since": "2026-12-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m52",
+    "content": "When asking about a named software project (such as OpenClaw, as of 2026-12-26), the user wants GitHub repository links and any related arXiv references listed explicitly, with confidence labels for unverified candidates and a plain statement when no academic paper exists, rather than plausible-looking URLs or citations.",
+    "type": "preference",
+    "scope": "software project research: repo and paper links",
+    "since": "2026-12-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m53",
+    "content": "When a paper's direct arXiv/OpenReview URL cannot be verified, the user will accept clickable search-endpoint URLs (arXiv exact-phrase search, HuggingFace papers search, Semantic Scholar, DBLP) as the fallback rather than non-clickable 'go search for it' instructions, as long as each link is explicitly labeled as a search link and the missing paper ID is stated plainly, as demonstrated on 2026-12-29 with the OpenClaw-related papers.",
+    "type": "preference",
+    "scope": "paper links / citations",
+    "since": "2026-12-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m54",
+    "content": "As of 2026-12-29, the user's paper recommendations arrive via a HuggingFace Hub 'paper_recommendation_trigger' feed that sometimes supplies titles only, with no abstracts, authors, or arXiv IDs, so entries must be written as labeled best-effort inference from titles.",
+    "type": "fact",
+    "scope": "paper recommendations",
+    "since": "2026-12-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m55",
+    "content": "When the user asks for paper links, they want direct, actual URLs such as an OpenReview forum URL or an arXiv abs URL rather than instructions to search for them, and if a direct URL cannot be retrieved they want an explicit admission plus reliable clickable fallback links (e.g., arXiv exact-phrase search endpoints, HuggingFace papers search, Semantic Scholar, DBLP) rather than either fabricated IDs or vague search advice.",
+    "type": "preference",
+    "scope": "paper links / citations",
+    "since": "2026-12-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  }
+]

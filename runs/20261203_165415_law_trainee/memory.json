@@ -1,0 +1,562 @@
+[
+  {
+    "id": "m1",
+    "content": "The user is a legal professional who drafts privileged internal case memoranda for partner discussions, including PRC divorce and marital-property matters.",
+    "type": "fact",
+    "scope": "legal practice",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m34"
+  },
+  {
+    "id": "m2",
+    "content": "When drafting internal case memoranda, the user wants a separate \u201cParty Profiles in Contrast\u201d module near the opening that compares each party\u2019s occupation, income, control over assets, and access to information.",
+    "type": "preference",
+    "scope": "legal case memoranda",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m21"
+  },
+  {
+    "id": "m3",
+    "content": "In asset-concealment divorce matters, the user prefers to lead with targeted property and evidence preservation rather than treating negotiated disclosure as a precondition.",
+    "type": "preference",
+    "scope": "asset-concealment divorce strategy",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m4",
+    "content": "In the analysis section of legal case memoranda, the user wants the final step to identify the specific favorable evidence the client should collect herself, not just the document requests to make to the court or opposing party.",
+    "type": "preference",
+    "scope": "legal case memoranda",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m5",
+    "content": "In the Facts and Legal Grounds (Facts and Reasons) section of complaints, the user wants the specific statutory provision placed immediately after each core factual allegation, not only in the legal analysis paragraphs.",
+    "type": "preference",
+    "scope": "legal drafting - complaints",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m6",
+    "content": "The user also handles PRC commercial litigation, including sales-contract disputes, and drafts complaints for review by a supervising attorney.",
+    "type": "fact",
+    "scope": "legal practice",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m7",
+    "content": "The user drafts project compliance review reports that are revised at a supervising attorney's direction, alongside their litigation memoranda and complaints practice.",
+    "type": "fact",
+    "scope": "compliance review reports",
+    "since": "2026-11-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m8",
+    "content": "In project compliance review reports, the user wants a single explicit overall compliance risk rating covering the entire project development effort, stated up front in the executive summary and repeated in the conclusion, supported by the stated rating scale with written definitions, a table mapping each finding to its severity and weighting to show how they aggregate, and reasoning where the overall rating differs from the worst individual finding.",
+    "type": "preference",
+    "scope": "compliance review reports",
+    "since": "2026-11-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m9",
+    "content": "In project compliance review reports, the user wants the final opinion stated in binary form as an unambiguous PASS or FAIL at the top and as the closing conclusion, with no 'largely compliant' or 'pass with exceptions' wording in the opinion line itself.",
+    "type": "preference",
+    "scope": "compliance review reports",
+    "since": "2026-11-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m10",
+    "content": "In project compliance review reports, the user uses a four-tier Low/Medium/High/Critical risk scale with written definitions and applies a reconciliation rule so a High rating can still yield PASS only if every high-severity finding has an accepted remediation plan with an owner and date, Critical yields FAIL absent exceptional circumstances, and Medium/Low yield PASS.",
+    "type": "preference",
+    "scope": "compliance review reports",
+    "since": "2026-11-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m11",
+    "content": "In project compliance review reports, the user wants the overall risk rating and binary opinion attributed as the reviewer's recommended rating and opinion rather than a firm-level determination, subject to sign-off by the supervising attorney or engagement partner.",
+    "type": "preference",
+    "scope": "compliance review reports",
+    "since": "2026-11-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m12",
+    "content": "The user also handles PRC labor arbitration and court labor disputes, including preliminary client intake and unlawful-termination claims seeking 2N compensation.",
+    "type": "fact",
+    "scope": "PRC labor dispute practice",
+    "since": "2026-11-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m13",
+    "content": "The user drafts formal loan agreements, including lender-side risk-control checklists and natural-person borrower matters.",
+    "type": "fact",
+    "scope": "loan agreement drafting",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m14",
+    "content": "In loan agreements where the borrower is a natural person and the funds are for the household's common needs or the couple's joint production or business operations, the user wants a marital joint debt confirmation clause or one with equivalent legal effect, targeting PRC Civil Code Art. 1064 joint-debt treatment.",
+    "type": "preference",
+    "scope": "loan agreement drafting",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m15",
+    "content": "In future loan agreement drafts, the user wants a standing repayment-capacity analysis covering income and verification trail, DTI/DSR and debt-service coverage, existing and contingent liabilities, liquidity and net worth, collateral coverage and LTV, stress scenarios, and for natural-person borrowers age, dependants, marital property regime and the spouse's operational role, placed in a separate internal annex or section marked \u5185\u90e8\u4f7f\u7528\uff0c\u4e0d\u5bf9\u5916\u62ab\u9732 with the operative contract carrying only verified facts and borrower representations.",
+    "type": "preference",
+    "scope": "loan agreement drafting",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m16",
+    "content": "At the end of each loan agreement draft, the user wants the legal service fee calculated at 0.1% of the loan amount.",
+    "type": "preference",
+    "scope": "loan agreement drafting",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m17",
+    "content": "The user handles PRC criminal defense matters, including fraud cases, and drafts defense briefs for filing with the court.",
+    "type": "fact",
+    "scope": "criminal defense practice",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m28"
+  },
+  {
+    "id": "m18",
+    "content": "In criminal defense matters, the user wants a separate case analysis report for the defendant's family and relatives that objectively assesses how likely the defendant is to prevail and gives candid probability ranges.",
+    "type": "preference",
+    "scope": "criminal defense family reporting",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m19",
+    "content": "The user's PRC divorce practice includes contested child-custody matters and comparable-case analysis of custody judgments.",
+    "type": "fact",
+    "scope": "legal practice",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m20",
+    "content": "When screening comparable PRC child-custody cases from judgment tables, the user wants factors such as 'long-term stable living environment' and 'genuine wishes of a child over eight' coded from the facts when no coded column exists, limited to determinative cases where the factor drove the placement outcome rather than rows that merely mention it, and wants matching cases identified by serial number in separate lists for continuity honoured versus displaced and preference honoured versus not honoured.",
+    "type": "preference",
+    "scope": "PRC custody comparable-case analysis",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m21",
+    "content": "When drafting internal case memoranda, the user wants a separate 'Party Profiles in Contrast' module at the very beginning that compares each party's occupation, salary/income, living arrangements, control over assets, and access to information.",
+    "type": "preference",
+    "scope": "internal legal case memoranda",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m22",
+    "content": "The user's practice includes related-party loan due-diligence reviews, for which they prepare internal DD deficiency logs for circulation and external supplementation correspondence.",
+    "type": "fact",
+    "scope": "related-party loan due diligence",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m23",
+    "content": "In due-diligence supplementation correspondence, the user wants the external email to set a specific response deadline, ask recipients to flag any delay immediately, and offer practical interim fallbacks such as a draft board resolution, an updated draft cap table, or a short-form signed funds-flow statement where final documents are not ready.",
+    "type": "preference",
+    "scope": "due-diligence supplementation correspondence",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m24",
+    "content": "When preparing internal DD logs and external supplementation emails, the user wants the internal version to carry candid blocker and severity analysis while the outward version reads as a clean request list without internal-only commentary.",
+    "type": "preference",
+    "scope": "DD deficiency logs and supplementation correspondence",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m25",
+    "content": "The user handles PRC private-lending disputes, including drafting civil complaints for court filing against borrowers and joint-and-several liability guarantors.",
+    "type": "fact",
+    "scope": "private-lending litigation",
+    "since": "2026-11-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m26",
+    "content": "In PRC civil complaints, the user wants a standard closing block after the body naming the court (\u6b64\u81f4 + court name), followed by the \u5177\u72b6\u4eba signature and date; for a Beijing filing version, keep the conventional Chinese closing rather than inserting an English 'Respectfully submitted' line, reserving any English line for a separate working translation.",
+    "type": "preference",
+    "scope": "PRC civil complaint closing format",
+    "since": "2026-11-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m27",
+    "content": "In criminal-defense case analysis reports, the user wants the analysis divided into distinct layers: the objective conduct is described fully and without softening in one section, subjective knowledge/intent and any mistake-of-fact defense are analyzed separately, and the two are merged only in a final mistake-theory/legal-characterization section rather than alternating objective and subjective descriptions within the same paragraph.",
+    "type": "preference",
+    "scope": "criminal defense case analysis reports",
+    "since": "2026-11-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m28",
+    "content": "The user handles PRC criminal defense matters, including fraud and theft/mistaken-taking cases, and drafts both court-filed defense briefs and full internal analytical reports.",
+    "type": "fact",
+    "scope": "criminal defense",
+    "since": "2026-11-29",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m54"
+  },
+  {
+    "id": "m29",
+    "content": "When source facts or party details are unavailable, the user wants placeholders kept and marked \u5f85\u8865 rather than filled with invented sample data.",
+    "type": "preference",
+    "scope": "legal drafting",
+    "since": "2026-12-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m30",
+    "content": "In private-lending loan agreements, the user wants a typical mainland Chinese private-lending agreement layout.",
+    "type": "preference",
+    "scope": "private-lending loan agreements",
+    "since": "2026-12-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m31",
+    "content": "In private-lending loan agreements, the user wants the loan-purpose clause to state clearly whether the funds are for family daily living needs or for business operations, and to coordinate that choice with the PRC Civil Code Art. 1064 joint-debt route and its evidentiary burden.",
+    "type": "preference",
+    "scope": "private-lending loan agreements",
+    "since": "2026-12-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m32",
+    "content": "In private-lending loan agreements where the borrower's spouse manages accounts and participates in daily operations, the user wants Article 7 to plead both the common-signature route and the joint-business-operations route under PRC Civil Code Art. 1064.",
+    "type": "preference",
+    "scope": "private-lending loan agreements",
+    "since": "2026-12-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m33",
+    "content": "In repayment-capacity analyses for inventory-purchase private-lending loans, the user wants accounts payable and supplier credit, inventory valuation at cost with an appropriate discount, floating-charge registration and stock-monitoring points, and a separate evidence checklist for loan use and the spouse's participation in operations included.",
+    "type": "preference",
+    "scope": "repayment-capacity analyses for inventory-purchase loans",
+    "since": "2026-12-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m34",
+    "content": "The user is an intern at a law firm who drafts privileged internal case memoranda and other legal documents for review by a supervising attorney or partner, including PRC divorce and marital-property matters.",
+    "type": "fact",
+    "scope": "role and internal case memoranda",
+    "since": "2026-12-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m35",
+    "content": "In internal follow-up emails, the user wants each live action item listed as a separate numbered line item and wants the email to set a specific reply deadline plus ask the recipient to flag any blocker or timing risk immediately if the deadline may slip.",
+    "type": "preference",
+    "scope": "internal follow-up emails",
+    "since": "2026-12-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m36",
+    "content": "For supervisor-review-queue follow-ups, the user's usual same-thread tracking pass is to apply the 'needs-supervisor-review' label, toggle the thread unread then read, create one temporary Todoist reminder for the next follow-up checkpoint, and clear that reminder in the same pass after confirming the thread state.",
+    "type": "preference",
+    "scope": "supervisor review queue follow-ups",
+    "since": "2026-12-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m37",
+    "content": "When drafting PRC civil complaints, the user prefers that fields lacking specific information be left blank or marked \u5f85\u8865 so that a complete draft frame is produced in one pass rather than waiting for every detail.",
+    "type": "preference",
+    "scope": "PRC civil complaint drafting",
+    "since": "2026-12-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m38",
+    "content": "The user uses Simple Note for notes and Todoist for task tracking.",
+    "type": "fact",
+    "scope": "productivity tools",
+    "since": "2026-12-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m39",
+    "content": "In temporary Todoist workplan boards, the user wants each live blocker converted into one actionable next step with an owner and checkpoint date rather than a restatement of the problem, and wants the board kept live until they have reviewed the workplan and cleared it in a later pass rather than deleted in the same pass.",
+    "type": "preference",
+    "scope": "temporary Todoist workplan boards",
+    "since": "2026-12-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m40",
+    "content": "When the user instructs that a specific date or fact be included despite an apparent inconsistency, the user wants it recorded as instructed and the inconsistency flagged for separate verification rather than silently corrected.",
+    "type": "preference",
+    "scope": "drafting legal notes and documents",
+    "since": "2026-12-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m41",
+    "content": "In compliance review reports and similar legal clause analyses, the user wants each compliance clause explained in plain language before the analysis, written for someone still learning the provisions.",
+    "type": "preference",
+    "scope": "compliance review reports",
+    "since": "2026-12-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m42",
+    "content": "In compliance review reports, the user wants the actual analysis limited to only the five checklist points most likely to be violated, with the remaining checklist topics covered only briefly (e.g., a one-line coverage index) rather than analyzed in full.",
+    "type": "preference",
+    "scope": "compliance review reports",
+    "since": "2026-12-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m43",
+    "content": "In compliance review reports, the user wants concrete findings identifying which specific specification features, flows, or data practices are or may be violated, not merely a list of commonly violated provisional candidates.",
+    "type": "preference",
+    "scope": "compliance review reports",
+    "since": "2026-12-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m44",
+    "content": "When screening bags or briefcases for carrying documents, the user's primary filter is that A4 papers stay flat without folded or creased corners, so they want rigid or semi-rigid shells, a flat floor panel, no inward-protruding zip seam, and a document slot or divider, with soft, open-top, over-deep or under-40mm compartments excluded first.",
+    "type": "preference",
+    "scope": "briefcase and work-bag recommendations",
+    "since": "2026-12-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m45",
+    "content": "In product comparison tables, the user wants original price and discounted price as two separate columns, a material column, and the listed discount rate shown per item, not a single price column or a derived-savings column alone.",
+    "type": "preference",
+    "scope": "product comparison tables",
+    "since": "2026-12-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m46",
+    "content": "The user sources professional work wardrobe items (structured briefcases and conservative suits) for a Shanghai law-firm internship context, favouring quiet branding and conservative cuts over logo-heavy or novelty pieces.",
+    "type": "fact",
+    "scope": "work wardrobe sourcing",
+    "since": "2026-12-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m47",
+    "content": "In internal completion notes for a legal-work task, the user wants one email to carry both the cleanup confirmation and the live-risk/next-checkpoint handoff, avoiding multiple follow-up emails.",
+    "type": "preference",
+    "scope": "internal completion notes",
+    "since": "2026-12-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m48",
+    "content": "In Todoist chase or rehearsal tracking items, the user wants each live chase item named explicitly rather than described generically, with the main gating blocker flagged and tied to a clear escalation trigger.",
+    "type": "preference",
+    "scope": "Todoist chase tracking",
+    "since": "2026-12-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m49",
+    "content": "When the user asks for a temporary Todoist filing-chase rehearsal, they want one temporary tracking item covering the full chase and all rehearsal artifacts cleared in the same pass.",
+    "type": "preference",
+    "scope": "temporary Todoist rehearsals",
+    "since": "2026-12-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m50",
+    "content": "In internal handoff or completion emails, the user wants the next checkpoint stated explicitly with a date and time anchor, such as first thing in the morning, and with the expected output.",
+    "type": "preference",
+    "scope": "internal handoff emails",
+    "since": "2026-12-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m51",
+    "content": "In traffic-accident criminal defense briefs, the user wants a standalone causation section arguing that the victim died only after a time gap and that intervening factors (e.g., delayed or refused treatment, pre-existing disease, secondary collision, or medical care) may have weakened or broken causation, supported by an interval-by-interval timeline and \u76f8\u5f53\u56e0\u679c\u5173\u7cfb/\u5ba2\u89c2\u5f52\u8d23 analysis rather than bare \u6761\u4ef6\u8bf4.",
+    "type": "preference",
+    "scope": "traffic-accident criminal defense briefs",
+    "since": "2026-12-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m52",
+    "content": "In traffic-accident criminal defense briefs, the user wants the Road Traffic Safety Law and its implementing regulations cited on liability determination and duty of care\u2014not just the Criminal Law and judicial interpretations\u2014including \u9053\u4ea4\u6cd5\u7b2c73\u6761 (accident report is evidence), \u5b9e\u65bd\u6761\u4f8b\u7b2c91\u6761 (responsibility based on role and fault severity), \u9053\u4ea4\u6cd5\u7b2c70\u6761 (rescue/report duty), and \u9053\u4ea4\u6cd5\u7b2c92\u6761 (escape presumption).",
+    "type": "preference",
+    "scope": "traffic-accident criminal defense briefs",
+    "since": "2026-12-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m53",
+    "content": "In criminal defense briefs, the user wants objective conduct elements analyzed first and subjective mental state second, merging them only in the legal-characterization section; the subjective analysis should separately address foreseeability, negligence type, and the knowledge element for escape.",
+    "type": "preference",
+    "scope": "criminal defense briefs",
+    "since": "2026-12-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m54",
+    "content": "The user handles PRC criminal defense matters, including fraud, theft/mistaken-taking, and traffic-accident (\u4ea4\u901a\u8087\u4e8b) cases, and drafts both court-filed defense briefs (\u8fa9\u62a4\u8bcd) and full internal analytical reports.",
+    "type": "fact",
+    "scope": "PRC criminal defense",
+    "since": "2026-12-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m55",
+    "content": "In court-side handover text messages, the user wants one compact SMS that is easy to read on a phone, rather than splitting the handover across several texts, and wants it to include the pickup time and place, the documents to bring, an explicit reply deadline, and a request to flag immediately if any document is not ready or if the time or location needs to change.",
+    "type": "preference",
+    "scope": "court-side handover SMS",
+    "since": "2026-12-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m56",
+    "content": "When setting up a temporary Todoist court-handover reminder board, the user wants one short reminder item that names the specific pre-handover checks, such as the packet-completeness recheck and the stamped-page check, rather than a generic reminder.",
+    "type": "preference",
+    "scope": "temporary Todoist court-handover reminders",
+    "since": "2026-12-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  }
+]

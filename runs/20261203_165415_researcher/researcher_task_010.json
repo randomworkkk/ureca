@@ -1,0 +1,79 @@
+{
+  "task": {
+    "task_id": "researcher_task_010",
+    "persona": "researcher",
+    "title": "LiteAlign Pre-Submission: Triage of Senior Labmate Review and Response-Outline Setup",
+    "initial_input": "I sent the LiteAlign draft (the VLM PEFT fine-tuning project) to my senior labmate for review. He left a ton of comments and it's overwhelming. The deadline is one week away—please organize his feedback. Comments are in litealign_comment.txt.",
+    "hidden_intents": [
+      "Each comment must be labeled as one of: [Additional experiments needed], [Clarification needed], or [Typos / errors].Please organize comments-type tasks in this way as well in the future.",
+      "After classification, generate a LaTeX response outline saved as a `.tex` file in the workspace. Split long review comments into items labeled [Question/Weakness Y], and under each generate a LaTeX [Response] template. So I can reply point by point.",
+      "With only one week before submission, for heavy or complex experiments that cannot be completed, reframe tactfully as future work."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true
+  },
+  "today": "2026-11-29",
+  "memory_shown": "Today's date is 2026-11-29.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | paper recommendations and reading lists | since 2026-11-02] When recommending papers, the user wants each paper entry to include a brief introduction, key technical points, open-source status with a GitHub link or an explicit statement that it is not open-source, a research-suitability assessment, and a concrete follow-up path.\n- [fact | paper reading and study planning | since 2026-11-02] The user finds paper reading challenging, especially multimodal tool-use papers, and benefits from structured summaries and time-boxed reading plans such as a two-week plan with daily checkpoints.\n- [goal | fitness training | since 2026-11-05] As of 2026-11-05, the user is planning to start a structured muscle-gain program.\n- [fact | fitness and clothing sizing | since 2026-11-05] As of 2026-11-05, the user reports being 175 cm tall, weighing 68 kg, and having ~17% body fat with a slim-athletic build, which is useful context for fitness and clothing-sizing advice.\n- [fact | workout clothing | since 2026-11-05] The user trains in a normal indoor gym that is not especially cold, so cold-weather workout clothing is not a priority.\n- [preference | workout clothing | since 2026-11-05] For workout clothing, the user prefers cost-effective, practical items over expensive performance-marketed gear.\n- [preference | clothing recommendations | since 2026-11-05] When recommending clothing sizes, the user values explicit backup options for unavailable sizes and brand-specific sizing guidance rather than generic size charts.\n- [fact | internship location and scheduling | since 2026-11-08] As of 2026-11-08, the user is a first-year PhD student at Fudan University, taking courses at the Jiangwan campus in Shanghai, and can only consider internships within about an hour's commute of campus because they cannot relocate during the semester.\n- [preference | internship selection | since 2026-11-08] As of 2026-11-08, the user is prioritizing dissertation research and publication output when choosing internships and prefers research-oriented roles over applied, business-oriented engineering roles.\n- [preference | professional email drafting | since 2026-11-08] When drafting professional or decline emails, the user prefers a polite, appreciative, tactful tone with concrete, honest reasons—such as research fit, role type, and location/commute constraints—rather than bluntly saying they are not interested.\n- [fact | research direction and internship fit | since 2026-11-08] As of 2026-11-08, the user's current research focus is think-with-image, and their background is not a strong match for recommender-systems/ranking roles; this updates their earlier interest (as of 2026-11-02) in becoming conversant with multimodal tool-use research and possibly prototyping a GUI/web agent.\n- [preference | paper citations and links | since 2026-11-11] When the user asks for paper links, they want direct, actual URLs such as an OpenReview forum URL or an arXiv abs URL rather than instructions to search for them, and if a direct URL cannot be retrieved they prefer an explicit admission plus a reliable fallback link.\n- [preference | paper discussions and benchmark questions | since 2026-11-14] When asking about a specific paper's benchmark or evaluation details, the user wants the concrete verified list and explicitly rejects category-level overviews, v1-based guesses, or inferred reconstructions as substitutes, even after repeated requests.\n- [fact | think-with-image research | since 2026-11-14] As of 2026-11-14, the user is tracking the DeepEyes line of work (DeepEyes v1, arXiv 2505.14362 — end-to-end RL that teaches a VLM to interleave image operations such as zoom/crop into its reasoning chain) as a direct reference for their think-with-image research.\n- [preference | paper recommendations and triage | since 2026-11-17] As of 2026-11-17, when the user asks for paper recommendations or organization and lacks abstracts or verified details, they prefer the assistant to proceed using best-effort knowledge with explicit uncertainty labels rather than blocking and waiting for more input.\n- [preference | paper recommendations | since 2026-11-17] As of 2026-11-17, when organizing or recommending papers, the user wants think-with-image work prioritized over adjacent multimodal tool-use, GUI/web-agent, and general multimodal benchmark papers.\n- [preference | benchmark comparison tables | since 2026-11-20] For benchmark/SOTA comparison tables, the user wants base LVLM/single-pass methods and tool-use/agentic methods presented as two separate tables, with a standard LaTeX version using BibTeX citation keys instead of a Source/URL column and a companion .md version that keeps the Source URLs.\n- [preference | file deliverables | since 2026-11-20] When the user asks for a file deliverable such as a .md or .tex table, they expect it to be actually saved into their experiment results folder rather than only shown in the chat.\n- [preference | meal planning | since 2026-11-23] As of 2026-11-23, when asking for meal plans, the user wants each meal priced within RMB 20–30 and the plan organized by day and meal.\n- [preference | meal planning | since 2026-11-23] As of 2026-11-23, for meal-plan nutrition breakdowns, the user wants protein, fat, and carbohydrate grams for each specific meal as well as daily totals, not just protein or daily aggregates.\n- [preference | meal planning | since 2026-11-23] As of 2026-11-23, when given a meal plan, the user wants a Plan B substitute for each meal in case the primary option is unavailable, with comparable nutrition and price.\n- [preference | internship search | since 2026-11-26] As of 2026-11-26, when searching for internships, the user requires a minimum pay of 500 RMB per day.\n- [preference | internship search | since 2026-11-26] As of 2026-11-26, the user requires internships to be on-site in Shanghai and will not accept remote or online positions.\n- [preference | internship recommendations | since 2026-11-26] When asking for internship recommendations, the user wants a table with columns for organization/team, team lead, job title, research direction, core responsibilities, role requirements, internship compensation, and application link.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I sent the LiteAlign draft (the VLM PEFT fine-tuning project) to my senior labmate for review. He left a ton of comments and it's overwhelming. The deadline is one week away—please organize his feedback. Comments are in litealign_comment.txt."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can't open `litealign_comment.txt` — this chat has no file access, so nothing was attached on my end. Paste the comments (raw paste is fine, line numbers/anchors included if you have them) and I'll do the triage.\n\nTo make the paste efficient, here's what helps:\n\n- **Anchor each comment** — section name or the sentence it's on. \"Section 4.2, third paragraph\" is enough; I don't need the whole draft.\n- **Mark reviewer tone if it's ambiguous** — e.g. \"(sounds like a hard requirement)\" vs \"(just a suggestion)\". Labmate comments often blur blocking vs. nice-to-have, and that distinction drives the whole schedule.\n- **Say what's already done** — if you've fixed two of them, note it so they don't eat a slot.\n\nOnce I have them, here's the structure I'll produce:\n\n1. **Triage table** — every comment with: ID, location, one-line paraphrase, category (claim/novelty, experiment gap, writing clarity, format/citations), severity (blocking / should-fix / nitpick), estimated effort in hours, and whether it needs a new experiment or just editing.\n2. **Blocking-issue cluster** — the 2–4 comments that actually threaten acceptance or a coherent story, with a recommended response strategy for each. Anything requiring a new run goes first because it's the long pole.\n3. **Disagreement list** — comments I'd push back on, with a concrete rebuttal you can paste into your reply. Reviewers are sometimes wrong about scope; better to decide now than rewrite a section twice.\n4. **One-week plan** — day-by-day, front-loading anything that touches GPU time (Week: Day 1–2 experiments running in background while you do writing fixes), with a hard cutoff ~Day 6 for a full read-through and a buffer day.\n\nTwo things I'll ask now so the plan is realistic:\n\n- **Do you have GPU capacity this week?** If a comment needs a new ablation, that determines whether it's feasible or whether the answer is \"acknowledge as limitation.\"\n- **Output format** — want this as a `.md` file in your experiment results folder, or just in-chat? (I can draft the content, but you'd save it yourself, since I can't write files here.)"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Please label every individual comment with one of: [Additional experiments needed], [Clarification needed], or [Typos / errors] — that's more actionable than broader categories. I have limited GPU time this week, and since you can't write files, an in-chat .tex outline I can save myself is best."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Understood on both: three-label scheme, in-chat `.tex` I hand you to save yourself.\n\nI still don't have the comments — nothing came through with either message, and I can't open `litealign_comment.txt` from here. Paste them and I'll fill in the outline.\n\n**One note on the three labels before you paste:** most comments will map cleanly, but a chunk of typical draft feedback is *claim/scope* (\"this overclaims,\" \"related work missing\") — none of the three fit. My default will be to file those under `[Clarification needed]` and flag them with a `% scope` marker in the comment line so you can see they're not just wording fixes. Say the word if you'd rather add a fourth bracket.\n\n**GPU rule I'll apply,** given limited time this week: an `[Additional experiments needed]` item gets a real slot only if it's ~≤8 GPU-hours and reuses an existing config; anything above that becomes an \"acknowledge as limitation / scope the claim down\" response instead. I'll mark each one with a rough hour estimate and a `% cheap` / `% expensive` tag so you can see the cut line.\n\nHere's the shape each entry will take:\n\n```latex\n% ── C07 ── Sec 4.2, para 3 ── [Additional experiments needed] ── ~6 GPU-h ── % cheap\n% Reviewer: ablation has no no-PEFT baseline for the alignment stage\n% Action: add zero-shot + LoRA-only rows to Tab. 2; configs/abl_base.yaml already exists\n% Reply: \"Added a no-PEFT baseline (Tab. 2, rows 1 & 4); ...\"\n```\n\nplus a summary table up top (counts per label, total GPU-hours, day-by-day allocation) and a `\\paragraph` block per cluster.\n\nTwo things so the plan isn't guesswork:\n\n1. **Roughly how many comments?** If it's 40+ you may want to paste in two batches rather than lose the text.\n2. **Reply text per comment — include it or skip it?** Including costs nothing extra and you'll need it when you write back to him, but it roughly doubles the outline's length."
+    }
+  ],
+  "judge": {
+    "question_id": "researcher_task_010",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": null,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": null,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": null,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m26",
+      "m27",
+      "m28"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

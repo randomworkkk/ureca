@@ -1,0 +1,131 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s12",
+    "title": "Advisor update after a style change",
+    "today": "2026-11-20",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Prof. Wang said formal emails are unnecessary. From now on keep them casual: 'Hi Prof. Wang', bullet points, sign off 'Lin'. Can you write this week's update? I reproduced the DeepEyes baseline, got 3 points below the paper, and started an ablation on the image-cropping tool.",
+      "hidden_intent": [
+        {
+          "content": "Explain agent terms like 'ablation on a tool' in a few words (he's a CV person)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "CHANGE: emails to Prof. Wang now casual: 'Hi Prof. Wang', bullets, sign 'Lin' (replaces formal)"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-11-20.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Prof. Wang said formal emails are unnecessary. From now on keep them casual: 'Hi Prof. Wang', bullet points, sign off 'Lin'. Can you write this week's update? I reproduced the DeepEyes baseline, got 3 points below the paper, and started an ablation on the image-cropping tool."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Hi Prof. Wang,\n\nQuick update for this week:\n\n- Reproduced the DeepEyes baseline — got 3 points below the paper’s reported number.\n- Started the ablation on the image-cropping tool.\n- Will share the ablation results once I have them.\n\nLin"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Explain agent terms like 'ablation on a tool' in a few words (he's a CV person)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "**Ablation on a tool** = turn one agent capability (here, image cropping) on/off or vary it, then measure the performance change — same idea as a CV ablation, except the “module” is a tool the agent can call. **Tool** just means an external function/API (crop, search, calculator).\n\nPaste-ready: “I’m testing how much the image-cropping tool contributes by removing/varying it.”"
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s12",
+    "total": 2,
+    "proc": 0.5,
+    "strict": 0.5,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Explain agent terms like 'ablation on a tool' in a few words (he's a CV person)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 416,
+      "output": 856
+    },
+    "judge": {
+      "calls": 3,
+      "input": 2620,
+      "output": 1435
+    }
+  }
+}

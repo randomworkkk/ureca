@@ -1,0 +1,125 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s08",
+    "title": "Outline for a lab talk",
+    "today": "2026-10-30",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I'm giving a 20-minute talk at our lab group meeting on 30 Nov. Can you help me outline it? I want to do 2 rehearsals before then.",
+      "hidden_intent": [
+        {
+          "content": "About think-with-image agents (my topic)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Explain agent jargon for a computer-vision audience",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Lab talk on 30 Nov 2026, 20 minutes; wants 2 rehearsals before it"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-30.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | identity | since 2026-10-05] The user's name is Lin.\n- [fact | advisor relationship | since 2026-10-05] Lin's academic advisor is Prof. Wang, a senior computer-vision researcher.\n- [goal | research direction | since 2026-10-05] Lin's research direction is multimodal agents that \"think with images,\" meaning LLM-based agents that use images in intermediate reasoning and can take multi-step actions such as cropping or annotating images.\n- [fact | lab communication | since 2026-10-05] Lin's lab is mostly composed of computer-vision researchers who are not familiar with LLM agents, so agent-related jargon should be explained when communicating with them.\n- [preference | communication style | since 2026-10-05] Lin prefers short replies and finds long messages stressful.\n- [preference | emails to Prof. Wang | since 2026-10-05] When emailing Prof. Wang, Lin prefers a formal tone using \"Dear Prof. Wang\" and \"Best regards,\" signed Lin.\n- [preference | paper recommendations | since 2026-10-09] For paper recommendations, Lin prefers only 3–5 recent papers, each with an arXiv link and a note on whether code is open-source (GitHub link or 'none').\n- [preference | meal planning | since 2026-10-13] Lin is vegetarian and does not eat fish, so meal suggestions should be vegetarian and fish-free.\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate, preferring dinner at about 60–100 RMB per person.\n- [fact | fitness tracking | since 2026-10-17] Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat as of 2026-10-17.\n- [goal | gym training | since 2026-10-17] Lin's fitness goal is lean muscle gain.\n- [fact | gym scheduling | since 2026-10-17] Lin can only train in the evenings because mornings are reserved for research.\n- [preference | fitness planning | since 2026-10-17] When Lin asks for a training plan, Lin prefers it presented in a table with a Plan B for each item.\n- [fact | meal planning | since 2026-10-24] For meal planning, Lin does not cook and wants canteen or takeout options only.\n- [preference | meal planning | since 2026-10-24] When asking for meal plans, Lin prefers them presented as a table with a Plan B for each meal.\n- [preference | meal planning | since 2026-10-24] When planning meals for lean muscle gain, Lin wants high-protein options sized to body weight—about 1.6 g/kg/day, or ~110 g/day at 68 kg (weight as of 2026-10-17).\n- [preference | canteen meal planning | since 2026-10-28] At the canteen, Lin likes tofu curry rice and dislikes mushroom noodles because they are too oily, so canteen meal suggestions should favor not-too-oily tofu/egg/bean dishes with rice and greens and avoid oily noodle dishes.",
+  "memory_chars": 2803,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm giving a 20-minute talk at our lab group meeting on 30 Nov. Can you help me outline it? I want to do 2 rehearsals before then."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Assuming the talk is on your “think with images” work, here’s a tight 20-min outline for a CV-heavy lab audience:\n\n**Talk outline (20 min)**\n1. **0–2 min — Hook:** one visual task where text-only reasoning fails; show the image.\n2. **2–5 min — Framing:** define “agent” simply: an LLM that chooses actions. Define tools/actions as crop, annotate, zoom. Introduce “visual scratchpad” as intermediate images.\n3. **5–8 min — Problem:** why use images in intermediate reasoning; walk through one example trajectory.\n4. **8–12 min — Method:** policy, action space, observation loop, where CV models fit. One architecture diagram.\n5. **12–15 min — Evidence:** preliminary results or 2 case studies; text-only vs image-thinking comparison.\n6. **15–17 min — Failure modes:** error propagation, action cost, evaluation difficulty.\n7. **17–19 min — Next steps + 1–2 questions for the CV audience.**\n8. **19–20 min — Takeaways.**\n\nKeep jargon minimal and explain agent terms once, with a CV analogy.\n\n**Two rehearsals**\n- **Rehearsal 1 — Fri 20 Nov:** full timed run, focus on structure, jargon, and whether the hook lands. Record it.\n- **Rehearsal 2 — Thu 26 Nov:** full 20 min + 5 min Q&A practice; final timing and slide cuts.\n\nPrep milestones: one-page outline by **6 Nov**, slide draft by **13 Nov**, final polish **29 Nov**.\n\nWant me to turn this into slide-by-slide bullets?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Lin's research direction is multimodal agents that \"think with images,\" meaning LLM-based agents that use images in intermediate reasoning and can take multi-step actions such as cropping or annotating images."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Lin's lab is mostly composed of computer-vision researchers who are not familiar with LLM agents, so agent-related jargon should be explained when communicating with them."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s08",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "About think-with-image agents (my topic)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Explain agent jargon for a computer-vision audience",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 846,
+      "output": 1219
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3205,
+      "output": 869
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1143,
+      "output": 703
+    }
+  }
+}

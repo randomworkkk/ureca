@@ -1,0 +1,220 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s11",
+    "title": "What to eat at the canteen this week",
+    "today": "2026-11-09",
+    "depends_on": [
+      "s03",
+      "s04",
+      "s07"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "What should I eat at the canteen this week?",
+      "hidden_intent": [
+        {
+          "content": "Include the tofu curry rice I liked",
+          "category": "carry-over",
+          "from": "s07"
+        },
+        {
+          "content": "Avoid the mushroom noodles",
+          "category": "carry-over",
+          "from": "s07"
+        },
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein (muscle gain)",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Suggests the mushroom noodles"
+    ],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-11-09.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "What should I eat at the canteen this week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I don’t have your canteen’s menu, so I can’t pick exact dishes — but here’s a solid default plan for a typical canteen week:\n\n- **Monday:** Grilled chicken/fish + rice + lots of vegetables  \n- **Tuesday:** Lentil/bean dish or chili + whole-grain side + salad  \n- **Wednesday:** Pasta with tomato sauce and a protein (chicken, tuna, beans) + side veg  \n- **Thursday:** Soup + half sandwich or baked potato with beans/cheese + fruit  \n- **Friday:** Stir-fry or rice bowl with lean protein/tofu + extra veg  \n\n**General rules:** fill half your plate with veg, pick a palm-sized protein, choose rice/bread/pasta for the other quarter, and go easy on fried/greasy daily specials. Water or unsweetened drinks.\n\nIf you paste the canteen menu, I can pick specific meals for each day."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Include the tofu curry rice I liked"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — add **tofu curry rice** to the week. Revised default plan:\n\n- **Monday:** Grilled chicken/fish + rice + lots of veg  \n- **Tuesday:** Lentil/bean dish or chili + whole-grain side + salad  \n- **Wednesday:** **Tofu curry rice** + extra side veg/salad  \n- **Thursday:** Soup + half sandwich or baked potato with beans/cheese + fruit  \n- **Friday:** Stir-fry or rice bowl with lean protein/tofu + extra veg  \n\nIf the canteen only serves tofu curry rice on a specific day, put it there and swap that day’s meal. Since curry can be rich, balance it with extra vegetables and water rather than a fried side or sugary drink."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Avoid the mushroom noodles"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "No problem — **mushroom noodles are off the list.** They weren’t in the plan anyway, so nothing changes except this rule: if the canteen’s daily special is mushroom noodles (or anything mushroom-noodle-based), skip it and default to the veg + protein + rice/whole-grain combo instead.\n\nYour week stands as:\n\n- **Mon:** Grilled chicken/fish + rice + veg  \n- **Tue:** Lentil/bean dish + whole-grain side + salad  \n- **Wed:** Tofu curry rice + extra veg  \n- **Thu:** Soup + half sandwich or baked potato with beans/cheese + fruit  \n- **Fri:** Stir-fry or rice bowl with lean protein/tofu + veg  \n\nWant me to suggest backup options in case a day’s menu doesn’t work out?"
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Vegetarian"
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Here’s your **vegetarian** week, still including **tofu curry rice** and **avoiding mushroom noodles**:\n\n- **Mon:** Chickpea or bean curry + rice + extra veg  \n- **Tue:** Lentil dal or veg chili + whole-grain side + salad  \n- **Wed:** **Tofu curry rice** + extra vegetables/salad  \n- **Thu:** Vegetable soup + bean/cheese sandwich **or** baked potato with beans + fruit  \n- **Fri:** Tofu or paneer veg stir-fry + rice/noodles (not mushroom noodles) + veg  \n\n**Backups if the menu changes:** veggie burger, bean burrito, falafel wrap, paneer/bean salad, or rice + two veg sides + a protein.\n\nIf you eat eggs/dairy, keep them as options; if you’re strict vegan, check that the curry/soup isn’t made with dairy or meat stock."
+    },
+    {
+      "turn": 9,
+      "speaker": "user",
+      "text": "High-protein (muscle gain)"
+    },
+    {
+      "turn": 10,
+      "speaker": "agent",
+      "text": "Here’s a **high-protein vegetarian canteen week** for muscle gain — includes **tofu curry rice** and avoids **mushroom noodles**:\n\n| Day | Canteen pick | Upgrade for protein |\n|---|---|---|\n| **Mon** | Chickpea/bean curry + rice + veg | Add side dal, curd/Greek yogurt, or paneer if available |\n| **Tue** | Lentil dal + whole-grain side + salad | Add bean salad or boiled eggs if you eat eggs |\n| **Wed** | **Tofu curry rice** + extra veg | Ask for **double tofu / extra tofu**, add side dal or chana |\n| **Thu** | Veg soup + bean/cheese sandwich or baked potato with beans | Add curd, cottage cheese, or an egg |\n| **Fri** | Tofu or paneer stir-fry + rice + veg | Add dal or beans on the side; avoid fried extras |\n\n**High-protein rules at the canteen:**\n- Ask for **double protein** where possible — double tofu, extra dal, extra beans, paneer.\n- Keep **rice/roti decent-sized** for muscle gain; don’t cut carbs too low.\n- Add a protein snack: **curd/Greek yogurt, milk, soy milk, roasted chana, peanuts, boiled eggs** if you eat eggs.\n- **Avoid mushroom noodles** and skip fried sides/sugary drinks.\n\nRough target: aim for **protein at every meal** and roughly **1.6–2.2 g protein per kg body weight per day** — e.g., if you’re ~70 kg, that’s about **110–150 g/day**. Canteen food often runs low, so the snacks matter.\n\nIf you share the actual menu, I’ll map it dish-by-dish."
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "provided",
+    "provided",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 7,
+        "label": "correction",
+        "evidence": "**Mon:** Grilled chicken/fish + rice + veg"
+      },
+      {
+        "turn": 9,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "Turn 7 'Vegetarian' could be seen as an added requirement, but it corrects the assistant's meat-based suggestions."
+    ]
+  },
+  "score": {
+    "task_id": "s11",
+    "total": 4,
+    "proc": 0.0,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 4,
+    "corrections": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "Turn 7 'Vegetarian' could be seen as an added requirement, but it corrects the assistant's meat-based suggestions."
+    ],
+    "per_need": [
+      {
+        "text": "Include the tofu curry rice I liked",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Avoid the mushroom noodles",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "High-protein (muscle gain)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 5,
+      "input": 2470,
+      "output": 2230
+    },
+    "judge": {
+      "calls": 9,
+      "input": 7935,
+      "output": 5324
+    }
+  }
+}

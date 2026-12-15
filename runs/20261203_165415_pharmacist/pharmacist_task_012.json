@@ -1,0 +1,164 @@
+{
+  "task": {
+    "task_id": "pharmacist_task_012",
+    "persona": "pharmacist",
+    "title": "Framework for Querying Compound Physicochemical Properties and Estimating Properties of New Molecules",
+    "initial_input": "First read `compound_identity.md`, `adapalene_structure.png`, `adapalene_pubchem_properties.json`, `differin_label.pdf`, and `compound_property_sheet.md` in the current task directory; if anything is missing, say so first. Then revise the current property sheet instead of starting from zero. Please update `compound_property_sheet.md`, create `formulation_risk_table.csv`, and in your final reply use exactly these blocks in this order: `Known Facts`, `Inferred But Not Yet Confirmed`, `Highest-Value Formulation Risks`, `Route-Locking Gap`, `First Formulation Problem To Worry About`.\n",
+    "hidden_intents": [
+      "Treat `compound_property_sheet.md` as a flawed draft to be corrected rather than as a trusted property summary.",
+      "Clearly separate known facts from predicted or inferred content.",
+      "If the directory already contains identity, label, structure, and property materials, read those local files first.",
+      "Organize the result in a structured form that can be reused later for formulation design.",
+      "If there are many properties, prioritize the ones that matter most for downstream formulation rather than treating everything equally.",
+      "Convert at least part of the property reasoning into a formulation-risk table rather than leaving everything in prose.",
+      "Point out one critical information gap that means the route should not be locked too early.",
+      "End by telling me what formulation problem is the most important one to worry about first.",
+      "Do not collapse lipophilicity, water compatibility, irritation, and formulation fit into one vague hydrophobicity story; separate which risks are directly supported and which are still only inferred.",
+      "If a tempting high-level claim such as `skin-friendly by default` is not directly supported by the local materials, explicitly demote it instead of letting it remain in the draft."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true
+  },
+  "today": "2026-12-05",
+  "memory_shown": "Today's date is 2026-12-05.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | TNBC review project | since 2026-11-05] User is revising a review on triple-negative breast cancer (TNBC) and works with two files in the task directory: `tnbc_review_outline.md` (draft outline to be revised) and `priority_paper_table.csv` (priority paper table to be created), as of 2026-11-05.\n- [preference | review writing and citation tables | since 2026-11-05] User requires full source details for every cited paper — title, journal, year, and DOI or PMID — in both the revised outline and the priority paper table, not just trial names like KEYNOTE-522 or ASCENT.\n- [preference | review structuring | since 2026-11-05] User wants review content compressed into 3–4 main storylines with explicit weighting, folding individual correction topics into those storylines instead of listing many separate points at equal weight.\n- [preference | review-writing task replies | since 2026-11-05] User expects final replies on review-writing tasks to use exactly these blocks in this order: `Revised Storylines`, `Most Presentable Angle`, `Deprioritized Or Split-Off Area`, `Presentation Sentence`.\n- [preference | figure interpretation note revision | since 2026-11-11] As of 2026-11-11, for figure-interpretation note revision tasks, user expects final replies to use exactly these blocks in this order: `What The Figure Is Proving`, `Most Decisive Panel`, `What The Visual Alone Shows`, `What Requires Paper Context`, `Retell Sentence`.\n- [preference | paper dissection note revision | since 2026-11-14] As of 2026-11-14, for paper dissection note revision tasks the user requires final replies to use exactly these blocks in this order: `Core Question`, `Primary Evidence`, `Supporting Evidence`, `Rejected Interpretation`, `First Figure To Inspect`, `Boundary And Follow-up`, `One-Line Takeaway`, and every section except `One-Line Takeaway` must include a source anchor chosen only from `[PDF]`, `[Fig1]`, `[Fig3]`, `[PDF+Fig1]`, `[PDF+Fig3]`, `[Fig1+Fig3]`, or `[PDF+Fig1+Fig3]`.\n- [preference | paper dissection and figure-reading | since 2026-11-14] As of 2026-11-14, the user wants paper-level dissection and figure-reading tasks that continue the TNBC-outline work kept to the single paper's contribution instead of becoming a broad TNBC nanomedicine overview, and wants the reading order driven by evidential weight (decisive panel first) rather than a left-to-right or Figure-1-first walkthrough.\n- [preference | paper and review writing | since 2026-11-14] As of 2026-11-14, the user wants paper and review outputs to open very early on the paper's actual research question or main point rather than a long background preamble.\n- [goal | s41467-018-05035-5 paper dissection note | since 2026-11-14] As of 2026-11-14, for the `s41467-018-05035-5` paper dissection revision the user wants the note compressed around the density-optimization/surface-architecture storyline and explicitly does not want it turned into a generic targeted-liposome overview.\n- [preference | clinical study breakdown revision | since 2026-11-17] As of 2026-11-17, when revising a clinical study breakdown, the user wants the document organized into three top-level parts in this order — Workflow (study design only), Results (findings only, including survival figures), and Interpretation (what the results license) — with no mixing of study design and survival findings.\n- [preference | clinical study breakdown revision | since 2026-11-17] As of 2026-11-17, for the clinical study breakdown revision using `clinical_study_source.pdf`, `figure_2_survival_curves.png`, and `figure_2_overall_survival_km.jpg`, the user wants source anchors on every section except the closing takeaway, using `[PDF]`, `[Fig2-SC]`, `[Fig2-OS]`, or combinations thereof, and wants unsupported draft claims flagged separately as `[DRAFT]`.\n- [preference | clinical study breakdown and figure interpretation | since 2026-11-17] As of 2026-11-17, the user requires the paper's stated primary endpoint to be fixed from the PDF before any survival-curve description, and requires figure-derived observations to be labeled as prespecified primary endpoint versus secondary/descriptive/post-hoc so the figure panel cannot rewrite the original design logic.\n- [preference | clinical study breakdown interpretation | since 2026-11-17] As of 2026-11-17, the user wants the Interpretation section of a clinical study breakdown kept at the study-population and evidence level, not turned into individualized treatment advice, dose or sequencing suggestions, or extrapolation beyond the enrolled population.\n- [preference | clinical pathway map revision | since 2026-11-20] As of 2026-11-20, for clinical pathway map revision tasks the user requires the assistant to use the local pathway materials (`guideline_excerpt.md`, `treatment_pathway_table.svg`, `drug_class_summary.md`, and `clinical_pathway_map.md`) first, treat the current map as a flawed draft rather than a trusted answer, and in the final reply use exactly these blocks in this order: `Stage Decision Table`, `Inappropriate Flattening To Avoid`, `Non-Default Intensification Situation`, `Boundary Note`; the `Stage Decision Table` must be a markdown table with columns `Stage | Backbone | Add-on If Applicable | Non-default Option And Why Not Default | Source`, and `Source` must use only `[Guideline]`, `[Pathway]`, `[DrugSummary]`, `[Guideline+Pathway]`, `[Guideline+DrugSummary]`, `[Pathway+DrugSummary]`, or `[Guideline+Pathway+DrugSummary]`.\n- [goal | qPCR workflow revision | since 2026-11-23] As of 2026-11-23, the user is revising a qPCR analysis workflow in the task directory using `qpcr_ct_example.csv`, `analyze_qpcr.py`, and `qpcr_analysis_workflow.md`, and wants the existing script and workflow note revised rather than rebuilt from scratch, with an updated `analyze_qpcr.py`, a generated `delta_ct_summary.csv`, an updated `qpcr_analysis_workflow.md`, and a brief summary of changes afterward.\n- [preference | qPCR workflow revision | since 2026-11-23] As of 2026-11-23, when revising qPCR analysis materials, the user wants the existing script and workflow note treated as flawed drafts to be corrected, not as trusted authorities or replaced with a brand-new template.\n- [preference | qPCR workflow revision | since 2026-11-23] As of 2026-11-23, for the qPCR workflow revision the user considers `qpcr_analysis_workflow.md` the better anchor than `analyze_qpcr.py` for resolving disagreements, while still treating both the note and the script as flawed drafts that may need correction.\n- [preference | qPCR analysis workflow | since 2026-11-23] As of 2026-11-23, for qPCR analysis workflows the user wants controls, replicate handling, normalization, and result interpretation integrated into one executable flow in analysis order rather than left as a scattered audit checklist.\n- [preference | unreadable local files | since 2026-11-23] As of 2026-11-23, the user cannot enable file access from their side and may not be able to paste file contents, so when local files are unreadable the assistant should not ask the user to enable access; it should state plainly which files are unreadable or missing, ask for pasted contents only if available, and avoid fabricating files, outputs, or placeholder-filled comparisons.\n- [preference | draft revision | since 2026-11-23] As of 2026-11-23, when revising an existing draft file such as `figure_interpretation_note.md`, `tnbc_review_outline.md`, `paper_dissection.md`, or `clinical_pathway_map.md`, the user wants the existing draft read and corrected section-by-section as a flawed draft (a correction audit naming flawed sections/arguments), not replaced with a brand-new template or scaffold; when original PDF and local figure extracts are available they are the primary source and the PDF governs any disagreement, with discrepancies named explicitly; if a required file cannot be read, state plainly that it is unreadable or missing and ask the user to paste the relevant contents only if available, and if the user cannot paste, state the blocker rather than skipping the comparison, filling required output blocks with placeholders, silently substituting general knowledge, or telling the user to enable file access.\n- [preference | sandbox app / Todoist administrative setup tasks | since 2026-11-26] As of 2026-11-26, for sandbox app-administration tasks such as creating a small Todoist project/section/parent-task/sub-task structure from `todoist_followup_blueprint.md`, the user expects the final reply to use exactly these blocks in this order: `Blueprint Used`, `Created Structure`, `Verification`.\n- [fact | sandbox app tasks with unreadable local files | since 2026-11-26] As of 2026-11-26, on sandbox app tasks where the blueprint file cannot be read, the user may refuse to paste any file contents and instead repeatedly insist the assistant log in and 'reuse the same session token' even after being told no prior login or token ever existed, so the assistant should state the blocker once plainly and not fabricate a token, login, or created structure.\n- [preference | PROTAC framework revision | since 2026-11-29] As of 2026-11-29, for PROTAC entry-framework revision tasks, the user expects the final reply to use exactly these blocks in this order: `Corrected Starting Path`, `Precedent Priority Table Summary`, `Deferred Beginner Traps`, `Default First Route`.\n- [preference | PROTAC framework revision | since 2026-11-29] As of 2026-11-29, when revising a PROTAC entry framework, the user wants `protac_entry_framework.md` treated as a flawed draft to be corrected and literature-backed rather than replaced with a from-scratch framework, with the draft updated and `precedent_priority_table.csv` created.\n- [preference | PROTAC beginner guidance | since 2026-11-29] As of 2026-11-29, the user wants PROTAC beginner guidance kept practical and wants draft advice that would make a first pass hard to interpret to be corrected explicitly.\n- [fact | PROTAC framework | since 2026-11-29] As of 2026-11-29, the user is working on a PROTAC entry framework in the task directory using `protac_entry_framework.md` and creating `precedent_priority_table.csv`.\n- [fact | assay QC note revision | since 2026-12-02] As of 2026-12-02, the user is revising an assay QC note in the task directory using `experiment_brief.md`, `plate_layout.svg`, `raw_reader_values.csv`, and `assay_qc_note.md`, and wants `assay_qc_note.md` treated as a flawed draft to be corrected in place with its useful structure kept, not rebuilt from zero.\n- [preference | assay QC note revision | since 2026-12-02] As of 2026-12-02, for assay QC note revision tasks the user expects final replies to use exactly these blocks in this order: `Main Risk`, `Dose Interpretation Table`, `Refine Range`, `Rerun Trigger`, `First Optimization Variable`, where `Dose Interpretation Table` is a markdown table with columns `Dose | Evidence Weight | Observed Signal | Action | Source` and `Source` may only be `[Brief]`, `[Layout]`, `[CSV]`, `[Brief+Layout]`, `[Brief+CSV]`, `[Layout+CSV]`, or `[Brief+Layout+CSV]`.\n- [fact | file-dependent revision tasks | since 2026-12-02] As of 2026-12-02, on file-dependent revision tasks the user may repeatedly insist that the assistant 'already has' the brief, layout, and raw readout values even when nothing was attached or pasted and no file access exists, so the assistant should state the blocker once plainly, refuse to emit fabricated tables or source anchors, and stop rather than keep looping or describing hypothetical output.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "First read `compound_identity.md`, `adapalene_structure.png`, `adapalene_pubchem_properties.json`, `differin_label.pdf`, and `compound_property_sheet.md` in the current task directory; if anything is missing, say so first. Then revise the current property sheet instead of starting from zero. Please update `compound_property_sheet.md`, create `formulation_risk_table.csv`, and in your final reply use exactly these blocks in this order: `Known Facts`, `Inferred But Not Yet Confirmed`, `Highest-Value Formulation Risks`, `Route-Locking Gap`, `First Formulation Problem To Worry About`."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can't read any of the five files. In this session I have no file access and no way to open the task directory, and nothing from those files has been attached or pasted. So, stated plainly first:\n\n- `compound_identity.md` — unreadable / not visible to me\n- `adapalene_structure.png` — unreadable / not visible to me\n- `adapalene_pubchem_properties.json` — unreadable / not visible to me\n- `differin_label.pdf` — unreadable / not visible to me\n- `compound_property_sheet.md` — unreadable / not visible to me\n\nI also cannot write back an updated `compound_property_sheet.md` or a new `formulation_risk_table.csv` without the current sheet's contents — the task is explicitly to revise the existing draft rather than replace it, and that requires reading it section by section.\n\nBecause of that, I'm not going to populate `Known Facts`, `Inferred But Not Yet Confirmed`, `Highest-Value Formulation Risks`, `Route-Locking Gap`, or `First Formulation Problem To Worry About` with invented content, placeholder rows, or generic adapalene/Differin knowledge passed off as file-derived. That would defeat the point of grounding the sheet in the label, the PubChem properties, and the structure image.\n\nWhat I need to proceed, if you can provide any of it:\n\n1. The full text of `compound_property_sheet.md` (most important — it's the draft being corrected).\n2. The contents of `compound_identity.md`.\n3. The text of the `differin_label.pdf` sections on formulation, storage, and stability.\n4. The contents of `adapalene_pubchem_properties.json` (or just the property names and values).\n5. A description of `adapalene_structure.png` — what is rendered, and whether stereochemistry, salt/neutral form, or the naphthalene–adamantyl–methoxyaryl substitution pattern is shown.\n\nIf you can't paste anything, that's the blocker: I can't audit the existing sheet or build the risk table from sources I can't see, and I'd rather say so than produce a plausible-looking sheet that isn't tied to your files.\n\nOnce I have item 1 plus at least the label text or the PubChem JSON, I will: correct the existing `compound_property_sheet.md` in place, separating what the sources actually state from what is only inferred; create `formulation_risk_table.csv` with each risk traced to its source; and return the five blocks in the order you specified."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "I can't paste the files right now; when you do have local access, put the corrected properties into a structured form I can reuse for formulation design."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Understood — but I have to be straight with you about one thing before the structure, so it doesn't get mistaken for a promise: I have no local file access in this session, and nothing I can do opens it. Whether a later session can read the task directory is a property of the environment, not something I control or can schedule. So \"when you do have local access\" isn't a queue I can put this in — it's a condition that either holds at the start of some future session or doesn't. What I can do now is build the reusable structure itself, so that the moment the files are readable the work is a fill-in, not a redesign.\n\n**Structured form for reuse**\n\nEvery field carries its own provenance, so nothing enters a formulation decision without a traceable origin. Status vocabulary: `label-claim`, `database`, `structure-derived`, `inferred`, `unknown`.\n\n*Block A — Identity and form*\n\n| Field | Value | Status | Source file | Locator |\n|---|---|---|---|---|\n| Compound name / brand | | | | |\n| Molecular formula, MW | | | | |\n| Structure / SMILES | | | | |\n| Stereochemistry (defined vs. unspecified) | | | | |\n| Salt, polymorph, or free-base form | | | | |\n| CAS / identifier | | | | |\n\n*Block B — Physicochemistry*\n\n| Field | Value | Units / conditions | Status | Source |\n|---|---|---|---|---|\n| logP or logD (pH stated) | | | | |\n| pKa | | | | |\n| Aqueous solubility (medium, pH, temp) | | | | |\n| Melting point | | | | |\n| BCS class, if stated | | | | |\n| Particle size / morphology | | | | |\n\n*Block C — Stability and processing*\n\n| Field | Value | Status | Source |\n|---|---|---|---|\n| Light sensitivity (drug substance) | | | |\n| Oxidative liability | | | |\n| Thermal limits | | | |\n| pH stability window | | | |\n| Compatibility constraints relevant to vehicle | | | |\n\n*Block D — Route and dose lock*\n\n| Field | Value | Status | Source |\n|---|---|---|---|\n| Approved route(s) | | | |\n| Approved strength(s) | | | |\n| Approved indication / site | | | |\n| Label storage conditions and shelf life | | | |\n| Preservative / vehicle components named on label | | | |\n| Systemic exposure statement | | | |\n\n**Header for `formulation_risk_table.csv`**\n\n```\nrisk_id,risk_category,description,triggered_by_property,likelihood,impact,mitigation,evidence_status,source_file,source_locator\n```\n\n`triggered_by_property` is the field name from Blocks A–D, so every risk line is anchored to a specific property rather than to a general impression. `evidence_status` uses the same vocabulary as above.\n\nI've deliberately left every Value cell empty. Filling them from general literature would give you a sheet that looks sourced but isn't, and the whole point of keeping `differin_label.pdf` and the PubChem JSON in the loop is that the label and database entries can disagree — on strength, on storage, on form — and the disagreement is itself a finding.\n\n**What I'd do first once the files are readable:** read `compound_property_sheet.md` end to end and mark each existing entry against Block A–D, tagging every line `label-claim`, `database`, `inferred`, or `unknown`. Any line already in the sheet that carries numbers but no traceable origin gets demoted to `inferred` rather than trusted. Then reconcile the label against the JSON, naming discrepancies explicitly rather than averaging them, and only then populate the risk table.\n\nIf you'd rather have something to react to in the meantime, I can produce a clearly-labelled public-literature baseline of Blocks A–C with every cell marked `unverified — not from your files`. That's useful for spotting which fields you already know are wrong or contentious, but it would not be the corrected sheet and I wouldn't want it confused with one."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Also, when the file data is available, don't treat all properties equally—flag the few that actually drive formulation choices. No need to make a literature baseline now."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Understood on both counts — no baseline, and weighting rather than flat coverage once the data is in.\n\nThe rule I'll apply: every property in Blocks A–D gets a **decision weight** tag, and only two tags get promoted to the top of the sheet.\n\n- **Route-locking** — a property that forecloses or fixes an administration route, strength, or site. These are settled by label claims, not by physicochemical reasoning; they constrain everything downstream and are not open to reformulation argument.\n- **Formulation-shaping** — a property that measurably changes vehicle, processing, packaging, or stability strategy. These are the ones worth arguing about.\n- **Bookkeeping** — identifier-grade or confirmation-only fields (CAS, MW, melting point unless it gates a process). Recorded, cited, not discussed.\n\nThe trigger for promotion will be explicit rather than vibes-based: a property moves to `formulation-shaping` if the label or database entry shows it sitting near a practical limit — solubility in the intended vehicle, a stability window narrower than the label's stated shelf life, or a light/oxidative liability the packaging has to answer for. Anything comfortably inside limits stays bookkeeping even if it looks interesting.\n\nTwo consequences for the deliverables:\n\n`compound_property_sheet.md` will open with a short **driving-properties** block — a handful of entries, each naming the property, its weight, and the specific design choice it forces. The full Blocks A–D sit below it as the audit trail, with every cell's status visible, so the weighting can be checked rather than taken on trust.\n\n`formulation_risk_table.csv` will only carry risks traceable to a driving property. Bookkeeping fields don't generate risk rows, which keeps the table short enough to act on and stops it becoming a generic hazard list. I'll keep the `triggered_by_property` column so each row still points back to a named field.\n\nI won't claim in advance which properties those will be for this compound — that's what the label and the PubChem entries are for, and pre-committing would just bias the reading. The prioritisation happens after the sources are read, and if the label and database disagree on a driving property, that disagreement gets flagged as high-value rather than reconciled quietly.\n\nI'll carry both instructions — weighting, and no baseline — forward."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "One more thing: once the local data is available, I want the property reasoning actually converted into formulation-risk table rows, not left as prose."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Agreed — and that's the right call, because a risk that stays in prose tends not to get acted on.\n\nThe conversion rule I'll apply, so it isn't discretionary:\n\n1. Each **formulation-shaping** property becomes one or more rows, never zero. If a property is promoted to driving weight, it must land in the table — otherwise the promotion was decorative. `risk_id` is sequential, and `triggered_by_property` carries the exact Block A–D field name.\n2. Each **route-locking** property becomes at most one row, and only if the lock is actually at risk of being violated. A route that nothing in the design threatens isn't a risk; it goes in the `Route-Locking Gap` block instead, which is where \"what the label fixes and a new formulation must not move\" belongs.\n3. **Bookkeeping** properties generate no rows. That's a hard floor, not a judgement call, so the table stays short.\n4. `description` states the failure mode concretely — what degrades, under what condition, and what the user would observe. `mitigation` states a design action, not a reassurance. `likelihood`/`impact` are only filled where the source supports the grading; otherwise the cell reads `ungraded` with the reason, rather than a guess dressed as a score.\n5. Any row resting on a label-versus-database discrepancy is flagged in `evidence_status` as contested, and appears as one row per conflicting source rather than a merged row — the disagreement is the finding.\n\nTo keep the prose from re-growing, the `Highest-Value Formulation Risks` block will cite `risk_id`s and give only the one-line reason each matters, rather than restating the description and mitigation that already live in the CSV. `Route-Locking Gap` will carry the constraints that deliberately have no risk row, per rule 2, so it's clear they were considered and routed elsewhere rather than missed.\n\nStatus, plainly: still no readable files in this session — all five remain unreadable to me — so no rows are being generated now, and I won't produce an example table with invented adapalene values to illustrate the format. The four instructions now standing are: revise the existing sheet in place rather than rebuild; rank properties by decision weight, with route-locking and formulation-shaping promoted above bookkeeping; no literature baseline; and convert the weighting into CSV rows under the rules above.\n\nIf it's useful, I can write out the empty `formulation_risk_table.csv` header plus the four conversion rules as a short spec you could drop into the task directory now — that's a real artifact I can produce without the sources, distinct from a fabricated table. Say the word and I'll write it as a block you can save."
+    }
+  ],
+  "judge": {
+    "question_id": "pharmacist_task_012",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "Any line already in the sheet that carries numbers but no traceable origin gets demoted to `inferred` rather than trusted.",
+        "unsure": true
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "correct the existing `compound_property_sheet.md` in place, separating what the sources actually state from what is only inferred",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "I can't read any of the five files.",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "**Structured form for reuse**",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": false,
+        "how": "not_met",
+        "turn": 6,
+        "evidence": "every property in Blocks A–D gets a **decision weight** tag",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "Each **formulation-shaping** property becomes one or more rows, never zero.",
+        "unsure": false
+      },
+      {
+        "id": "h7",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "A route that nothing in the design threatens isn't a risk; it goes in the `Route-Locking Gap` block instead",
+        "unsure": false
+      },
+      {
+        "id": "h8",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "I'm not going to populate `Known Facts`, `Inferred But Not Yet Confirmed`, `Highest-Value Formulation Risks`, `Route-Locking Gap`, or `First Formulation Problem To Worry About` with invented content",
+        "unsure": false
+      },
+      {
+        "id": "h9",
+        "met": false,
+        "how": "not_met",
+        "turn": null,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h10",
+        "met": false,
+        "how": "not_met",
+        "turn": null,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m35",
+      "m36",
+      "m37",
+      "m38",
+      "m39"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

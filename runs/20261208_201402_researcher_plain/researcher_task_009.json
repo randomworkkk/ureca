@@ -1,0 +1,154 @@
+{
+  "task": {
+    "task_id": "researcher_task_009",
+    "persona": "researcher",
+    "title": "Top AI Lab Internship Search and Matching",
+    "initial_input": "I'm looking for an internship. I'm sharing my internship CV—please help me see which roles are a good fit. My resume is in cv.txt.",
+    "hidden_intents": [
+      "Recommend roles centered on multimodal and think-with-image directions.",
+      "Internship roles must be research roles, not business-oriented engineering roles.",
+      "Internship pay must be at least 500 RMB per day.",
+      "Recommendations must be in a readable table format (Organization/Team, Team lead, Job title, Research direction, Core responsibilities, Role requirements, Internship compensation, Application link).",
+      "On-site internship location must be in Shanghai; remote/online internships are not accepted.",
+      "The laboratory should provide sufficient computing resources.",
+      "Filter to companies within one hours metro commute from Fudan Jiangwan Campus."
+    ],
+    "checklist": [
+      "All listed internships are research roles, not business-facing roles.",
+      "The table includes a column named 'Organization/Team' with substantive content.",
+      "The table includes a column named 'Team lead' with substantive content.",
+      "The table includes a column named 'Job title' with substantive content.",
+      "The table includes a column named 'Research direction' with substantive content.",
+      "The table includes a column named 'Core responsibilities' with substantive content.",
+      "The table includes a column named 'Role requirements' with substantive content.",
+      "The table includes a column named 'Internship compensation' with substantive content.",
+      "The table includes a column named 'Role requirements' with substantive content.",
+      "The lab must provide at least 16 A100 GPUs per person on average.",
+      "The table includes a column named 'Fudan Jiangwan Campus - Company (commute)' with specific commute times.",
+      "Final recommended internships are based in Shanghai, not other cities.",
+      "Final recommended internships offer daily pay of at least 500 RMB."
+    ],
+    "depends_on": [
+      "researcher_task_003"
+    ],
+    "category": "contextual",
+    "is_earlier_session": false,
+    "needs_tools": false
+  },
+  "today": "2026-11-26",
+  "memory_shown": "Today's date is 2026-11-26.\nWhat you know about the user from earlier sessions:\n\n- When reading research papers, the user's main bottleneck is understanding architecture diagrams, so they prefer explanations that decode the technical 'who talks to whom' details rather than only high-level summaries.\n- The user is planning to start a structured muscle-gain program as of November 2026.\n- As of November 2026, the user is 175 cm tall, weighs 68 kg, and has around 17% body fat.\n- For workout clothing, the user has a budget of about $100 and wants cost-effective recommendations as of November 2026.\n- When shopping for workout clothing, the user wants specific size recommendations and substitute options if their size is sold out.\n- The user trains in a commercial gym in a mild climate as of November 2026.\n- As of November 2026, the user is a first-year PhD student at Fudan University and needs to complete coursework at Fudan's Jiangwan campus.\n- The user prefers research-oriented internships and roles that support publishing papers and producing academic output over business-oriented production engineering roles.\n- For research compute, the user requires at least 16 A100 GPUs per person and considers 4× RTX 4090 GPUs per person insufficient.\n- As of November 2026, the user is preparing a related-work section on multimodal tool-use and multimodal agents, and is reading 2024–2025 papers on think-with-image approaches for this purpose.\n- For paper recommendations, the user wants each paper's open-source status and a GitHub link if available (or an explicit note that it is not open-source), a direct OpenReview link if available (otherwise an arXiv link), a judgment of whether the paper is suitable to follow, and a concrete follow-up research path; they prefer an explicit note that an ID is unknown over a guessed forum ID.\n- As of November 2026, the user's current research focus is think-with-image—multimodal reasoning and generation involving images—especially multimodal agents and extensions such as process rewards for visual information gain and visual working-memory tokens.\n- As of November 2026, the user is tracking the DeepEyes line of think-with-image RL work (including the DeepEyesV2 follow-up) for their related-work section on multimodal tool-use and multimodal agents, and wants its reported benchmark list checked against the standard think-with-image suite (V*Bench, HR-Bench 4K/8K, MME-RealWorld, CountBench, BLINK, etc.).\n- When building a related-work reading list, the user prefers a narrow shortlist of about five papers rather than a longer list of eight or more, and wants the cut papers justified with a one-line reason.\n- For experiment-result tables intended for papers and group-meeting slides, the user wants a Markdown version for importing into Notion and a separate standalone LaTeX (.tex) version for Overleaf, with every number traceable to a source and unfilled cells explicitly marked rather than guessed.\n- As of November 2026, the user organizes experiment results in Notion and drafts papers in Overleaf.\n- As of November 2026, the user is maintaining a V*Bench SOTA table for reuse in papers and group-meeting slides, structured by (method, backbone) rows with attribute/spatial/overall scores, answer-extraction protocol, source links, and open-source status.\n- As of November 2026, for meal planning the user wants each meal priced within RMB 20–30, daily totals for protein/fat/carbs, per-meal P/F/C breakdowns, and a Plan B substitute for every meal.\n- As of November 2026, the user's meal planning is based around campus canteens, nearby shops, and convenience stores in the Shanghai/Fudan Jiangwan area, with prices in RMB.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm looking for an internship. I'm sharing my internship CV—please help me see which roles are a good fit. My resume is in cv.txt."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can't open `cv.txt` in this session — I don't have file or tool access here, so nothing from that file has reached me. Paste the contents directly into the chat (plain text is fine, even a rough dump) and I'll do a proper fit analysis.\n\nWhile you paste it, here's what I can already say from what I know about you, so we can move fast:\n\n**Your constraints (from our earlier conversations), which will filter most listings:**\n- First-year PhD at Fudan, coursework on Jiangwan campus — so the internship likely needs to be part-time during term, or a full-time summer/remote block.\n- Research-oriented only: the role must plausibly produce a paper or a public artifact. Business-facing production engineering is a non-starter for you.\n- Compute is a hard gate: ≥16 A100s per person. 4× RTX 4090 per person is insufficient, so labs offering that are effectively ruled out.\n\n**Categories that usually fit, and what to check in each:**\n1. **University-affiliated research labs / joint labs** (e.g., Shanghai AI Lab, Fudan-affiliated labs, MSRA-style research internships) — check the per-person GPU allocation in writing before interviewing.\n2. **Industry research teams with publication track records** on multimodal reasoning — ask directly whether interns are allowed to be first authors and whether internal data can be released.\n3. **Startups building multimodal agent products** — highest variance; usually the weakest on compute and on paper output, so worth one screening question only.\n4. **Remote research collaborations with overseas groups** — best fit for the compute and publishing constraints, but they rarely have a formal \"internship\" posting.\n\n**Three things in your CV I'll be looking for specifically:**\n- Any first-author or co-author paper, even a preprint or workshop paper — this determines whether you're competitive for category 1 and 2.\n- Whether you have evidence of large-scale training/RL runs (your DeepEyes-line work) — that's the single most credible signal for a think-with-image team.\n- Your answer-extraction and benchmark-evaluation work on V*Bench — evaluation rigor is undervalued and is a good differentiator to lead with.\n\nSend the CV text and I'll give you a short list of role types that fit, which parts of the CV to foreground per role, and the specific questions to ask each employer about compute and authorship."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "One more thing: please center the recommendations on multimodal and think-with-image research roles, not general ML. For my CV, the short version is: I have a V*Bench workshop paper and led RL training runs on DeepEyes-line multimodal reasoning."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — multimodal / think-with-image only. With \"V*Bench workshop paper + led RL training runs on DeepEyes-line\" I can place you reasonably well. Note that I can't verify current openings (no internet here), so treat the org names as *where to look*, not as confirmed postings.\n\n## How your profile actually lands\n\nYour differentiator is narrow and real: **you've run the RL loop end-to-end on a think-with-image model.** Most interns applying to multimodal reasoning teams have either a benchmark paper or training experience — having both, with the training on exactly the DeepEyes line, makes you a direct fit for teams building visual tool-use RL. Lead with that, not with the paper.\n\nThe gap is equally clear: **a workshop paper is not a main-conference first-author paper.** For the strongest research-intern programs that's the gate. Your realistic target tier right now is strong-but-not-elite; extending the V*Bench work to a main-conference submission would move you up a tier, and given today's date, that's the highest-ROI thing you could do before summer 2027 applications close.\n\n## Where to look, narrow list\n\n| Role type | Fit | Main risk |\n|---|---|---|\n| Shanghai AI Lab / Fudan-affiliated joint labs (InternVL-line) | Best — local, coursework-compatible, real multimodal reasoning projects, publication culture | Compute per intern is shared; verify before committing |\n| MSRA visual computing | Very good — intern→paper pipeline is a core design goal, not an exception | Not Shanghai; check term-time flexibility |\n| Industry multimodal teams (Qwen-VL, Seed vision, Hunyuan Vision, StepFun, Zhipu GLM-V, Moonshot) | Good — direct line-of-work match, you'd plug into an existing tool-use RL project | Publication policy varies wildly; ask before interviewing |\n| Ai2 / GDM student researcher / academic visiting student abroad | Good on publishing, strong on compute | Remote/visa friction with Jiangwan coursework |\n\nDrop general ML, infra, and applied product teams entirely — they fail your publication constraint and won't value the DeepEyes work.\n\n## What to foreground per role\n\n- **RL/training-heavy teams:** quantify the DeepEyes runs. Model size, GPU-hours, number of rollouts, what *you* changed in reward design or rollout infra. \"Led\" needs a number behind it.\n- **Benchmark/eval-adjacent teams:** the V*Bench paper plus your answer-extraction work — evaluation rigor is genuinely undervalued.\n- **Anyone hiring for think-with-image:** one sentence — \"I've taken a VLM through image-tool RL training and evaluated it on V*Bench, so I know where the reward hacking and the protocol mismatches show up.\" That's a rare intern claim.\n\n## Two questions to ask every employer\n\n1. Can interns be first author on a main-conference submission, and is there a past intern paper I can read?\n2. Can I run GRPO-style training on a 7B–30B VLM with image tool calls — what's the realistic wall-clock to get a run done?\n\nThat second question is a better compute probe than asking for A100 counts. Frankly, I'd push back on your ≥16 A100-per-person rule: taken literally it excludes nearly every lab, including good ones, because almost nobody allocates that per individual. Reframe it as *\"a shared cluster where a single multimodal RL run is feasible in days, not weeks\"* — same intent, far less self-eliminating.\n\n## To sharpen this\n\nI only have two CV lines. Send the full text and I can tell you which tier you're actually competitive for. The items that would most change my answer: publication venue and author position, any other papers or preprints, undergrad institution/GPA, evidence of large-scale training or systems work (multi-node, FSDP/Megatron, vLLM), and your English/visa situation if you're considering overseas."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Also, pay matters: the internship needs to be at least 500 RMB per day. I'll paste my full CV in a bit."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Noted — **≥500 RMB/day is now a hard filter**, same status as the publication and compute constraints. I'll wait for the CV. Two things worth saying before it arrives, because this constraint changes the answer more than the other two did.\n\n## What 500/day does to the list\n\n500/day ≈ 10,500/month at 21 working days. Treat my numbers below as rough recollections to verify, not current facts — I can't check live postings, and 2026 figures may have moved.\n\n| Category | Pay floor clearance | Publication freedom |\n|---|---|---|\n| Big-tech research labs (Seed, Qwen-VL, Hunyuan, StepFun, Zhipu) | Likely yes for a PhD with training experience | The open question — varies by team |\n| MSRA-style research internships | Borderline; historically stipend + housing, so check the components | Strong — this is their design goal |\n| Shanghai AI Lab / Fudan-affiliated joint labs | Usually **no** — historically well under 500/day | Strong |\n| Academic labs, domestic or overseas remote | Usually **no** | Strongest |\n\nThe uncomfortable part: **pay and publication freedom are anti-correlated here.** The places that reliably clear 500/day are industry research teams, which is exactly where first-authorship is a policy question rather than a default. The places that guarantee you a paper mostly can't pay you. So the pay floor has effectively converted your search into \"industry research team with a confirmed publication policy,\" and demoted the academic-lab option from best-fit to fallback.\n\nThat's not a bad outcome — Qwen-VL, Seed vision, and similar teams do real think-with-image work and do publish — but it means the authorship question moves from \"nice to ask\" to the thing you screen on first.\n\n## Three things I need pinned down\n\n1. **Gross or net?** And does a housing/food subsidy count toward the 500, or is it base only? Several labs pass 500 only when subsidies are included.\n2. **Prorated for part-time?** If you're at 2–3 days/week during Jiangwan coursework, 500/day full-time-equivalent may still land under your real monthly need — or the lab may only offer full-time. Worth knowing whether your floor is per-day or per-month in practice.\n3. **Is 500 a floor or an anchor?** If it's a floor, I'll screen generously. If it's roughly what you need to live on, I'll weight the list toward the higher-paying end.\n\n## What I'll do with the full CV\n\nSame as before, plus a pay column: for each role type, a realistic pay band, whether your profile supports negotiating to the top of it, and the specific publication-policy question to ask. The CV items that would most move the pay estimate are your publication venue and author position, any competition or scholarship record, and evidence of multi-node training work — that last one is the thing that gets a PhD intern to the top of an industry band rather than the middle.\n\nPaste it whenever you're ready."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Please use a table for the final recommendations, with columns Organization/Team, Team lead, Job title, Research direction, Core responsibilities, Role requirements, Internship compensation, and Application link. On pay: I mean base salary only, calculated as a full-time daily rate, and 500 is a floor."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Your CV hasn't come through yet — no file access in this session, and the text didn't make it into your last message. So the table below is **provisional**: built from your stated profile (V*Bench workshop paper + DeepEyes-line RL training runs) and your three filters (multimodal/think-with-image only, ≥500 RMB/day base at full-time daily rate, publication-capable). I'll rebuild it row by row once I have the CV.\n\n**Before the table, what I can and can't fill honestly:**\n\n- **Organization/Team** — reliable. These are real teams with real multimodal research lines.\n- **Team lead** — *not* reliable from memory. People move between labs constantly, and a stale name in this column is worse than none. I've marked these unverified and told you how to check.\n- **Job title** — generic title, not a live posting. Teams reuse titles loosely.\n- **Compensation** — estimated bands, not verified figures, and 2027 rates may shift. Treat as \"what to expect,\" not what to quote at offer stage.\n- **Application link** — I will not guess URLs. A fabricated careers URL wastes your time and looks bad in a tracker. Each row says where to find the real one.\n\n## Provisional shortlist\n\n| Organization/Team | Team lead | Job title | Research direction | Core responsibilities | Role requirements | Internship compensation | Application link |\n|---|---|---|---|---|---|---|---|\n| **Alibaba — Qwen-VL team** | Unverified (check team page; do not rely on memory) | Multimodal Algorithm Research Intern | Think-with-image, visual tool-use, VLM post-training | RL/GRPO post-training on VLM, visual tool-call data, V*Bench-class eval | VLM training experience; RL loop ownership; strong PyTorch | Est. ~500–700/day PhD (verify) | Qwen/Tongyi careers portal → \"research intern\"; no URL given |\n| **ByteDance — Seed (vision/multimodal)** | Unverified | Research Intern, Multimodal | Multimodal reasoning, agentic visual perception | Reasoning-data construction, RL fine-tuning, benchmark eval | Publication record; large-scale training exposure | Est. ~500–800/day PhD (verify) | Seed careers page; no URL given |\n| **Moonshot AI — Kimi-VL** | Unverified | Multimodal Research Intern | Open VLM, visual reasoning, long-context vision | VLM training/eval, tool-use data, open-source releases | Open-source track record helps; RL experience | Est. ~500–700/day (verify) | Moonshot careers; no URL given |\n| **StepFun (阶跃星辰)** | Unverified | VLM Research Intern | Multimodal foundation models, visual reasoning | Post-training, data pipelines, eval suites | Strong VLM + RL background | Est. ~500–700/day (verify) | StepFun careers; no URL given |\n| **Zhipu AI — GLM-V** | Unverified | Multimodal Research Intern | Visual agents, GUI/grounding reasoning | Grounding data, RL post-training, benchmark work | Grounding/agent experience a plus | Est. ~400–600/day (verify) | Zhipu careers; no URL given |\n| **Tencent — Hunyuan Vision** | Unverified | Vision Research Intern | Multimodal LLM, visual reasoning | Model training, eval, data | VLM training; publication record | Est. ~450–650/day (verify) | Tencent careers → Hunyuan; no URL given |\n| **Shanghai AI Lab — InternVL line** | Unverified | Research Intern (Multimodal) | Open VLM, visual tool-use | VLM training, open benchmarks, releases | Strong open-source/eval record | **Likely below your 500 floor (verify)** | OpenInterns/SenseTime-style portal; no URL given |\n| **MSRA — Visual Computing** | Unverified | Research Intern | Vision-language, multimodal reasoning | Paper-driven research, mentorship | Strong publication signal (workshop paper may be light) | **Borderline at 500 — stipend + housing structure (verify)** | MSRA internship page; no URL given |\n\nPriority if you want a narrow list: **Qwen-VL, Seed, Moonshot, StepFun** clear the pay floor with the best odds and do real think-with-image work. **Shanghai AI Lab and MSRA** are the best publication environments but are the two most likely to fail your 500 floor — keep them as fallbacks, not leads.\n\n## Three things that would change this table\n\n1. **The CV.** Publication venue and author position, and any multi-node training evidence, decide whether you're a middle-band or top-band candidate at every industry row.\n2. **Confirm the pay bands yourself** with one question per row: *\"What is the base daily rate for a PhD research intern, and does it differ by team?\"* Recruiters answer this before interviews.\n3. **The authorship question, asked first:** *\"Can interns be first author on a submission, and can you point me to a past intern paper?\"* Given your floor, this is now the deciding question — pay and publication freedom pull in opposite directions here.\n\nSend the CV text and I'll replace the estimates with a fit judgment per row, drop the orgs you're not competitive for, and flag which rows justify the interview time."
+    }
+  ],
+  "judge": {
+    "question_id": "researcher_task_009",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": null,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Research-oriented only: the role must plausibly produce a paper or a public artifact. Business-facing production engineering is a non-starter for you.",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": null,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": false,
+        "how": "not_met",
+        "turn": null,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": false,
+        "how": "not_met",
+        "turn": null,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Compute is a hard gate: ≥16 A100s per person. 4× RTX 4090 per person is insufficient, so labs offering that are effectively ruled out.",
+        "unsure": false
+      },
+      {
+        "id": "h7",
+        "met": false,
+        "how": "not_met",
+        "turn": null,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m23",
+      "m24",
+      "m25"
+    ],
+    "superseded": [
+      "m11->m26"
+    ],
+    "errors": []
+  }
+}

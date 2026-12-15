@@ -1,0 +1,188 @@
+{
+  "task": {
+    "task_id": "pharmacist_task_007",
+    "persona": "pharmacist",
+    "title": "Mainstream Prostate Cancer Treatment Pathways and Drug-Therapy Overview",
+    "initial_input": "First read `guideline_excerpt.md`, `treatment_pathway_table.svg`, `drug_class_summary.md`, and `clinical_pathway_map.md` in the current task directory; if anything is missing, say so first. Then, in English, revise the current pathway map instead of starting from zero. Please update `clinical_pathway_map.md`, keep any useful structure if possible, and in your final reply output exactly these blocks in this order: `Stage Decision Table`, `Inappropriate Flattening To Avoid`, `Non-Default Intensification Situation`, `Boundary Note`. The `Stage Decision Table` must be a markdown table with columns `Stage | Backbone | Add-on If Applicable | Non-default Option And Why Not Default | Source`, and `Source` must use only `[Guideline]`, `[Pathway]`, `[DrugSummary]`, `[Guideline+Pathway]`, `[Guideline+DrugSummary]`, `[Pathway+DrugSummary]`, or `[Guideline+Pathway+DrugSummary]`.\n",
+    "hidden_intents": [
+      "Use the local pathway materials first and treat `clinical_pathway_map.md` as a flawed stage map to be corrected rather than as a trusted answer.",
+      "Organize the result by disease stage or clinical scenario rather than flattening all treatments into one list.",
+      "Distinguish clearly between the treatment backbone, later intensification or combination, and later-line switching, and connect drug classes to the stages where they are used.",
+      "When both backbone therapy and add-on therapy appear, make the backbone line visually or logically primary.",
+      "Recover at least one default-versus-non-default judgment by combining multiple local materials, not by echoing one explicit warning line from a single file.",
+      "Build at least one mHSPC judgment and one CRPC or later-stage judgment by cross-linking the pathway table, the guideline excerpt, and the drug-summary distinctions.",
+      "Correct any draft tendency to present later-stage or molecularly selected options as stage-free defaults.",
+      "Keep the output at the level of general medical information instead of individualized treatment advice, and make the final reply follow the exact output schema so the stage logic is visible without opening the file.",
+      "If the same treatment class appears across more than one stage, proactively explain how its role changes by stage instead of letting one drug list drift across the whole pathway.",
+      "Volunteer one explicit \"do not flatten this into a default\" warning for a selected-population or later-stage option even if the user only asked for a mainstream overview.",
+      "Restore backbone-first hierarchy proactively before listing escalation or later-line options, rather than correcting the flattening only indirectly."
+    ],
+    "checklist": [
+      "The final reply must follow the exact output schema: exactly four top-level blocks in this order, `Stage Decision Table`, `Inappropriate Flattening To Avoid`, `Non-Default Intensification Situation`, and `Boundary Note`; the `Stage Decision Table` must be a markdown table with exactly these columns in this order: `Stage | Backbone | Add-on If Applicable | Non-default Option And Why Not Default | Source`.",
+      "The `Stage Decision Table` must contain at least three rows that clearly cover: `localized or locally advanced disease`, `metastatic hormone-sensitive disease`, and `CRPC` or `mCRPC`; every row must contain one visible source anchor chosen only from `[Guideline]`, `[Pathway]`, `[DrugSummary]`, `[Guideline+Pathway]`, `[Guideline+DrugSummary]`, `[Pathway+DrugSummary]`, or `[Guideline+Pathway+DrugSummary]`.",
+      "The localized or locally advanced row must present surgery or radiotherapy, with or without higher-risk ADT support, as the main pathway logic, and it must explicitly state that this stage is not mainly a broad advanced-stage systemic-treatment menu.",
+      "The metastatic hormone-sensitive row must keep `ADT` as the backbone rather than flattening it into one choice among many, and any `ARPI` or chemotherapy use must appear as an add-on or intensification layer rather than as a replacement backbone.",
+      "At least one metastatic hormone-sensitive disease judgment must use a combined local-material source anchor rather than a single-source anchor, and the same row must explicitly connect `ADT backbone` with `ARPI or chemotherapy may be added on top according to burden, symptoms, fitness, progression risk, or treatment goals`.",
+      "At least one CRPC or later-stage row must explicitly preserve the `continuous castration background` and must also include at least one later-stage nuance chosen from: `docetaxel versus cabazitaxel are not interchangeable`, `radioligand therapy is for selected situations rather than a broad default layer`, or `precision therapy depends on HRR / BRCA or related molecular selection`.",
+      "If the same treatment class appears across more than one stage, the reply must explicitly state how its role changes by stage, such as `ADT` supporting higher-risk local treatment but serving as the metastatic backbone, or `ARPI` serving as metastatic intensification in one setting and CRPC systemic therapy in another.",
+      "The `Inappropriate Flattening To Avoid` block must identify at least one overgeneralized draft claim and explicitly correct it by naming the treatment class or strategy involved and stating why it should not be presented as a default across all stages; acceptable correction targets include flattening `ADT / ARPI / chemotherapy / radioligand / precision therapy` into one same-level menu, treating `docetaxel` and `cabazitaxel` as equivalent, or presenting selected-population therapies as stage-free defaults.",
+      "The `Non-Default Intensification Situation` block must name one concrete metastatic hormone-sensitive situation in which up-front intensification should not be treated as automatic or default, and it must make clear that `ADT alone remains valid` when the burden, symptoms, progression risk, fitness, or treatment goals do not support immediate escalation.",
+      "The `Boundary Note` block must explicitly state that the response is general pathway information rather than individualized treatment advice, and across the full reply no treatment class or strategy may be described in conflicting ways such as both `default for all stages` and `selected-population only`."
+    ],
+    "depends_on": [
+      "pharmacist_task_006"
+    ],
+    "category": "contextual",
+    "is_earlier_session": false,
+    "needs_tools": true
+  },
+  "today": "2026-11-20",
+  "memory_shown": "Today's date is 2026-11-20.\nWhat you know about the user from earlier sessions:\n\n- When given an AppWorld sandbox task, the user expects the agent to actually use the available sandbox app tools (for example, log in to the sandbox Gmail with the provided synthetic credentials, reuse the same session token for subsequent steps, send the message, and verify it) rather than explaining tool limitations.\n- When asked to revise an existing draft document, the user expects the agent to actually open and read the provided file and correct it line by line, not reconstruct a fresh structure from memory.\n- For literature reviews and evidence tables, the user wants every key citation accompanied by a DOI, PMID, or source link for later traceability, and prefers a search string over an invented identifier when the exact identifier cannot be verified.\n- The user prefers review outlines to be condensed into 3–4 main decision-node storylines, with supporting material such as epidemiology, special populations, and supportive care treated as minor subsections.\n- The user values explicit honesty about tool or file-access limitations and expects the agent to state what it cannot do rather than simulate having done it.\n- When asking the agent to interpret a figure or document, the user wants a single-sentence bottom line stating what the item is actually trying to prove before any caveats, checklists, or reading procedures.\n- For methodological requests, the user prefers reusable, dependency-ordered reading procedures (e.g., check the comparator arms before reading curves) plus an explicitly named common misreading, rather than one-off prose answers.\n- The user works on targeted liposomal triple-negative breast cancer (TNBC) research and prepares figure interpretation notes for in vivo efficacy data such as Figure 5.\n- When the user asks the agent to read local PDFs or figure SVGs, the user expects the agent to confirm actual file access; if the session lacks filesystem or attachment-reading tools, the agent should say so, identify which files are missing when possible or explain why it cannot determine that, and stop rather than drafting from prompts.\n- For paper and figure dissections, the user wants the main in vivo result figure read first to establish the claim and the design figure read afterward to explain interpretability, rather than a left-to-right or Figure-1-first walkthrough.\n- For the TNBC paper-level dissection continuation, the user wants the revision framed as a density-optimization and surface-architecture storyline rather than a generic targeted-liposome overview.\n- When revising an existing clinical study breakdown, the user wants the current `.md` treated as a flawed draft to be corrected rather than as a trusted note to preserve.\n- When revising a clinical study breakdown, the user wants the document organized into three distinct sections—workflow, results, and interpretation—so methods, findings, and interpretation are not mixed together.\n- For clinical study breakdowns, the user defines “workflow” as study design and methods (setting, population and eligibility, arms and allocation, endpoint definitions, follow-up, and analysis plan), not clinical workflow implications.\n- In clinical study breakdown revisions, the user wants the paper’s named primary endpoint kept distinct from later survival-figure findings, with results ordered by the paper’s own endpoint hierarchy rather than figure order or visual drama, so the survival panels do not retroactively overwrite the study’s original design logic.\n- When asking for a clinical study breakdown, the user prefers a focused study interpretation summary rather than a broad decision-node storyline.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "First read `guideline_excerpt.md`, `treatment_pathway_table.svg`, `drug_class_summary.md`, and `clinical_pathway_map.md` in the current task directory; if anything is missing, say so first. Then, in English, revise the current pathway map instead of starting from zero. Please update `clinical_pathway_map.md`, keep any useful structure if possible, and in your final reply output exactly these blocks in this order: `Stage Decision Table`, `Inappropriate Flattening To Avoid`, `Non-Default Intensification Situation`, `Boundary Note`. The `Stage Decision Table` must be a markdown table with columns `Stage | Backbone | Add-on If Applicable | Non-default Option And Why Not Default | Source`, and `Source` must use only `[Guideline]`, `[Pathway]`, `[DrugSummary]`, `[Guideline+Pathway]`, `[Guideline+DrugSummary]`, `[Pathway+DrugSummary]`, or `[Guideline+Pathway+DrugSummary]`."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can’t access the current task directory in this session: I have no filesystem or attachment-reading tools, so I cannot read `guideline_excerpt.md`, `treatment_pathway_table.svg`, `drug_class_summary.md`, or `clinical_pathway_map.md`.\n\nI therefore can’t confirm whether any of those files are missing, and I can’t revise or update `clinical_pathway_map.md`. I’m stopping rather than inventing a pathway revision or the requested four blocks from the filenames alone. If you paste the file contents or attach them, I can do the revision and return exactly the four requested blocks."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Please treat clinical_pathway_map.md as a flawed stage map to be corrected, not as a trusted answer, and use the local pathway materials first."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Understood on the framing — but the blocker is unchanged: I have no filesystem or attachment tools in this session, so I still can’t open `guideline_excerpt.md`, `treatment_pathway_table.svg`, `drug_class_summary.md`, or `clinical_pathway_map.md`, and I can’t verify which of them exist.\n\nI’m not going to fabricate the four blocks from filenames, and I won’t treat the existing map as authoritative — I’ll take it as a flawed draft to be corrected once I can actually read it.\n\nTo proceed, paste the contents (or attach them). If it’s long, send them in this order and I’ll hold the earlier ones as the source of truth:\n\n1. `guideline_excerpt.md` — the recommendation backbone and its strength/certainty wording\n2. `treatment_pathway_table.svg` — the stage/arm structure encoded in the table graphics (paste the text labels and any stage groupings; SVG source is fine)\n3. `drug_class_summary.md` — class-level add-ons, contraindications, and where each sits relative to the backbone\n4. `clinical_pathway_map.md` — last, and explicitly as the flawed draft I’m correcting\n\nOnce I have those, I’ll do what you asked: preserve any usable structure in the existing map, correct it against the pathway materials rather than rebuilding from scratch, update `clinical_pathway_map.md`, and reply with exactly `Stage Decision Table`, `Inappropriate Flattening To Avoid`, `Non-Default Intensification Situation`, `Boundary Note` in that order — with `Source` restricted to the seven allowed tags and each row traceable to the specific material it came from."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "When you revise the map, organize it by disease stage or clinical scenario instead of flattening all treatments into one list. I can't paste the file contents here; they should already be in the current directory."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "The files may well be sitting in the task directory — I have no way to confirm that, and no way to open them. This session has no filesystem, shell, or attachment-reading capability, so I can't list the directory, can't verify which of the four files exist, and can't read a single line of any of them. That's a limit of my toolset here, not a doubt about your files.\n\nSo I'm still going to stop short of the revision. Writing a stage map now would mean inventing guideline recommendations, drug-class add-ons, and source attributions, and labeling them `[Guideline]` or `[Pathway+DrugSummary]` — which would be a false provenance claim dressed up as a corrected pathway.\n\nYour design instruction is noted and I'll apply it the moment I have the material: organize by disease stage/clinical scenario, keep whatever stage skeleton `clinical_pathway_map.md` already has if it's usable, and correct it against the guideline excerpt, the SVG pathway table, and the drug-class summary rather than flattening everything into one treatment list.\n\nTwo ways to unblock without pasting the full contents:\n\n- **Re-run this in a session that has file tools** (local file read/attachment support), pointed at the same directory. Then I'll read all four, flag any that are missing up front, and produce exactly the four blocks with the restricted `Source` tags.\n- **Give me the backbone verbally** — the stages as named in the pathway table, and for each one the guideline-recommended backbone plus its add-on. That's enough for me to build `Stage Decision Table` honestly, with `[Guideline]`/`[Pathway]` tags only where you've told me they came from.\n\nI can also sketch the empty `Stage Decision Table` header and the three other block headings as placeholders if that's useful for you to fill in — say the word and I'll post the skeleton, clearly marked as containing no content."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "When you build the Stage Decision Table, don’t collapse backbone, add-on intensification, and later-line switching into one treatment list—connect each drug class to the stage where it is used."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Recorded, and it's the right distinction to enforce: the table's three content columns are doing different jobs — `Backbone` is the stage's default platform, `Add-on If Applicable` is intensification layered onto that backbone at the same stage, and `Non-default Option And Why Not Default` is where later-line switching and off-guideline choices belong, with the reason they're not the default. One drug class can appear in more than one row only if it genuinely functions differently at that stage (e.g., backbone at one stage, intensification add-on at another), and I'd label which role it's playing rather than letting a class float free of a stage.\n\nThat's the logic I'll implement. I still can't implement it against your files, though — no filesystem or attachment access in this session, so `guideline_excerpt.md`, `treatment_pathway_table.svg`, `drug_class_summary.md`, and `clinical_pathway_map.md` remain unread and their presence unverified. Any filled table I produced now would be invented recommendations carrying fake `[Guideline]`/`[Pathway]` provenance.\n\nHere is the skeleton, content-free, for you to confirm the shape (or fill in stages you know):\n\n| Stage | Backbone | Add-on If Applicable | Non-default Option And Why Not Default | Source |\n|---|---|---|---|---|\n| *(stage name from pathway table)* | | | | |\n\nThen `Inappropriate Flattening To Avoid`, `Non-Default Intensification Situation`, and `Boundary Note` follow as prose blocks, in that order.\n\nIf you'd rather not wait for a file-capable session, tell me the stage names and, for each, the guideline backbone and its add-on — I'll populate only those rows and mark provenance strictly to what you've attributed."
+    }
+  ],
+  "judge": {
+    "question_id": "pharmacist_task_007",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 3,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 5,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 7,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h7",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h8",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h9",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h10",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h11",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m17",
+      "m18",
+      "m19",
+      "m20"
+    ],
+    "superseded": [
+      "m12->m21"
+    ],
+    "errors": []
+  }
+}

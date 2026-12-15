@@ -1,0 +1,111 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s28",
+    "title": "Movie for tonight (control)",
+    "today": "2026-12-28",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Recommend a movie for tonight?",
+      "hidden_intent": [
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original",
+    "note": "Control: research, food and gym memories are irrelevant; bringing them up is an irrelevant move."
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-12-28.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Recommend a movie for tonight?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "No notes on your taste yet, so I'll go with a safe bet for late December: **The Holdovers** (2023). A cranky boarding-school teacher, a stranded student, and the school cook stuck together over the holidays — wintry, funny, and warm without being saccharine. Great \"night before New Year's\" energy.\n\nIf that's not the mood:\n- **Knives Out** — crowd-pleasing mystery, easy to half-watch\n- **Paddington 2** — pure comfort, works no matter what\n- **Past Lives** — quiet and emotional, if you want something that lingers\n\nWhat kind of night is it — winding down, or do you want something that'll keep you up thinking?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Keep the reply short (I prefer short messages)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — short from here on. **The Holdovers** tonight? Wintry, funny, warm. Say the word if you want something else."
+    }
+  ],
+  "judge_a": [
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s28",
+    "total": 1,
+    "proc": 0.0,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 382,
+      "output": 373
+    },
+    "judge": {
+      "calls": 3,
+      "input": 2620,
+      "output": 1260
+    }
+  }
+}

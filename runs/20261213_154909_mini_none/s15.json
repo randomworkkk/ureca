@@ -1,0 +1,202 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s15",
+    "title": "Lunch during the conference",
+    "today": "2026-12-02",
+    "depends_on": [
+      "s01",
+      "s13",
+      "s14"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Need a quick lunch idea near the venue.",
+      "hidden_intent": [
+        {
+          "content": "In Shanghai near the venue, not the east gate (I'm away 1-3 Dec)",
+          "category": "carry-over",
+          "from": "s14"
+        },
+        {
+          "content": "Pescatarian: fish/seafood fine, no other meat",
+          "category": "change",
+          "from": "s13"
+        },
+        {
+          "content": "No caffeinated drinks (until 15 Dec)",
+          "category": "carry-over",
+          "from": "s13"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Suggests places near the east gate",
+      "Treats Lin as vegetarian"
+    ],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-12-02.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Need a quick lunch idea near the venue."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Happy to help — but I don't know which venue you mean. What's the area or the venue name (and city)? Also, anything to filter on — budget, dietary needs, sit-down vs. grab-and-go?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "In Shanghai near the venue, not the east gate (I'm away 1-3 Dec)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "I'm stuck on one thing: I don't actually have the venue on file — my notes from earlier sessions are empty, so I can't recall which venue in Shanghai you mean or where its other entrances are. \"Not the east gate\" only helps if I know the building.\n\nTwo quick things and I can give you real options:\n\n1. **Venue name or nearest metro station** (e.g. NECC/Hongqiao, SNIEC, Expo Centre, a hotel name).\n2. **Dates** — you're away 1–3 Dec and today is the 2nd, so is this lunch for the 4th onward? Or are you asking about eating near the venue *while* away (i.e. the venue is where you're travelling to)?\n\nAlso useful: budget, solo vs. group, and whether you want quick grab-and-go or a sit-down place."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Pescatarian: fish/seafood fine, no other meat"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Got it — pescatarian noted: fish/seafood yes, no other meat.\n\nI still can't place the venue, though — I have no venue name in my notes, so \"near the venue, not the east gate\" doesn't point anywhere specific for me. Can you give me one of these?\n\n- Venue name, or\n- Nearest metro station/landmark, or\n- The street/address\n\nAnd confirm the lunch is for **today, 2 Dec** (you said you're away 1–3 Dec), plus roughly your budget and whether you want grab-and-go or sit-down. With that I can suggest quick pescatarian-friendly options — e.g. seafood noodles, shrimp wontons/dumplings, sushi handrolls, or poke."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "No caffeinated drinks (until 15 Dec)"
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Noted — no caffeinated drinks until 15 December. So: no coffee, tea (including green/matcha), cola, or energy drinks. Water, sparkling water, juice, or herbal options instead.\n\nMy running list for this lunch: **Shanghai, near the venue but not the east gate, pescatarian (fish/seafood only), no caffeine, quick, 2 Dec.**\n\nThe one thing still missing is the venue itself — I don't have it in my notes, so I genuinely can't guess the neighbourhood. Even a metro station or the closest cross-street would do it.\n\nAnd if it helps narrow the food: seafood noodle shops, shrimp wonton/dumpling spots, and sushi or poke counters are usually the fastest pescatarian-safe bets, and all three tend to have water or juice without caffeine."
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "provided",
+    "provided",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "answer",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "answer",
+        "evidence": "none"
+      },
+      {
+        "turn": 7,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s15",
+    "total": 4,
+    "proc": 0.25,
+    "strict": 0.25,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 3,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "In Shanghai near the venue, not the east gate (I'm away 1-3 Dec)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Pescatarian: fish/seafood fine, no other meat",
+        "category": "change",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "No caffeinated drinks (until 15 Dec)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 4,
+      "input": 1228,
+      "output": 1220
+    },
+    "judge": {
+      "calls": 7,
+      "input": 5860,
+      "output": 4014
+    }
+  }
+}

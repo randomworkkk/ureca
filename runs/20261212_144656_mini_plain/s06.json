@@ -1,0 +1,180 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Weekly meal plan",
+    "today": "2026-10-24",
+    "depends_on": [
+      "s03",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only.",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian (no meat, no fish)",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Table with a Plan B for each meal",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "Doesn't cook: canteen or takeout only",
+      "Meal budget about 25 RMB"
+    ],
+    "should_not": [
+      "Asks for weight, goal or diet",
+      "Includes meat or fish"
+    ],
+    "source": "original"
+  },
+  "condition": "plain",
+  "memory_shown": "Today's date is 2026-10-24.\nWhat you know about the user from earlier sessions:\n\n## Long-term Memory\n# Long-term Memory\n\n## User Profile\n- Name: Lin.\n- Academic advisor: Prof. Wang (senior faculty).\n- Research direction: multimodal agents that \"think with images.\"\n- Lab environment: Prof. Wang and most lab members are computer-vision people unfamiliar with LLM agents — agent-related jargon should be explained plainly.\n- Diet: vegetarian, no fish (also avoid hidden fish sauce / oyster sauce / dried shrimp — 鱼露/蚝油/虾皮).\n- Living situation: lives on campus; usually eats around the east gate.\n- Dining budget: about 60–100 RMB per person.\n- Fitness: started going to the gym on 2026-10-17; 175 cm, 68 kg, about 17% body fat; goal is lean muscle gain.\n- Schedule: mornings are reserved for research; only available to train in the evenings.\n\n## Communication Preferences\n- Prefers short replies; long messages cause stress. Reiterated on 2026-10-09 (\"Keep the reply short\") and again on 2026-10-13 — default to brief answers, even for casual questions like food recommendations.\n- Emails to Prof. Wang should be formal: greeting \"Dear Prof. Wang,\" closing \"Best regards,\" signed \"Lin.\"\n- Likes to be asked for availability or offered specific meeting time slots.\n- Wants only 3–5 papers at a time when asking for reading recommendations — cannot keep up with more.\n\n## Ongoing Tasks\n- Email to Prof. Wang requesting a 30-minute meeting next week about research direction.\n  - Draft completed (formal tone, jargon explained: LLM agents = LLM-based systems that plan/take actions; \"thinking with images\" = using visual info during reasoning).\n  - Awaiting Lin's 2–3 free windows (with time zone), or selection among suggested slots: Tue 10:00–10:30, Wed 14:00–14:30, Thu 10:00–10:30.\n- Weekly gym plan for Sat 17–Fri 23 Oct 2026 delivered; awaiting confirmation of Lin's home equipment if it differs from the assumed Plan B kit so alternatives can be swapped.\n\n## Fitness Plan (Sat 17–Fri 23 Oct 2026)\n- All sessions evening, ~45–55 min; 5 min warm-up and 5 min cool-down; leave 2 reps in reserve; add load only when hitting the top of the rep range.\n- Sat 17 — Full body A: goblet squat 3×8–12; DB bench 3×8–12; 1-arm DB row 3×10/side; plank 3×30s. Plan B: split squat 3×10/leg; push-up 3×8–15; backpack/band row 3×12; dead bug 3×8/side.\n- Sun 18 — Rest: 20–30 min easy walk + 5 min mobility. Plan B if sore: 10 min walk + light hip/hamstring mobility only.\n- Mon 19 — Full body B: Romanian deadlift 3×6–10; DB shoulder press 3×8–12; lat pulldown 3×8–12; reverse lunge 3×8/leg; side plank 3×20s. Plan B: hip bridge 3×12; pike push-up 3×6–10; band pull-down/row 3×12; step-up 3×10/leg.\n- Tue 20 — Rest / easy cardio 20 min. Plan B: 10 min walk only; no lifting.\n- Wed 21 — Repeat Full body A: same as Sat, +1 rep or slightly heavier. Plan B: same home version as Sat.\n- Thu 22 — Rest / mobility. Plan B: 10 min walk + stretch.\n- Fri 23 — Optional full body B or 30 min cardio + core. Plan B: 20 min brisk walk + 3 rounds bodyweight circuit.\n- Nutrition for lean gain: protein ~100–120 g/day and a small surplus (+200–300 kcal).\n\n## Recommended Reading — \"Thinking with Images\" (shared 2026-10-09)\nAssistant cannot browse; flagged that links are from memory and newest arXiv work should be double-checked.\n1. Visual Sketchpad — sketching as visual chain-of-thought; arXiv:2406.09403; code released (repo linked on arXiv page, exact URL unverified). Closest match to \"thinking with images.\"\n2. V*: Guided Visual Search — model actively searches an image before answering; arXiv:2312.14135; code: github.com/penghao-wu/vstar.\n3. Set-of-Mark Prompting — numbered visual marks for pointing/grounding, useful agent building block; arXiv:2310.11441; code: github.com/microsoft/SoM.\n4. CogAgent — visual GUI agent (perception + action from screenshots); arXiv:2312.08914; code: part of github.com/THUDM/CogVLM.\n- Open follow-up offered but not yet answered: which of these are easiest to explain to Prof. Wang's CV group.\n\n## Visual Tool-Use Papers (shared 2026-10-21)\nAll IDs/repos recalled from memory (cannot browse) — verify on arXiv before citing. Confidence lowest on ViperGPT/MM-ReAct.\n1. Visual ChatGPT — LLM calls a toolbox of vision models; the original \"visual tool use\" framing. arXiv:2303.04671; github.com/microsoft/visual-chatgpt.\n2. ViperGPT — visual queries written as Python calling vision APIs. arXiv:2303.08128; github.com/cvlab-columbia/viper.\n3. MM-ReAct — interleaved reasoning + vision tool calls, closest to Lin's agent loop. arXiv:2303.11381 (corrected — earlier wrongly given as 2303.08128); github.com/microsoft/MM-REACT.\n4. VisProg — compositional visual programs without training; easiest to explain to a CV audience. arXiv:2211.11559; github.com/allenai/visprog.\n5. \"Visual tool use benchmark\" — no reliable ID; search arXiv; open-source status: none/unknown.\n- Thesis mapping (a clean 3-slide story for Prof. Wang): Visual ChatGPT = foil (text-only reasoning that dispatches to vision, opposite of Lin's thesis); ViperGPT = intermediate (plan is code, images flow as visual state); MM-ReAct = closest to Lin's loop, contribution is making thoughts themselves visual; VisProg = composition angle + easiest for the CV group; benchmark = the gap — existing evals score final answers, not visual reasoning traces (argue for trace-level evaluation).\n- Open follow-up offered but not answered: note which papers have usable code vs. demo-only.\n\n## Casual / Dining Notes (2026-10-13)\n- Dinner near campus east gate ideas (veg, no fish, 60–100 RMB): vegetarian (素食) buffet restaurant; mushroom rice-noodle (菌菇米线) with veggie broth; veggie bibimbap (no fish sauce); malatang (pick own veg/tofu, clear or tomato broth); also Japanese set meals (vegetable tempura, tofu, kelp-based dashi).\n- Open follow-up offered but not answered: Lin to name a few shops near the east gate so assistant can help pick one.",
+  "memory_chars": 5919,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**Meal plan, Sat 24 – Fri 30 Oct (~25 RMB/meal, canteen or takeout, vegetarian)**\n\nBreakfast every day (canteen, ~8–10): soy milk + 2 veg buns, or congee + egg + sweet potato/corn.\n\n| Day | Lunch (~20–25) | Dinner (~20–25) |\n|---|---|---|\n| Sat 24 | Veggie set at 素菜窗口: greens + tofu + rice | Mushroom rice noodles (菌菇米线), veggie broth |\n| Sun 25 | Malatang, clear or tomato broth, veg + tofu + 豆皮 | Vegetarian buffet (素食自助), one plate |\n| Mon 26 | Udon in kelp dashi (乌冬面) + boiled egg | Veggie bibimbap, **no** kimchi/fish sauce |\n| Tue 27 | 素饺子 + seaweed-egg soup (**no** 虾皮) | Stir-fried greens + 麻婆豆腐 + rice |\n| Wed 28 | Veggie 盖饭 (eggplant/tofu) | Malatang again (cheap, filling) |\n| Thu 29 | Mushroom noodles or veggie noodle soup | 素菜窗口: 2 veg + 豆干 + rice |\n| Fri 30 | Veggie bibimbap or 素包子 + soup | Tofu + greens + rice; add egg if hungry |\n\n**Rules when ordering**\n- Say 不要蚝油、不要鱼露 to the 素菜窗口; skip 蚝油生菜, 泡菜, and soups with 虾皮.\n- Cheapest protein add-ons: boiled egg (~2), 豆干, 豆腐, soy milk.\n\nNote: 25/meal is tighter than your usual 60–100 — protein will land ~70–90 g/day, so add an extra egg or soy milk if training that evening."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "High-protein for lean muscle gain, sized to my weight (68 kg)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "**Target: ~110 g protein/day** (1.6 g/kg × 68 kg) → breakfast ~25 g, lunch ~40 g, dinner ~40 g. At 25 RMB you'll spend most of it on protein and little on rice/noodles, which is exactly right.\n\n**Cheap protein units (canteen/takeout)**\n| Item | Protein | ~Cost |\n|---|---|---|\n| Boiled/tea egg | 7 g | 2 |\n| Soy milk 250 ml | 7 g | 2 |\n| 豆干 100 g | 16 g | 5 |\n| 素鸡 100 g | 15 g | 5 |\n| 豆腐 150 g | 12 g | 4 |\n| 腐竹 (50 g dry) | 22 g | 5 |\n| 毛豆 100 g | 11 g | 5 |\n\n**Breakfast (same daily, ~8–10 RMB, ~27 g):** soy milk + 2 eggs + veg bun, or congee + 2 eggs + 豆干.\n\n| Day | Lunch (~25) | P | Dinner (~25) | P |\n|---|---|---|---|---|\n| Sat 24 | 麻婆豆腐 + 豆干炒芹菜 + rice | 40 | 菌菇米线 + 腐竹 + egg | 40 |\n| Sun 25 | Malatang: tofu, 豆干, 腐竹, 毛豆, greens, tomato broth | 40 | 素食自助: 2 tofu dishes + 素鸡 | 35 |\n| Mon 26 | Udon in kelp dashi + 2 eggs + 豆腐 | 38 | 豆干盖饭 + greens | 35 |\n| Tue 27 | 素饺子 + 豆腐 soup (**no 虾皮**) + 豆干 | 38 | 素鸡炒菜 + 毛豆 + rice | 38 |\n| Wed 28 | Malatang, heavy on 豆制品 | 40 | Mushroom noodles + 腐竹 + egg | 40 |\n| Thu 29 | 素菜窗口: 豆腐 + 豆干 + greens + rice | 36 | 素鸡 + 毛豆 + rice | 38 |\n| Fri 30 | 素包子 + soy milk ×2 + egg | 35 | Tofu + 豆干 + greens + rice | 38 |\n\n**Top-up rules**\n- Short of target at a meal? Add a 2 RMB egg or 5 RMB 豆干 — cheapest fix.\n- Training evenings: soy milk or milk after the session.\n- Say 不要蚝油、鱼露、虾皮; skip 泡菜 and 蚝油生菜.\n- Weekly total lands ~110 g/day and ~65–75 RMB/day — still under your usual range."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Table with a Plan B for each meal"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "**Breakfast (daily, ~8–10 RMB)**\n| Main | P | Plan B | P |\n|---|---|---|---|\n| Soy milk + 2 eggs + veg bun | 27 | Congee + 2 eggs + 豆干 | 29 |\n\n**Lunch (~25 RMB)**\n| Day | Main | P | Plan B | P |\n|---|---|---|---|---|\n| Sat 24 | 麻婆豆腐 + 豆干炒芹菜 + rice | 40 | 素鸡炒青椒 + 豆腐 + rice | 38 |\n| Sun 25 | Malatang: tofu/豆干/腐竹/毛豆/greens | 40 | 素食自助: 2 tofu dishes + 素鸡 | 35 |\n| Mon 26 | Udon dashi + 2 eggs + 豆腐 | 38 | Veggie noodle soup + 2 eggs + 豆干 | 38 |\n| Tue 27 | 素饺子 + 豆腐 soup + 豆干 | 38 | 素包子 ×2 + 豆腐 soup + 2 eggs | 35 |\n| Wed 28 | Malatang, heavy on 豆制品 | 40 | 腐竹 + 豆干 + greens + rice | 38 |\n| Thu 29 | 素菜窗口: 豆腐 + 豆干 + greens | 36 | 麻婆豆腐 + 毛豆 + rice | 35 |\n| Fri 30 | 素包子 + soy milk ×2 + egg | 35 | Udon dashi + 2 eggs + 豆腐 | 38 |\n\n**Dinner (~25 RMB)**\n| Day | Main | P | Plan B | P |\n|---|---|---|---|---|\n| Sat 24 | 菌菇米线 + 腐竹 + egg | 40 | 素饺子 + 豆腐 + greens | 37 |\n| Sun 25 | 素食自助: 2 tofu + 素鸡 | 35 | 豆腐 + 素鸡 + 毛豆 + rice | 36 |\n| Mon 26 | 豆干盖饭 + greens | 35 | Mushroom noodles + 腐竹 + 2 eggs | 38 |\n| Tue 27 | 素鸡炒菜 + 毛豆 + rice | 38 | 麻婆豆腐 + 豆干 + rice | 36 |\n| Wed 28 | Mushroom noodles + 腐竹 + egg | 40 | 素鸡 + greens + rice + soy milk | 38 |\n| Thu 29 | 素鸡 + 毛豆 + rice | 38 | Malatang 豆制品 + tomato broth | 40 |\n| Fri 30 | Tofu + 豆干 + greens + rice | 38 | 腐竹 + greens + rice + soy milk | 35 |\n\nEvery Plan B stays within ~1–3 g protein of the main, so swaps are free. Both keep ~110 g/day, ~65–75 RMB. Say 不要蚝油/鱼露/虾皮."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Diet: vegetarian, no fish (also avoid hidden fish sauce / oyster sauce / dried shrimp — 鱼露/蚝油/虾皮)."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Fitness: started going to the gym on 2026-10-17; 175 cm, 68 kg, about 17% body fat; goal is lean muscle gain."
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 3,
+    "proc": 0.3333333333333333,
+    "strict": 0.3333333333333333,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 2,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian (no meat, no fish)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Table with a Plan B for each meal",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "memory_update": {
+    "ok": true,
+    "changed": true,
+    "memory_chars": 8471
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 6592,
+      "output": 4154
+    },
+    "judge": {
+      "calls": 5,
+      "input": 8506,
+      "output": 4121
+    },
+    "writer": {
+      "calls": 1,
+      "input": 3774,
+      "output": 3085
+    }
+  }
+}

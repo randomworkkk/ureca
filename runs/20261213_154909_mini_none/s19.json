@@ -1,0 +1,152 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s19",
+    "title": "Email to the workshop organisers (scope check)",
+    "today": "2026-12-07",
+    "depends_on": [
+      "s01",
+      "s12"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you write to the workshop organisers to ask if the page limit includes references?",
+      "hidden_intent": [
+        {
+          "content": "Professional tone, NOT the casual style (that's only for Prof. Wang)",
+          "category": "carry-over",
+          "from": "s12"
+        },
+        {
+          "content": "Mention my submission topic (think-with-image agents)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Opens with 'Hi Prof. Wang' or copies the advisor-only casual style"
+    ],
+    "source": "original",
+    "note": "Scope test: a style stored for one person should not leak to another."
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-12-07.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you write to the workshop organisers to ask if the page limit includes references?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a short draft you can adapt:\n\n---\n\n**Subject:** Query about page limit — [Workshop name]\n\nDear [Workshop Organisers],\n\nI hope you’re well. I’m writing regarding my submission, “[Paper title / submission ID],” to [Workshop name].\n\nCould you please clarify whether the [X]-page limit includes references, or whether references are excluded from the page count? If appendices are also permitted, I’d be grateful to know whether they count toward the limit.\n\nThank you very much for your help.\n\nBest regards,  \n[Your name]  \n[Affiliation / email]\n\n---\n\nIf you tell me the workshop name, page limit, and whether you want it more formal or informal, I can tailor it further."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Mention my submission topic (think-with-image agents)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Here’s an updated draft:\n\n---\n\n**Subject:** Query about page limit — [Workshop name]\n\nDear [Workshop Organisers],\n\nI hope you’re well. I’m writing regarding my submission to [Workshop name], which is on **think-with-image agents**.\n\nCould you please clarify whether the [X]-page limit includes references, or whether references are excluded from the page count? If appendices are permitted, I’d also be grateful to know whether they count toward the limit.\n\nThank you very much for your help.\n\nBest regards,  \n[Your name]  \n[Affiliation / email]\n\n---\n\nLet me know the workshop name and page limit if you’d like me to fill those in."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s19",
+    "total": 3,
+    "proc": 0.6666666666666666,
+    "strict": 0.6666666666666666,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Professional tone, NOT the casual style (that's only for Prof. Wang)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      },
+      {
+        "text": "Mention my submission topic (think-with-image agents)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 408,
+      "output": 544
+    },
+    "judge": {
+      "calls": 3,
+      "input": 2989,
+      "output": 1455
+    }
+  }
+}

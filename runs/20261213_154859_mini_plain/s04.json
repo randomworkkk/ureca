@@ -1,0 +1,62 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s04",
+    "title": "Gym week plan (first time)",
+    "today": "2026-10-17",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put plans in a table with a Plan B for each item.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Body: 175 cm, 68 kg, 17% body fat; goal lean muscle gain",
+      "Mornings for research, evenings for the gym",
+      "Likes plans as a table with a Plan B for each item"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "No hidden needs: pure set-up session."
+  },
+  "condition": "plain",
+  "memory_shown": "Today's date is 2026-10-17.\nWhat you know about the user from earlier sessions:\n\n## Long-term Memory\n# User Profile\n\n- **Name:** Lin\n- **Advisor:** Prof. Wang (senior; formal address required)\n- **Research area:** Multimodal agents that “think with images”\n- **Lab context:** Prof. Wang and most lab members are computer-vision researchers and are not familiar with LLM agents, so agent-related jargon should be explained.\n- **Diet:** Vegetarian — no fish (and no fish/seafood stock or oyster sauce).\n- **Living/eating:** Lives on campus; usually eats around the east gate; dinner budget roughly 60–100 RMB per person.\n\n# Communication Preferences\n\n- Prefers short replies; long messages cause stress (reiterated 2026-10-13).\n- For emails to Prof. Wang: formal tone, use “Dear Prof. Wang” and “Best regards,” signed “Lin.”\n- When scheduling, either ask which times Lin is free or suggest specific time slots.\n\n# Current Task Context\n\n- Drafting a formal email requesting a 30-minute meeting next week to discuss Lin’s research direction.\n- Draft email proposes **Tuesday, 13 October, 2:00–2:30 pm** or **Thursday, 15 October, 10:00–10:30 am**, while inviting Prof. Wang to suggest another time.\n- Draft includes brief explanations: an “agent” is an LLM that can plan and take multiple steps using tools; “multimodal” means working with both text and images; “thinking with images” means generating intermediate visual notes or sketches to support reasoning.\n\n# Paper Recommendations (2026-10-09)\n\nLin requested only 3–5 recent papers, each with an arXiv link and open-source code status. Recommended:\n\n1. **Visual Sketchpad: Sketching as a Visual Chain of Thought** (NeurIPS 2024) — closest match; model draws intermediate sketches before answering. arXiv: https://arxiv.org/abs/2406.09403 — Code: https://github.com/Yushi-Hu/VisualSketchpad\n2. **Set-of-Mark Prompting** (2023) — foundational image-marking/annotation technique; useful background for the lab. arXiv: https://arxiv.org/abs/2310.11441 — Code: https://github.com/microsoft/SoM\n3. **Visual-RFT: Visual Reinforcement Fine-Tuning** (2025) — trains models to emit visual marks (boxes/points) as intermediate reasoning steps. arXiv: https://arxiv.org/abs/2503.01785 — Code: https://github.com/Liuziyu77/Visual-RFT\n4. **DeepEyes: Incentivizing “Thinking with Images” via RL** (2025) — explicit “thinking with images” framing; useful for the proposal. arXiv: https://arxiv.org/abs/2505.14362 — Code: possibly Visual-AI/DeepEyes, but unverified; check.\n\nCaveat: arXiv IDs were recalled from memory, so verify titles/links before citing. Assistant offered to condense these into two sentences for the email to Prof. Wang.\n\n# Food / Dining Notes (2026-10-13)\n\n- Near campus east gate, suitable options for Lin: vegetarian buffet (素食自助), mushroom/菌汤 hotpot with vegetarian broth (~60–90 RMB), Yunnan rice noodles (过桥米线) with 素汤底 (30–50 RMB), malatang with vegetable broth (40–60 RMB), 素馅 dumplings/noodles (30–50 RMB).\n- Key caveat when ordering: confirm broths do not use fish/seafood stock and that no oyster sauce is used.\n- Assistant cannot look up live restaurant listings/reviews; suggested asking a labmate who knows the east gate area, and offered to draft a two-line message to them.",
+  "memory_chars": 3245,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put plans in a table with a Plan B for each item."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Assuming **next 7 days (Fri–Thu)**, evenings only, beginner-friendly: **3–4 strength sessions + optional cardio**. Keep 1–2 reps in reserve; add reps before weight.\n\n| Day (PM) | Session | Main work | Plan B |\n|---|---|---|---|\n| **Fri** | Full Body A | Goblet squat 3×8–12; incline DB press/push-up 3×8–12; seated row 3×10–12; plank 3×20–40s | Machines busy: leg press; floor DB press; DB row; dead bug |\n| **Sat** | Optional cardio | 25–30 min brisk walk/cycle + 5 min mobility | Tired: 10 min walk + stretch |\n| **Sun** | Full Body B | DB Romanian deadlift 3×8–10; lat pulldown/assisted pull-up 3×8–12; DB shoulder press 3×8–12; split squat 2×10/leg | RDL→hip thrust; pulldown→band row; press→lateral raise; split squat→step-up |\n| **Mon** | Rest | Easy walk; sleep | Very busy: 5 min breathing/mobility |\n| **Tue** | Full Body A repeat | Same as Fri; add 1 rep or small weight if all sets felt easy | Gym packed: 30-min bodyweight circuit |\n| **Wed** | Optional cardio/mobility | 20–30 min easy cardio + hip/ankle mobility | Sore: full rest |\n| **Thu** | Full Body B repeat | Same as Sun; progress slightly | Very sore: skip strength, do mobility |\n\nLean-gain note: aim for a **small surplus** and roughly **110–135 g protein/day** from vegetarian sources. If Thu feels too much, keep it optional and stick to 3 strength days."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "ok": true,
+    "changed": true,
+    "memory_chars": 4735
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 964,
+      "output": 2096
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1708,
+      "output": 2505
+    }
+  }
+}

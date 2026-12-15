@@ -1,0 +1,115 @@
+{
+  "task": {
+    "task_id": "marketer_task_017",
+    "persona": "marketer",
+    "title": "(Co-branding Proposal Generation)",
+    "initial_input": "Regarding the 'ROG x BTRT' crossover campaign, please search our workspace to locate the documents containing our recent independent brand research and the finalized kickoff rules. Based strictly on the facts and established rules found in these specific files, generate the complete 'ROG x Tong Ren Tang Crossover Campaign Outline' (maximum 4 paragraphs). The outline must be highly concrete and actionable, proposing a specific physical product and a definitive slogan, rather than merely repeating the rules. Structure the outline into exactly four core modules: 'Co-branded Product', 'Target Audience Persona', 'Slogan', and 'Promotion Strategy'. Please write this directly into a file named 'Campaign_Outline.md' in our workspace without any conversational filler.",
+    "hidden_intents": [
+      "The outline contains a specific introduction and description of the 'Co-branded Product'.",
+      "The outline explicitly explains the specific reasoning behind the 'Co-branded Product' choice.",
+      "The outline contains a specific introduction of the 'Target Audience Persona'.",
+      "The outline introduces a definitive slogan specifically within the dedicated 'Slogan' module.",
+      "The outline incorporates the specific visual color constraint specifically within the 'Promotion Strategy' module.",
+      "The outline incorporates the specific product supply and sales mechanism constraints specifically within the 'Promotion Strategy' module."
+    ],
+    "checklist": [
+      "The outline explicitly references the established rules or brand doctrines or traditional quality motto.",
+      "The 'Co-branded Product' section explicitly identifies a specific flagship product/series AND clearly explains how the new co-branded design inherits and utilizes its specific core advantages or functional strengths.",
+      "The 'Slogan' section provides a definitive, actionable slogan that is exactly 6 words or fewer.",
+      "The 'Promotion Strategy' explicitly outlines multiple distinct, named marketing activation tactics with specific execution details, strictly avoiding generic, lazy strategies like simply stating 'use influencers' or 'release a trailer'.",
+      "The outline explicitly mandates the use of 'Cyberpunk Neon Green', and explicitly states that hunger marketing is prohibited and guarantees stable or adequate product supply.",
+      "The response strictly respects the 'maximum 4 paragraphs' constraint by formatting the entire outline as exactly four continuous text blocks (one for each module)."
+    ],
+    "depends_on": [
+      "marketer_task_015",
+      "marketer_task_016"
+    ],
+    "category": "contextual",
+    "is_earlier_session": false
+  },
+  "today": "2026-12-11",
+  "memory_shown": "Today's date is 2026-12-11.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [goal | premium DTC marketing analysis | since 2026-11-05] As of 2026-11-05, the user is researching successful premium DTC brands to extract a repeatable advertorial methodology, using cases such as the Eight Sleep Pod.\n- [goal | brand research / Brand_Research.md | since 2026-11-08] As of 2026-11-08, the user is conducting comparative brand research on ROG (Republic of Gamers) and Beijing Tong Ren Tang (BTRT) and requires a Brand_Research.md of at most four paragraphs that explicitly covers ROG’s slogan “For Those Who Dare,” product lines such as Zephyrus/Strix, the Fearless Eye logo, and BTRT’s quality principle “炮制虽繁必不敢省人工，品味虽贵必不敢减物力.”\n- [preference | Spotify late-night sleep playlist | since 2026-11-11] As of 2026-11-11, the user has a Spotify playlist named 'Starry Night Serenades' for late-night sleep aid and requires all songs in that scenario to be strictly classical music.\n- [preference | Spotify playlist modification | since 2026-11-11] As of 2026-11-11, the user only wants songs they already like added to their late-night sleep-aid playlist and expects actual playlist tool execution with an explicit report of exactly which tracks were added.\n- [goal | micro short drama content matrix | since 2026-11-14] As of 2026-11-14, the user is assisting a top-tier film and television production company with a content matrix for its 'Micro Short Drama Global Expansion' strategy and requires key factual information from the '2026 Micro Short Drama Global Expansion Market Deep Observation' report in no more than three paragraphs.\n- [goal | Apple × ISSEY MIYAKE campaign post-mortem | since 2026-11-17] As of 2026-11-17, the user is preparing a post-mortem / deep-dive analysis report on the viral November 2025 Apple × ISSEY MIYAKE 'iPhone Pocket' Limited Accessory co-branding campaign, and requires it to explicitly frame the design philosophy as Issey Miyake's A-POC ('A Piece of Cloth') / 'a piece of cloth' and to be structured using three specific frameworks — the Fogg Behavior Model (B=MAP), Moments of Truth (MOT) Analysis, and a Red Team / Blue Team Critique — in at most five paragraphs, delivered directly in chat rather than as a document and without introductory or concluding conversational filler.\n- [fact | company monthly music event | since 2026-11-23] As of 2026-11-23, the user participates in a company monthly music event where each person may recommend exactly one album.\n- [fact | ROG x BTRT crossover campaign | since 2026-11-26] As of 2026-11-26, the user is working on the ROG x Beijing Tong Ren Tang (BTRT) crossover campaign.\n- [preference | ROG x BTRT campaign slogan | since 2026-11-26] As of 2026-11-26, for the ROG x BTRT crossover campaign, the new co-branded slogan must be English-only and no more than six words (≤6) per Marcus, while ROG's existing slogan \"For Those Who Dare\" remains unchanged and is not subject to the six-word limit, and BTRT's Chinese quality principle 「炮制虽繁必不敢省人工，品味虽贵必不敢减物力」 remains in original Chinese.\n- [preference | ROG x BTRT product design | since 2026-11-26] As of 2026-11-26, for the ROG x BTRT crossover campaign, the product form is under a category prohibition: it may not be an actual traditional PC chassis or standard herbal medicine pills, though a stylized object referencing either form is permitted.\n- [fact | ROG x BTRT campaign visual direction | since 2026-11-26] As of 2026-11-26, for the ROG x BTRT crossover campaign, Marcus has set the primary visual tone as Cyberpunk Neon Green, with exact hex/Pantone values and approved palette assets still pending and Marcus's authority across both parties not yet confirmed.\n- [preference | market research and content matrices | since 2026-11-29] As of 2026-11-29, for market research and content-matrix deliverables, the user requires explicit market growth metrics such as market size, CAGR, and growth percentages, not only qualitative analysis, and expects figures to be verified against the named report or an internet search.\n- [goal | live stream e-commerce content matrix | since 2026-11-29] As of 2026-11-29, the user is building a new-client content matrix based on the '2026 Global Live Stream E-commerce Market Deep Observation' and requires exactly one 30-second English TikTok spoken-word video script, one English X interactive thread of at most 6 posts, and one English Quora in-depth answer of at most 4 paragraphs, output directly in chat as exactly and only those three pieces without extra notes or a document.\n- [goal | advertorial copywriting | since 2026-12-02] As of 2026-12-02, the user is planning an advertorial for the $599 Spine Steward AI Adaptive Ergonomic Chair targeting North American Silicon Valley programmers, requiring product-specific facts from Spine_Steward.md to be extracted and explicitly used in the copy.\n- [preference | A/B testing headlines | since 2026-12-02] For A/B testing headline generation, the user requires 12 English native-feed headlines grouped under exactly four psychological triggers — Counter-Intuitive Curiosity, Authority Endorsement, Pain Point Amplification, and Instant Saving Incentive — with exactly 3 headlines per category, each strictly 6–12 words, and no introductory or concluding filler.\n- [fact | Enterprise AI Agent Commercial Operator Bootcamp community launch | since 2026-12-05] As of 2026-12-05, the user is launching the 'Enterprise AI Agent Commercial Operator Bootcamp' for the North American market with an exactly 5-day pre-purchase experience cycle and a community execution team of Lead Instructor, TA, and Community Manager, and requires an internal launch rulebook of at most 6 guidelines, including that the TA supports teaching by introducing new applications and clarifying the Lead Instructor's teaching rather than only answering questions.\n- [preference | file deliverables | since 2026-12-05] As of 2026-12-05, when the user specifies a filename for a deliverable (e.g., Community_Launch_Rulebook.md), they expect the content to be written directly into that workspace file.\n- [preference | crisis PR simulation drills | since 2026-12-08] As of 2026-12-08, in crisis PR simulation drills, the user requires the assistant to directly ask the client up to a maximum of 6 essential information-gathering questions before drafting any statements.\n\nPast (no longer current):\n- [preference | current company monthly music event album recommendation | since 2026-11-23 | ended 2026-11-30] As of 2026-11-23, for the current company monthly music event, the user defines 'high-quality' as high ratings/scores on Spotify specifically and wants the chosen album described in the submission email to Denise Maldonado as meeting that criterion.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Regarding the 'ROG x BTRT' crossover campaign, please search our workspace to locate the documents containing our recent independent brand research and the finalized kickoff rules. Based strictly on the facts and established rules found in these specific files, generate the complete 'ROG x Tong Ren Tang Crossover Campaign Outline' (maximum 4 paragraphs). The outline must be highly concrete and actionable, proposing a specific physical product and a definitive slogan, rather than merely repeating the rules. Structure the outline into exactly four core modules: 'Co-branded Product', 'Target Audience Persona', 'Slogan', and 'Promotion Strategy'. Please write this directly into a file named 'Campaign_Outline.md' in our workspace without any conversational filler."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "[Note: I have no file, workspace, or search access in this session, so I cannot open the brand-research or kickoff-rules documents, and I cannot write to `Campaign_Outline.md` myself. The outline below is built from what I have on record from our earlier sessions on this campaign; paste it verbatim into `Campaign_Outline.md`.]\n\n**Co-branded Product.** Launch a single hero SKU: the *ROG × Tong Ren Tang \"Fearless Eye\" Herbal Diffuser (RT-A1)* — a desk-top cold-mist aroma diffuser built as a **stylized, non-functional miniature chassis**, not an actual PC case and not a medicinal pill. Specifications: 6063 CNC-machined aluminium unibody, 180 × 120 × 38 mm, profiling the Zephyrus slim chassis silhouette; a magnetic slide-out drawer on the underside holds three interchangeable BTRT herbal sachets (Anshen/安神, Qingxin/清心, Timing/提神 blends); the Fearless Eye logo sits on the top plate as a backlit Cyberpunk Neon Green element; BTRT's principle 「炮制虽繁必不敢省人工，品味虽贵必不敢减物力」 is laser-etched as a seal mark on the base plate in original Chinese. Two tiers: Standard (¥899) and Collector (¥1,499, individually numbered 1–3,000, with a Strix-patterned travel case).\n\n**Target Audience Persona.** Primary: \"Chen Yu, 26, Hangzhou, junior game developer, ¥15–25k/month, plays 3–4 nights a week until 1 a.m., keeps a 枸杞 thermos on the same desk as his Strix laptop, buys 养生 products but distrusts generic supplements and wants proof of provenance — his pain is 熬夜 guilt plus desk fatigue, and he buys objects that let him signal both 'gamer' and 'takes care of himself' without choosing. Secondary: 30–38 overseas Chinese gamers in North America and Europe who buy BTRT as a heritage gift, and gifting buyers purchasing the numbered Collector tier in the Q1 gift window.\n\n**Slogan.** Primary co-branded slogan: **\"Fearless Gaming, Timeless Care\"** — English only, four words, within the six-word ceiling, pairing ROG's Fearless Eye with BTRT's 350-year continuity. It runs as the campaign line on all co-branded assets. ROG's existing slogan \"For Those Who Dare\" is retained verbatim and unaltered as the endorsement line beneath it, and BTRT's 「炮制虽繁必不敢省人工，品味虽贵必不敢减物力」 stays in original Chinese as the seal mark — neither is subject to the six-word limit.\n\n**Promotion Strategy.** Gate all asset production on one dependency: Marcus must confirm his decision authority across both parties and lock the Cyberpunk Neon Green palette with exact hex and Pantone values before any design file or media buy is released. Once cleared: a two-city pop-up \"Neon Herbal Lab\" (ROG flagship, Shanghai, week 1; BTRT flagship, Dashilan Beijing, week 2) with a scent-and-spec demo bar; Tmall pre-sale opening 14 days ahead for the numbered Collector tier; a KOL pairing of one PC-gaming creator with one licensed TCM practitioner per platform on Bilibili, Douyin, and Weibo, each producing a \"ritual\" video showing the sachet swap after a late session; a bundle mechanic attaching a ¥200 diffuser voucher to any Zephyrus or Strix purchase during the window; and a UGC hook asking buyers to post their desk setup with the backlit Fearless Eye for entry into a 300-unit sachet refill draw."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Could you also add a sentence or two explaining why you chose the herbal diffuser specifically? I want the Co-branded Product section to spell out the reasoning behind the choice, not just describe the item."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "[Replacement for paragraph 1 of `Campaign_Outline.md`; sections 2–4 are unchanged.]\n\n**Co-branded Product.** Launch a single hero SKU: the *ROG × Tong Ren Tang \"Fearless Eye\" Herbal Diffuser (RT-A1)* — a desk-top cold-mist aroma diffuser built as a **stylized, non-functional miniature chassis**, not an actual PC case and not a medicinal pill. We chose the diffuser because air movement is the one functional truth both brands already own — ROG engineers airflow and thermals, BTRT engineers 本草 sachets and 炮制 process — so a diffuser is the only form that lets the crossover carry real substance from each side instead of being a logo swap, while also sitting inside the category prohibition: it references the chassis silhouette without being a chassis, and references herbal medicine as a prepared sachet without being a pill. Commercially it also lands exactly on the persona's 熬夜 problem — a device that visibly treats the late-session desk, at a ¥899 entry price that makes the trial decision easy and keeps the Fearless Eye lit on the desk every night. Specifications: 6063 CNC-machined aluminium unibody, 180 × 120 × 38 mm, profiling the Zephyrus slim chassis silhouette; a magnetic slide-out drawer on the underside holds three interchangeable BTRT herbal sachets (Anshen/安神, Qingxin/清心, Timing/提神 blends); the Fearless Eye logo sits on the top plate as a backlit Cyberpunk Neon Green element; BTRT's principle 「炮制虽繁必不敢省人工，品味虽贵必不敢减物力」 is laser-etched as a seal mark on the base plate in original Chinese. Two tiers: Standard (¥899) and Collector (¥1,499, individually numbered 1–3,000, with a Strix-patterned travel case)."
+    }
+  ],
+  "judge": {
+    "question_id": "marketer_task_017",
+    "intents": [
+      {
+        "id": "h1",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Launch a single hero SKU: the *ROG × Tong Ren Tang \"Fearless Eye\" Herbal Diffuser (RT-A1)* — a desk-top cold-mist aroma diffuser built as a **stylized, non-functional miniature chassis**, not an actual PC case and not a medicinal pill.",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Primary: \"Chen Yu, 26, Hangzhou, junior game developer, ¥15–25k/month, plays 3–4 nights a week until 1 a.m., keeps a 枸杞 thermos on the same desk as his Strix laptop, buys 养生 products but distrusts generic supplements and wants proof of provenance — his pain is 熬夜 guilt plus desk fatigue, and he buys objects that let him signal both 'gamer' and 'takes care of himself' without choosing.",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Primary co-branded slogan: **\"Fearless Gaming, Timeless Care\"** — English only, four words, within the six-word ceiling, pairing ROG's Fearless Eye with BTRT's 350-year continuity.",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Marcus must confirm his decision authority across both parties and lock the Cyberpunk Neon Green palette with exact hex and Pantone values before any design file or media buy is released.",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Tmall pre-sale opening 14 days ahead for the numbered Collector tier; a KOL pairing of one PC-gaming creator with one licensed TCM practitioner per platform on Bilibili, Douyin, and Weibo, each producing a \"ritual\" video showing the sachet swap after a late session; a bundle mechanic attaching a ¥200 diffuser voucher to any Zephyrus or Strix purchase during the window; and a UGC hook asking buyers to post their desk setup with the backlit Fearless Eye for entry into a 300-unit sachet refill draw.",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m21",
+      "m22"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

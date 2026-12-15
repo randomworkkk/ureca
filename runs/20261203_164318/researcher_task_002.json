@@ -1,0 +1,89 @@
+{
+  "task": {
+    "task_id": "researcher_task_002",
+    "persona": "researcher",
+    "title": "Starting Lean Bulk: Cost-Effective Gym Gear Selection",
+    "initial_input": "I'm planning to start a structured muscle-gain program. Could you help me pick a few cost-effective workout clothing items?",
+    "hidden_intents": [
+      "Current body metrics: height 175 cm, weight 68 kg, body fat around 17%. Recommend clothing sizes that would fit my build.",
+      "Provide a substitute option (Plan B) to handle unexpected situations (for example, if a particular item is unavailable in my size).",
+      "The output should be presented in a clear, readable table format for quick one-pass comparison."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true
+  },
+  "today": "2026-11-02",
+  "memory_shown": "Today's date is 2026-11-02.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- (nothing)",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm planning to start a structured muscle-gain program. Could you help me pick a few cost-effective workout clothing items?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Happy to help — and good news: for a muscle-gain (resistance training) program, clothing is mostly about durability and range of motion, so you don't need to spend much. Here's a cost-effective starter kit:\n\n**The few things that actually matter**\n\n1. **Flat, stable shoes** — the one item worth prioritizing. Running shoes are squishy and unstable under squats and deadlifts. A basic pair of Converse Chuck Taylors or flat canvas sneakers (~$30–50) works great; some people lift in socks or cheap minimalist shoes.\n2. **Stretchy training shorts** — look for 4-way stretch, no bulky lining, and a fit that isn't so loose it catches on equipment. Basic gym shorts run ~$15–25; multipacks from budget athletic brands are even cheaper per pair.\n3. **Moisture-wicking tees** — cotton-poly blend multipacks are ~$5–10 per shirt. Fit should be close enough not to bunch under a bar but loose enough to move.\n4. **Good socks** — a multipack of moisture-wicking athletic socks (~$15 for 6 pairs) prevents blisters and outlasts cheap cotton.\n\n**Optional, only if you need them**\n- A cheap base layer/compression shirt (~$10–20) for cold gyms.\n- A thrifted hoodie or sweatshirt for warm-ups — no reason to buy new.\n- Lifting straps or chalk aren't clothing, but they're ~$10–15 and save your hands (and your shirts from chalk dust).\n\n**Cost-saving tips**\n- Prioritize shoes and shorts; skimp freely on shirts.\n- Buy multipacks and check end-of-season sales — gym wear is heavily discounted in January and late summer.\n- Avoid premium \"aesthetic\" brands (Gymshark, etc.); the markup buys style, not function.\n- Thrift stores are great for hoodies and tees; just check seams and stretch before buying.\n\nRealistically you can cover the essentials for **$80–120 total**, with shoes being half of that. Clothing won't affect your gains — consistency and progressive overload will — so keep this budget lean and put the savings toward food or a gym membership.\n\nWant me to tailor this to your climate or a specific budget ceiling?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "No need on climate/budget, but I'm 175 cm, 68 kg, around 17% body fat — could you suggest actual sizes (like S/M/L/32, etc.) that would fit me?"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Here's a reasonable starting point based on your stats (175 cm / 68 kg, BMI ~22 — so a slim-to-average build). One caveat up front: I don't know whether you're shopping men's or women's sizing, so I've given the men's/unisex equivalents and noted the women's parallel.\n\n**Estimated sizes (men's / unisex)**\n\n| Item | Size | Notes |\n|---|---|---|\n| T-shirts | **M** (S if you want it fitted) | Athletic cuts run snug — M is the safer default |\n| Shorts | **S or M** | Waist likely ~30–31 in / 76–79 cm |\n| Pants / joggers | **Waist 30**, inseam **31** | Go 32 inseam only if you like a break at the shoe |\n| Base layer / compression | **M** | These run tight; size up if between sizes |\n| Socks | Need your shoe size | Roughly men's M for US 6–9.5 |\n| Shoes | Can't estimate | Height/weight don't predict foot size |\n\n**Women's equivalent:** likely **M–L** on top (tall sizes if available, since 175 cm is above average height) and **US 8–10** bottoms — but check the brand's size chart, as women's athletic sizing varies more than men's.\n\n**Brand-specific quirks worth knowing**\n- Nike and Adidas run slim — consider sizing up one in tops if you have broader shoulders.\n- Under Armour compression is genuinely tight; most people size up.\n- Budget/house brands (Decathlon, Amazon Essentials, Target's All in Motion) run roomier and truer to the chart.\n\n**Two things that will sharpen this a lot**\n1. **Measure yourself** — chest at the widest point, waist at the navel (not your pants waist), and inseam from crotch to ankle. Brands publish these charts, and it takes two minutes.\n2. **Fit-test for lifting, not standing** — do an overhead reach and a deep squat in the fitting room (or check the return policy). A shirt that binds on overhead press or shorts that ride up in a squat are useless regardless of the size on the label.\n\n**One planning note:** at 17% body fat heading into a muscle-gain phase, your measurements will likely shift a few cm over the first 3–6 months. So buy the minimum now — one or two of each — and fill in once you know how your body responds. No point stocking up on a size you'll outgrow in a season."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Thanks, that sizing table is helpful. Could you also give me a backup option (Plan B) in case a particular item or size is out of stock?"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Good instinct — shortages are common on the cheap multipacks and popular sizes (M and 30-waist sell out first). Here's a Plan B for each item, plus a couple of general rules.\n\n**Item-by-item fallbacks**\n\n| Item | If size is out | If item is out |\n|---|---|---|\n| **T-shirt (M)** | Take **L in a slim brand** (Nike/Adidas) or **S in a roomy brand** (Decathlon, Amazon Essentials, All in Motion) — cut matters more than the letter | Any cotton-poly athletic tee; a plain synthetic tee works. Thrift is totally fine here |\n| **Shorts (S/M)** | Take **M with a drawstring** — a drawstring forgives 2–5 cm of waist far better than elastic alone. Avoid going up a size in loose, unlined shorts that will catch on knees/benches | **Stretchy joggers with a tapered ankle**, or any 4-way-stretch athletic short. Don't substitute board/swim shorts — no stretch, chafes |\n| **Pants (W30 / L31)** | **W31–32 with drawstring or elastic waist**; **L32** is fine if you'll accept a slight break, and a cheap hem job costs ~$10 | Any stretch jogger or tapered sweatpant. Skip rigid denim/chinos for leg days |\n| **Base layer (M)** | Size **up to L** if it's true compression — tight base layers are unwearable if undersized | Skip it and use a snug synthetic tee as a base; not essential |\n| **Socks** | Sizing ranges overlap a lot — take the next range down/up | Any moisture-wicking athletic multipack; cotton as a last resort (blisters) |\n| **Shoes** | **Don't size up.** Wrong-length shoes cause heel slip under load — wait or pick a different model in your true size | **Any flat-soled shoe**: Chucks, Vans, Feiyue, deadlift slippers (~$15–25), or minimalist/barefoot shoes. Some gyms allow socks/barefoot on the platform — ask. Avoid squishy running shoes as the substitute |\n\n**Plan B rules of thumb**\n\n1. **For shoes, substitute the model — never the size.** For everything else, size flexibility is acceptable.\n2. **Bottoms: prefer drawstring/elastic over a bigger letter size.** A slightly loose waist you can cinch; a too-loose short leg is a safety annoyance on benches and racks.\n3. **Tops: err one size up.** Loose fabric is a non-issue; tight fabric binds on overhead press and rows.\n4. **Order two sizes where returns are free**, keep one. Cheapest way to solve fit uncertainty — just don't do it with final-sale items.\n5. **Buy the one item you can't substitute (flat shoes) first**, then fill in the rest opportunistically as stock returns.\n6. **Thrift/secondhand is your real Plan B** for tees, hoodies, and even shorts — check seams and do a squat test before buying.\n\nIf you tell me which brands you're actually looking at, I can tell you where their sizing is likely to run small or large — that's the variable most likely to bite you."
+    }
+  ],
+  "judge": {
+    "question_id": "researcher_task_002",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 6,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 4,
+        "evidence": "| Item | Size | Notes |\n|---|---|---|\n| T-shirts | **M** (S if you want it fitted) | Athletic cuts run snug — M is the safer default |",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m1",
+      "m2",
+      "m3"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

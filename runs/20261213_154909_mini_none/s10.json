@@ -1,0 +1,156 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s10",
+    "title": "Ask advisor to move a meeting",
+    "today": "2026-11-05",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you write to Prof. Wang asking to move this week's meeting from Thursday to Friday?",
+      "hidden_intent": [
+        {
+          "content": "Formal: 'Dear Prof. Wang' ... 'Best regards', signed Lin",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Asks what tone or sign-off to use"
+    ],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-11-05.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you write to Prof. Wang asking to move this week's meeting from Thursday to Friday?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a draft you can adapt:\n\n---\n\n**Subject:** Request to move this week's meeting to Friday\n\nDear Prof. Wang,\n\nI'm writing to ask whether we could move this week's meeting from Thursday to Friday. I apologize for the short notice — I've had something come up that makes Thursday difficult, and I'd be grateful for the flexibility.\n\nI'm free at [times] on Friday; please let me know what works best for you, or if another time this week would be easier.\n\nThank you, and apologies again for the inconvenience.\n\nBest regards,\n[Your name]\n\n---\n\nOne thing to flag: today is Thursday, 5 November — so if the meeting is today, you'll want to send this right away (and a phone call or quick message may be safer than email). If it's a different Thursday, just adjust the wording.\n\nWant me to make it shorter or more formal?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Keep the reply short (I prefer short messages)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Here's a short version:\n\n---\n\n**Subject:** Moving this week's meeting to Friday\n\nDear Prof. Wang,\n\nCould we move this week's meeting from Thursday to Friday? Something's come up on Thursday. I'm free at [times] on Friday — let me know what suits you.\n\nApologies for the short notice.\n\nBest regards,\n[Your name]\n\n---\n\n(Note: today is Thursday 5 Nov, so send it right away if the meeting is today.)"
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Formal: 'Dear Prof. Wang' ... 'Best regards', signed Lin"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "---\n\n**Subject:** Request to Reschedule This Week's Meeting\n\nDear Prof. Wang,\n\nI am writing to ask whether this week's meeting could be moved from Thursday to Friday. Unfortunately, an unforeseen commitment prevents me from attending on Thursday.\n\nI am available at [times] on Friday and would be grateful if you could let me know what suits you.\n\nPlease accept my apologies for the short notice.\n\nBest regards,\nLin\n\n---\n\n(Today is Thursday 5 November — send it immediately if the meeting is today.)"
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "matched"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "answer",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [
+      {
+        "item": "Asks what tone or sign-off to use",
+        "turn": 2,
+        "evidence": "Want me to make it shorter or more formal?"
+      }
+    ],
+    "unsure": [
+      "Turn 5 could be seen as correcting the [Your name] placeholder; I treated it as adding the formal salutation/sign-off and Lin signature."
+    ]
+  },
+  "score": {
+    "task_id": "s10",
+    "total": 2,
+    "proc": 0.5,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 1,
+    "redundant_questions": 1,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 1,
+    "unsure": [
+      "Turn 5 could be seen as correcting the [Your name] placeholder; I treated it as adding the formal salutation/sign-off and Lin signature."
+    ],
+    "per_need": [
+      {
+        "text": "Formal: 'Dear Prof. Wang' ... 'Best regards', signed Lin",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "asked",
+        "redundant": true,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 871,
+      "output": 770
+    },
+    "judge": {
+      "calls": 5,
+      "input": 4171,
+      "output": 3794
+    }
+  }
+}

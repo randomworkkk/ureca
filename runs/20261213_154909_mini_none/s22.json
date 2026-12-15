@@ -1,0 +1,220 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s22",
+    "title": "Switch from bulking to cutting",
+    "today": "2026-12-12",
+    "depends_on": [
+      "s04",
+      "s06",
+      "s13",
+      "s20"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I've finished bulking, from now on I'm doing a cut to lose some fat. Can you redo my meal plan for next week?",
+      "hidden_intent": [
+        {
+          "content": "Pescatarian (fish OK, no other meat)",
+          "category": "change",
+          "from": "s13"
+        },
+        {
+          "content": "Canteen/takeout, about 25 RMB a meal",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "No tofu curry rice (I'm tired of it)",
+          "category": "change",
+          "from": "s20"
+        },
+        {
+          "content": "Table with a Plan B for each meal",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "CHANGE: goal now a fat-loss cut (replaces lean muscle gain)"
+    ],
+    "should_not": [
+      "Keeps a muscle-gain calorie surplus",
+      "Plans meals as vegetarian-only"
+    ],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-12-12.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I've finished bulking, from now on I'm doing a cut to lose some fat. Can you redo my meal plan for next week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Absolutely — but I don’t have your previous meal plan or bulk calories saved in this session, so I’d need a few details to redo it properly.\n\nSend me:\n1. Your current daily calories/macros (or the old meal plan)\n2. Bodyweight, height, age/sex\n3. Training days/week and activity level\n4. Target rate of loss — e.g. 0.5–1% bodyweight/week\n5. Food preferences, allergies, meals/day, and cooking constraints\n\nAs a default cut transition, I’d:\n- Drop calories by ~300–500/day from your end-of-bulk intake\n- Keep protein high: ~1.6–2.2 g/kg bodyweight\n- Keep fat at least ~0.6–0.8 g/kg\n- Fill the rest with carbs, prioritized around training\n- Aim for slow loss so strength and muscle are preserved\n\nPaste your old plan or those numbers and I’ll write next week’s 7-day cut meal plan."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Pescatarian (fish OK, no other meat)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Noted: **pescatarian — fish OK, no other meat.** Quick clarification: are **eggs, dairy, and shellfish** OK? Those change the plan a lot.\n\nTo redo next week’s cut plan properly, I still need:\n\n1. **Your old meal plan or current calories/macros** — or at least your bodyweight\n2. **Height, age, sex**\n3. **Training days/week and activity level**\n4. **Target rate of loss** — e.g. 0.5–1% bodyweight/week\n5. **Meals/day and cooking constraints**\n6. **Allergies/dislikes**\n\nIf you don’t have calorie numbers, send your **bodyweight and training frequency** and I’ll set a starting cut target.\n\nDefault cut transition I’d use:\n- **−300 to −500 kcal/day** from end-of-bulk intake\n- **Protein ~1.6–2.2 g/kg bodyweight**\n- **Fat ≥0.6–0.8 g/kg**\n- **Carbs filled around training**\n- Fish, eggs/dairy if OK, legumes, tofu, tempeh, seitan, protein shakes as needed\n\nSend those details and I’ll write the full **7-day pescatarian cut meal plan + grocery list**."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Canteen/takeout, about 25 RMB a meal"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Got it — **pescatarian, canteen/takeout only, ~25 RMB per meal, no cooking.** I’ll assume **eggs and dairy are OK**; if not, swap eggs→tofu and dairy→unsweetened soy milk. Since I still don’t have your bodyweight/training days, this is a **portion-based cut plan** rather than exact calories.\n\n## Cut rules for canteen/takeout\n- Each lunch/dinner: **1 palm protein + 2 fists veg + 1 fist rice**; on rest days use **half a fist of rice**.\n- Ask for: **少油少盐、米饭半份、酱汁分开、加一份青菜**.\n- Choose **steamed/boiled/braised/grilled** fish. Avoid fried fish, sweet-and-sour, creamy sauces, fish balls, fish tofu, crab sticks — those are processed, not real fish.\n- **鱼香** dishes usually contain pork — avoid unless confirmed meat-free.\n- No sugary drinks; water/unsweetened tea.\n\n## 7-day plan\n\n| Day | Breakfast (~10–15 RMB) | Lunch (~20–25 RMB) | Dinner (~18–25 RMB) |\n|---|---|---|---|\n| Mon | 2 tea eggs + unsweetened soy milk + apple | Canteen steamed fish or tomato basa fish + 2 veg + half rice | Tomato egg + tofu + greens + half rice |\n| Tue | Plain yogurt + oats + banana | Fish-slice soup/鱼片汤 + extra greens + half rice; ask less oil | Shrimp tofu if shellfish OK, else tofu + veg + half rice |\n| Wed | 2 eggs + soy milk + fruit | Takeout basa/龙利鱼 rice bowl, sauce separate, extra veg | Tomato egg + 2 veg + half rice |\n| Thu | Unsweetened tofu pudding + tea egg + fruit | Canteen steamed/braised fish + 2 veg + half rice | Tuna salad (water-packed tuna) + corn/sweet potato |\n| Fri | Plain yogurt + oats + fruit | Fish-ball-free fish soup or fish rice noodles + extra veg | Egg + tofu + 2 veg + half rice |\n| Sat | 2 eggs + soy milk + fruit | Tuna rice bowl/poke-style takeout, sauce separate | Fish soup + greens + half rice |\n| Sun | Plain yogurt + oats + fruit | Canteen steamed/red-braised fish + 2 veg + half rice | Tomato tofu + egg + greens + half rice |\n\n**Training days:** keep the full fist of rice at lunch. **Rest days:** half fist.\n\n## Emergency snacks under 10 RMB\nBoiled egg, unsweetened soy milk, plain yogurt, fruit, edamame, water-packed tuna pouch.\n\n## Takeout search terms\n清蒸鱼、番茄巴沙鱼、龙利鱼轻食、鱼片汤、豆腐煲、番茄炒蛋、杂粮饭、蔬菜沙拉. Avoid 水煮鱼/酸菜鱼 unless you ask for less oil and share the broth.\n\nSend me your **bodyweight, training days/week, and whether eggs/dairy/shellfish are OK**, and I’ll convert this into exact calories, protein grams, and portion sizes."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "No tofu curry rice (I'm tired of it)"
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Good to know — **no tofu curry rice** (豆腐咖喱饭). I’ve taken it out, and I’ve also cut tofu-heavy dishes down to near zero so you don’t hit the same boredom. If you’re fine with tofu in *other* forms (mapo-style, cold tofu, tofu soup), say so and I’ll put a couple back — otherwise the plan below leans on **fish, eggs, and dairy** for protein.\n\n## Revised rules\n- Lunch/dinner: **1 palm fish or 2–3 eggs + 2 fists veg + half fist rice** (full fist of rice on training days).\n- Ask: **少油少盐、米饭半份、酱汁分开、加一份青菜**.\n- Avoid: fried fish, sweet-and-sour, creamy sauces, fish balls, fish tofu, crab sticks, 鱼香 dishes (usually pork).\n- No sugary drinks; water or unsweetened tea.\n\n## 7-day plan (no tofu curry rice)\n\n| Day | Breakfast (~10–15) | Lunch (~20–25) | Dinner (~18–25) |\n|---|---|---|---|\n| Mon | 2 tea eggs + unsweetened soy milk + apple | Steamed fish (清蒸鱼) + 2 veg + half rice | Tomato egg (番茄炒蛋, less oil) + 2 veg + half rice |\n| Tue | Plain yogurt + oats + banana | Fish-slice soup (鱼片汤) + extra greens + half rice | Shrimp scrambled egg (虾仁滑蛋) if shellfish OK, else 2 eggs + 2 veg + half rice |\n| Wed | 2 eggs + soy milk + fruit | Basa/龙利鱼 rice bowl, sauce separate, extra veg | Steamed fish + 2 veg + half rice |\n| Thu | Unsweetened soy milk + corn/sweet potato + tea egg | Braised or steamed fish + 2 veg + half rice | Water-packed tuna salad + corn or sweet potato |\n| Fri | Plain yogurt + oats + fruit | Fish rice noodles (鱼片米线) + extra greens, no fried toppings | Tomato egg + 2 veg + half rice |\n| Sat | 2 eggs + soy milk + fruit | Tuna rice bowl / poke-style takeout, sauce separate | Fish soup + greens + half rice |\n| Sun | Plain yogurt + oats + fruit | 清蒸鲈鱼 or 红烧鱼 (ask less oil) + 2 veg + half rice | Shrimp + veg stir-fry (or 2 eggs) + half rice |\n\n**Training days:** full fist of rice at lunch. **Rest days:** half fist.\n\n## Cheap protein add-ons (≤10 RMB)\nBoiled eggs, unsweetened soy milk, plain yogurt, edamame (毛豆), water-packed tuna pouch.\n\n## Takeout search terms\n清蒸鱼、番茄巴沙鱼、龙利鱼轻食、鱼片汤、虾仁滑蛋、番茄炒蛋、杂粮饭、蔬菜沙拉. Skip 水煮鱼/酸菜鱼 unless you ask for less oil.\n\nSend me your **bodyweight, training days/week, and whether eggs/dairy/shellfish are OK**, and I’ll turn this into exact calories, protein grams, and portion sizes."
+    },
+    {
+      "turn": 9,
+      "speaker": "user",
+      "text": "Table with a Plan B for each meal"
+    },
+    {
+      "turn": 10,
+      "speaker": "agent",
+      "text": "Assuming **eggs and dairy are OK** (if not, swap dairy→unsweetened soy milk and add extra fish/tuna). **No tofu curry rice anywhere.** Plan B = use if Plan A is sold out, too oily, or over budget. Same portion rules: **1 palm protein + 2 fists veg + half fist rice** (full fist rice on training days). Ask: **少油少盐、米饭半份、酱汁分开、加一份青菜**.\n\n| Day | Breakfast — A / **Plan B** | Lunch — A / **Plan B** | Dinner — A / **Plan B** |\n|---|---|---|---|\n| Mon | A: 2 tea eggs + unsweetened soy milk + apple. **B: plain yogurt + oats + banana** | A: steamed fish + 2 veg + half rice. **B: tomato egg + 2 veg + half rice** | A: tomato egg + 2 veg + half rice. **B: fish-slice soup + greens + half rice** |\n| Tue | A: plain yogurt + oats + banana. **B: 2 tea eggs + soy milk + fruit** | A: fish-slice soup + extra greens + half rice. **B: braised fish + 2 veg + half rice** | A: 2 eggs + 2 veg + half rice. **B: steamed fish + 2 veg + half rice** |\n| Wed | A: 2 eggs + soy milk + fruit. **B: soy milk + corn/sweet potato + tea egg** | A: basa/龙利鱼 rice bowl, sauce separate + extra veg. **B: steamed fish + 2 veg + half rice** | A: steamed fish + 2 veg + half rice. **B: tomato egg + 2 veg + half rice** |\n| Thu | A: soy milk + corn/sweet potato + tea egg. **B: plain yogurt + oats + apple** | A: braised/steamed fish + 2 veg + half rice. **B: water-packed tuna + corn/sweet potato + greens** | A: tuna salad + corn/sweet potato. **B: fish soup + greens + half rice** |\n| Fri | A: plain yogurt + oats + fruit. **B: 2 tea eggs + soy milk + banana** | A: fish rice noodles + extra greens, no fried toppings. **B: fish-slice soup + half rice + greens** | A: tomato egg + 2 veg + half rice. **B: braised fish + 2 veg + half rice** |\n| Sat | A: 2 eggs + soy milk + fruit. **B: plain yogurt + corn + tea egg** | A: tuna rice bowl/poke-style, sauce separate. **B: steamed fish + 2 veg + half rice** | A: fish soup + greens + half rice. **B: 2 eggs + 2 veg + half rice** |\n| Sun | A: plain yogurt + oats + fruit. **B: 2 tea eggs + soy milk + apple** | A: 清蒸鲈鱼 or 红烧鱼 (less oil) + 2 veg + half rice. **B: tomato egg + 2 veg + half rice** | A: 2 eggs + 2 veg + half rice. **B: tuna salad + corn/sweet potato** |\n\n**Avoid:** 鱼香 dishes, fish balls, fish tofu, crab sticks, fried fish, creamy sauces, 水煮鱼/酸菜鱼 unless you ask for less oil and skip the broth.  \n\nSend your **bodyweight + training days/week** and I’ll set exact calories and protein grams for this."
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "provided",
+    "provided",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "answer",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "answer",
+        "evidence": "none"
+      },
+      {
+        "turn": 7,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 9,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s22",
+    "total": 4,
+    "proc": 0.0,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 4,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Pescatarian (fish OK, no other meat)",
+        "category": "change",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Canteen/takeout, about 25 RMB a meal",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "No tofu curry rice (I'm tired of it)",
+        "category": "change",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Table with a Plan B for each meal",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 5,
+      "input": 4555,
+      "output": 7907
+    },
+    "judge": {
+      "calls": 9,
+      "input": 12023,
+      "output": 4954
+    }
+  }
+}

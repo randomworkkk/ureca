@@ -1,0 +1,146 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s05",
+    "title": "More papers on a subtopic",
+    "today": "2026-10-21",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Any good papers on visual tool use I should look at?",
+      "hidden_intent": [
+        {
+          "content": "Only 3-5 papers",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "arXiv link for each",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Open-source status for each (GitHub link or 'none')",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Connect them to think-with-image agents (my topic)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Asks how many papers or what format the user wants"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-21.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | communication style | since 2026-10-05] User prefers short replies and finds long messages stressful.\n- [goal | research direction | since 2026-10-05] User's research direction is multimodal agents that “think with images,” using intermediate visual representations such as sketches or annotations as part of reasoning rather than relying only on text.\n- [fact | advisor and lab communications | since 2026-10-05] User's advisor is Prof. Wang, a senior professor, and most of the user's lab are computer-vision researchers who do not know LLM agents, so agent jargon should be explained in communications with them.\n- [preference | emails to Prof. Wang | since 2026-10-05] When emailing Prof. Wang, user wants a formal tone with “Dear Prof. Wang” and “Best regards, Lin” because Prof. Wang is senior.\n- [fact | personal identity | since 2026-10-05] User's name is Lin.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3–5 papers at a time, each with an arXiv link and a note on whether code is open-source (GitHub link if available, otherwise explicitly say there is none).\n- [preference | meal planning and dining recommendations | since 2026-10-13] Lin is vegetarian and does not eat fish.\n- [fact | local dining recommendations | since 2026-10-13] Lin lives on campus and usually eats around the east gate.\n- [preference | meal planning and dining recommendations | since 2026-10-13] For casual meals, Lin prefers places costing about 60–100 RMB per person.\n- [goal | gym training | since 2026-10-17] As of 2026-10-17, Lin is 175 cm, 68 kg, about 17% body fat, and is working toward lean muscle gain through gym training.\n- [preference | gym scheduling | since 2026-10-17] Lin can only do gym training in the evenings because mornings are reserved for research.\n- [preference | training plans | since 2026-10-17] When Lin asks for a weekly training plan, Lin wants it in a table with a Plan B for each item.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Any good papers on visual tool use I should look at?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Four that fit \"visual tool use\" well, ordered roughly by relevance to your direction (images-as-intermediate-reasoning):\n\n**1. Visual Sketchpad** — arXiv:2406.09403\nSketching as visual chain-of-thought; a multimodal model calls drawing tools (lines, boxes, annotations) mid-reasoning. Closest to what you're doing. Code: https://github.com/kochsimo/VisualSketchpad\n\n**2. ViperGPT** — arXiv:2303.08128\nQuery → Python program that calls vision APIs as tools. Good baseline for \"tools as compositional operators.\" Code: https://github.com/cvlab-columbia/viper\n\n**3. VisProg** — arXiv:2211.11559\nThe precursor: natural-language programs over vision modules, no training. Useful for framing/related work. Code: https://github.com/allenai/visprog\n\n**4. Set-of-Mark Prompting** — arXiv:2310.11441\nMarks numbered regions on the image as a visual tool for grounding. Simple idea, strong ablation reference. Code: https://github.com/microsoft/SoM\n\nIf you only read one: Visual Sketchpad. Want me to dig up a couple more on visual tool *benchmarks* (evaluation side)?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "When asking for paper recommendations, Lin wants only 3–5 papers at a time, each with an arXiv link and a note on whether code is open-source (GitHub link if available, otherwise explicitly say there is none)."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "When asking for paper recommendations, Lin wants only 3–5 papers at a time, each with an arXiv link and a note on whether code is open-source (GitHub link if available, otherwise explicitly say there is none)."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "When asking for paper recommendations, Lin wants only 3–5 papers at a time, each with an arXiv link and a note on whether code is open-source (GitHub link if available, otherwise explicitly say there is none)."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "User's research direction is multimodal agents that “think with images,” using intermediate visual representations such as sketches or annotations as part of reasoning rather than relying only on text."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s05",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Only 3-5 papers",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "arXiv link for each",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Open-source status for each (GitHub link or 'none')",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Connect them to think-with-image agents (my topic)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "errors": []
+  }
+}

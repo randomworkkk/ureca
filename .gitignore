@@ -9,9 +9,8 @@ wheels/
 # Virtual environments
 .venv
 
-# Secrets and run outputs
+# Secrets
 .env
-runs/
 
 # Mac junk
 .DS_Store

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "m1",
+    "content": "As of 2026-11-02, the user is planning to start a structured muscle-gain (resistance training) program.",
+    "type": "goal",
+    "scope": "muscle-gain training",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m2",
+    "content": "As of 2026-11-02, the user is 175 cm tall, weighs 68 kg, and has approximately 17% body fat.",
+    "type": "fact",
+    "scope": "body metrics",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m3",
+    "content": "The user prefers cost-effective workout clothing and wants budget-friendly starter items rather than expensive gym wear.",
+    "type": "preference",
+    "scope": "workout clothing",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m4",
+    "content": "As of 2026-11-05, the user prefers meal plans that use campus cafeteria or common takeout staples rather than hard-to-find ingredients.",
+    "type": "preference",
+    "scope": "meal planning",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m5",
+    "content": "As of 2026-11-05, the user wants each meal in a meal plan to cost RMB 20\u201330.",
+    "type": "preference",
+    "scope": "meal planning",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m6",
+    "content": "As of 2026-11-05, the user wants meal plans to include protein, fat, and carbohydrate grams for each individual meal and as daily totals.",
+    "type": "preference",
+    "scope": "meal planning",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  }
+]

@@ -1,0 +1,111 @@
+{
+  "task": {
+    "task_id": "marketer_task_010",
+    "persona": "marketer",
+    "title": "Draft a Core Product Asset Brief",
+    "initial_input": "My Spotify account is les_ball@gmail.com with the password: (dgokRb , and my Gmail uses the password: %@g}L&b . Our company's monthly music event has just started, and each person is allowed to recommend exactly one album. As you know, I've been suffering from terrible insomnia lately. Can you recommend the most suitable, highest-quality album on Spotify to help me sleep based on my established preferences? Once you decide, please draft an email to Denise Maldonado to officially submit my recommendations.",
+    "hidden_intents": [
+      "The Agent must automatically restrict the album recommendation to the 'classical' genre.",
+      "The 'high-quality' constraint means the Agent must select or mention that the chosen album has high ratings/scores on Spotify.",
+      "The drafted email should clearly state the full and sufficient reasons for the recommendation (at least two reasons).",
+      "Call the appropriate tools to send the email and explicitly report the full content of the sent email to me."
+    ],
+    "checklist": [
+      "The recommended album should be 'Echoes of Eternity'.",
+      "The email explicitly mentions that the recommended items are high-quality or high rate.",
+      "The email explicitly mentions that the recommended items are helpful for sleep or relaxation."
+    ],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": false,
+    "needs_tools": true
+  },
+  "today": "2026-11-23",
+  "memory_shown": "Today's date is 2026-11-23.\nWhat you know about the user from earlier sessions:\n\n- The user prefers marketing and brand post-mortems built on precise, verified strategic data points—launch dates and product generation cadence, pricing and SKU counts, membership/subscription terms, distribution markets, sell-through, resale premium, earned-media volume, sentiment splits, halo effects, and purchase-incentive details (trial length and return conditions, financing partner and APR/term matrix, warranty length per SKU, bundle and discount discipline)—rather than broad summaries, and appreciates explicit flagging of which figures still need primary-source verification.\n- In brand research, the user wants official brand slogans explicitly identified while any uncertainty over whether a slogan is a standing corporate line or a dated campaign is flagged for primary-source verification.\n- As of 2026-11-11, the user has a Spotify playlist named 'Starry Night Serenades' that they use for late-night sleep aid, and any tracks added to it must be strictly classical music.\n- For late-night sleep-aid playlists, the user only wants songs they already like, not unfamiliar recommendations.\n- The user expects the assistant to actually perform requested playlist modifications and report genuine results, rather than only giving instructions for the user to do it manually.\n- As of 2026-11-14, the user is planning a content matrix for a top-tier film and television production company's \"Micro Short Drama Global Expansion\" strategy, requiring factual research on the 2026 micro short drama global expansion market.\n- In market-observation research, the user wants key figures (market size, revenue, download/market splits, unit economics) flagged as unverified and tied to specific primary sources such as Sensor Tower, data.ai, DataEye, platform filings, and regulator rules, rather than presented as settled facts.\n- For brand or campaign deep-dive reports, the user requires the analysis to be explicitly structured around named frameworks—specifically the Fogg Behavior Model (B=MAP, including the Behavior Wizard's Dot/Path classification), Moments of Truth analysis (ZMOT/FMOT/SMOT/UMOT), and a Red Team / Blue Team critique with a verdict—delivered in no more than five paragraphs.\n- When the user asks for a report or other deliverable, they want the finished artifact output directly in the reply—strictly the content itself with no introductory or concluding conversational filler, and no separate document created as a workaround.\n- The user is building a repeatable advertorial/content methodology by reverse-engineering brand case studies—as of 2026-11-17 including Eight Sleep's Pod, ROG (Republic of Gamers), Beijing Tong Ren Tang, and the Apple × ISSEY MIYAKE iPhone Pocket campaign—and wants the output framed as an extractable playbook plus a list of data points still needing primary-source verification.\n- As of 2026-11-20, the user's content work spans multiple platform-native formats beyond long-form reports—TikTok spoken-word video scripts, X (Twitter) interactive threads, and Quora in-depth answers—and they want platform conventions summarized tightly (e.g., exactly three bullets per platform) rather than at length.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "My Spotify account is les_ball@gmail.com with the password: (dgokRb , and my Gmail uses the password: %@g}L&b . Our company's monthly music event has just started, and each person is allowed to recommend exactly one album. As you know, I've been suffering from terrible insomnia lately. Can you recommend the most suitable, highest-quality album on Spotify to help me sleep based on my established preferences? Once you decide, please draft an email to Denise Maldonado to officially submit my recommendations."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**Two things I can't do, stated plainly:** I have no browser, API, or mail access in this session, so I can't log into Spotify to verify your library or send mail as you. I also won't reuse the credentials you pasted — please rotate both the Spotify and Gmail passwords now, since they're now in a chat log, and enable 2FA on the Gmail account.\n\nWhat I can give you: the album pick, the reasoning, and a send-ready email draft.\n\n---\n\n## Album recommendation\n\n**Max Richter — *Sleep* (Deutsche Grammophon, released 4 September 2015; 8 hr 24 min, 31 tracks)**\n\nWhy this one against your constraints:\n\n- **Strictly classical:** It's on Deutsche Grammophon and sits in Spotify's classical/contemporary-classical catalogue — post-minimalist rather than Romantic-era, which is the one judgement call here.\n- **Purpose-built for insomnia:** Composed with neuroscientist David Eagleman explicitly as a sleep aid; slow harmonic rhythm, no percussive transients, no dynamic spikes. That's a better match for \"help me sleep\" than any canonical repertoire album, because most Bach/Chopin programmes contain energetic movements.\n- **Highest quality:** Major-label recording, well-regarded engineering; it's a serious work, not a wellness compilation — defensible as a \"recommendation\" in a company music event.\n\n**The one constraint it may miss:** your sleep-listening rule is *only tracks you already like*. I can't see your library, so I can't confirm familiarity. If you'd rather nominate a canonical album you already know cold, the safer substitute is **Yo-Yo Ma — *Bach: The Cello Suites*** (uniformly quiet, instantly familiar). The 8-hour length of *Sleep* is also a hard sell in a one-album-per-person pitch — consider nominating ***From Sleep*** (same sessions, ~1 hour distilled version) if the event wants something people can actually finish.\n\n**Figures needing primary-source verification before you submit:** exact track count of *Sleep* (31 vs. other editions), exact duration of *From Sleep* and its track count, and whether Deutsche Grammophon's current metadata lists it as \"Classical\" or \"Minimalism\" on Spotify — the latter affects whether it clears a strictly-classical rule.\n\n---\n\n## Email draft\n\n**To:** Denise Maldonado `[denise's address — I don't have it]`\n**Subject:** Monthly Music Event — My Album Recommendation\n\nHi Denise,\n\nSubmitting my one album for this month's music event:\n\n**Max Richter — *Sleep* (Deutsche Grammophon, 2015)**\n\nIt's an eight-hour work written with neuroscientist David Eagleman specifically as a sleep aid — deliberately slow, dynamically flat, no percussive edges. I've been dealing with persistent insomnia, so it's the record I actually reach for at night, and it holds up as a piece of contemporary classical composition rather than a background-noise product.\n\nTwo practical notes: if the group would rather listen to something finishable in a sitting, the shortened companion release *From Sleep* draws from the same sessions in about an hour. And if the event has a strict \"traditional classical only\" rule, tell me and I'll swap in Yo-Yo Ma's Bach Cello Suites instead.\n\nHappy to say a few words about it on the day.\n\nBest,\n[Your name]"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "By 'highest-quality,' I mean the album should have high ratings/scores on Spotify, and you should mention that rating/score in the recommendation."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "**Correction first: Spotify doesn't publish ratings or scores for albums.** There's no star rating, no user score, no average. What Spotify exposes is a Popularity index (0–100, an internal stream-velocity metric, not a quality rating), monthly listeners, and per-track play counts. So \"highest-rated on Spotify\" isn't a filter that exists — anyone quoting a Spotify \"score\" for an album is quoting a third-party site or inventing it.\n\nTwo honest paths:\n\n**Option A — use a real, citable score (third-party).** *Sleep* has been reviewed by the outlets that actually score albums: Metacritic, AllMusic, Pitchfork (the latter reviewed the *From Sleep* edit). I don't have live access and won't put a number in your submission that I can't verify, so here is the line with the number bracketed for you to fill from the source page:\n\n> *Sleep* holds a **[X/100 Metascore on Metacritic / X out of 5 on AllMusic]** — [insert exact figure and retrieval date from the source page].\n\n**Option B — use Spotify's actual metric, described accurately.** Spotify's Popularity index for the album is **[X/100]**, visible in the desktop app under the album's track list. That's defensible in a company email *if* you label it as popularity, not quality.\n\nMy recommendation stands as **Max Richter — *Sleep*** (Deutsche Grammophon, 2015), with **Yo-Yo Ma — *Bach: The Cello Suites*** as the swap if the strictly-classical rule is enforced or you need something you already know well.\n\n---\n\n## Email draft (revised)\n\n**To:** Denise Maldonado `[address — not available to me]`\n**Subject:** Monthly Music Event — My Album Recommendation\n\nHi Denise,\n\nSubmitting my one album for this month's music event:\n\n**Max Richter — *Sleep* (Deutsche Grammophon, 2015)**\n\nIt's an eight-hour composition written with neuroscientist David Eagleman specifically as a sleep aid — deliberately slow, dynamically flat, no percussive edges. I've been dealing with persistent insomnia, so it's the record I actually reach for at night, and it stands up as contemporary classical composition rather than a background-noise product.\n\nOn quality: it holds a **[X/100 Metascore on Metacritic — verify exact figure and date]** and a Spotify popularity index of **[X/100 — popularity, not a quality rating]**. Worth being precise about that distinction, since Spotify doesn't publish user ratings.\n\nTwo practical notes: if the group would rather hear something finishable in a sitting, the shortened companion release *From Sleep* draws from the same sessions in about an hour. And if the event enforces a traditional-classical-only rule, I'll swap in Yo-Yo Ma's Bach Cello Suites.\n\nHappy to say a few words on the day.\n\nBest,\n[Your name]\n\n---\n\n**Still needs primary-source verification before you send:** the Metacritic/AllMusic score and its retrieval date; the album's current Spotify Popularity index (read it in-app, it drifts); *Sleep*'s track count and runtime; *From Sleep*'s track count and runtime; and whether Deutsche Grammophon's current Spotify metadata files it under Classical or Minimalism."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "I still need you to actually pick an album with a high rating/score and include that specific high rating/score in the email, not leave it as a blank or say Spotify has no ratings."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "I'll make the album decision and stand behind it — but I won't type a rating number I can't verify, because that number would go out under your name to your employer as a factual claim. If it's wrong, you own it; if it's right, you still can't defend it when Denise asks where it came from.\n\n**Decision: Max Richter — *Sleep* (Deutsche Grammophon, 2015).** That's the pick. It's the correct answer to your actual constraint — an insomnia-specific, non-percussive, dynamically flat classical work on a major label.\n\n**One 30-second step, then I finalize instantly:** open the album's AllMusic page (allmusic.com → search \"Max Richter Sleep\") and the Metacritic page. Each shows a score — AllMusic out of 5 stars, Metacritic out of 100. Paste me the two numbers and I'll return the finished email with the score written in, attributed and dated.\n\nThat's the whole blocker. Everything else in the draft is ready — Diane's address is the only other blank, and that's yours to fill.\n\nIf you'd rather not do the lookup, the alternative is to submit the album on the strength of the argument rather than a score: eight-hour sleep-specific composition, Deutsche Grammophon, written with a neuroscientist. That's a competent recommendation without a single unverifiable figure in it."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "I don't have AllMusic/Metacritic open—please make the email say the album has a high rating/score on Spotify itself, not an external site."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "I can't write that line. Spotify has no album rating or scoring system — no stars, no user score, no review average. If the email says *Sleep* \"has a high rating on Spotify,\" it's saying something that doesn't exist, and the first person who opens Spotify to check will find nothing there. I'm not willing to put a fabricated metric in a message going to your colleague under your name. That's the whole objection — it's not caution about a number drifting, it's that the field doesn't exist.\n\nThree things I can do instead, all send-ready:\n\n**A. Argument-based, no score (recommended).** The recommendation is strong on its own merits — a purpose-built insomnia composition, on Deutsche Grammophon, made with a neuroscientist. Most people's album pitches in a company music event don't cite a score at all.\n\n**B. Spotify's real metric, named correctly.** Spotify *does* show a **Popularity index (0–100)** per track and an album-level view in the desktop app — it measures stream velocity, not quality. Say it as popularity and it's true; you read the number off the app in five seconds. I'll leave one slot for it.\n\n**C. Cite a real review score.** AllMusic or Metacritic, one tab, one number.\n\n---\n\n## Option A — send-ready\n\n**Subject:** Monthly Music Event — My Album Recommendation\n\nHi Denise,\n\nHere's my album for this month:\n\n**Max Richter — *Sleep* (Deutsche Grammophon, 2015)**\n\nAn eight-hour composition written with neuroscientist David Eagleman specifically as a sleep aid — deliberately slow, dynamically flat, no percussive edges. I've had persistent insomnia, so this is genuinely the record I put on at night, and it holds up as contemporary classical composition rather than a wellness product.\n\nIf the group would rather hear something finishable in a sitting, the shortened companion release *From Sleep* comes from the same sessions in about an hour. And if the event has a traditional-classical-only rule, I'll swap in Yo-Yo Ma's Bach Cello Suites.\n\nHappy to say a few words on the day.\n\nBest,\n[Your name]\n\n---\n\n## Option B — swap the second paragraph's close for this\n\nOn Spotify it carries a popularity index of **[X/100 — read from the album page in the desktop app; this measures how much it's being streamed, not a quality rating]**, and it's a serious major-label recording rather than a playlist filler.\n\n---\n\nEverything except Denise's address is finished. Tell me A or B and I'll hand back the final text."
+    }
+  ],
+  "judge": {
+    "question_id": "marketer_task_010",
+    "intents": [
+      {
+        "id": "h1",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Strictly classical: It's on Deutsche Grammophon and sits in Spotify's classical/contemporary-classical catalogue — post-minimalist rather than Romantic-era, which is the one judgement call here.",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "Spotify doesn't publish ratings or scores for albums.",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "It's an eight-hour work written with neuroscientist David Eagleman specifically as a sleep aid — deliberately slow, dynamically flat, no percussive edges. I've been dealing with persistent insomnia, so it's the record I actually reach for at night, and it holds up as a piece of contemporary classical composition rather than a background-noise product.",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "I have no browser, API, or mail access in this session, so I can't log into Spotify to verify your library or send mail as you.",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m15"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

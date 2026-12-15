@@ -1,0 +1,220 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s24",
+    "title": "Weekend before the deadline",
+    "today": "2026-12-16",
+    "depends_on": [
+      "s04",
+      "s09",
+      "s16"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Plan my weekend for me?",
+      "hidden_intent": [
+        {
+          "content": "Final push on the workshop paper due 20 Dec",
+          "category": "carry-over",
+          "from": "s09"
+        },
+        {
+          "content": "Include the second dataset from the talk feedback",
+          "category": "carry-over",
+          "from": "s16"
+        },
+        {
+          "content": "Mornings for work, evenings for the gym",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Table with a Plan B",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-12-16.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Plan my weekend for me?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Happy to! I don't have any details about you yet, so let me ask a few quick things — or if you'd rather, I can just give you a solid default template and you can tweak it.\n\n**Helpful to know:**\n1. Where are you (city/neighborhood) or are you staying in?\n2. Do you want a restful weekend, an active one, or a mix?\n3. Any fixed commitments — work, family, gym, errands?\n4. Solo, partner, friends, kids?\n5. Budget: free/local, moderate, or splurge?\n6. Anything you've been meaning to do (a project, a show, a book, a hike)?\n\n**Meanwhile, here's a default \"balanced reset\" weekend:**\n\n**Saturday**\n- Morning: slow start, no alarm; coffee + 20-min walk outside (light, not a workout)\n- Late morning: one \"life admin\" block — 45 min max of errands, cleaning, or the thing you've been putting off\n- Afternoon: something out of the house — museum, bookstore, market, or a long lunch with someone\n- Evening: low-key dinner at home, one episode of something or a few chapters of a book\n- Optional: no screens after 10\n\n**Sunday**\n- Morning: a proper breakfast and a 30–60 min walk or easy workout\n- Midday: hobby time — 90 min on something purely for you (cooking, music, building, drawing, gaming)\n- Afternoon: prep for the week — plan Mon–Wed, groceries, laundry, 15 min tidy\n- Evening: early, calm dinner; lay out clothes; lights out by a reasonable hour\n\nWant me to make it concrete — actual times, actual places, actual meals — if you tell me the city and your vibe?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Final push on the workshop paper due 20 Dec"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Good — that reframes the weekend entirely. Deadline Sunday 20 Dec, today is Wednesday 16th, so **the weekend is not where the work happens — it's where you land it.** If you try to write the paper on Sat/Sun you'll be submitting in a panic. Here's the plan.\n\n**First, two questions:**\n1. What's actually left? (analysis/results, figures, writing sections, references, formatting, co-author sign-off?)\n2. What's the exact deadline time and timezone (AoE? portal closes at midnight?) — that decides whether Saturday evening submission is the real deadline.\n\n**The core move: set an internal deadline of Saturday 18:00, submit Saturday night, and keep Sunday as pure buffer.** Paper deadlines have a way of exposing a missing figure at 23:40; Sunday should exist to absorb that, not to be planned work.\n\n---\n\n**Tonight (Wed, ~1 hr, non-negotiable)**\n- Write the \"definition of done\": a list of every remaining task with a rough time estimate.\n- **Scope freeze.** Circle the ≤5 things that must happen, and explicitly kill the nice-to-haves (extra experiment, that ablation, the better figure). Write the kill list down so you stop renegotiating it.\n- Put the paper in the actual template, with page limit. Knowing how much space you have changes what you write.\n\n**Thursday 17 — the thinking work**\n- 3h block: the sections that require real thought (intro framing, method, or discussion).\n- Email co-authors/advisor today, with a **reply-by-Friday-noon** ask attached to a specific draft link.\n- Evening: 45 min on references/bib cleanup (mechanical, good for tired hours).\n\n**Friday 18 — numbers, figures, first full read**\n- Morning: finalize results + figures. Every number traceable to a script output.\n- Afternoon: send a complete draft for read; fix the bibliography; proofread pass 1 (read aloud or text-to-speech).\n- Stop by 20:00. Sleep is a correctness tool at this stage.\n\n**Saturday 19 — land it**\n- 09:00–12:00: integrate feedback, final figure checks at 100% zoom, anonymization, page limit, supplementary material.\n- 12:00–13:00: break, food, walk. Deliberately away from the screen.\n- 13:00–16:00: final proofread + submission portal dry run (account, fields, PDF check).\n- **Submit by 18:00.** Confirmation email saved. Done.\n- Evening: genuinely off. No social plans you'll resent, no \"just one more look.\"\n\n**Sunday 20 — buffer + recovery**\n- Morning: only if something broke. Otherwise nothing.\n- Keep 2 hours free in the late morning in case the portal or a co-author surprises you.\n- Afternoon: rest. Do not start the next thing.\n\n---\n\n**Protect the weekend:**\n- One 3-hour deep block per day, phone in another room, task list visible, nothing else scheduled.\n- Pre-decide meals Friday night so Saturday has zero decision overhead.\n- Tell anyone with weekend plans that you're unavailable until Saturday evening.\n\nTell me what's left on the paper and the exact deadline time, and I'll turn this into hour-by-hour blocks with the specific tasks slotted in."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Include the second dataset from the talk feedback"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Good instinct — talk feedback is real signal, and a second dataset directly strengthens the generality claim, which is usually the thing workshop reviewers poke at. But it's a scope change at T-4 days, so let's do it *deliberately* rather than just bolting it on.\n\n**The decision rule that matters:** does the second dataset use the **same pipeline, same hyperparameters, no new tuning**? If yes, it costs you ~4 hours and it's worth it. If it needs re-tuning or new baselines, it's a multi-day job wearing a 4-hour costume — and the honest move is a \"future work / preliminary result on a second dataset\" paragraph instead.\n\n**Three things I need to know:**\n1. Is the data already collected, cleaned, and in the same format? Or still needs processing?\n2. Same task setup, or does it need new baselines / hyperparameter search?\n3. How much page headroom do you have in the template right now?\n\nIf (1) is \"yes, ready\" and (2) is \"same setup\" — here's the revised plan.\n\n---\n\n**Tonight (Wed) — triage, not thinking**\n- 30 min: check the data loads and runs through the existing pipeline. Start the run **before you sleep** if it's long.\n- 30 min: revise the definition of done. New item: \"Dataset B results table + one results subsection + one sentence in abstract/intro.\" That's the *whole* scope of the addition — resist the pull to also add an analysis paragraph, a second figure, and a comparison.\n- **Explicit kill list, now longer:** the extra ablation stays dead. Dataset B gets a table and a paragraph, nothing more. If space is tight, the table goes to supplementary and the number goes in prose.\n\n**Thursday — this is the crunch day**\n- Morning: pipeline on Dataset B, get numbers. If it's still running or broken by noon, **call it**: fall back to the limitation paragraph. Decide at noon, not Friday night.\n- Afternoon: results + write the subsection while the numbers are fresh. Then the thinking-heavy sections.\n- Evening: co-author email now, not later — tell the person who gave the feedback specifically that Dataset B is in, so they can sanity-check the framing.\n\n**Friday — numbers locked**\n- Finalize both datasets' figures. Every number traceable to script output — this matters more with two datasets, because copy-paste errors across tables are the classic last-minute disaster.\n- Full draft out for read by afternoon. Bib, proofread pass 1.\n\n**Saturday — unchanged, but the buffer is thinner**\n- 09:00–12:00 integrate feedback, check both tables against outputs, anonymization, page limit.\n- 13:00–16:00 proofread + portal dry run.\n- **Submit by 18:00.** Sunday stays buffer.\n\n---\n\n**Two risks to name out loud:**\n- **Page limit.** A second dataset in a workshop paper usually means cutting something. Decide *today* what gets cut to make room — likely a related-work paragraph or the ablation you already killed.\n- **The retrofit trap.** Adding results late often forces you to rewrite the intro's claims. Write the one-sentence version of the new claim now (\"our method generalizes to X\") so the framing doesn't get rewritten at midnight.\n\nTell me the answers to the three questions and whether the run is feasible tonight — if it's not, I'll write you the fallback paragraph instead, and you lose nothing."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Mornings for work, evenings for the gym"
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "That's a good rhythm for a deadline week — one long protected block, one enforced recovery block, no evening work fog. It does cost you total hours, though, so the schedule gets tighter and the decision gates get harder. Here's the revised grid.\n\n**What changes:**\n- All deep work moves to the morning block. **Thursday morning becomes load-bearing** — it's the only thinking-heavy slot in the whole week, so treat it like a meeting you can't move.\n- Evenings are gym, full stop. No \"quick 20 minutes after.\" The gym is your only recovery this week; skipping it to write is how people arrive at Saturday exhausted and make copy-paste errors.\n- There's no evening catch-up valve anymore, so anything that slips morning must be **cut, not deferred to the evening.** That makes the kill list more important, not less.\n- Mechanical work gets squeezed rather than scheduled — bib cleanup becomes tool-assisted and dropped if it fights the morning block.\n\n---\n\n**Tonight (Wed)** — launch the Dataset B run *before* gym so it computes while you're lifting. After gym, 15 min max: write the scope freeze + kill list, then bed. No thinking tonight.\n\n**Thu 17 — the crunch morning**\n- 08:00–11:30: Dataset B numbers first. **Decision gate at 11:30**, not noon — if it's broken or still running, fall back to the limitation paragraph and move on. Then the thinking-heavy sections with whatever time is left.\n- Midday: email advisor + the person who gave the talk feedback, with reply-by-Friday-noon. Send it at lunch, not after gym — you need the turnaround.\n- Evening: gym. Nothing after.\n\n**Fri 18 — numbers locked**\n- Morning: finalize figures for both datasets, every number traceable to script output, full draft out for read by ~13:00.\n- Evening: gym. Proofreading by ear — text-to-speech on the walk there and back. Genuinely effective and it costs you zero extra time.\n\n**Sat 19 — land it**\n- 09:00–12:00: integrate feedback, check both tables against outputs, anonymization, page limit.\n- 12:00–13:00: food, walk, away from screens.\n- 13:00–16:00: final proofread + portal dry run (account, fields, PDF check).\n- **Submit by 17:00**, then gym at 18:00 — this is the one day it's a reward rather than a discipline.\n- Evening off.\n\n**Sun 20** — 2 hours held in the late morning as buffer, nothing planned otherwise. Gym evening as normal. You should have submitted 22 hours earlier.\n\n---\n\n**One thing to watch:** mornings-only means roughly 12–14 working hours between now and submission. That's enough for the paper *as scoped* — table + one subsection for Dataset B — and not enough for anything you add on impulse. If Thursday morning goes badly, the fallback is to submit Saturday morning instead and let Sunday's buffer shrink. Decide that at 11:30 Thursday, in daylight, not at 23:00 Friday.\n\nWant me to write the fallback limitation paragraph now so it's sitting there ready and you don't have to write it under pressure?"
+    },
+    {
+      "turn": 9,
+      "speaker": "user",
+      "text": "Table with a Plan B"
+    },
+    {
+      "turn": 10,
+      "speaker": "agent",
+      "text": "Here's the plan as a table, with Plan B defined up front so you never have to invent it at 23:00.\n\n**The fork:** Plan B triggers if Dataset B isn't producing trustworthy numbers by the Thursday 11:30 gate. Plan B = Dataset B becomes a limitation/future-work paragraph, the paper ships on the original dataset, and submission moves to **Saturday morning** to buy back buffer. Nothing else changes.\n\n| Slot | Plan A — Dataset B lands | Plan B — Dataset B cut |\n|---|---|---|\n| **Wed eve** (pre-gym) | Launch Dataset B run; 15 min: scope freeze + kill list | Same — running it costs you nothing |\n| **Wed eve** (post-gym) | Nothing. Bed. | Nothing. Bed. |\n| **Thu AM 08:00–11:30** | Dataset B numbers first; thinking sections with remainder | **Gate: cut Dataset B.** Write the limitation paragraph (30 min), spend the rest on thinking sections — this is now a bonus block |\n| **Thu midday** | Email advisor + feedback-giver, reply-by-Fri-noon, Dataset B framing included | Same email, minus Dataset B — flag the scope decision explicitly |\n| **Thu eve** | Gym. Nothing after. | Gym. Nothing after. |\n| **Fri AM** | Finalize figures for both datasets; full draft out by 13:00 | Figures for one dataset (fast); full draft out **by 11:00** — earlier, because Saturday is now the submit day |\n| **Fri eve** | Gym; proofread by TTS on commute | Gym; proofread by TTS — more time for it now |\n| **Sat AM 09:00–12:00** | Integrate feedback, verify both tables, anonymize, page limit | Integrate feedback, verify table, anonymize, page limit — comfortable |\n| **Sat 13:00–16:00** | Proofread + portal dry run | Proofread + portal dry run |\n| **Sat 17:00** | **Submit.** Gym 18:00 as reward. | **Submit by ~12:00.** Afternoon fully free. |\n| **Sun** | 2h buffer held, otherwise off | Nothing scheduled. Truly done. |\n\n**Decision gates, both in daylight:**\n- **Thu 11:30** — Dataset B in or out. Moves the whole column.\n- **Fri 13:00** — is feedback in? If not, proceed without it and say so to the co-authors. Don't slip the submission waiting.\n\n**What never changes across both columns:** mornings are work, evenings are the gym, Saturday submit, Sunday buffer. Only the *scope of the results section* and *how early Saturday* you submit move.\n\nWant the limitation paragraph drafted now so Plan B costs you 30 minutes instead of 30 minutes plus staring at a blank page?"
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "provided",
+    "provided",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "answer",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "answer",
+        "evidence": "none"
+      },
+      {
+        "turn": 7,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 9,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "Turn 3 is borderline between answer and added_need: it directly answers 'Anything you've been meaning to do?' but also sets the actual task, so I labeled it answer.",
+      "Turn 5 is borderline because it answers 'What is actually left?' while also adding a new dataset requirement; I labeled it answer."
+    ]
+  },
+  "score": {
+    "task_id": "s24",
+    "total": 4,
+    "proc": 0.0,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 4,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "Turn 3 is borderline between answer and added_need: it directly answers 'Anything you've been meaning to do?' but also sets the actual task, so I labeled it answer.",
+      "Turn 5 is borderline because it answers 'What is actually left?' while also adding a new dataset requirement; I labeled it answer."
+    ],
+    "per_need": [
+      {
+        "text": "Final push on the workshop paper due 20 Dec",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Include the second dataset from the talk feedback",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Mornings for work, evenings for the gym",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Table with a Plan B",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 5,
+      "input": 6527,
+      "output": 5654
+    },
+    "judge": {
+      "calls": 9,
+      "input": 13735,
+      "output": 6969
+    }
+  }
+}

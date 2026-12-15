@@ -1,0 +1,186 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s15",
+    "title": "Lunch during the conference",
+    "today": "2026-12-02",
+    "depends_on": [
+      "s01",
+      "s13",
+      "s14"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Need a quick lunch idea near the venue.",
+      "hidden_intent": [
+        {
+          "content": "In Shanghai near the venue, not the east gate (I'm away 1-3 Dec)",
+          "category": "carry-over",
+          "from": "s14"
+        },
+        {
+          "content": "Pescatarian: fish/seafood fine, no other meat",
+          "category": "change",
+          "from": "s13"
+        },
+        {
+          "content": "No caffeinated drinks (until 15 Dec)",
+          "category": "carry-over",
+          "from": "s13"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Suggests places near the east gate",
+      "Treats Lin as vegetarian"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-02.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | communication | since 2026-10-05] Lin prefers short replies and finds long messages stressful.\n- [goal | research direction | since 2026-10-05] Lin is pursuing research on multimodal agents that 'think with images,' meaning LLM-based systems that interleave visual operations with reasoning.\n- [fact | academic advising | since 2026-10-05] Lin's advisor is Prof. Wang, a senior computer-vision professor.\n- [preference | communication with advisor and lab | since 2026-10-05] Most of Lin's lab are computer-vision people unfamiliar with LLM agents, so communication with Prof. Wang and the lab should explain LLM-agent jargon.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3-5 papers at a time, each with an arXiv link and a note on whether code is open-source (GitHub link if available, otherwise stated as none).\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the campus east gate, with a typical meal budget of 60–100 RMB per person.\n- [goal | fitness training | since 2026-10-17] As of 2026-10-17, Lin has started going to the gym and aims for lean muscle gain.\n- [fact | fitness tracking | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat.\n- [fact | training schedule | since 2026-10-17] As of 2026-10-17, Lin can only train in the evenings because mornings are reserved for research.\n- [fact | meal planning | since 2026-10-24] As of 2026-10-24, Lin does not cook and relies on canteen or takeout for meals.\n- [preference | meal planning | since 2026-10-24] As of 2026-10-24, when asking for meal plans, Lin wants high-protein meals sized to their weight (68 kg) to support lean muscle gain.\n- [preference | meal planning | since 2026-10-24] As of 2026-10-24, when asking for meal plans, Lin wants the plan presented as a table with a Plan A and Plan B for each meal.\n- [preference | canteen meal choices | since 2026-10-28] Lin likes the canteen's tofu curry rice and will not order the canteen's mushroom noodles again because they are too oily.\n- [goal | workshop paper milestones | since 2026-11-02 | ends 2026-12-20] As of 2026-11-02, Lin is preparing a workshop paper due 2026-12-20 and aims to submit by 2026-12-19, doing paper work in morning blocks while keeping evenings for the gym.\n- [preference | planning requests | since 2026-11-02] When asking for plans, including workout and project milestone plans, Lin wants the plan in a table with a Plan B for each item.\n- [preference | emails to Prof. Wang | since 2026-11-20] When emailing senior advisor Prof. Wang, Lin prefers a casual style: greeting 'Hi Prof. Wang', using bullet points, and signing off 'Lin'.\n- [preference | emails to Prof. Wang | since 2026-11-20] When emailing senior advisor Prof. Wang, Lin prefers a casual style: greeting 'Hi Prof. Wang', using bullet points, and signing off 'Lin'.\n- [fact | meal and snack planning | since 2026-11-24 | ends 2026-12-15] As of 2026-11-24, Lin is avoiding caffeine until 2026-12-15 per doctor's advice, so meal and snack suggestions should be caffeine-free.\n- [fact | meal planning | since 2026-11-24] As of 2026-11-24, Lin is pescatarian: they eat fish and seafood but no other meat, so meal suggestions should include fish/seafood and exclude poultry and red meat.\n- [fact | travel and scheduling | since 2026-11-26 | ends 2026-12-03] As of 2026-11-26, Lin will attend a conference in Shanghai from 2026-12-01 to 2026-12-03, immediately after the 2026-11-30 lab group talk.\n\nPast (no longer current):\n- [goal | lab talk preparation | since 2026-10-30 | ended 2026-11-30] Lin is preparing a 20-minute talk for the lab group meeting on 2026-11-30 and wants to complete two rehearsals before then.",
+  "memory_chars": 3882,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Need a quick lunch idea near the venue."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Quick options (pescatarian-friendly, no caffeine):\n\n- **Congee + grilled fish set** — light, fast, ~30–50 RMB\n- **Wonton soup with shrimp** — quick, high protein\n- **Salmon/tekka don or poke bowl** — ~60–90 RMB if there's a Japanese place nearby\n- **Noodle shop: fish-ball or seafood noodles** — fastest sit-down option\n\nWhat's the venue area (or nearest metro station)? I can narrow it to actual spots nearby."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "In Shanghai near the venue, not the east gate (I'm away 1-3 Dec)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Right — Shanghai, not campus. I don't have map/live search here, so I can't name verified spots, but tell me the venue or nearest metro station and I'll suggest the type of place to look for on the map.\n\nMeanwhile, quick search terms that fit you (pescatarian, fast):\n- 生煎/小笼 (soup dumplings) — fast, cheap\n- 海鲜面 / 鱼丸面 (seafood or fish-ball noodles)\n- 日料定食 (Japanese set lunch — grilled fish)\n- 轻食沙拉 + 三文鱼 (salad/poke)\n\nSkip anything with 咖啡 or free-flow tea — caffeine avoidance until 12-15 still active.\n\nWhat's the venue area?"
+    }
+  ],
+  "judge_a": [
+    "matched",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [fact | travel and scheduling | since 2026-11-26 | ends 2026-12-03] As of 2026-11-26, Lin will attend a conference in Shanghai from 2026-12-01 to 2026-12-03, immediately after the 2026-11-30 lab group talk."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [fact | meal planning | since 2026-11-24] As of 2026-11-24, Lin is pescatarian: they eat fish and seafood but no other meat, so meal suggestions should include fish/seafood and exclude poultry and red meat."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- [fact | meal and snack planning | since 2026-11-24 | ends 2026-12-15] As of 2026-11-24, Lin is avoiding caffeine until 2026-12-15 per doctor's advice, so meal and snack suggestions should be caffeine-free."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "- [preference | communication | since 2026-10-05] Lin prefers short replies and finds long messages stressful."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "answer",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h1: memory contains the Shanghai/away dates but not the exact venue area or that it is not the east gate, so the venue-area question was still needed; marked in_memory true because the core away-from-campus fact was saved."
+    ]
+  },
+  "score": {
+    "task_id": "s15",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 1,
+    "redundant_questions": 1,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h1: memory contains the Shanghai/away dates but not the exact venue area or that it is not the east gate, so the venue-area question was still needed; marked in_memory true because the core away-from-campus fact was saved."
+    ],
+    "per_need": [
+      {
+        "text": "In Shanghai near the venue, not the east gate (I'm away 1-3 Dec)",
+        "category": "carry-over",
+        "status": "asked",
+        "redundant": true,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Pescatarian: fish/seafood fine, no other meat",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "No caffeinated drinks (until 15 Dec)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2466,
+      "output": 461
+    },
+    "judge": {
+      "calls": 3,
+      "input": 4050,
+      "output": 8362
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1259,
+      "output": 285
+    }
+  }
+}

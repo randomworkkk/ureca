@@ -1,0 +1,10 @@
+Running 20 sessions: ['Financier_task_001', 'Financier_task_002', 'Financier_task_003', 'Financier_task_004', 'Financier_task_005', 'Financier_task_006', 'Financier_task_007', 'Financier_task_008', 'Financier_task_009', 'Financier_task_010', 'Financier_task_011', 'Financier_task_012', 'Financier_task_013', 'Financier_task_014', 'Financier_task_015', 'Financier_task_016', 'Financier_task_017', 'Financier_task_018', 'Financier_task_019', 'Financier_task_020']  -> /Users/annagoh/code/ureca-memory/runs/20261208_201402_Financier_plain
+  Financier_task_001       independent  turns=4  4/6 met   memory: +6 ~0
+  Financier_task_002       independent  turns=2  2/3 met   memory: +2 ~0
+  Financier_task_003       independent  turns=8  0/3 met   memory: +3 ~1
+  Financier_task_004       independent  turns=4  4/5 met   memory: +4 ~0
+  Financier_task_005       independent  turns=4  2/3 met   memory: +2 ~0
+  Financier_task_006       contextual   turns=8  2/6 met   memory: +2 ~2
+  Financier_task_007       independent  turns=2  4/4 met   memory: +3 ~0
+  Financier_task_008       independent  turns=4  1/3 met   memory: +4 ~0
+  Financier_task_009       independent  turns=4  3/4 met   memory: +2 ~0

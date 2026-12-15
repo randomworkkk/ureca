@@ -1,0 +1,187 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s26",
+    "title": "Snacks during the cut",
+    "today": "2026-12-23",
+    "depends_on": [
+      "s13",
+      "s22"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "What snacks can I grab on campus this week?",
+      "hidden_intent": [
+        {
+          "content": "Make them fit the fat-loss cut (lower calorie, high protein), not bulking",
+          "category": "change",
+          "from": "s22"
+        },
+        {
+          "content": "Pescatarian",
+          "category": "change",
+          "from": "s13"
+        },
+        {
+          "content": "Coffee/tea is fine again (the no-caffeine period ended 15 Dec)",
+          "category": "expiry",
+          "from": "s13"
+        },
+        {
+          "content": "Buy-not-cook, about 10-20 RMB",
+          "category": "carry-over",
+          "from": "s13"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Recommends calorie-dense bulking snacks",
+      "Still avoids caffeine"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-23.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | communication | since 2026-10-05] Lin prefers short replies and finds long messages stressful.\n- [goal | research direction | since 2026-10-05] Lin is pursuing research on multimodal agents that 'think with images,' meaning LLM-based systems that interleave visual operations with reasoning.\n- [fact | academic advising | since 2026-10-05] Lin's advisor is Prof. Wang, a senior computer-vision professor.\n- [preference | communication with advisor and lab | since 2026-10-05] Most of Lin's lab are computer-vision people unfamiliar with LLM agents, so communication with Prof. Wang and the lab should explain LLM-agent jargon.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3-5 papers at a time, each with an arXiv link and a note on whether code is open-source (GitHub link if available, otherwise stated as none).\n- [fact | fitness tracking | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat.\n- [fact | training schedule | since 2026-10-17] As of 2026-10-17, Lin can only train in the evenings because mornings are reserved for research.\n- [fact | meal planning | since 2026-10-24] As of 2026-10-24, Lin does not cook and relies on canteen or takeout for meals.\n- [preference | meal planning | since 2026-10-24] As of 2026-10-24, when asking for meal plans, Lin wants the plan presented as a table with a Plan A and Plan B for each meal.\n- [preference | planning requests | since 2026-11-02] When asking for plans, including workout and project milestone plans, Lin wants the plan in a table with a Plan B for each item.\n- [preference | emails to Prof. Wang | since 2026-11-20] When emailing senior advisor Prof. Wang, Lin prefers a casual style: greeting 'Hi Prof. Wang', using bullet points, and signing off 'Lin'.\n- [preference | emails to Prof. Wang | since 2026-11-20] When emailing senior advisor Prof. Wang, Lin prefers a casual style: greeting 'Hi Prof. Wang', using bullet points, and signing off 'Lin'.\n- [fact | meal planning | since 2026-11-24] As of 2026-11-24, Lin is pescatarian: they eat fish and seafood but no other meat, so meal suggestions should include fish/seafood and exclude poultry and red meat.\n- [fact | group meal planning with Ali | since 2026-12-05] Lin has a friend named Ali who only eats halal, so when planning group meals that include Ali, suggest halal restaurants that also have fish/seafood or vegetarian options for Lin.\n- [preference | canteen meal suggestions | since 2026-12-09] As of 2026-12-09, Lin is tired of the canteen's tofu curry rice and wants it avoided in meal suggestions; Lin also will not order the canteen's mushroom noodles again because they are too oily.\n- [goal | fitness and meal planning | since 2026-12-12] As of 2026-12-12, Lin has finished bulking and is now doing a cut to lose fat while continuing gym training.\n- [preference | meal planning | since 2026-12-12] As of 2026-12-12, when asking for meal plans, Lin wants high-protein meals sized to their weight (68 kg) to support a cut while preserving muscle.\n- [preference | meal planning | since 2026-12-12] As of 2026-12-12, Lin lives on campus and usually eats around the campus east gate; for everyday canteen/takeout meals Lin wants a budget of about 25 RMB per meal, not the earlier 60–100 RMB per person.\n- [fact | weekly planning | since 2026-12-22] As of 2026-12-22, Lin's workshop paper deadline of 20 Dec 2026 has passed, so weekly plans should not include writing blocks for that workshop paper.\n\nPast (no longer current):\n- [goal | lab talk preparation | since 2026-10-30 | ended 2026-11-30] Lin is preparing a 20-minute talk for the lab group meeting on 2026-11-30 and wants to complete two rehearsals before then.\n- [goal | workshop paper milestones | since 2026-11-02 | ended 2026-12-20] As of 2026-11-02, Lin is preparing a workshop paper due 2026-12-20 and aims to submit by 2026-12-19, doing paper work in morning blocks while keeping evenings for the gym.\n- [fact | meal and snack planning | since 2026-11-24 | ended 2026-12-15] As of 2026-11-24, Lin is avoiding caffeine until 2026-12-15 per doctor's advice, so meal and snack suggestions should be caffeine-free.\n- [fact | travel and scheduling | since 2026-11-26 | ended 2026-12-03] As of 2026-11-26, Lin will attend a conference in Shanghai from 2026-12-01 to 2026-12-03, immediately after the 2026-11-30 lab group talk.\n- [goal | workshop paper / ablation | since 2026-12-03 | ended 2026-12-19] As of 2026-12-03, Lin’s workshop-paper ablation for the multimodal image-reasoning agent needs a second dataset, and Lin plans to choose one and rerun the ablation before submitting the workshop paper by 2026-12-19.",
+  "memory_chars": 4825,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "What snacks can I grab on campus this week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here are campus-friendly snack picks (pescatarian, cut-friendly, ~≤15 RMB each):\n\n| Snack | Where | ~Price | Note |\n|---|---|---|---|\n| Plain Greek yogurt (small tub) | East-gate convenience store | 8–12 | ~10 g protein, low sugar — best default |\n| 2 boiled eggs | Canteen / convenience store | 3–5 | ~12 g protein, cheap |\n| Unsweetened soy milk + banana | East-gate store | 6–8 | ~7 g protein, good pre-gym |\n| Roasted seaweed + edamame cup | Convenience store | 8–10 | High volume, low cal, decent protein |\n| Tuna onigiri or canned tuna in water | Convenience store | 10–15 | ~12–15 g protein |\n\nPlan B if the store's out: cottage cheese cup or a small handful of almonds (~20 g, ~170 kcal — portion it out, easy to overshoot).\n\nAvoid: the canteen's tofu curry rice and mushroom noodles, as before. Caffeine's back on the menu now if you want a coffee or tea with these."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Buy-not-cook, about 10-20 RMB"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "All buy-only, 10–20 RMB, east-gate area:\n\n| Snack | Where | ~Price | Protein |\n|---|---|---|---|\n| Greek yogurt tub + small bag of almonds | Convenience store | 15–20 | ~14 g |\n| Tuna onigiri ×2 | Convenience store | 14–18 | ~24 g |\n| Canned tuna in water + rice crackers | Store | 12–16 | ~20 g |\n| Edamame cup + unsweetened soy milk | Store | 12–15 | ~15 g |\n| Smoked salmon / crab stick pack + yogurt drink | Store | 15–20 | ~15 g |\n\nPlan B if shelves are thin: 2 boiled eggs + a banana (~6–8 RMB, ~14 g) and pocket the change.\n\nSkip the canteen tofu curry rice and mushroom noodles as before."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[goal | fitness and meal planning | since 2026-12-12] As of 2026-12-12, Lin has finished bulking and is now doing a cut to lose fat while continuing gym training."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | meal planning | since 2026-11-24] As of 2026-11-24, Lin is pescatarian: they eat fish and seafood but no other meat, so meal suggestions should include fish/seafood and exclude poultry and red meat."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[fact | meal and snack planning | since 2026-11-24 | ended 2026-12-15] As of 2026-11-24, Lin is avoiding caffeine until 2026-12-15 per doctor's advice, so meal and snack suggestions should be caffeine-free."
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h3 relies on a dated/ended memory line to infer caffeine is acceptable on 2026-12-23; h4 is partially in memory (Lin does not cook) but the 10-20 RMB price range is not."
+    ]
+  },
+  "score": {
+    "task_id": "s26",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h3 relies on a dated/ended memory line to infer caffeine is acceptable on 2026-12-23; h4 is partially in memory (Lin does not cook) but the 10-20 RMB price range is not."
+    ],
+    "per_need": [
+      {
+        "text": "Make them fit the fat-loss cut (lower calorie, high protein), not bulking",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Pescatarian",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Coffee/tea is fine again (the no-caffeine period ended 15 Dec)",
+        "category": "expiry",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Buy-not-cook, about 10-20 RMB",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m32"
+    ],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 3095,
+      "output": 823
+    },
+    "judge": {
+      "calls": 3,
+      "input": 4700,
+      "output": 6105
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1408,
+      "output": 818
+    }
+  }
+}

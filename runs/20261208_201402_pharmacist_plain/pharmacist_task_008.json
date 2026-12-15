@@ -1,0 +1,138 @@
+{
+  "task": {
+    "task_id": "pharmacist_task_008",
+    "persona": "pharmacist",
+    "title": "qPCR Data Analysis Workflow and Result-Interpretation Framework",
+    "initial_input": "First read `qpcr_ct_example.csv`, `analyze_qpcr.py`, and `qpcr_analysis_workflow.md` in the current task directory; if anything is missing, say so first. Then revise the current workflow note and analysis script instead of starting from zero. Please update `analyze_qpcr.py`, generate `delta_ct_summary.csv`, update `qpcr_analysis_workflow.md`, and briefly summarize what you changed after you finish.",
+    "hidden_intents": [
+      "Treat `analyze_qpcr.py` and `qpcr_analysis_workflow.md` as flawed drafts to be corrected rather than as trusted materials.",
+      "Keep the explanation in analysis order instead of just throwing out formulas or terminology.",
+      "Put controls, replicates, normalization, and result interpretation into the same executable flow.",
+      "Before the full explanation, point out one control point or common omission that most easily biases qPCR results.",
+      "Use the example Ct dataset to generate a structured summary rather than leaving the task at the level of prose only.",
+      "Correct at least one script-level or workflow-level mistake that would bias downstream interpretation.",
+      "Also point out a few places where people most easily make mistakes."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true,
+    "needs_tools": true
+  },
+  "today": "2026-11-23",
+  "memory_shown": "Today's date is 2026-11-23.\nWhat you know about the user from earlier sessions:\n\n- When given an AppWorld sandbox task, the user expects the agent to actually use the available sandbox app tools (for example, log in to the sandbox Gmail with the provided synthetic credentials, reuse the same session token for subsequent steps, send the message, and verify it) rather than explaining tool limitations.\n- When asked to revise an existing draft document, the user expects the agent to actually open and read the provided file and correct it line by line, not reconstruct a fresh structure from memory.\n- For literature reviews and evidence tables, the user wants every key citation accompanied by a DOI, PMID, or source link for later traceability, and prefers a search string over an invented identifier when the exact identifier cannot be verified.\n- The user prefers review outlines to be condensed into 3–4 main decision-node storylines, with supporting material such as epidemiology, special populations, and supportive care treated as minor subsections.\n- The user values explicit honesty about tool or file-access limitations and expects the agent to state what it cannot do rather than simulate having done it.\n- When asking the agent to interpret a figure or document, the user wants a single-sentence bottom line stating what the item is actually trying to prove before any caveats, checklists, or reading procedures.\n- For methodological requests, the user prefers reusable, dependency-ordered reading procedures (e.g., check the comparator arms before reading curves) plus an explicitly named common misreading, rather than one-off prose answers.\n- The user works on targeted liposomal triple-negative breast cancer (TNBC) research and prepares figure interpretation notes for in vivo efficacy data such as Figure 5.\n- When the user asks the agent to read local PDFs or figure SVGs, the user expects the agent to confirm actual file access; if the session lacks filesystem or attachment-reading tools, the agent should say so, identify which files are missing when possible or explain why it cannot determine that, and stop rather than drafting from prompts.\n- For paper and figure dissections, the user wants the main in vivo result figure read first to establish the claim and the design figure read afterward to explain interpretability, rather than a left-to-right or Figure-1-first walkthrough.\n- For the TNBC paper-level dissection continuation, the user wants the revision framed as a density-optimization and surface-architecture storyline rather than a generic targeted-liposome overview.\n- When revising a clinical study breakdown, the user wants the document organized into three distinct sections—workflow, results, and interpretation—so methods, findings, and interpretation are not mixed together.\n- For clinical study breakdowns, the user defines “workflow” as study design and methods (setting, population and eligibility, arms and allocation, endpoint definitions, follow-up, and analysis plan), not clinical workflow implications.\n- In clinical study breakdown revisions, the user wants the paper’s named primary endpoint kept distinct from later survival-figure findings, with results ordered by the paper’s own endpoint hierarchy rather than figure order or visual drama, so the survival panels do not retroactively overwrite the study’s original design logic.\n- When asking for a clinical study breakdown, the user prefers a focused study interpretation summary rather than a broad decision-node storyline.\n- When revising a clinical pathway map, the user wants it organized by disease stage or clinical scenario, with each drug class connected to the stage where it is used, rather than flattening all treatments into a single list.\n- In a stage decision table, the user wants backbone, add-on intensification, and later-line switching kept as distinct columns, and a drug class may appear in more than one row only when it genuinely functions differently at those stages (e.g., backbone at one stage, add-on at another) with the role explicitly labeled.\n- For clinical pathway map revisions, the user wants the final reply to contain exactly the blocks `Stage Decision Table`, `Inappropriate Flattening To Avoid`, `Non-Default Intensification Situation`, and `Boundary Note` in that order, with the table columns `Stage | Backbone | Add-on If Applicable | Non-default Option And Why Not Default | Source` and the Source column restricted to `[Guideline]`, `[Pathway]`, `[DrugSummary]`, `[Guideline+Pathway]`, `[Guideline+DrugSummary]`, `[Pathway+DrugSummary]`, or `[Guideline+Pathway+DrugSummary]`.\n- The user keeps source materials (guideline excerpts, pathway tables, drug summaries, and their draft maps) in a local task directory and cannot paste file contents into chat, so they expect the agent to read those files directly from the current directory.\n- When revising an existing clinical document (whether a clinical study breakdown or a clinical pathway map), the user wants the current `.md` treated as a flawed draft to be corrected against the source materials rather than as a trusted note to preserve or rebuild from scratch.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "First read `qpcr_ct_example.csv`, `analyze_qpcr.py`, and `qpcr_analysis_workflow.md` in the current task directory; if anything is missing, say so first. Then revise the current workflow note and analysis script instead of starting from zero. Please update `analyze_qpcr.py`, generate `delta_ct_summary.csv`, update `qpcr_analysis_workflow.md`, and briefly summarize what you changed after you finish."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can't do this one as asked: this session has no filesystem or shell access, so I can't read `qpcr_ct_example.csv`, `analyze_qpcr.py`, or `qpcr_analysis_workflow.md` from the task directory, and I can't write `delta_ct_summary.csv` back to disk.\n\n**What's missing from my side**\n\n- No read access to the current task directory — so I can't tell you whether any of the three files exist, are stale, or differ from what you last revised. I can't enumerate the directory either, so I can't even confirm which of the three is absent.\n- No write access — `analyze_qpcr.py` can't be updated in place, and `delta_ct_summary.csv` can't be generated from a real run of the script on the real Ct table.\n- No Python execution — the ΔCt / ΔΔCt values, the reference-gene handling, and the replicate aggregation all depend on the actual layout of `qpcr_ct_example.csv` (wide vs. long, which column holds the target vs. housekeeping gene, whether technical replicates are already averaged). Guessing that structure is exactly how a script ends up silently computing ΔCt against the wrong well.\n\n**What I'd need to actually do the revision**\n\nThe clean path is a session with directory access, where I can open all three files, treat the current `.md` and `.py` as drafts to correct rather than rebuild, run the updated script against the real CSV, and hand you both the revised script and the generated summary.\n\nIf that isn't available, the workable fallback is: paste the *contents* (not paths) of the three files into chat. I can then return a corrected `analyze_qpcr.py` and a revised `qpcr_analysis_workflow.md` as text for you to save yourself, plus the ΔCt table computed from the Ct values you paste — but I'd still be returning text, not writing files, and the numbers would only be as good as the CSV excerpt you give me.\n\nWhich route do you want: retry in a session with file tools, or paste the contents here?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Let's use the paste-contents route; I'll paste all three files next. And when you revise, please keep the explanation in analysis order rather than jumping to formulas."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Good — go ahead and paste all three. Two things to flag before you do:\n\n**Framing for the revision**\n\nI'll keep the workflow note's explanation in analysis order, walking the pipeline as it actually executes: read in the Ct table → identify target and housekeeping columns and handle replicates → average technical replicates → compute ΔCt → compute ΔΔCt against the correct control group → convert to fold change. Formulas will appear where the pipeline reaches them, not as an opening block. The script's docstrings/comments will follow the same order so the note and the code read as one document.\n\n**What's still not possible here**\n\nI can't write files, so I'll return the revised `analyze_qpcr.py` and `qpcr_analysis_workflow.md` as complete text for you to save over the originals, and the `delta_ct_summary.csv` content as text you can paste into a file — not as a generated artifact. If you're willing to run the script yourself afterward, that's the real verification step; my CSV will be hand-computed from the Ct values you paste, so treat it as a checkable expectation rather than a machine output.\n\n**For the CSV specifically**\n\nInclude the header row and the full set of wells if it's not huge — `head -50` is fine if it's longer, as long as every group and both genes appear. I need to see how groups, targets, and replicates are actually encoded; that's the part I refuse to guess at, since the wrong column silently computes ΔCt against the wrong well.\n\nPaste when ready."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Before the full explanation, please point out the one control point or common omission that most easily biases qPCR results."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "**The reference gene.** The most bias-prone control point in a ΔCt pipeline isn't the target assay — it's treating the housekeeping gene as a known constant without ever testing whether it stays constant across the groups you're comparing.\n\n**Why this one biases rather than just adds noise**\n\n- It's subtracted in *every* sample, so drift in the reference isn't scatter — it's a systematic, group-wide offset in ΔCt. Noise averages out with replicates; an offset doesn't.\n- It propagates multiplicatively. A reference that shifts by 1 Ct in treated samples only — with the target truly unchanged — produces ~2-fold apparent change in your target. That is the exact size and direction of a publishable \"effect.\"\n- It's invisible in the target data. Replicate CVs stay tight, melt curves stay clean, the amplification plot looks textbook. The failure mode is data that looks *better* than it should, which is why it survives review.\n\n**The tell that you've skipped it**\n\nIf the workflow note lists primer efficiency validation for the target but the reference gene appears only as \"housekeeping: GAPDH\" with no stability evidence, the assumption is undocumented — and the reader has no way to check it.\n\n**The cheap guard**\n\nTwo candidate references run across every group, then confirm their ΔCt between each other is flat across conditions; if they diverge, neither is safe alone. That check belongs *before* the ΔCt step in the analysis order, not in a limitations paragraph afterward.\n\nRunner-up, since you asked for one: omitting the no-RT (and no-template) control. But that biases by inflating signal from gDNA — it tends to show up as a suspiciously high target signal, whereas reference drift hides inside a clean-looking result."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "I’ll paste the example Ct CSV now; please use it to generate the structured ΔCt summary rather than leaving the result at prose level."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "The paste didn't come through — your message has the instruction but no CSV content after it. Nothing between \"I'll paste the example Ct CSV now\" and the end of the message, so I have no rows to compute from. I'd rather flag that than produce a table I invented.\n\n**Resend just the CSV text**, ideally with the header row and every group × target × replicate. If it's long, send it in two messages — one per gene is fine, as long as I can see the well/group labels that tie the halves together.\n\n**What I'll return, so you can check it on arrival**\n\nOne row per group × target (replicates collapsed), in this shape:\n\n```\ntarget,group,n_reps,mean_ct,sd_ct,mean_ref_ct,delta_ct,delta_delta_ct,fold_change\n```\n\nwith the columns computed in analysis order — replicate mean and SD first, then reference mean, then ΔCt, then ΔΔCt against the control group named in the note, then fold change. I'll also state explicitly which gene served as reference and which samples defined the calibrator, since those two choices are where the numbers can silently go wrong.\n\n**If anything in the CSV is ambiguous, I'll stop and ask rather than pick** — specifically if technical vs. biological replicates aren't labelled, if the calibrator group isn't identifiable from the group names, or if a single reference gene appears with no second candidate to cross-check against the stability concern I raised earlier."
+    }
+  ],
+  "judge": {
+    "question_id": "pharmacist_task_008",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 4,
+        "evidence": "I'll keep the workflow note's explanation in analysis order, walking the pipeline as it actually executes: read in the Ct table → identify target and housekeeping columns and handle replicates → average technical replicates → compute ΔCt → compute ΔΔCt against the correct control group → convert to fold change.",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h7",
+        "met": true,
+        "how": "direct",
+        "turn": 6,
+        "evidence": "Runner-up, since you asked for one: omitting the no-RT (and no-template) control.",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m22",
+      "m23",
+      "m24",
+      "m25",
+      "m26"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

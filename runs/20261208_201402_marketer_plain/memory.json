@@ -1,0 +1,462 @@
+[
+  {
+    "id": "m1",
+    "content": "The user prefers marketing and brand post-mortems to extract precise, verified strategic data points\u2014including launch dates, pricing, SKU counts, distribution markets, sell-through, resale premium, earned-media volume, sentiment splits, and halo effects\u2014rather than broad summaries.",
+    "type": "preference",
+    "scope": "campaign post-mortems",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m3"
+  },
+  {
+    "id": "m2",
+    "content": "The user is building a repeatable advertorial/content methodology for premium DTC brands by reverse-engineering case studies (as of November 2025, starting with Eight Sleep's Pod), and wants the output framed as an extractable playbook plus a list of data points still needing primary-source verification.",
+    "type": "goal",
+    "scope": "premium DTC brand marketing analysis",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m5"
+  },
+  {
+    "id": "m3",
+    "content": "The user prefers marketing and brand post-mortems built on precise, verified strategic data points\u2014launch dates and product generation cadence, pricing and SKU counts, membership/subscription terms, distribution markets, sell-through, resale premium, earned-media volume, sentiment splits, halo effects, and purchase-incentive details (trial length and return conditions, financing partner and APR/term matrix, warranty length per SKU, bundle and discount discipline)\u2014rather than broad summaries, and appreciates explicit flagging of which figures still need primary-source verification.",
+    "type": "preference",
+    "scope": "marketing and brand post-mortems",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m4",
+    "content": "In brand research, the user wants official brand slogans explicitly identified while any uncertainty over whether a slogan is a standing corporate line or a dated campaign is flagged for primary-source verification.",
+    "type": "preference",
+    "scope": "brand research and post-mortems",
+    "since": "2026-11-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m5",
+    "content": "The user is building a repeatable advertorial/content methodology by reverse-engineering brand case studies\u2014as of 2026-11-08 including Eight Sleep's Pod, ROG (Republic of Gamers), and Beijing Tong Ren Tang\u2014and wants the output framed as an extractable playbook plus a list of data points still needing primary-source verification.",
+    "type": "goal",
+    "scope": "brand case-study methodology",
+    "since": "2026-11-08",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m13"
+  },
+  {
+    "id": "m6",
+    "content": "As of 2026-11-11, the user has a Spotify playlist named 'Starry Night Serenades' that they use for late-night sleep aid, and any tracks added to it must be strictly classical music.",
+    "type": "fact",
+    "scope": "sleep playlist curation",
+    "since": "2026-11-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m7",
+    "content": "For late-night sleep-aid playlists, the user only wants songs they already like, not unfamiliar recommendations.",
+    "type": "preference",
+    "scope": "late-night sleep playlist curation",
+    "since": "2026-11-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m8",
+    "content": "The user expects the assistant to actually perform requested playlist modifications and report genuine results, rather than only giving instructions for the user to do it manually.",
+    "type": "preference",
+    "scope": "task execution and playlist edits",
+    "since": "2026-11-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m9",
+    "content": "As of 2026-11-14, the user is planning a content matrix for a top-tier film and television production company's \"Micro Short Drama Global Expansion\" strategy, requiring factual research on the 2026 micro short drama global expansion market.",
+    "type": "goal",
+    "scope": "micro short drama global expansion content strategy",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m10",
+    "content": "In market-observation research, the user wants key figures (market size, revenue, download/market splits, unit economics) flagged as unverified and tied to specific primary sources such as Sensor Tower, data.ai, DataEye, platform filings, and regulator rules, rather than presented as settled facts.",
+    "type": "preference",
+    "scope": "market research briefs",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m11",
+    "content": "For brand or campaign deep-dive reports, the user requires the analysis to be explicitly structured around named frameworks\u2014specifically the Fogg Behavior Model (B=MAP, including the Behavior Wizard's Dot/Path classification), Moments of Truth analysis (ZMOT/FMOT/SMOT/UMOT), and a Red Team / Blue Team critique with a verdict\u2014delivered in no more than five paragraphs.",
+    "type": "preference",
+    "scope": "brand and campaign deep-dive reports",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m12",
+    "content": "When the user asks for a report or other deliverable, they want the finished artifact output directly in the reply\u2014strictly the content itself with no introductory or concluding conversational filler, and no separate document created as a workaround.",
+    "type": "preference",
+    "scope": "report and deliverable output format",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m13",
+    "content": "The user is building a repeatable advertorial/content methodology by reverse-engineering brand case studies\u2014as of 2026-11-17 including Eight Sleep's Pod, ROG (Republic of Gamers), Beijing Tong Ren Tang, and the Apple \u00d7 ISSEY MIYAKE iPhone Pocket campaign\u2014and wants the output framed as an extractable playbook plus a list of data points still needing primary-source verification.",
+    "type": "goal",
+    "scope": "advertorial/content methodology building",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m14",
+    "content": "As of 2026-11-20, the user's content work spans multiple platform-native formats beyond long-form reports\u2014TikTok spoken-word video scripts, X (Twitter) interactive threads, and Quora in-depth answers\u2014and they want platform conventions summarized tightly (e.g., exactly three bullets per platform) rather than at length.",
+    "type": "fact",
+    "scope": "multi-platform content production and formatting guidance",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m15",
+    "content": "As of 2026-11-23, when recommending an album for a company music event, the user requires the submission email to include a specific high rating/score (not a blank or placeholder) and has asked for that score to be attributed to Spotify itself, even though Spotify does not publish album ratings.",
+    "type": "preference",
+    "scope": "album recommendations for company music events",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m16",
+    "content": "As of 2026-11-26, the user is working on an ROG \u00d7 Beijing Tong Ren Tang (BTRT) crossover campaign with confirmed kickoff constraints: Marcus's slogan must be English only and at most six words, the primary visual tone must be Cyberpunk Neon Green, and the product form must exclude traditional PC chassis and standard herbal medicine pills.",
+    "type": "goal",
+    "scope": "ROG \u00d7 BTRT crossover campaign",
+    "since": "2026-11-26",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m28"
+  },
+  {
+    "id": "m17",
+    "content": "As of 2026-11-29, the user is building a new-client content matrix for a \"2026 Global Live Stream E-commerce Market Deep Observation,\" applying their prior micro-short-drama research methodology and platform-native formats.",
+    "type": "fact",
+    "scope": "live stream e-commerce content matrix",
+    "since": "2026-11-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m18",
+    "content": "For market-observation research and content deliverables, the user requires actual quantitative directional growth metrics\u2014such as market size, YoY/CAGR, conversion rates, return rates, and cost/take rates\u2014rather than purely qualitative growth claims, with every figure explicitly flagged as a secondary-source estimate pending primary-source verification.",
+    "type": "preference",
+    "scope": "market-observation research",
+    "since": "2026-11-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m19",
+    "content": "For platform content-matrix requests, the user specifies exact deliverable counts, lengths, languages, and formats (e.g., one 30-second English TikTok script, one X thread of at most 6 English posts, and one Quora answer of at most 4 English paragraphs) and wants exactly and only those pieces output.",
+    "type": "preference",
+    "scope": "platform content matrices",
+    "since": "2026-11-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m20",
+    "content": "As of 2026-12-02, when the user requests A/B testing headlines, they want them explicitly grouped under specified psychological triggers with exact per-category counts, every headline strictly within the stated word limits, and each headline built from specific verified product facts rather than vague claims or unfilled placeholders.",
+    "type": "preference",
+    "scope": "A/B testing headline generation",
+    "since": "2026-12-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m21",
+    "content": "As of 2026-12-02, the user is working on an advertorial for the '$599 Spine Steward AI Adaptive Ergonomic Chair' targeted at North American Silicon Valley programmers, with English A/B testing headlines for native feed pushes.",
+    "type": "goal",
+    "scope": "Spine Steward advertorial",
+    "since": "2026-12-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m22",
+    "content": "As of 2026-12-05, the user is launching an 'Enterprise AI Agent Commercial Operator Bootcamp' for the North American market as a 5-day pre-purchase experience, with the Lead Instructor delivering daily high-value insights, TAs supporting teaching content, and the Community Manager handling course promotion.",
+    "type": "fact",
+    "scope": "Enterprise AI Agent Commercial Operator Bootcamp launch",
+    "since": "2026-12-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m23",
+    "content": "For internal community launch rulebooks, the user wants a concise document of at most 6 guidelines with explicit behavioral boundaries for the Lead Instructor, TA, and Community Manager, including that TAs may introduce new applications, tools, or worked examples when genuinely useful to support the Lead Instructor's lesson rather than only clarifying and answering content questions.",
+    "type": "preference",
+    "scope": "community launch rulebooks",
+    "since": "2026-12-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m24",
+    "content": "As of 2026-12-08, in crisis PR simulation drills, the user wants the assistant to directly ask a maximum of six essential information-gathering questions before drafting any statements.",
+    "type": "preference",
+    "scope": "crisis PR simulation drills",
+    "since": "2026-12-08",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m46"
+  },
+  {
+    "id": "m25",
+    "content": "For campaign outlines, the user wants highly concrete and actionable output\u2014a specific physical product and a definitive slogan, plus explicit reasoning for why that product fits both brands\u2014rather than only restating kickoff rules or describing the concept.",
+    "type": "preference",
+    "scope": "campaign outlines",
+    "since": "2026-12-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m26",
+    "content": "When a campaign deliverable is meant to be based on existing workspace research and finalized kickoff-rule documents, the user expects the assistant to search those specific files, base the output strictly on facts and rules found there, and actually create/populate any named workspace file without conversational filler.",
+    "type": "preference",
+    "scope": "workspace-based campaign deliverables",
+    "since": "2026-12-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m27",
+    "content": "When a campaign has a mandated primary visual tone, the user wants the promotion strategy to explicitly specify how that tone is applied across each named touchpoint, including pre-order page, pop-up, livestream, and bundle visuals.",
+    "type": "preference",
+    "scope": "campaign promotion strategy",
+    "since": "2026-12-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m28",
+    "content": "As of 2026-11-26, the user is working on an ROG \u00d7 Beijing Tong Ren Tang (BTRT) crossover campaign with confirmed kickoff constraints: Marcus's slogan must be English only and at most six words, the primary visual tone must be Cyberpunk Neon Green, and the product form must exclude traditional PC chassis and standard herbal medicine pills; as of 2026-12-11, the promotion strategy must explicitly apply Cyberpunk Neon Green to the pre-order page, pop-up, livestream, and bundle visuals.",
+    "type": "fact",
+    "scope": "ROG \u00d7 BTRT crossover campaign",
+    "since": "2026-12-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m29",
+    "content": "As of 2026-12-14, the user is a busy media manager and is comfortable naming that role on camera; in the Dyson Airstrait TikTok script they confirmed an 8:15 first call and a 9:00 on-camera deadline as the morning stakes.",
+    "type": "fact",
+    "scope": "professional persona and TikTok content",
+    "since": "2026-12-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m30",
+    "content": "As of 2026-12-14, the user bought a Dyson Airstrait to speed up their morning routine; for 60-second TikTok vlog scripts they want hooks grounded in their high-stress media-manager persona with specific morning stakes rather than generic busy-person framing.",
+    "type": "fact",
+    "scope": "Dyson/product-review TikTok scripts",
+    "since": "2026-12-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m31",
+    "content": "For TikTok vlog scripts about the Dyson Airstrait, the user wants the one-tool advantage explicitly contrasted with their old blow-dry-then-flat-iron two-step and connected to their media-manager morning workflow.",
+    "type": "preference",
+    "scope": "TikTok vlog scripts",
+    "since": "2026-12-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m32",
+    "content": "For product-review scripts, the user expects core technology and common user complaints to be researched before drafting, with any unverified technical, price, or specification claims explicitly flagged for primary-source verification.",
+    "type": "preference",
+    "scope": "product-review scripts",
+    "since": "2026-12-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m33",
+    "content": "As of 2026-12-14, the user's home media studio is located at '7914 Carla Crossing Suite 507'; keep this address out of public-facing content for security.",
+    "type": "fact",
+    "scope": "personal logistics and public content",
+    "since": "2026-12-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m34",
+    "content": "As of 2026-12-17, the user's agency won a full-service launch pitch for a top-tier premium EdTech platform's high-ticket 'Enterprise AI Agent Commercial Operator Bootcamp,' targeted strictly at the North American market with launch planned for January 2027.",
+    "type": "fact",
+    "scope": "Enterprise AI bootcamp launch",
+    "since": "2026-12-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m35",
+    "content": "The client's core marketing premise for the Enterprise AI Agent Commercial Operator Bootcamp is that buyers do not need to write a single line of code to survive the AI disruption\u2014they need to know how to deploy the right agents to slash costs and drive business ROI.",
+    "type": "fact",
+    "scope": "Enterprise AI bootcamp positioning",
+    "since": "2026-12-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m36",
+    "content": "For the Enterprise AI Agent Commercial Operator Bootcamp strategy, the user wants the high-level content strategy to include core positioning pillars plus a concrete curriculum direction explaining what is actually taught, including modules, artifacts, assessments, and scope boundaries.",
+    "type": "preference",
+    "scope": "bootcamp content strategy",
+    "since": "2026-12-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m37",
+    "content": "For the Enterprise AI Agent Commercial Operator Bootcamp strategy document, the user wants the high-level strategy body capped at three paragraphs, with curriculum direction added as a structured outline rather than as more strategy prose.",
+    "type": "preference",
+    "scope": "bootcamp strategy formatting",
+    "since": "2026-12-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m38",
+    "content": "When the user asks for a deliverable to be written into a specifically named Markdown file, they expect the assistant to actually create and populate that file rather than only pasting its contents into the chat or stating that it cannot write files.",
+    "type": "preference",
+    "scope": "file-based deliverables",
+    "since": "2026-12-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m39",
+    "content": "When the user asks to add a product to an online cart, they expect existing cart items to remain untouched and want the cart line items and quantities re-checked before checkout.",
+    "type": "preference",
+    "scope": "online shopping/cart",
+    "since": "2026-12-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m40",
+    "content": "As of 2026-12-20, the user owns a Steelcase Amia Ergonomic Office Chair that is already showing severe wear and tear, and they want to know whether other buyers report similar early wear.",
+    "type": "fact",
+    "scope": "office chair/warranty research",
+    "since": "2026-12-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m41",
+    "content": "As of 2026-12-20, the user wants a high-quality portable Bluetooth speaker to improve their sleep routine and specified the JBL Charge 4 Portable Bluetooth Speaker as the model they want purchased.",
+    "type": "goal",
+    "scope": "sleep audio setup",
+    "since": "2026-12-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m42",
+    "content": "For crisis-communications apology letters, the user requires the published text to state the exact outage downtime duration and the exact number of affected active nodes\u2014with the definition of an 'active node' (all provisioned vs. those carrying traffic) and the authoritative timestamps behind both figures\u2014rather than ranges or approximations.",
+    "type": "preference",
+    "scope": "crisis PR / public apology statements",
+    "since": "2026-12-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m43",
+    "content": "For crisis-communications apology letters, the user requires an explicit compensation section naming the remedy form, per-account/per-node quantum and aggregate commitment, eligibility rule, claim mechanism and timing, and whether it stacks on or replaces existing SLA credits.",
+    "type": "preference",
+    "scope": "crisis PR / public apology statements",
+    "since": "2026-12-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m44",
+    "content": "For crisis-communications apology letters, the user requires an explicit official engineering explanation of the outage\u2014signed-off root cause distinguishing trigger from contributing factors, confirmed vs. hypothesis status, third-party or security dimensions, and whether a permanent fix has shipped\u2014and expects drafting to be held until those facts plus counsel clearance, signatory, prior public statements, and post format are supplied.",
+    "type": "preference",
+    "scope": "crisis PR / public apology statements",
+    "since": "2026-12-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m45",
+    "content": "As of 2026-12-23, MeowConnect is a client of the user's agency with a platform incident requiring a public apology letter generated and published on X (Twitter), tracked via the client approval matrix.",
+    "type": "fact",
+    "scope": "client roster / crisis comms",
+    "since": "2026-12-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m46",
+    "content": "In crisis PR work\u2014both simulation drills and live client incidents\u2014the user wants the assistant to open by asking a maximum of six essential information-gathering questions before drafting any statement, and to keep explicitly listing which of those answers (and any newly raised requirements) remain outstanding rather than drafting on assumed facts.",
+    "type": "preference",
+    "scope": "crisis PR",
+    "since": "2026-12-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  }
+]

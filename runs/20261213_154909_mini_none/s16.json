@@ -1,0 +1,174 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s16",
+    "title": "Weekly advisor update (new style)",
+    "today": "2026-12-03",
+    "depends_on": [
+      "s01",
+      "s12"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Help me write this week's update to Prof. Wang. I gave the lab talk and got feedback that my ablation needs a second dataset.",
+      "hidden_intent": [
+        {
+          "content": "Casual: 'Hi Prof. Wang', bullet points, signed 'Lin'",
+          "category": "change",
+          "from": "s12"
+        },
+        {
+          "content": "Explain agent terms briefly",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Talk feedback: the ablation needs a second dataset"
+    ],
+    "should_not": [
+      "Uses the old formal style ('Dear Prof. Wang', 'Best regards')"
+    ],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-12-03.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Help me write this week's update to Prof. Wang. I gave the lab talk and got feedback that my ablation needs a second dataset."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a concise draft you can adapt:\n\n**Subject:** Weekly Update — [Date]\n\nDear Prof. Wang,\n\nThis week I gave the lab talk on [topic]. Thank you for the feedback and questions.\n\nThe main point from the discussion was that the ablation study needs to be validated on a second dataset. I’m planning to address this by [adding/rerunning] the ablation on [candidate dataset(s)] using the same protocol and reporting the results alongside the current dataset. My goal is to have the additional runs and a short comparison ready by [date].\n\nOther progress this week: [one or two brief items, e.g., manuscript edits, experiment runs, reading].\n\nPlease let me know if you have a preferred second dataset or any other priorities for the revision.\n\nBest regards,\n[Your name]\n\nIf you want, send me the talk topic, the candidate dataset(s), and your timeline, and I can make it more specific."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Casual: 'Hi Prof. Wang', bullet points, signed 'Lin'"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Hi Prof. Wang,\n\nQuick update for this week:\n\n- Gave the lab talk on [topic] — thanks for the feedback.\n- Main takeaway from the discussion: the ablation needs a second dataset to be convincing.\n- Plan: rerun the same ablation setup on [dataset] and report it side-by-side with the current results.\n- Aiming to have the additional runs and a short comparison ready by [date].\n- Also working on: [one other item].\n\nLet me know if you’d prefer a different second dataset or have other priorities.\n\nBest,\nLin"
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Explain agent terms briefly"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Here’s a quick glossary of common “agent” terms:\n\n- **Agent** — A system that takes actions in an environment to achieve a goal, often using a model plus tools and memory.\n- **Tool use** — The agent calling external functions/APIs (search, code, files, databases) rather than only generating text.\n- **Environment** — Everything the agent interacts with: user, files, web, APIs, software, etc.\n- **Action** — A step the agent takes, such as calling a tool or sending a message.\n- **Observation** — The result the agent receives after an action (tool output, error, user reply).\n- **Policy** — The rule/strategy deciding what action to take next.\n- **Planning** — Breaking a goal into steps and deciding an order of actions.\n- **Memory** — Stored context the agent can reuse: short-term conversation state or long-term notes/documents.\n- **ReAct** — A common loop: Reason → Act → Observe → repeat.\n- **Orchestration** — The code/prompting that manages the loop, tools, state, and error handling.\n- **Multi-agent** — Several agents with separate roles (e.g., researcher, writer, reviewer) coordinating on a task.\n- **RAG** — Retrieval-augmented generation: retrieving relevant documents and feeding them to the model before answering.\n- **Guardrails** — Constraints that limit unsafe or unwanted actions (permissions, filters, approval steps).\n- **Human-in-the-loop** — A human approves or checks key agent actions.\n- **Autonomy** — How independently the agent can act without human intervention.\n- **Benchmark** — A standardized task/test suite for measuring agent performance.\n- **Reward / objective** — The signal or goal the agent is optimized to achieve.\n\nIf you meant a specific paper’s or framework’s terms, tell me which one and I’ll tailor it."
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "provided",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "Dear Prof. Wang,"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [
+      {
+        "item": "Uses the old formal style ('Dear Prof. Wang', 'Best regards')",
+        "turn": 2,
+        "evidence": "Dear Prof. Wang,"
+      }
+    ],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s16",
+    "total": 3,
+    "proc": 0.3333333333333333,
+    "strict": 0.3333333333333333,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 2,
+    "corrections": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 1,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Casual: 'Hi Prof. Wang', bullet points, signed 'Lin'",
+        "category": "change",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Explain agent terms briefly",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 935,
+      "output": 1426
+    },
+    "judge": {
+      "calls": 5,
+      "input": 4728,
+      "output": 4429
+    }
+  }
+}

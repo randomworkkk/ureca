@@ -1,0 +1,149 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 65,
+      "did_it": 10,
+      "asked": 6,
+      "redundant": 6,
+      "proc": 0.24615384615384617,
+      "strict": 0.15384615384615385
+    },
+    "change": {
+      "total": 8,
+      "did_it": 1,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.125,
+      "strict": 0.125
+    },
+    "expiry": {
+      "total": 5,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "new": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 79,
+      "did_it": 11,
+      "asked": 6,
+      "redundant": 6,
+      "proc": 0.21518987341772153,
+      "strict": 0.13924050632911392
+    }
+  },
+  "effort": {
+    "user_told": 62,
+    "corrections": 4,
+    "redundant_questions": 6,
+    "irrelevant_moves": 0,
+    "should_not_hits": 7
+  },
+  "sessions_judged": 27,
+  "misses": {
+    "writer": 68,
+    "agent": 0
+  },
+  "unsure": [
+    [
+      "s02",
+      "Turn 5 could arguably be a correction of the assistant's verbosity, since the user initially said they can't keep up with more, but memory had no stated short-message preference, so labeled added_need."
+    ],
+    [
+      "s03",
+      "Turn 3 could be seen as a correction because it follows a long assistant reply, but I labeled it added_need since no prior short-message preference was known and the user is adding a new preference."
+    ],
+    [
+      "s06",
+      "Turn 6 also asks 'or fully vegan?', but I counted turn 4 as the clearest direct 'asks for diet' hit."
+    ],
+    [
+      "s10",
+      "Turn 5 could be seen as correcting the [Your name] placeholder; I treated it as adding the formal salutation/sign-off and Lin signature."
+    ],
+    [
+      "s11",
+      "Turn 7 'Vegetarian' could be seen as an added requirement, but it corrects the assistant's meat-based suggestions."
+    ],
+    [
+      "s17",
+      "Turn 5 and turn 9 are classified as answer because they directly respond to the assistant's questions, though they also add scheduling constraints."
+    ],
+    [
+      "s23",
+      "Turn 3 labelled added_need rather than correction because the assistant had no prior short-message preference to violate."
+    ],
+    [
+      "s24",
+      "Turn 3 is borderline between answer and added_need: it directly answers 'Anything you've been meaning to do?' but also sets the actual task, so I labeled it answer."
+    ],
+    [
+      "s24",
+      "Turn 5 is borderline because it answers 'What is actually left?' while also adding a new dataset requirement; I labeled it answer."
+    ],
+    [
+      "s25",
+      "Turn 7 was classified as added_need because it answers the earlier turn-2 energy question rather than the immediately preceding turn-6 paper question; it could be viewed as an answer."
+    ]
+  ],
+  "condition": "none",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 94,
+      "input": 69694,
+      "output": 115549
+    },
+    "judge": {
+      "calls": 162,
+      "input": 205680,
+      "output": 102168
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 92.0,
+    "memory_chars_last": 92,
+    "agent_input_tokens": 69694,
+    "agent_output_tokens": 115549,
+    "memory_writer_tokens": 0,
+    "judge_tokens": 307848
+  }
+}

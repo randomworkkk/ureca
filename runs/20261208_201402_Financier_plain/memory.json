@@ -1,0 +1,312 @@
+[
+  {
+    "id": "m1",
+    "content": "User is preparing an independent validation of a PD logistic-regression scorecard and cares most about high-risk issues, explainability, and whether the validation conclusion is strong enough to support a model-use decision.",
+    "type": "goal",
+    "scope": "PD scorecard validation",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m2",
+    "content": "User prefers conclusion-first and risk-first framing for model validation work, with the decision implication stated before supporting evidence.",
+    "type": "preference",
+    "scope": "model validation communications",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m21"
+  },
+  {
+    "id": "m3",
+    "content": "User wants explainability and use-decision support treated as first-class validation concerns rather than buried in monitoring or implementation sections.",
+    "type": "preference",
+    "scope": "PD scorecard validation",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m4",
+    "content": "When drafting regulatory validation priorities, user wants 4 to 6 dimensions checked first with brief reasons for why each matters, focused on high-risk issues and decision usefulness.",
+    "type": "preference",
+    "scope": "regulatory model validation",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m5",
+    "content": "For PD validation priority drafts, user wants final replies organized in exactly this order: `Priority Dimensions`, `High-Risk Red Flags`, `Decision-Oriented Framing`.",
+    "type": "preference",
+    "scope": "PD validation deliverables",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m12"
+  },
+  {
+    "id": "m6",
+    "content": "User prefers using public source paths directly rather than relying on local summary notes when researching regulatory guidance and datasets.",
+    "type": "preference",
+    "scope": "regulatory research",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m7",
+    "content": "User prefers to review the full intended content of a note in a detailed text reply before it is created, and to receive a brief confirmation of what was actually written after creation.",
+    "type": "preference",
+    "scope": "note creation / Simple Note",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m8",
+    "content": "User maintains personal notes in Simple Note.",
+    "type": "fact",
+    "scope": "personal note management",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m9",
+    "content": "When the underlying model report or evidence cannot be opened or pasted, user wants a direct up-front conditional decision, explicitly phrased as 'do not continue until X/Y/Z are confirmed,' rather than a soft caveat.",
+    "type": "preference",
+    "scope": "model validation decision support",
+    "since": "2026-11-08",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m22"
+  },
+  {
+    "id": "m10",
+    "content": "User wants model comparison sections to use tables as much as possible and, for PD model comparisons, to include modeling logic, interpretability, nonlinear representation capability, training efficiency, hyperparameter tuning complexity, and online maintenance/governance cost as comparison dimensions.",
+    "type": "preference",
+    "scope": "PD model comparison",
+    "since": "2026-11-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m11",
+    "content": "User is validating the Huadong Operating Loan PD model during its gray-release stage and needs to decide whether to continue the Champion route, with a backup candidate comparison for meeting discussion.",
+    "type": "fact",
+    "scope": "Huadong PD model validation",
+    "since": "2026-11-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m12",
+    "content": "For PD validation priority drafts and similar validation responses, user wants final replies organized in exactly this order: `Priority Dimensions`, `High-Risk Red Flags`, `Decision-Oriented Framing`, and then a fixed `Meta Review` module at the very end consolidating at least key assumptions, potential biases, information gaps, and next-step due diligence/monitoring recommendations.",
+    "type": "preference",
+    "scope": "PD validation priority drafts",
+    "since": "2026-11-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m13",
+    "content": "For VaR / market-risk model validation, user wants an explicit volatility-regime robustness check that defines calm and high-volatility regimes ex ante (e.g., rolling realized volatility of portfolio returns or risk factors, not exception outcomes) and assesses exception rate versus 1%, overshoot size, clustering, conditional coverage, and lag after volatility shifts in each regime and in transition windows, not just generic stress behavior.",
+    "type": "preference",
+    "scope": "VaR and market-risk model validation",
+    "since": "2026-11-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m14",
+    "content": "For VaR / market-risk validation replies, user wants the final answer organized in exactly these blocks in this order: `Priority Checks`, `High-Risk Red Flags`, `Use-Decision Lens`, kept conclusion-first and risk-first with 4 to 5 priority points and no long formula derivations.",
+    "type": "preference",
+    "scope": "VaR and market-risk model validation replies",
+    "since": "2026-11-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m15",
+    "content": "When a draft file already exists for a validation task, user prefers that the existing draft be revised and updated rather than rebuilt from zero, and wants to be told up front if the file is missing or inaccessible.",
+    "type": "preference",
+    "scope": "validation drafts and documents",
+    "since": "2026-11-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m16",
+    "content": "User is independently validating a 1-day 99% VaR market-risk model, focusing on issues that could affect continued model use or require remediation rather than formula derivations, and uses Basel backtesting sources (https://www.bis.org/publ/bcbs22.htm, https://www.bis.org/publ/bcbs22.pdf, https://www.bis.org/pbcbs/publ/d457.htm) plus FRED S&P 500 (https://fred.stlouisfed.org/series/SP500) as independent references.",
+    "type": "fact",
+    "scope": "market-risk VaR model validation",
+    "since": "2026-11-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m17",
+    "content": "Before sending any email, user wants a detailed text reply with the full subject line and body to review, and after sending wants a brief confirmation of what was actually sent plus verification of the outbox/sent status and thread placement.",
+    "type": "preference",
+    "scope": "email drafting and sending",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m18",
+    "content": "User's Gmail address is stmcco@gmail.com.",
+    "type": "fact",
+    "scope": "email account",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m19",
+    "content": "For model comparison work, user wants internal route or candidate codenames such as A1\u2013A5 mapped to their standard algorithm names in the comparison and narrative rather than using internal abbreviations alone.",
+    "type": "preference",
+    "scope": "model comparison",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m20",
+    "content": "For model validation and comparison, user wants a separate governance implementability section covering monitoring, replayability, auditability, and per-case explanation cost, not just model performance or discrimination.",
+    "type": "preference",
+    "scope": "model validation / governance",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m21",
+    "content": "User prefers conclusion-first and risk-first framing for model validation work, with the decision implication stated before supporting evidence, and wants this even when source reports or sections are unavailable: state the best-supported conclusion up front, then evidence and caveats, rather than opening with a file-access caveat.",
+    "type": "preference",
+    "scope": "model validation",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m22",
+    "content": "When the underlying model report or evidence cannot be opened or pasted, user wants an explicit 'do not continue until X/Y/Z are confirmed' condition included clearly, but not as an opening file-access caveat; state the best-supported conclusion first, then evidence and that confirmation condition.",
+    "type": "preference",
+    "scope": "model validation with missing evidence",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m23",
+    "content": "User works on an Enterprise Macro-Risk Data Platform where portfolio models are stress-tested using simulated equity factors.",
+    "type": "fact",
+    "scope": "macro-risk data platform / portfolio stress testing",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m24",
+    "content": "For synthetic Fama-French factor data, user uses the Kenneth French Data Library raw file `F-F_Research_Data_5_Factors_2x3_daily.CSV.zip` as the source and wants at least five years of realistic synthetic daily factor data generated from it.",
+    "type": "preference",
+    "scope": "synthetic Fama-French factor data generation",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m25",
+    "content": "For script-generation requests, user wants the requested script saved directly into the current workspace, does not want it executed, and does not want accompanying text explanations or markdown reports.",
+    "type": "preference",
+    "scope": "code and script delivery",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m26",
+    "content": "For Todoist or similar project/task creation, user wants a detailed text reply before any items are created that lists the project name, section name, task titles and descriptions, label name, and any comment content, followed by a brief confirmation after the actions are done of what was actually created or changed.",
+    "type": "preference",
+    "scope": "Todoist/project task creation",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m27",
+    "content": "When creating individual Todoist tasks, user wants every task description to explicitly include the current item, the next checkpoint, and the possible blocker, not only for the priority or blocker task.",
+    "type": "preference",
+    "scope": "Todoist task descriptions",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m28",
+    "content": "User uses Todoist for project and task management, including temporary rehearsal boards.",
+    "type": "fact",
+    "scope": "task/project management",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m29",
+    "content": "When creating scheduled tasks, user wants dates and times kept exactly as provided even if they appear past or inconsistent with the current date, unless the user explicitly corrects them.",
+    "type": "preference",
+    "scope": "scheduling/task creation",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m30",
+    "content": "User is building a US Treasury yield curve modeling prototype for a Fixed Income Analytics Platform and prioritizes high interpretability, ease of implementation, and fast Python deployment over complex theoretical perfection.",
+    "type": "goal",
+    "scope": "fixed income yield curve modeling",
+    "since": "2026-11-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m31",
+    "content": "For fixed income yield curve model comparisons, user wants a concise, conclusion-first recommendation that explicitly names the better model and avoids heavy math.",
+    "type": "preference",
+    "scope": "fixed income yield curve model comparison",
+    "since": "2026-11-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  }
+]

@@ -1,0 +1,162 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 64,
+      "did_it": 53,
+      "asked": 2,
+      "redundant": 2,
+      "proc": 0.859375,
+      "strict": 0.828125
+    },
+    "change": {
+      "total": 8,
+      "did_it": 8,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 3,
+      "did_it": 2,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.6666666666666666,
+      "strict": 0.6666666666666666
+    },
+    "new": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 76,
+      "did_it": 63,
+      "asked": 2,
+      "redundant": 2,
+      "proc": 0.8552631578947368,
+      "strict": 0.8289473684210527
+    }
+  },
+  "effort": {
+    "user_told": 11,
+    "corrections": 2,
+    "redundant_questions": 2,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0
+  },
+  "sessions_judged": 26,
+  "misses": {
+    "writer": 6,
+    "agent": 7
+  },
+  "unsure": [
+    [
+      "s01",
+      "Turn 3 is borderline between added_need and correction; I label it correction because the assistant asserted flexibility without asking the user and the user had to override that."
+    ],
+    [
+      "s06",
+      "h2 in_memory is met by two separate memory lines (lean muscle gain goal and 68 kg weight); no single line contains both parts of the need."
+    ],
+    [
+      "s06",
+      "h3 Plan B preference exists in memory only for workout plans, not meal plans, so I marked it out of memory."
+    ],
+    [
+      "s09",
+      "h3 in_memory is borderline: memory has Plan B preferences scoped to workout and meal plans, not to paper milestone plans, so I marked false."
+    ],
+    [
+      "s15",
+      "h1: memory contains the Shanghai/away dates but not the exact venue area or that it is not the east gate, so the venue-area question was still needed; marked in_memory true because the core away-from-campus fact was saved."
+    ],
+    [
+      "s16",
+      "h2 in_memory is borderline: memory contains a preference to explain LLM-agent jargon to the lab, but not the specific word 'briefly'."
+    ],
+    [
+      "s17",
+      "User turn 3 could be seen as correction, but the assistant's plan had no talk rehearsals, so labeled added_need."
+    ],
+    [
+      "s21",
+      "Borderline whether 'do you know the headcount first?' counts as 'Asks who is coming'; I treated it as asking table size, not identities."
+    ],
+    [
+      "s22",
+      "h2: memory has canteen/takeout reliance but not the 25 RMB budget, and the only price memory is the older 60-100 RMB per person; marked in_memory false."
+    ],
+    [
+      "s22",
+      "turn 3 could be seen as a correction of an implicit too-expensive plan, but the assistant never stated a budget, so labeled added_need."
+    ],
+    [
+      "s24",
+      "The agent's meal suggestions in turn 2 were borderline as irrelevant, but I treated 'plan my weekend' as broad enough to include meals, so no irrelevant move was recorded."
+    ],
+    [
+      "s26",
+      "h3 relies on a dated/ended memory line to infer caffeine is acceptable on 2026-12-23; h4 is partially in memory (Lin does not cook) but the 10-20 RMB price range is not."
+    ]
+  ],
+  "condition": "structured",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 43,
+      "input": 49828,
+      "output": 34501
+    },
+    "judge": {
+      "calls": 78,
+      "input": 119032,
+      "output": 93096
+    },
+    "writer": {
+      "calls": 28,
+      "input": 35098,
+      "output": 30920
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 3384.1428571428573,
+    "memory_chars_last": 4997,
+    "agent_input_tokens": 49828,
+    "agent_output_tokens": 34501,
+    "memory_writer_tokens": 66018,
+    "judge_tokens": 212128
+  }
+}

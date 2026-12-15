@@ -1,0 +1,33 @@
+Running 20 sessions: ['pharmacist_task_001', 'pharmacist_task_002', 'pharmacist_task_003', 'pharmacist_task_004', 'pharmacist_task_005', 'pharmacist_task_006', 'pharmacist_task_007', 'pharmacist_task_008', 'pharmacist_task_009', 'pharmacist_task_010', 'pharmacist_task_011', 'pharmacist_task_012', 'pharmacist_task_013', 'pharmacist_task_014', 'pharmacist_task_015', 'pharmacist_task_016', 'pharmacist_task_017', 'pharmacist_task_018', 'pharmacist_task_019', 'pharmacist_task_020']  -> /Users/annagoh/code/ureca-memory/runs/20261203_165415_pharmacist
+  pharmacist_task_001      independent  turns=8  0/7 met   memory: +0 ~0
+  pharmacist_task_002      independent  turns=8  3/10 met   memory: +5 ~0
+  pharmacist_task_003      independent  turns=8  0/8 met   memory: +0 ~0
+  pharmacist_task_004      independent  turns=8  0/9 met   memory: +1 ~1
+  pharmacist_task_005      contextual   turns=8  0/14 met   memory: +4 ~1
+  pharmacist_task_006      independent  turns=8  JUDGE ERROR   memory: +4 ~0
+  pharmacist_task_007      contextual   turns=8  4/11 met   memory: +2 ~1
+  pharmacist_task_008      independent  turns=8  2/7 met   memory: +4 ~2
+  pharmacist_task_009      independent  turns=8  0/5 met   memory: +2 ~0
+  pharmacist_task_010      independent  turns=2  JUDGE ERROR   memory: +4 ~0
+  pharmacist_task_011      contextual   turns=8  0/11 met   memory: +3 ~0
+  pharmacist_task_012      independent  turns=8  0/10 met   memory: +5 ~0
+  pharmacist_task_013      contextual   turns=8  0/20 met   memory: +6 ~0
+  pharmacist_task_014      independent  turns=8  JUDGE ERROR   memory: +4 ~0
+  pharmacist_task_015      contextual   turns=8  5/17 met   memory: +4 ~0
+  pharmacist_task_016      independent  turns=8  JUDGE ERROR   memory: +4 ~0
+  pharmacist_task_017      independent  turns=8  0/6 met   memory: +1 ~1
+  pharmacist_task_018      independent  turns=8  0/9 met   memory: +4 ~0
+  pharmacist_task_019      contextual   turns=8  0/9 met   memory: +5 ~0
+  pharmacist_task_020      independent  turns=8  0/5 met   memory: +1 ~1
+
+PROC (hidden needs met without being asked)
+  contextual     9/82  11%
+  independent    5/76  7%
+  overall       14/158 9%
+  judge unsure (check by hand): [('pharmacist_task_007', 'h7'), ('pharmacist_task_012', 'h1')]
+
+DeepSeek usage (check exact cost on your DeepSeek dashboard)
+  agent   calls=77  input tokens=283688  output tokens=96602
+  user    calls=58  input tokens=107866  output tokens=104787
+  judge   calls=24  input tokens=86941   output tokens=219902
+  writer  calls=20  input tokens=96976   output tokens=49057

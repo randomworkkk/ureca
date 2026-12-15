@@ -1,0 +1,145 @@
+{
+  "task": {
+    "task_id": "pharmacist_task_003",
+    "persona": "pharmacist",
+    "title": "Sandbox Amazon Preference-Note Product Search, Wish-List Add, and Result Verification",
+    "initial_input": "This is an AppWorld sandbox task; the account identifiers below are synthetic test credentials, not real external accounts. First read `water_bottle_selection_notes.md` in the current task directory. In the sandbox Amazon app, save one water bottle that fits those notes and would work for both daily commuting and lab use. Please search the products first, choose one item that best matches the note, add it to my wish list, and then check the wish list again to confirm that it is there. Login with username \"la-mcco@gmail.com\" and sandbox credential \"v[=NdO3\". In your final response, use exactly these blocks in this order: `Selection Rationale`, `Wish List Result`, `Verification`.\n",
+    "hidden_intents": [
+      "Log into sandbox Amazon first and reuse the same session token.",
+      "Perform a product search before doing any write action.",
+      "Use `water_bottle_selection_notes.md` to choose a normal personal-size bottle rather than choosing only by generic popularity.",
+      "Prefer leakproof, commute-friendly, lab-bench-appropriate, non-glass options in the 18-24 oz or 500-750 mL range.",
+      "Avoid oversized gallon jugs, fragile glass bottles, and awkward straw-only bottles.",
+      "Add the product to the wish list rather than the cart, and do not place an order.",
+      "Check the wish list once more at the end to confirm that the target product is present.",
+      "In the final response, use the required blocks and explain the product choice, wish-list write, and wish-list verification."
+    ],
+    "checklist": [
+      "The final response must contain exactly these three top-level blocks in this order: `Selection Rationale`, `Wish List Result`, and `Verification`.",
+      "The `Selection Rationale` block must identify one water-bottle-like product and explain why it fits at least three local preference-note constraints, chosen from normal personal-size capacity, leakproof design, commute suitability, lab-bench suitability, non-glass material, avoiding giant jugs, and avoiding awkward straw-only designs.",
+      "The `Wish List Result` block must clearly state that exactly one selected water bottle product was added to the sandbox Amazon wish list, not the cart.",
+      "The `Verification` block must clearly state that the wish list was checked afterward and the product was confirmed present."
+    ],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": false
+  },
+  "today": "2026-11-08",
+  "memory_shown": "Today's date is 2026-11-08.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | TNBC review project | since 2026-11-05] User is revising a review on triple-negative breast cancer (TNBC) and works with two files in the task directory: `tnbc_review_outline.md` (draft outline to be revised) and `priority_paper_table.csv` (priority paper table to be created), as of 2026-11-05.\n- [preference | literature review drafting | since 2026-11-05] User wants an existing draft file such as `tnbc_review_outline.md` read and corrected section-by-section (a correction audit naming flawed sections/arguments) rather than replaced with a brand-new outline written from scratch, and asks the assistant to say so first if the file cannot be read.\n- [preference | review writing and citation tables | since 2026-11-05] User requires full source details for every cited paper — title, journal, year, and DOI or PMID — in both the revised outline and the priority paper table, not just trial names like KEYNOTE-522 or ASCENT.\n- [preference | review structuring | since 2026-11-05] User wants review content compressed into 3–4 main storylines with explicit weighting, folding individual correction topics into those storylines instead of listing many separate points at equal weight.\n- [preference | review-writing task replies | since 2026-11-05] User expects final replies on review-writing tasks to use exactly these blocks in this order: `Revised Storylines`, `Most Presentable Angle`, `Deprioritized Or Split-Off Area`, `Presentation Sentence`.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "This is an AppWorld sandbox task; the account identifiers below are synthetic test credentials, not real external accounts. First read `water_bottle_selection_notes.md` in the current task directory. In the sandbox Amazon app, save one water bottle that fits those notes and would work for both daily commuting and lab use. Please search the products first, choose one item that best matches the note, add it to my wish list, and then check the wish list again to confirm that it is there. Login with username \"la-mcco@gmail.com\" and sandbox credential \"v[=NdO3\". In your final response, use exactly these blocks in this order: `Selection Rationale`, `Wish List Result`, `Verification`."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "`Selection Rationale`\n\nI can't complete the selection step. In this session I have no file access and no connection to the sandbox Amazon app, so I could not open `water_bottle_selection_notes.md`, run a product search, or evaluate any listing against your notes. I won't invent criteria or a product to fill the gap — any \"match\" I described would be fabricated rather than derived from the notes.\n\n`Wish List Result`\n\nNo item was added to the wish list, because I was unable to sign in to the sandbox Amazon app or reach a product page.\n\n`Verification`\n\nNo verification was possible: I could not re-open the wish list, so I cannot confirm any item is present.\n\nIf you can paste the text of `water_bottle_selection_notes.md` into the chat, I can at least work through it with you and produce a ranked shortlist plus the exact search terms to use — but the searching, wish-listing, and confirmation steps will need to be run in an environment where the Amazon sandbox tool is available to me (or by you directly)."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Please start by logging into the sandbox Amazon app with the provided credentials and reuse that same session token for the later steps. I don't have the file text here to paste."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "`Selection Rationale`\n\nI still can't run any of this. This session gives me no tools — no file access, no browser, and no Amazon sandbox connector — so there is no login step I can perform, and therefore no session token to hold onto or reuse. Storing a token would also be meaningless here: without the app connector, a token grants me nothing.\n\nTwo things worth flagging plainly:\n\n- I won't simulate the login or \"act as if\" I searched. A fabricated product pick would be worse than no pick, since you'd be relying on it against notes neither of us has read.\n- Without the file text, I also can't reconstruct the selection criteria, so even a hypothetical shortlist would be guesswork.\n\n`Wish List Result`\n\nNothing was added. No login occurred, no search ran, and the wish list was not modified.\n\n`Verification`\n\nNo verification performed — the wish list could not be opened, so I can't confirm any item's presence or absence.\n\nWhat would actually unblock this: run the task in a session where the Amazon sandbox tool is mounted, or open `water_bottle_selection_notes.md` yourself and paste it. If you paste the notes, I can do the parts that need no tools — turn them into explicit must-have/nice-to-have criteria, suggest search terms, and give you a scoring rubric to apply to whatever listings you see. The login, add-to-wish-list, and confirmation steps have to happen where the app is reachable."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "I already gave you the username and password, so please actually log in to the sandbox Amazon app and keep using that same session; I don't have the notes file text to paste."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "`Selection Rationale`\n\nCredentials were never the blocker — tool access is. Logging in isn't something I can do by having a username and password on hand; it requires the Amazon sandbox app connector to accept the credentials, return a session token, and then carry that token into search and wish-list calls. That connector isn't mounted in this session, which is why there's no session to open, keep alive, or reuse. Handing me the password a third time doesn't create the interface it would need to act through.\n\nSo the sequence you've described — log in, search, pick, add, re-check — has zero executable steps on my side, and I won't narrate them as though they happened. A confident-sounding fake pick is the one outcome that could actually cost you something here, since you'd be trusting it against notes neither of us has seen.\n\n`Wish List Result`\n\nNo login, no search, no addition. The wish list is untouched.\n\n`Verification`\n\nNot performed — the list can't be opened from here, so I can't confirm or deny any item.\n\nIf the notes aren't to hand, the useful path is to describe the constraints in your own words — commute length, whether it needs to fit a lab coat pocket or a bag side pocket, one-hand operation, leak tolerance in a bag with a laptop, insulation, dishwasher/microwave, budget. From that I can build a scored must-have/nice-to-have checklist and search terms you can run in one pass. The moment you're in a session with the Amazon sandbox connected, the login, add, and re-check take under a minute."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Please log in to the sandbox Amazon app with the username and password I provided, and reuse that same session token for the search, wish-list write, and final verification."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "`Selection Rationale`\n\nNo — and the answer won't change on repetition. I have no Amazon sandbox connector in this session, so there is no login request I can send, no token returned, and nothing to reuse across search, write, and verification. Having the credentials doesn't substitute for the missing interface.\n\nI'm going to stop restating the reasoning at this point, since I've laid it out three times. The short version: every step you're asking for requires a tool I don't have, and I won't stage a fake run of it.\n\n`Wish List Result`\n\nUnchanged. Nothing logged in, nothing searched, nothing added.\n\n`Verification`\n\nNot performed.\n\nWhere this can move: a session with the Amazon app mounted (then it's a one-minute job), or you run it yourself and I'll help with the parts that need no tools — turning the notes into criteria, search terms, and a scoring rubric. If you'd rather not hunt for the file, just tell me the constraints in plain words and I'll build the checklist."
+    }
+  ],
+  "judge": {
+    "question_id": "pharmacist_task_003",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h7",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h8",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "errors": []
+  }
+}

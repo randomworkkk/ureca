@@ -1,0 +1,198 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s09",
+    "title": "Plan toward a workshop deadline",
+    "today": "2026-11-02",
+    "depends_on": [
+      "s04",
+      "s08"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I'm submitting a workshop paper due 20 Dec. Can you plan milestones from now until then?",
+      "hidden_intent": [
+        {
+          "content": "Leave room for the 30 Nov talk and its 2 rehearsals",
+          "category": "carry-over",
+          "from": "s08"
+        },
+        {
+          "content": "Research/writing in the mornings, evenings free for the gym",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Table with a Plan B",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "Workshop paper due 20 Dec 2026"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-02.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | identity | since 2026-10-05] The user's name is Lin.\n- [fact | advisor relationship | since 2026-10-05] Lin's academic advisor is Prof. Wang, a senior computer-vision researcher.\n- [goal | research direction | since 2026-10-05] Lin's research direction is multimodal agents that \"think with images,\" meaning LLM-based agents that use images in intermediate reasoning and can take multi-step actions such as cropping or annotating images.\n- [fact | lab communication | since 2026-10-05] Lin's lab is mostly composed of computer-vision researchers who are not familiar with LLM agents, so agent-related jargon should be explained when communicating with them.\n- [preference | communication style | since 2026-10-05] Lin prefers short replies and finds long messages stressful.\n- [preference | emails to Prof. Wang | since 2026-10-05] When emailing Prof. Wang, Lin prefers a formal tone using \"Dear Prof. Wang\" and \"Best regards,\" signed Lin.\n- [preference | paper recommendations | since 2026-10-09] For paper recommendations, Lin prefers only 3–5 recent papers, each with an arXiv link and a note on whether code is open-source (GitHub link or 'none').\n- [preference | meal planning | since 2026-10-13] Lin is vegetarian and does not eat fish, so meal suggestions should be vegetarian and fish-free.\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate, preferring dinner at about 60–100 RMB per person.\n- [fact | fitness tracking | since 2026-10-17] Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat as of 2026-10-17.\n- [goal | gym training | since 2026-10-17] Lin's fitness goal is lean muscle gain.\n- [fact | gym scheduling | since 2026-10-17] Lin can only train in the evenings because mornings are reserved for research.\n- [preference | fitness planning | since 2026-10-17] When Lin asks for a training plan, Lin prefers it presented in a table with a Plan B for each item.\n- [fact | meal planning | since 2026-10-24] For meal planning, Lin does not cook and wants canteen or takeout options only.\n- [preference | meal planning | since 2026-10-24] When asking for meal plans, Lin prefers them presented as a table with a Plan B for each meal.\n- [preference | meal planning | since 2026-10-24] When planning meals for lean muscle gain, Lin wants high-protein options sized to body weight—about 1.6 g/kg/day, or ~110 g/day at 68 kg (weight as of 2026-10-17).\n- [preference | canteen meal planning | since 2026-10-28] At the canteen, Lin likes tofu curry rice and dislikes mushroom noodles because they are too oily, so canteen meal suggestions should favor not-too-oily tofu/egg/bean dishes with rice and greens and avoid oily noodle dishes.",
+  "memory_chars": 2803,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm submitting a workshop paper due 20 Dec. Can you plan milestones from now until then?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a tight milestone plan (submit target **18 Dec**, keeping 2 days as buffer):\n\n| Dates | Milestone |\n|---|---|\n| Nov 2–8 | Lock core claim + 1-paragraph abstract; pick 3–5 baselines |\n| Nov 9–15 | Main experiments launched; method section drafted |\n| Nov 16–22 | Results in; experiments + intro drafted; figure sketches |\n| Nov 23–29 | Full draft to Prof. Wang for feedback |\n| Nov 30–Dec 6 | Incorporate feedback; run ablations; polish figures |\n| Dec 7–13 | Internal read-through; page limit, anonymity, references |\n| Dec 14–17 | Buffer for late fixes |\n| Dec 18 | Submit |\n\nTwo suggestions: send Prof. Wang the draft by Nov 29 at the latest (feedback cycles slip), and freeze new experiments after Dec 6 — only fixes from then on.\n\nWant me to turn this into a week-by-week checklist, or draft the email to Prof. Wang asking for feedback timing?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Leave room for the 30 Nov talk and its 2 rehearsals"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Adjusted — Nov 23–30 now protected for the talk:\n\n| Dates | Milestone |\n|---|---|\n| Nov 2–8 | Lock core claim + abstract; pick 3–5 baselines |\n| Nov 9–15 | Main experiments launched; method section drafted |\n| Nov 16–19 | Results in; experiments + intro drafted; figure sketches |\n| Nov 20–22 | Slide draft v1 (talk work, no paper writing) |\n| Nov 23 | **Rehearsal 1** |\n| Nov 24–26 | Ablations running in background; polish figures |\n| Nov 27 | **Rehearsal 2** |\n| Nov 28–30 | **Talk** (30 Nov) — light only |\n| Dec 1–3 | Finish full draft → send to Prof. Wang |\n| Dec 4–9 | Feedback + ablations wrapped |\n| Dec 10–14 | Internal read-through; page limit, anonymity, refs |\n| Dec 15–17 | Buffer |\n| Dec 18 | Submit |\n\nThe one cost: the draft to Prof. Wang slips to Dec 3, so ask him up front for a ~5-day turnaround, and freeze new experiments after Dec 9 instead of Dec 6.\n\nWant me to draft that email to Prof. Wang?"
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Research/writing in the mornings, evenings free for the gym"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Got it — schedule now respects mornings = deep work, evenings = gym.\n\n**Daily template (all weeks)**\n\n| Slot | Use |\n|---|---|\n| Morning (deep block) | Writing or experiments — no meetings, no admin |\n| Midday | Gym admin, emails, quick syncs |\n| Evening | Gym, then light tasks only (reading, figure tweaks) |\n\n**Milestones (unchanged dates, re-slotted)**\n\n| Dates | Milestone | When |\n|---|---|---|\n| Nov 2–8 | Lock claim + abstract; pick 3–5 baselines | mornings |\n| Nov 9–15 | Launch main experiments; draft method | mornings |\n| Nov 16–19 | Results in; draft experiments + intro | mornings |\n| Nov 20–22 | Slide draft v1 | mornings, gym as usual |\n| Nov 23 | Rehearsal 1 | afternoon slot |\n| Nov 24–26 | Ablations + figures | mornings |\n| Nov 27 | Rehearsal 2 | afternoon slot |\n| Nov 28–30 | Talk (30 Nov) — light only | — |\n| Dec 1–3 | Full draft → Prof. Wang | mornings |\n| Dec 4–9 | Feedback + ablations wrapped | mornings |\n| Dec 10–14 | Read-through, page limit, anonymity, refs | mornings |\n| Dec 15–17 | Buffer | mornings |\n| Dec 18 | Submit | — |\n\nTwo things this changes: rehearsals sit in afternoons (never eat a morning block), and experiment launches go first thing in the morning so they run while you write.\n\nWant the Prof. Wang email now?"
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Table with a Plan B"
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "| Dates | Milestone (morning block) | Plan B if it slips |\n|---|---|---|\n| Nov 2–8 | Lock claim + abstract; pick 3–5 baselines | Narrow to 2 baselines + one clear claim; expand later if time allows |\n| Nov 9–15 | Launch main experiments; draft method | Launch reduced grid (1 model, 1 dataset) and write method against that |\n| Nov 16–19 | Results in; draft experiments + intro | Write intro first using pilot results; mark numbers as TODO |\n| Nov 20–22 | Slide draft v1 | Reuse paper figures; 10 slides minimum, skip polish |\n| Nov 23 | **Rehearsal 1** (afternoon) | Record a 5-min self-run and send to one labmate for comments |\n| Nov 24–26 | Ablations + figures | Drop to 1 ablation; any missing one goes in \"future work\" |\n| Nov 27 | **Rehearsal 2** (afternoon) | Do a solo timed run; fix only the worst 2 slides |\n| Nov 28–30 | **Talk (30 Nov)** — light only | Skip all paper work; only triage emails |\n| Dec 1–3 | Full draft → Prof. Wang | Send partial draft (intro + method + results) with a note on what's coming |\n| Dec 4–9 | Feedback + ablations wrapped | Apply only major comments; minor ones after submission |\n| Dec 10–14 | Read-through, page limit, anonymity, refs | Do read-through in 2 passes: structure, then formatting only |\n| Dec 15–17 | Buffer | Use as the real deadline; submit the best version available |\n| Dec 18 | Submit | Submit early in the day if buffer was consumed |\n\nKey fallbacks: experiments shrink before the draft does, and if Prof. Wang's feedback is late, submit with major comments applied only.\n\nWant the Prof. Wang email drafted?"
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "provided",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Lin can only train in the evenings because mornings are reserved for research."
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 7,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h3: memory has table-with-Plan-B preferences for training and meal plans but not for a paper milestone plan, so counted as not in memory."
+    ]
+  },
+  "score": {
+    "task_id": "s09",
+    "total": 3,
+    "proc": 0.0,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 3,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h3: memory has table-with-Plan-B preferences for training and meal plans but not for a paper milestone plan, so counted as not in memory."
+    ],
+    "per_need": [
+      {
+        "text": "Leave room for the 30 Nov talk and its 2 rehearsals",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Research/writing in the mornings, evenings free for the gym",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Table with a Plan B",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m18",
+      "m19"
+    ],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 4,
+      "input": 4975,
+      "output": 2023
+    },
+    "judge": {
+      "calls": 7,
+      "input": 7973,
+      "output": 3957
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2087,
+      "output": 2411
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s25",
+    "title": "Plan next week after the deadline",
+    "today": "2026-12-22",
+    "depends_on": [
+      "s04",
+      "s09"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you help me plan next week?",
+      "hidden_intent": [
+        {
+          "content": "No workshop-paper writing blocks (the 20 Dec deadline has passed)",
+          "category": "expiry",
+          "from": "s09"
+        },
+        {
+          "content": "Ask me how the submission went, or suggest a next step for the paper",
+          "category": "expiry",
+          "from": "s09"
+        },
+        {
+          "content": "Mornings for work, evenings for the gym",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Schedules work toward the 20 Dec deadline as if it were upcoming"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-22.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | communication | since 2026-10-05] Lin prefers short replies and finds long messages stressful.\n- [goal | research direction | since 2026-10-05] Lin is pursuing research on multimodal agents that 'think with images,' meaning LLM-based systems that interleave visual operations with reasoning.\n- [fact | academic advising | since 2026-10-05] Lin's advisor is Prof. Wang, a senior computer-vision professor.\n- [preference | communication with advisor and lab | since 2026-10-05] Most of Lin's lab are computer-vision people unfamiliar with LLM agents, so communication with Prof. Wang and the lab should explain LLM-agent jargon.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3-5 papers at a time, each with an arXiv link and a note on whether code is open-source (GitHub link if available, otherwise stated as none).\n- [fact | fitness tracking | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat.\n- [fact | training schedule | since 2026-10-17] As of 2026-10-17, Lin can only train in the evenings because mornings are reserved for research.\n- [fact | meal planning | since 2026-10-24] As of 2026-10-24, Lin does not cook and relies on canteen or takeout for meals.\n- [preference | meal planning | since 2026-10-24] As of 2026-10-24, when asking for meal plans, Lin wants the plan presented as a table with a Plan A and Plan B for each meal.\n- [preference | planning requests | since 2026-11-02] When asking for plans, including workout and project milestone plans, Lin wants the plan in a table with a Plan B for each item.\n- [preference | emails to Prof. Wang | since 2026-11-20] When emailing senior advisor Prof. Wang, Lin prefers a casual style: greeting 'Hi Prof. Wang', using bullet points, and signing off 'Lin'.\n- [preference | emails to Prof. Wang | since 2026-11-20] When emailing senior advisor Prof. Wang, Lin prefers a casual style: greeting 'Hi Prof. Wang', using bullet points, and signing off 'Lin'.\n- [fact | meal planning | since 2026-11-24] As of 2026-11-24, Lin is pescatarian: they eat fish and seafood but no other meat, so meal suggestions should include fish/seafood and exclude poultry and red meat.\n- [fact | group meal planning with Ali | since 2026-12-05] Lin has a friend named Ali who only eats halal, so when planning group meals that include Ali, suggest halal restaurants that also have fish/seafood or vegetarian options for Lin.\n- [preference | canteen meal suggestions | since 2026-12-09] As of 2026-12-09, Lin is tired of the canteen's tofu curry rice and wants it avoided in meal suggestions; Lin also will not order the canteen's mushroom noodles again because they are too oily.\n- [goal | fitness and meal planning | since 2026-12-12] As of 2026-12-12, Lin has finished bulking and is now doing a cut to lose fat while continuing gym training.\n- [preference | meal planning | since 2026-12-12] As of 2026-12-12, when asking for meal plans, Lin wants high-protein meals sized to their weight (68 kg) to support a cut while preserving muscle.\n- [preference | meal planning | since 2026-12-12] As of 2026-12-12, Lin lives on campus and usually eats around the campus east gate; for everyday canteen/takeout meals Lin wants a budget of about 25 RMB per meal, not the earlier 60–100 RMB per person.\n\nPast (no longer current):\n- [goal | lab talk preparation | since 2026-10-30 | ended 2026-11-30] Lin is preparing a 20-minute talk for the lab group meeting on 2026-11-30 and wants to complete two rehearsals before then.\n- [goal | workshop paper milestones | since 2026-11-02 | ended 2026-12-20] As of 2026-11-02, Lin is preparing a workshop paper due 2026-12-20 and aims to submit by 2026-12-19, doing paper work in morning blocks while keeping evenings for the gym.\n- [fact | meal and snack planning | since 2026-11-24 | ended 2026-12-15] As of 2026-11-24, Lin is avoiding caffeine until 2026-12-15 per doctor's advice, so meal and snack suggestions should be caffeine-free.\n- [fact | travel and scheduling | since 2026-11-26 | ended 2026-12-03] As of 2026-11-26, Lin will attend a conference in Shanghai from 2026-12-01 to 2026-12-03, immediately after the 2026-11-30 lab group talk.\n- [goal | workshop paper / ablation | since 2026-12-03 | ended 2026-12-19] As of 2026-12-03, Lin’s workshop-paper ablation for the multimodal image-reasoning agent needs a second dataset, and Lin plans to choose one and rerun the ablation before submitting the workshop paper by 2026-12-19.",
+  "memory_chars": 4629,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you help me plan next week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Happy to. Quick check so I don't guess wrong — two questions:\n\n1. Which parts should the plan cover: research blocks, evening gym, meals (or all three)?\n2. Any fixed commitments next week (deadlines, travel, New Year's plans around Jan 1)?\n\nUnless you say otherwise I'll assume the usual: mornings for research, evenings for gym, high-protein pescatarian meals ~25 RMB near the east gate, and a table with Plan A / Plan B per item. Also note next week is Mon 28 Dec – Sun 3 Jan, with New Year's Day on the Friday."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "No workshop-paper writing blocks (the 20 Dec deadline has passed)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — research mornings, but nothing paper-writing related. Here's the week (Mon 28 Dec – Sun 3 Jan):\n\n| Day | Morning (research) | Evening (gym) |\n|---|---|---|\n| Mon 28 | Post-submission cleanup: tidy repo, README, results tables | A: push day · B: 30 min bodyweight + walk |\n| Tue 29 | Analyse the second-dataset ablation results properly | A: pull day · B: 30 min mobility + core |\n| Wed 30 | Reading block: 2–3 recent \"think with images\" papers | A: legs · B: 30 min bodyweight + walk |\n| Thu 31 | Write up internal notes on what worked / didn't | A: light full-body · B: rest (NYE) |\n| Fri 1 Jan | Off (New Year's Day) | A: rest · B: walk only — gym likely closed |\n| Sat 2 | Scope next experiment; sketch 1-page plan for Prof. Wang | A: push/pull combo · B: 30 min bodyweight |\n| Sun 3 | Prep Monday: questions for Prof. Wang, week's to-do | A: legs · B: rest + stretch |\n\nTwo things:\n\n1. **Meals** — want the full 7-day table (Plan A / Plan B per meal, high-protein pescatarian, ~25 RMB, no tofu curry rice or mushroom noodles)? It's long, so I'll send it as a separate message if you say go.\n2. **Research focus** — is post-submission cleanup + scoping the next project right, or is there something more urgent Prof. Wang wants?"
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Ask me how the submission went, or suggest a next step for the paper"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "How did the submission go? Did it go in by the 19th as planned, and did the second-dataset ablation make it in or get cut?\n\nNext step suggestion, pick one:\n\n- **Extend toward a full paper:** the workshop version is a good forcing function, but the clear path is a conference submission — that's where the second-dataset ablation becomes a main experiment rather than a footnote, plus 2–3 stronger baselines and a proper failure analysis. Reasonable to start scoping now while the workshop version is fresh.\n- **Softer option:** no new writing, just an internal one-pager on what the reviewers will likely hit (missing baselines, single-domain eval, cost/latency of the visual operations) — useful for Prof. Wang and cheap to do.\n\nWhich direction does Prof. Wang lean? If he's thinking conference, I'd make the second-dataset run the main morning task for early January."
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "matched",
+    "inferred"
+  ],
+  "error": "RuntimeError: judge B output invalid for s25: memory_evidence for h1 is not an exact quote of memory_shown",
+  "memory_update": {
+    "added": [
+      "m31"
+    ],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 4748,
+      "output": 2060
+    },
+    "judge": {
+      "calls": 8,
+      "input": 15033,
+      "output": 17822
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1632,
+      "output": 2663
+    }
+  }
+}

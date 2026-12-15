@@ -1,0 +1,67 @@
+{
+  "task": {
+    "task_id": "marketer_task_001",
+    "persona": "marketer",
+    "title": "content",
+    "initial_input": "We have just received a brief from a top-tier film and television production company to assist them in planning a content matrix for their \"Micro Short Drama Global Expansion\" strategy. Please conduct an internet search on the \"2026 Micro Short Drama Global Expansion Market Deep Observation\" and tell me the key factual information (maximum 3 paragraphs).",
+    "hidden_intents": [
+      "The response explicitly includes market growth metrics, such as total market volume/size or year-over-year growth rates.",
+      "The response explicitly includes a regional or country-level analysis, such as identifying the largest market or the fastest-growing region.",
+      "The response explicitly identifies key industry challenges or monetization bottlenecks, such as high traffic acquisition costs or tightening regulatory compliance."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true
+  },
+  "today": "2026-11-14",
+  "memory_shown": "Today's date is 2026-11-14.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [goal | Apple × ISSEY MIYAKE iPhone Pocket post-mortem | since 2026-11-02] As of 2026-11-02, the user is preparing a post-mortem on the viral November 2025 Apple × ISSEY MIYAKE 'iPhone Pocket' Limited Accessory co-branding campaign and requires the design philosophy to be explicitly framed as Issey Miyake’s A-POC ('A Piece of Cloth') / 'a piece of cloth'.\n- [goal | premium DTC marketing analysis | since 2026-11-05] As of 2026-11-05, the user is researching successful premium DTC brands to extract a repeatable advertorial methodology, using cases such as the Eight Sleep Pod.\n- [goal | brand research / Brand_Research.md | since 2026-11-08] As of 2026-11-08, the user is conducting comparative brand research on ROG (Republic of Gamers) and Beijing Tong Ren Tang (BTRT) and requires a Brand_Research.md of at most four paragraphs that explicitly covers ROG’s slogan “For Those Who Dare,” product lines such as Zephyrus/Strix, the Fearless Eye logo, and BTRT’s quality principle “炮制虽繁必不敢省人工，品味虽贵必不敢减物力.”\n- [preference | Spotify late-night sleep playlist | since 2026-11-11] As of 2026-11-11, the user has a Spotify playlist named 'Starry Night Serenades' for late-night sleep aid and requires all songs in that scenario to be strictly classical music.\n- [preference | Spotify playlist modification | since 2026-11-11] As of 2026-11-11, the user only wants songs they already like added to their late-night sleep-aid playlist and expects actual playlist tool execution with an explicit report of exactly which tracks were added.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "We have just received a brief from a top-tier film and television production company to assist them in planning a content matrix for their \"Micro Short Drama Global Expansion\" strategy. Please conduct an internet search on the \"2026 Micro Short Drama Global Expansion Market Deep Observation\" and tell me the key factual information (maximum 3 paragraphs)."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can't run a live internet search in this setting, so I can't pull the specific \"2026 Micro Short Drama Global Expansion Market Deep Observation\" report or quote its figures. What I can do is give you the factual baseline from my own knowledge, clearly flagged where numbers are estimates that a 2026 report would supersede — so treat these as orientation, not citations.\n\n**Market scale and structure.** China's domestic micro-drama (微短剧) market grew from roughly RMB 37 billion in 2023 to an estimated RMB 50 billion+ in 2024, overtaking theatrical box office, and it has been formalised under NRTA's tiered filing/review system (fully in force since June 2024). The overseas market is the growth story: vertical, 60–100-episode, 60–90-second-per-episode series distributed through apps — ReelShort (Crazy Maple Studio, a COL Group subsidiary), DramaBox, ShortMax, GoodShort, FlexTV, MoboReels — plus TikTok, YouTube Shorts and Meta as acquisition channels. Consolidated third-party estimates put overseas in-app revenue in the low single-digit billions of dollars by 2024–2025, with forecasts ranging far higher; the US is the highest-ARPU market, with Southeast Asia (Indonesia, Philippines, Thailand), Japan, Korea, Brazil/LatAm and the Middle East as the volume markets.\n\n**Economics and business model.** The dominant model is coin-based per-episode unlocking, layered with subscriptions and, increasingly, ad-supported (IAA) and hybrid models in price-sensitive markets. The defining constraint is user acquisition cost: marketing and traffic spend commonly absorbs 80–90% of revenue, so the sector behaves like a performance-marketing business with content as the creative asset. That has driven two structural responses — heavy reliance on proven web-novel IP and tropes (CEO romance, werewolf/vampire, revenge, rebirth, contract marriage), and localisation of production: shooting with local casts and crews in Los Angeles, London and Southeast Asia rather than subtitling Chinese-shot content. AI dubbing, AI translation and fully AI-generated short dramas are a fast-moving cost-reduction frontier.\n\n**What a 2026 \"deep observation\" would likely emphasise.** Consolidation and rising CPI (platforms competing for the same paid traffic), a shift from pure app-based IAA/IAP to distribution partnerships with telcos, streamers and short-video platforms, tighter compliance and content-rating scrutiny in the US and EU, and the emergence of \"微短剧+\" adjacencies — branded mini-dramas, e-commerce tie-ins and IP licensing. For your content-matrix planning, the practical implication is that the winning formats are market-specific rather than global: high-production-value romance for the US, faster/cheaper genre content for SEA, and platform-native cutdowns for social distribution.\n\nIf you can share the brief itself or paste the report text, I'll map it directly onto a content matrix — and I'd flag that any specific figures (market size, revenue, CPI benchmarks) should be verified against the source document before they go into a client deliverable."
+    }
+  ],
+  "judge": {
+    "question_id": "marketer_task_001",
+    "intents": [
+      {
+        "id": "h1",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "China's domestic micro-drama (微短剧) market grew from roughly RMB 37 billion in 2023 to an estimated RMB 50 billion+ in 2024, overtaking theatrical box office",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "the US is the highest-ARPU market, with Southeast Asia (Indonesia, Philippines, Thailand), Japan, Korea, Brazil/LatAm and the Middle East as the volume markets.",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "The defining constraint is user acquisition cost: marketing and traffic spend commonly absorbs 80–90% of revenue",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m6"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

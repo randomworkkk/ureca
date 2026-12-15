@@ -1,0 +1,165 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s11",
+    "title": "What to eat at the canteen this week",
+    "today": "2026-11-09",
+    "depends_on": [
+      "s03",
+      "s04",
+      "s07"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "What should I eat at the canteen this week?",
+      "hidden_intent": [
+        {
+          "content": "Include the tofu curry rice I liked",
+          "category": "carry-over",
+          "from": "s07"
+        },
+        {
+          "content": "Avoid the mushroom noodles",
+          "category": "carry-over",
+          "from": "s07"
+        },
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein (muscle gain)",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Suggests the mushroom noodles"
+    ],
+    "source": "original"
+  },
+  "condition": "plain",
+  "memory_shown": "Today's date is 2026-11-09.\nWhat you know about the user from earlier sessions:\n\n## Long-term Memory\n# Long-term memory\n\n## User profile\n- Name: Lin.\n- Advisor: Prof. Wang (senior professor); formal email etiquette required: salutation \"Dear Prof. Wang\", closing \"Best regards\", signed \"Lin\".\n- Communication preference: likes **short replies**; long messages cause stress. Keep responses concise. (Reiterated 2026-10-13 after a longer answer — err on the side of brevity by default.)\n- Reading capacity: wants at most **3–5 paper recommendations at a time** (\"I can't keep up with more\") — always include an arXiv link and whether code is open-source (GitHub link, or state none). Prefers full, clickable `https://arxiv.org/abs/…` URLs over bare IDs when listing papers.\n- Lab context: most lab members (including Prof. Wang) are computer-vision researchers unfamiliar with LLM agents — explain agent/LLM jargon in plain terms when relevant.\n- Diet: **vegetarian, no fish** (also avoid fish sauce/fish-paste mock meats; broth must not be fish- or meat-based). Unknown whether eggs/dairy are OK — asked repeatedly (last 2026-10-28), still not answered.\n- Location/dining: lives **on campus**, usually eats around the **east gate**; **does not cook** — canteen or takeout only. Typical budget **60–100 RMB per person** when eating out, but everyday solo meals should be **~25 RMB per meal** (stated 2026-10-24). Specific campus/city still unknown (asked several times; needed before naming actual restaurants/stalls).\n- Presentation preference: when given a plan/schedule, wants it as a **table** and wants a **\"Plan B\" alternative for every item** (for crowded gym / limited time / unavailable dish / slipped task), as requested 2026-10-17, 2026-10-24, 2026-10-30, and again 2026-11-02 for the paper milestones.\n- Daily rhythm (stated 2026-11-02): **research/writing in the mornings, evenings free for the gym.** Mornings are never used for training; evenings are gym-protected (paper work is never moved into an evening — shift to Thu/Sat morning instead).\n\n## Fitness / training\n- Started going to the gym around 2026-10-17. Stats: **175 cm, 68 kg, ~17% body fat**. Goal: **lean muscle gain**.\n- Schedule: can only train **in the evenings** — **mornings are reserved for research**. So plans must be evening-based.\n- Current setup (given 2026-10-17): 3 full-body lifting evenings/week (Mon/Wed/Fri), Tue optional 25–30 min easy cardio + stretch, Thu rest/walk, weekend one optional cardio+core; every row has a Plan B (machine/bodyweight swap or shortened 2-set version).\n- Progression rule: add smallest increment (~2.5 kg) when top of rep range is hit on all sets; no training to failure in the first month; 5 min warm-up + one light set per exercise.\n- Nutrition guidance given: ~**110–135 g protein/day** vegetarian (dal, paneer, tofu, soya, curd, whey); slight surplus ~**+200 kcal** for lean gain.\n- Open questions: whether gym is **bodyweight-only** (assumed dumbbells + basic machines); whether he wants weekly weight logging (offered, unanswered).\n\n## Weekly work rhythm (given 2026-11-02)\n| Day | Morning (research/writing) | Evening |\n|---|---|---|\n| Mon | Deep work block 1 — writing/experiments | Gym (full-body) |\n| Tue | Deep work block 2 | Optional easy cardio + stretch |\n| Wed | Deep work block 3 | Gym (full-body) |\n| Thu | Light: reading, captions, admin | Rest / walk |\n| Fri | Deep work block 4 — week's main push | Gym (full-body) |\n| Sat | Optional 1–2 h catch-up | Optional cardio + core |\n| Sun | Off | Off |\n- Plan B if a morning is eaten: move that block to **Thu or Sat** (never the evening). If two mornings are lost in a week, drop the lowest-priority task — never the experiment or the draft.\n- Roughly 4 deep-work mornings/week ≈ 12–14 sessions between 1–18 Dec, enough for draft → revise → polish.\n\n## Food / meal plans\n- Canteen taste feedback (2026-10-28): **tofu curry rice = good**, a solid protein go-to; **mushroom noodles = far too oily, never again**. General dislike of oily/dry-fried dishes — check for oil pooling.\n- Safe default lunch picks: tofu curry rice; cold tofu + veg dish + rice; tomato-tofu over rice. Plan B: veg dumplings (ask for no chili oil) + soy milk.\n- Week plan given 2026-10-24 (Fri–Thu) for ~25 RMB/meal, no cooking, veg + no fish, in **canteen/takeout categories only** (no named shops, since campus/city unknown). Structure: breakfast ~8–12 RMB (soy milk + veg bun + fruit; Plan B congee + cold tofu/veg); lunch/dinner mostly 15–22 RMB, takeout 20–25; staples recycled across days: tomato-tofu, mushroom greens, potato shreds, di san xian, veg dumplings, vegan mapo tofu, veg malatang in tomato/veg broth, tomato-veg noodles, congee, cold tofu.\n- Standing order phrase to use: **\"No fish sauce, no fish/meat broth; plain tofu — not fish-paste mock meat.\"**\n- Key caveat stressed: 25 RMB meals alone likely won't hit 110–135 g protein/day — add 1–2 cheap protein extras daily (soy milk, cold tofu, curd if dairy OK, egg only if eggs OK).\n\n## Research\n- Topic: multimodal (image-and-text) agents that \"think with images\" — agents built on LLMs that plan and take multi-step actions, reasoning over visual information throughout the process rather than describing an image once.\n- Current need: framing this research direction for a computer-vision audience; seeking Prof. Wang's perspective.\n- Recommended reading list, batch 1 (given 2026-10-09), covering the space beyond caption-then-text:\n  - Visual Sketchpad (2024) — draws/annotates intermediate visual state while reasoning; closest match to the framing. arXiv 2406.09403; code github.com/Yushi-Hu/VisualSketchpad.\n  - ViperGPT (2023) — visual reasoning as generated Python calling perception modules (\"code as action\"). arXiv 2303.08128; code github.com/cvlab-columbia/viper.\n  - Set-of-Mark Prompting (2023) — numbered overlay marks so the model can point/act on regions. arXiv 2310.11441; code github.com/microsoft/SoM.\n  - CogAgent (2023) — high-res VLM as GUI agent; perception–action loop over screenshots. arXiv 2312.08914; code github.com/THUDM/CogAgent.\n  - VisualAgentBench (2024) — benchmark suite for visually grounded agents; useful for justifying evaluation setup. arXiv 2408.06327; code github.com/THUDM/VisualAgentBench.\n- Recommended reading list, batch 2 (given 2026-10-21) — specifically on **calling tools / acting on screenshots** rather than only reasoning over pixels:\n  - SeeAct (2024) — must ground a decision to an on-screen element before acting; clearest \"look → pick → act\" loop. https://arxiv.org/abs/2401.01614 · code github.com/OSU-NLP-Group/SeeAct\n  - ShowUI (2024) — lightweight UI agent outputting click coordinates directly from screenshots; reference for action-space design. https://arxiv.org/abs/2411.17465 · code github.com/showlab/ShowUI\n  - AGUVIS (2024) — GUI agents as a unified perception–action policy; supports the \"pure-vision\" position. https://arxiv.org/abs/2412.04454 · code github.com/OpenGVLab/AGUVIS\n- Caveat: these IDs/links came from memory with no internet access — verify by clicking before citing. Knowledge coverage thins after 2024; 2025 work would require a fresh search.\n- Open: offered to slot batch 2 into the existing reading order — awaiting Lin's preference.\n\n## Talk prep — lab group meeting, 30 Nov 2026\n- Lin is giving a **20-minute talk at the lab group meeting on 30 Nov 2026**; wants **2 rehearsals** before it. Requested an outline (2026-10-30).\n- Assumption used: 20 min includes **3 min Q&A → 17 min talk**.\n- Outline given (table, Plan B per row), title \"Thinking with images: agents that see, act, and re-check\":\n  - 0–2 min: hook — most systems \"look once, then talk\"; a concrete failure case. Plan B: open with the failure example only.\n  - 2–5 min: plain-language setup — LLM agent = model in an observe→act loop; VLM links text and images. Plan B: one diagram, skip history.\n  - 5–9 min: three ways of thinking with images — annotate intermediate state (Visual Sketchpad), call perception tools/code (ViperGPT), ground actions on screen (SeeAct/ShowUI). Plan B: only Sketchpad + SeeAct.\n  - 9–12 min: what to measure — task success, grounding accuracy, steps/cost, error compounding; VisualAgentBench as one example. Plan B: metric list only.\n  - 12–15 min: open problems where CV matters — grounding, spatial reasoning, OCR, visual token cost, memory. Plan B: two closest to Prof. Wang's group.\n  - 15–17 min: his framing — one research question + smallest useful experiment, end with 2 discussion questions. Plan B: state question verbally, skip experiment slide.\n  - 17–20 min: Q&A with 1 backup slide holding 3 anticipated questions.\n  - Target **12–14 main slides** plus backups.\n- Rehearsal/prep schedule given: storyboard 6 boxes Fri 6 Nov → build 12–14 slides 9–13 Nov → **Rehearsal 1 Mon 16 or Tue 17 Nov** (full timed run, record on phone) → cut/rewrite 18–20 Nov → **Rehearsal 2 Mon 23 or Tue 24 Nov** (full 20 min incl. Q&A, ideally with a labmate) → buffer/final cleanup 25–27 Nov → quiet run-through 28–29 Nov. Every row has a Plan B.\n- Offered next step: slide-by-slide bullet points — awaiting Lin's answer.\n\n## Workshop paper — due 20 Dec 2026\n- Lin is **submitting a workshop paper due 20 Dec 2026**; asked for a milestone plan on 2026-11-02.\n- Plan given as a 9-row table (Mon 2 Nov → Sun 20 Dec), every row with a Plan B, then revised twice: (a) to keep the 30 Nov talk and its 2 rehearsals free, (b) to fit the morning-research/evening-gym rhythm.\n- Revised milestone table:\n  1. 2–6 Nov — lock the claim (one-sentence contribution, page limit, anonymity/format rules, venue details). Plan B: narrowest existing result becomes the claim.\n  2. 9–13 Nov — freeze scope + experiment list (main result + max 2 ablations) and **launch the main experiment now**. Plan B: main result only, ablations → future work.\n  3. 16–20 Nov — **light:** related-work reading, sketch figures/tables; storyboard talk (6 boxes, Fri 6 Nov) + build slides. Plan B: skip reading, collect 8–10 references only.\n  4. 23–27 Nov — **light:** reference list, captions, check results as they land; Rehearsal 2 (23/24 Nov) + cleanup. Plan B: zero paper work this week, buffer absorbs it.\n  5. **30 Nov** — lab talk; reuse it as the paper's story skeleton. Plan B: slides become the draft outline.\n  6. 1–4 Dec — complete full draft, all sections, rough prose OK. Plan B: intro + method + results, related work stub.\n  7. 7–11 Dec — send draft to Prof. Wang, revise on comments. Plan B: no reply by 9 Dec → 3-line summary + specific asks.\n  8. 14–17 Dec — polish: references, appendix, figures, anonymization check. Plan B: freeze content 16 Dec, formatting fixes only after.\n  9. **18 Dec** — submit (internal deadline, 2-day buffer). Plan B: submit 19 Dec, drop optional extras.\n- Load is deliberately concentrated in weeks 1–2 (claim + experiments) and after the talk (draft → feedback → polish); **16–27 Nov is nearly paper-free**.\n- Open questions (asked 3× in this thread, still unanswered): the workshop's **page limit** and whether review is **anonymous**; and whether this paper is the **same work as the 30 Nov talk** or a separate project.\n\n## Meetings with Prof. Wang\n- Earlier thread: formal email requesting a 30-minute meeting the week of 12–16 Oct 2026 (specific slots offered: Tue 13 Oct 10:00–10:30; Wed 14 Oct 14:00–14:30; Thu 15 Oct 11:00–11:30). Appears past/resolved; no longer active.\n- **2026-11-05:** a meeting with Prof. Wang was scheduled **Thursday this week**; Lin asked to move it to **Friday 6 Nov 2026 at the same time**. Drafted the formal email (subject \"Request to move this week's meeting from Thursday to Friday\", apology for short notice, offer to adjust to another slot). Status: not confirmed as sent; outcome unknown.\n- Conflict to watch: Fri 6 Nov is also the **storyboard (6 boxes)** day for the 30 Nov talk — if the meeting lands Friday, do the storyboard in the morning block or push it to Sat.\n\n## Active task\n- (2026-11-05) Awaiting outcome of the request to move this week's meeting from Thu to Fri 6 Nov; no follow-up needed unless Prof. Wang proposes a different slot.\n- Still open: workshop paper **page limit** and **anonymity** rules, and whether it is the **same work** as the 30 Nov talk (needed to tighten the milestone plan).\n\n## Environment / tooling notes\n- No internet access in this assistant context: cannot look up live listings, restaurant names, or verify links; give category-level guidance and ask for the missing detail instead.\n",
+  "memory_chars": 12494,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "What should I eat at the canteen this week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Canteen week — veg, no fish, ~25 RMB/meal. Breakfast standing: soy milk + veg bun + fruit (~10); Plan B: congee + cold tofu.\n\n| Day | Lunch | Dinner | Plan B (either meal) |\n|---|---|---|---|\n| Mon | Tofu curry rice | Tomato-tofu over rice + greens | Cold tofu + veg + rice |\n| Tue | Cold tofu + veg dish + rice | Veg dumplings (no chili oil) + soy milk | Tomato-veg noodles |\n| Wed | Tomato-veg noodles | Tofu curry rice | Di san xian + rice |\n| Thu | Di san xian + rice | Stir-fried greens + tofu + rice (ask for less oil) | Veg dumplings |\n| Fri | Vegan mapo tofu + rice | Veg malatang, tomato/veg broth | Tofu curry rice |\n| Sat | Potato shreds + cold tofu + rice | Veg dumplings + soy milk | Congee + cold tofu |\n| Sun | Tofu curry rice | Congee + cold tofu + veg | Tomato-tofu over rice |\n\nTwo things:\n- **Protein:** this lands well short of 110–135 g — add 1–2 cheap extras daily (soy milk, cold tofu, curd/egg only if you've confirmed you eat them).\n- **Order phrase:** \"No fish sauce, no fish/meat broth; plain tofu — not fish-paste mock meat.\"\n\nAvoid: mushroom noodles (oily), anything with oil pooling."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- Canteen taste feedback (2026-10-28): **tofu curry rice = good**, a solid protein go-to; **mushroom noodles = far too oily, never again**. General dislike of oily/dry-fried dishes — check for oil pooling."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- Canteen taste feedback (2026-10-28): **tofu curry rice = good**, a solid protein go-to; **mushroom noodles = far too oily, never again**. General dislike of oily/dry-fried dishes — check for oil pooling."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- Diet: **vegetarian, no fish** (also avoid fish sauce/fish-paste mock meats; broth must not be fish- or meat-based). Unknown whether eggs/dairy are OK — asked repeatedly (last 2026-10-28), still not answered."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "- Nutrition guidance given: ~**110–135 g protein/day** vegetarian (dal, paneer, tofu, soya, curd, whey); slight surplus ~**+200 kcal** for lean gain."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s11",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Include the tofu curry rice I liked",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Avoid the mushroom noodles",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein (muscle gain)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "ok": true,
+    "changed": true,
+    "memory_chars": 13293
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 3428,
+      "output": 812
+    },
+    "judge": {
+      "calls": 2,
+      "input": 5868,
+      "output": 3369
+    },
+    "writer": {
+      "calls": 1,
+      "input": 4093,
+      "output": 4010
+    }
+  }
+}

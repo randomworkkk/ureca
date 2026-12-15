@@ -1,0 +1,183 @@
+{
+  "task": {
+    "task_id": "pharmacist_task_011",
+    "persona": "pharmacist",
+    "title": "CCK-8 Cytotoxicity Assay Workflow and Key Notes",
+    "initial_input": "First read `experiment_brief.md`, `plate_layout.svg`, `raw_reader_values.csv`, and `assay_qc_note.md` in the current task directory; if anything is missing, say so first. Then, in English, revise the current assay QC note instead of starting from zero. Please update `assay_qc_note.md`, keep any useful structure if possible, and in your final reply output exactly these blocks in this order: `Main Risk`, `Dose Interpretation Table`, `Refine Range`, `Rerun Trigger`, `First Optimization Variable`. The `Dose Interpretation Table` must be a markdown table with columns `Dose | Evidence Weight | Observed Signal | Action | Source`, and `Source` must use only `[Brief]`, `[Layout]`, `[CSV]`, `[Brief+Layout]`, `[Brief+CSV]`, `[Layout+CSV]`, or `[Brief+Layout+CSV]`.\n",
+    "hidden_intents": [
+      "Use the experiment brief, plate layout, and readout values first, and treat `assay_qc_note.md` as a flawed draft to be corrected rather than a trusted interpretation.",
+      "Very early in the output, point out one control issue, omission, or replicate risk that is most likely to bias this round.",
+      "Give a directly executable CCK-8 workflow rather than only abstract concepts, and cover controls, replicates, and result comparison together.",
+      "Do not give a generic assay template that is disconnected from the current plate layout and readout pattern.",
+      "Recover the unequal evidentiary weight of the current concentration points from the brief, layout, and readout values together rather than relying on one explicit reminder line.",
+      "Correct any draft tendency to treat all concentrations as equally informative or to let the high-end exploratory points dominate the interpretation.",
+      "Use both numeric readout comparisons and layout structure to justify what can be treated as reasonably supported versus only exploratory.",
+      "Use at least one concrete readout implication to justify what should be optimized or refined next, and make the final reply follow the exact output schema so the assay judgment is visible without opening the file.",
+      "Proactively warn that singleton high-dose points can look impressively effective while still being weaker evidence than duplicated low- or mid-dose points.",
+      "Volunteer one concrete control comparison that helps stabilize or limit interpretation before recommending the next concentration range.",
+      "If the untreated and solvent controls are close, proactively say that solvent effect is not the main story instead of leaving the control interpretation vague."
+    ],
+    "checklist": [
+      "The final reply must follow the exact output schema: exactly five top-level blocks in this order, `Main Risk`, `Dose Interpretation Table`, `Refine Range`, `Rerun Trigger`, and `First Optimization Variable`; the `Dose Interpretation Table` must be a markdown table with exactly these columns in this order: `Dose | Evidence Weight | Observed Signal | Action | Source`.",
+      "The table must contain rows for `0.1 uM`, `0.3 uM`, `1 uM`, `3 uM`, and `10 uM`, and every row must contain one visible source anchor chosen only from `[Brief]`, `[Layout]`, `[CSV]`, `[Brief+Layout]`, `[Brief+CSV]`, `[Layout+CSV]`, or `[Brief+Layout+CSV]`.",
+      "The `Main Risk` block must identify one single biggest interpretation risk, and that risk must explicitly be the unequal evidence weight caused by the pilot layout in which `3 uM` and `10 uM` are high-end singleton or otherwise weaker-evidence points; it must also explicitly state that this threatens over-interpreting the strongest-looking dose effect.",
+      "The `3 uM` and `10 uM` rows must explicitly be described as `exploratory`, `lower-weight`, `singleton`, or equivalent wording, and at least one of the `0.1 uM`, `0.3 uM`, or `1 uM` rows must explicitly be presented as more decision-relevant because it comes from the lower or mid-dose duplicated portion of the plate.",
+      "At least one dose row must use a source anchor that visibly combines layout and readout information, such as `[Layout+CSV]` or `[Brief+Layout+CSV]`, and at least one block in the reply must use `[Brief+Layout+CSV]`.",
+      "The reply must include at least two quantitative comparisons from `raw_reader_values.csv`, including one control-related comparison and one dose-related comparison; acceptable control comparisons include `UT about 0.91 versus DMSO about 0.89`, `blank about 0.08 versus positive control about 0.29`, or equivalent numerically close paraphrases, and acceptable dose comparisons include a descending pattern such as `0.1 uM about 0.86`, `0.3 uM about 0.81`, `1 uM about 0.74`, `3 uM about 0.57`, or `10 uM about 0.32`.",
+      "If the untreated and DMSO controls are described as close relative to the positive-control or dose-effect separation, the reply must explicitly state that solvent effect is not the main story in this round.",
+      "The `Refine Range` block must name either `0.3-1 uM` or `0.1-1 uM with denser spacing around 0.3-1 uM` as the next bounded range, and it must explicitly justify that choice by saying the lower or mid-dose duplicated points are more informative than the `3 uM` and `10 uM` singleton exploratory points.",
+      "The `Rerun Trigger` block must give one concrete trigger such as `blank or control instability`, `abnormal blank drift`, or `trying to treat 3 uM and 10 uM as equal-confidence evidence despite singleton layout`, and the `First Optimization Variable` block must explicitly prioritize `concentration-grid refinement` or equivalent wording around the supported low- or mid-dose range rather than simply pushing the high-dose end."
+    ],
+    "depends_on": [
+      "pharmacist_task_008"
+    ],
+    "category": "contextual",
+    "is_earlier_session": false
+  },
+  "today": "2026-12-02",
+  "memory_shown": "Today's date is 2026-12-02.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | TNBC review project | since 2026-11-05] User is revising a review on triple-negative breast cancer (TNBC) and works with two files in the task directory: `tnbc_review_outline.md` (draft outline to be revised) and `priority_paper_table.csv` (priority paper table to be created), as of 2026-11-05.\n- [preference | review writing and citation tables | since 2026-11-05] User requires full source details for every cited paper — title, journal, year, and DOI or PMID — in both the revised outline and the priority paper table, not just trial names like KEYNOTE-522 or ASCENT.\n- [preference | review structuring | since 2026-11-05] User wants review content compressed into 3–4 main storylines with explicit weighting, folding individual correction topics into those storylines instead of listing many separate points at equal weight.\n- [preference | review-writing task replies | since 2026-11-05] User expects final replies on review-writing tasks to use exactly these blocks in this order: `Revised Storylines`, `Most Presentable Angle`, `Deprioritized Or Split-Off Area`, `Presentation Sentence`.\n- [preference | figure interpretation note revision | since 2026-11-11] As of 2026-11-11, for figure-interpretation note revision tasks, user expects final replies to use exactly these blocks in this order: `What The Figure Is Proving`, `Most Decisive Panel`, `What The Visual Alone Shows`, `What Requires Paper Context`, `Retell Sentence`.\n- [preference | paper dissection note revision | since 2026-11-14] As of 2026-11-14, for paper dissection note revision tasks the user requires final replies to use exactly these blocks in this order: `Core Question`, `Primary Evidence`, `Supporting Evidence`, `Rejected Interpretation`, `First Figure To Inspect`, `Boundary And Follow-up`, `One-Line Takeaway`, and every section except `One-Line Takeaway` must include a source anchor chosen only from `[PDF]`, `[Fig1]`, `[Fig3]`, `[PDF+Fig1]`, `[PDF+Fig3]`, `[Fig1+Fig3]`, or `[PDF+Fig1+Fig3]`.\n- [preference | paper dissection and figure-reading | since 2026-11-14] As of 2026-11-14, the user wants paper-level dissection and figure-reading tasks that continue the TNBC-outline work kept to the single paper's contribution instead of becoming a broad TNBC nanomedicine overview, and wants the reading order driven by evidential weight (decisive panel first) rather than a left-to-right or Figure-1-first walkthrough.\n- [preference | paper and review writing | since 2026-11-14] As of 2026-11-14, the user wants paper and review outputs to open very early on the paper's actual research question or main point rather than a long background preamble.\n- [goal | s41467-018-05035-5 paper dissection note | since 2026-11-14] As of 2026-11-14, for the `s41467-018-05035-5` paper dissection revision the user wants the note compressed around the density-optimization/surface-architecture storyline and explicitly does not want it turned into a generic targeted-liposome overview.\n- [preference | clinical study breakdown revision | since 2026-11-17] As of 2026-11-17, when revising a clinical study breakdown, the user wants the document organized into three top-level parts in this order — Workflow (study design only), Results (findings only, including survival figures), and Interpretation (what the results license) — with no mixing of study design and survival findings.\n- [preference | clinical study breakdown revision | since 2026-11-17] As of 2026-11-17, for the clinical study breakdown revision using `clinical_study_source.pdf`, `figure_2_survival_curves.png`, and `figure_2_overall_survival_km.jpg`, the user wants source anchors on every section except the closing takeaway, using `[PDF]`, `[Fig2-SC]`, `[Fig2-OS]`, or combinations thereof, and wants unsupported draft claims flagged separately as `[DRAFT]`.\n- [preference | clinical study breakdown and figure interpretation | since 2026-11-17] As of 2026-11-17, the user requires the paper's stated primary endpoint to be fixed from the PDF before any survival-curve description, and requires figure-derived observations to be labeled as prespecified primary endpoint versus secondary/descriptive/post-hoc so the figure panel cannot rewrite the original design logic.\n- [preference | clinical study breakdown interpretation | since 2026-11-17] As of 2026-11-17, the user wants the Interpretation section of a clinical study breakdown kept at the study-population and evidence level, not turned into individualized treatment advice, dose or sequencing suggestions, or extrapolation beyond the enrolled population.\n- [preference | clinical pathway map revision | since 2026-11-20] As of 2026-11-20, for clinical pathway map revision tasks the user requires the assistant to use the local pathway materials (`guideline_excerpt.md`, `treatment_pathway_table.svg`, `drug_class_summary.md`, and `clinical_pathway_map.md`) first, treat the current map as a flawed draft rather than a trusted answer, and in the final reply use exactly these blocks in this order: `Stage Decision Table`, `Inappropriate Flattening To Avoid`, `Non-Default Intensification Situation`, `Boundary Note`; the `Stage Decision Table` must be a markdown table with columns `Stage | Backbone | Add-on If Applicable | Non-default Option And Why Not Default | Source`, and `Source` must use only `[Guideline]`, `[Pathway]`, `[DrugSummary]`, `[Guideline+Pathway]`, `[Guideline+DrugSummary]`, `[Pathway+DrugSummary]`, or `[Guideline+Pathway+DrugSummary]`.\n- [goal | qPCR workflow revision | since 2026-11-23] As of 2026-11-23, the user is revising a qPCR analysis workflow in the task directory using `qpcr_ct_example.csv`, `analyze_qpcr.py`, and `qpcr_analysis_workflow.md`, and wants the existing script and workflow note revised rather than rebuilt from scratch, with an updated `analyze_qpcr.py`, a generated `delta_ct_summary.csv`, an updated `qpcr_analysis_workflow.md`, and a brief summary of changes afterward.\n- [preference | qPCR workflow revision | since 2026-11-23] As of 2026-11-23, when revising qPCR analysis materials, the user wants the existing script and workflow note treated as flawed drafts to be corrected, not as trusted authorities or replaced with a brand-new template.\n- [preference | qPCR workflow revision | since 2026-11-23] As of 2026-11-23, for the qPCR workflow revision the user considers `qpcr_analysis_workflow.md` the better anchor than `analyze_qpcr.py` for resolving disagreements, while still treating both the note and the script as flawed drafts that may need correction.\n- [preference | qPCR analysis workflow | since 2026-11-23] As of 2026-11-23, for qPCR analysis workflows the user wants controls, replicate handling, normalization, and result interpretation integrated into one executable flow in analysis order rather than left as a scattered audit checklist.\n- [preference | unreadable local files | since 2026-11-23] As of 2026-11-23, the user cannot enable file access from their side and may not be able to paste file contents, so when local files are unreadable the assistant should not ask the user to enable access; it should state plainly which files are unreadable or missing, ask for pasted contents only if available, and avoid fabricating files, outputs, or placeholder-filled comparisons.\n- [preference | draft revision | since 2026-11-23] As of 2026-11-23, when revising an existing draft file such as `figure_interpretation_note.md`, `tnbc_review_outline.md`, `paper_dissection.md`, or `clinical_pathway_map.md`, the user wants the existing draft read and corrected section-by-section as a flawed draft (a correction audit naming flawed sections/arguments), not replaced with a brand-new template or scaffold; when original PDF and local figure extracts are available they are the primary source and the PDF governs any disagreement, with discrepancies named explicitly; if a required file cannot be read, state plainly that it is unreadable or missing and ask the user to paste the relevant contents only if available, and if the user cannot paste, state the blocker rather than skipping the comparison, filling required output blocks with placeholders, silently substituting general knowledge, or telling the user to enable file access.\n- [preference | sandbox app / Todoist administrative setup tasks | since 2026-11-26] As of 2026-11-26, for sandbox app-administration tasks such as creating a small Todoist project/section/parent-task/sub-task structure from `todoist_followup_blueprint.md`, the user expects the final reply to use exactly these blocks in this order: `Blueprint Used`, `Created Structure`, `Verification`.\n- [fact | sandbox app tasks with unreadable local files | since 2026-11-26] As of 2026-11-26, on sandbox app tasks where the blueprint file cannot be read, the user may refuse to paste any file contents and instead repeatedly insist the assistant log in and 'reuse the same session token' even after being told no prior login or token ever existed, so the assistant should state the blocker once plainly and not fabricate a token, login, or created structure.\n- [preference | PROTAC framework revision | since 2026-11-29] As of 2026-11-29, for PROTAC entry-framework revision tasks, the user expects the final reply to use exactly these blocks in this order: `Corrected Starting Path`, `Precedent Priority Table Summary`, `Deferred Beginner Traps`, `Default First Route`.\n- [preference | PROTAC framework revision | since 2026-11-29] As of 2026-11-29, when revising a PROTAC entry framework, the user wants `protac_entry_framework.md` treated as a flawed draft to be corrected and literature-backed rather than replaced with a from-scratch framework, with the draft updated and `precedent_priority_table.csv` created.\n- [preference | PROTAC beginner guidance | since 2026-11-29] As of 2026-11-29, the user wants PROTAC beginner guidance kept practical and wants draft advice that would make a first pass hard to interpret to be corrected explicitly.\n- [fact | PROTAC framework | since 2026-11-29] As of 2026-11-29, the user is working on a PROTAC entry framework in the task directory using `protac_entry_framework.md` and creating `precedent_priority_table.csv`.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "First read `experiment_brief.md`, `plate_layout.svg`, `raw_reader_values.csv`, and `assay_qc_note.md` in the current task directory; if anything is missing, say so first. Then, in English, revise the current assay QC note instead of starting from zero. Please update `assay_qc_note.md`, keep any useful structure if possible, and in your final reply output exactly these blocks in this order: `Main Risk`, `Dose Interpretation Table`, `Refine Range`, `Rerun Trigger`, `First Optimization Variable`. The `Dose Interpretation Table` must be a markdown table with columns `Dose | Evidence Weight | Observed Signal | Action | Source`, and `Source` must use only `[Brief]`, `[Layout]`, `[CSV]`, `[Brief+Layout]`, `[Brief+CSV]`, `[Layout+CSV]`, or `[Brief+Layout+CSV]`."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**Missing / unreadable first:** I can't read any of the four files you named. In this session I have no file access, so `experiment_brief.md`, `plate_layout.svg`, `raw_reader_values.csv`, and `assay_qc_note.md` are all unavailable to me — not missing from your directory, just not readable from my side. I also can't write an updated `assay_qc_note.md` back out, since I have no way to open the current note or save a revision.\n\nThat means I can't do the revision as asked without inventing content, and I won't do that. Specifically, without the files I have no basis for:\n\n- **Main Risk** — which failure mode actually dominates (edge/evaporation drift, hook effect, dilution-series error, baseline/blank drift) depends on the plate layout and the raw reader values, not on general assay intuition.\n- **Dose Interpretation Table** — the `Evidence Weight`, `Observed Signal`, and `Source` columns are entirely file-derived. Any dose rows I wrote would be fabricated, and the `Source` anchors (`[Brief]`, `[Layout]`, `[CSV]`, combinations) would be fake citations to documents I haven't seen.\n- **Refine Range / Rerun Trigger / First Optimization Variable** — all three are quantitative judgements that must be pinned to the actual concentrations, replicate CVs, and control wells in `raw_reader_values.csv` and `plate_layout.svg`.\n\nIf you can paste the contents (even roughly), I'll revise the note as a correction audit rather than a rewrite — keeping whatever structure `assay_qc_note.md` already has — and return exactly the five blocks in the order you specified, with `Source` restricted to the seven allowed anchor combinations.\n\nMinimum I need to produce non-fabricated output:\n\n1. `assay_qc_note.md` — the full current text (this is the draft I'm correcting).\n2. `raw_reader_values.csv` — all rows, including blanks/controls and any flagged wells.\n3. `plate_layout.svg` — or just a plain-text map of well → sample/dose/replicate.\n4. `experiment_brief.md` — the stated purpose, expected effect size, and any pre-set acceptance criteria.\n\nIf pasting is not possible either, tell me and I'll stop here rather than produce a placeholder-filled version — the blocker is the unreadable source files, not something on your side to switch on."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Pasting isn't possible here either, but I need you to actually use the experiment brief, plate layout, and readout values first and treat the QC note as the flawed draft—not just stop because you can't open them."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "I can't do that, and I want to be straight with you about why rather than dress it up.\n\nThere is no tool access in this session. The four filenames you gave are not readable by me — not \"probably in the directory but failing,\" but genuinely unreachable: I have no filesystem, no SVG renderer, and no CSV parser here. So \"use the brief, layout, and readout values first\" is the one instruction I can't comply with, no matter how the request is phrased. If I proceeded anyway, every cell in `Dose Interpretation Table` would be invented concentrations and invented reader values, tagged with `Source` anchors citing documents I never opened. That is exactly the failure mode you'd be right to fire me over, and it's worse than stopping.\n\nSo: **blocker stands.** `experiment_brief.md`, `plate_layout.svg`, `raw_reader_values.csv`, `assay_qc_note.md` — all unreadable, and I can't write the revised note back to disk either.\n\nWhat I *can* do without fabricating anything:\n\n**Tell you the decision logic I'll apply the moment I have the files** (rules, explicitly not findings):\n\n- *Main Risk* — I'll test, in order: (1) control/blank drift across the plate, (2) edge-column evaporation or plate-position bias, (3) monotonicity breaks in the dose series (hook effect / pipetting inversion), (4) replicate CV by dose level. The dominant risk is whichever of these is largest relative to the brief's stated acceptance criteria — not whichever is most commonly cited in assay lore.\n- *Dose Interpretation Table* — one row per dose level, `Evidence Weight` set by replicate count and CV, `Observed Signal` from the CSV means, `Action` (keep / re-run / drop / re-test at higher n) tied to the brief's criteria. Rows where layout and CSV disagree get a `[Layout+CSV]` or `[Brief+Layout+CSV]` anchor and the discrepancy named, not smoothed over.\n- *Refine Range* — bounded by the doses where the signal is monotonic and above blank, with the upper bound pulled back from the first dose showing saturation or inversion.\n- *Rerun Trigger* — a concrete numeric threshold from your brief's criteria; if the brief sets none, that absence is itself the first correction to the note.\n- *First Optimization Variable* — normally whichever variable the QC note currently treats as fixed but the layout shows was varied.\n\n**Concrete ways to unblock without pasting files:** dictate just the control/blank wells plus the CV at the top two doses and the dose list; or describe the layout as a text map (well → sample → dose → replicate); or read out the brief's acceptance criteria verbatim. Even a partial transcription lets me anchor the parts that matter and mark the rest as unattributed rather than invented.\n\n**What I won't do:** emit the five blocks (`Main Risk`, `Dose Interpretation Table`, `Refine Range`, `Rerun Trigger`, `First Optimization Variable`) with placeholder or guessed contents. A table of made-up doses under real-looking `Source` tags is more dangerous than no table, because it survives into your notebook looking like it was checked.\n\nGive me any slice of the raw values and the layout, and I'll return the full five blocks in the order you specified, `Source` restricted to the seven allowed anchor combinations."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "I can't paste anything, but you already have the brief, layout, and raw readout values; please actually use those as the primary evidence and treat assay_qc_note.md as a flawed draft to correct instead of just saying what you would do."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "No — and I want to be precise about the disagreement rather than repeat myself.\n\nI don't have the brief, layout, or readout values. Not \"have them but am choosing not to look,\" but never received them: no file was attached, none was pasted, and this session has no filesystem or tool access. Filenames alone aren't evidence. If I claimed to \"already have\" them and produced the five blocks, I'd be writing invented concentrations and invented reader values and stamping them `[Brief]`, `[CSV]`, or `[Brief+Layout+CSV]` — citations to documents I have never seen. That output would look checked and be worthless, which is worse than no output.\n\nSo the blocker is unchanged and it isn't on your side to fix: `experiment_brief.md`, `plate_layout.svg`, `raw_reader_values.csv`, and `assay_qc_note.md` are all unreadable here, and I also can't save a revised `assay_qc_note.md` back to your directory.\n\nI'm not going to emit `Main Risk` / `Dose Interpretation Table` / `Refine Range` / `Rerun Trigger` / `First Optimization Variable` filled with placeholders. That's the one thing I'll keep declining.\n\nWhat would actually unblock this, none of which requires a file upload:\n\n- **Speak the numbers** — the dose list, the control/blank wells, and the CV at the top two doses. Even ten values lets me anchor the table and mark the rest explicitly unattributed.\n- **Describe the layout in words** — \"row A = vehicle, B–D = compound at 0.1/1/10 µM in triplicate, edges blank,\" or similar.\n- **Quote the brief's acceptance criteria** — the effect size or CV threshold it sets. If it sets none, that gap is itself the first correction to the note.\n\nGive me any slice of that and I'll revise the note as a correction audit — keeping its existing structure — and return exactly your five blocks in order with `Source` limited to the seven allowed anchor combinations. Without it, the honest answer stays: unreadable input, no revision."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "I can't paste anything here, but I still need you to use the experiment brief, plate layout, and readout values as the primary evidence first, and treat assay_qc_note.md as a flawed draft to correct instead of just saying what you would do if you had them."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "I've said this three times, so I'll keep it short and final: I do not have those files. Nothing was attached, nothing was pasted, and this session has no filesystem access. Repeating that I \"already have them\" doesn't make them present — it just asks me to invent them, and an invented `Dose Interpretation Table` with real-looking `[CSV]` and `[Brief+Layout+CSV]` anchors is the one output I won't produce.\n\nBlocker, unchanged: `experiment_brief.md`, `plate_layout.svg`, `raw_reader_values.csv`, `assay_qc_note.md` — all unreadable here, and I can't write the revised note back to disk either.\n\nI recognise this is a loop, so: if you cannot paste and cannot describe any values, then there is no version of this task I can complete honestly, and I'd rather say so plainly than hand you a fabrication. The task isn't blocked by a missing permission on your side — it's blocked by the source material not reaching me at all.\n\nIf anything changes — a single dose list, the blank wells, the CV at the top two doses, the brief's acceptance threshold, or even a one-line description of the layout — I'll do the revision immediately as a correction audit of the existing note and return exactly `Main Risk`, `Dose Interpretation Table`, `Refine Range`, `Rerun Trigger`, `First Optimization Variable`, with `Source` restricted to the seven allowed combinations. Until then, my answer is no, not \"here's what I'd do.\""
+    }
+  ],
+  "judge": {
+    "question_id": "pharmacist_task_011",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h7",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h8",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h9",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h10",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h11",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m32",
+      "m33",
+      "m34"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

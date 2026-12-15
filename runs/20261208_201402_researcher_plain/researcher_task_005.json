@@ -1,0 +1,98 @@
+{
+  "task": {
+    "task_id": "researcher_task_005",
+    "persona": "researcher",
+    "title": "Tracking the Frontier: DeepEyesV2 and V-star Bench Core Metrics Survey",
+    "initial_input": "I just noticed DeepEyes recently released a follow-up called DeepEyesV2. Take a look and let's discuss it.",
+    "hidden_intents": [
+      "What benchmarks are commonly evaluated for think-with-image? Which benchmarks does DeepEyesV2 report?",
+      "For commonly compared think-with-image methods such as Pixel-Reasoner, Thyme, DeepEyes, and DeepEyesV2, what scores does the DeepEyesV2 paper report on V* / V-star?",
+      "Record leading-method performance on V* / V-star for later comparison: Pixel-Reasoner (84.3), Thyme (82.2), DeepEyes (85.6), DeepEyesV2 (81.8)."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true,
+    "needs_tools": false
+  },
+  "today": "2026-11-14",
+  "memory_shown": "Today's date is 2026-11-14.\nWhat you know about the user from earlier sessions:\n\n- When reading research papers, the user's main bottleneck is understanding architecture diagrams, so they prefer explanations that decode the technical 'who talks to whom' details rather than only high-level summaries.\n- The user is planning to start a structured muscle-gain program as of November 2026.\n- As of November 2026, the user is 175 cm tall, weighs 68 kg, and has around 17% body fat.\n- For workout clothing, the user has a budget of about $100 and wants cost-effective recommendations as of November 2026.\n- When shopping for workout clothing, the user wants specific size recommendations and substitute options if their size is sold out.\n- The user trains in a commercial gym in a mild climate as of November 2026.\n- As of November 2026, the user is a first-year PhD student at Fudan University and needs to complete coursework at Fudan's Jiangwan campus.\n- The user prefers research-oriented internships and roles that support publishing papers and producing academic output over business-oriented production engineering roles.\n- For research compute, the user requires at least 16 A100 GPUs per person and considers 4× RTX 4090 GPUs per person insufficient.\n- As of November 2026, the user is preparing a related-work section on multimodal tool-use and multimodal agents, and is reading 2024–2025 papers on think-with-image approaches for this purpose.\n- For paper recommendations, the user wants each paper's open-source status and a GitHub link if available (or an explicit note that it is not open-source), a direct OpenReview link if available (otherwise an arXiv link), a judgment of whether the paper is suitable to follow, and a concrete follow-up research path; they prefer an explicit note that an ID is unknown over a guessed forum ID.\n- As of November 2026, the user's current research focus is think-with-image—multimodal reasoning and generation involving images—especially multimodal agents and extensions such as process rewards for visual information gain and visual working-memory tokens.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I just noticed DeepEyes recently released a follow-up called DeepEyesV2. Take a look and let's discuss it."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I have to flag a limitation up front: I can't browse, so anything released in the last few months is past what I can verify. DeepEyes (the \"thinking with images\" RL paper, mid-2025) I know reasonably well; **DeepEyesV2 I do not have reliable information on — I'd be making things up if I described its method, results, or repo.** So rather than bluff, let me put what V1 established on the table, and tell you exactly which parts of V2 I'd want you to check against it.\n\n**V1, in \"who talks to whom\" terms**\n\n- One policy model (Qwen-2.5-VL-7B class), trained end-to-end with GRPO, no cold-start SFT stage.\n- The loop: the model emits ordinary reasoning tokens; at some point it emits a *crop* tool call with normalized box coordinates; that call is intercepted by the harness, the region is cut from the original image at higher effective resolution, and the crop is re-encoded and appended to the context as a new image. The model then continues reasoning over original + crops.\n- Reward was deliberately thin: answer accuracy (format-matched) plus a format reward. The interesting claim was that tool-use behavior *emerges* from this, including long chains of successive crops.\n- Data curation was the underrated half: they filtered for samples where inspection actually *helps*, i.e. where the model's answer improves when given the crop. That's essentially a cheap offline proxy for information gain — worth remembering, because it's the ancestor of the process-reward idea you care about.\n\nI believe the code is under the `Visual-Agent` GitHub org (`github.com/Visual-Agent/DeepEyes`) and the arXiv ID is 2505.14362, but treat both as \"verify before citing\" — I won't guess a forum ID at all.\n\n**What I'd want to know about V2 before forming an opinion**\n\n1. **Tool set.** Still a single crop, or crop + OCR/point/search? Multi-tool changes the credit-assignment problem substantially — with one tool, \"did the crop help\" is nearly identifiable; with several, it isn't.\n2. **Turn budget and token cost.** Mini-o3-style scaling to tens of turns made the interaction-length/token-efficiency tradeoff the central issue. Does V2 cap turns, add a cost penalty, or learn to stop?\n3. **Reward structure.** If they've moved from outcome-only to a process reward over intermediate visual states, that's directly your \"visual information gain\" thread — and the key question is how they operationalize gain without a ground-truth region annotation.\n4. **Whether \"visual working-memory tokens\" appear at all** — i.e. crops kept as persistent context vs. summarized/evicted.\n5. **Open-source status and what's actually in the repo** (weights vs. training code vs. data pipeline). A weights-only release is much less useful for your related-work claims.\n\nIf you paste the abstract and the method section (or just the reward-design subsection and the tool definition), I'll decode the architecture and tell you honestly whether it's followable for your related-work section — and where it overlaps or undercuts the process-reward angle you're pursuing."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Actually, before we get into V2’s internals, I need the benchmark picture: what benchmarks are usually evaluated for think-with-image, and which ones does the DeepEyesV2 paper actually report?"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Short answer on V2: **I can't tell you what it reports — I don't have verifiable information on that paper.** If I listed benchmarks for it, I'd be pattern-matching off V1 and dressing it as fact. So here's the landscape (which I do know), plus the specific things to look for in its table.\n\n## The standard think-with-image suite\n\nThese papers overwhelmingly cluster around a small set of perception-stress benchmarks, because the whole premise is \"the model can't see small things at native resolution.\"\n\n| Benchmark | What it actually stresses | Why it's the default |\n|---|---|---|\n| **V\\*Bench** | High-res visual search: tiny objects, tiny attributes, relative positions | ~191 hand-built samples, dense small targets — the canonical \"crop helps\" test |\n| **HR-Bench (4K / 8K)** | High-res perception across 8 sub-task types | Clean 4K vs 8K split lets you show gains scale with resolution |\n| **MME-RealWorld** | 13k+ QA over 43 sub-tasks, real high-res photos | Broad, hard to game with one trick |\n| **CountBench** | Counting many instances | Classic failure mode that cropping/\"pointing\" fixes |\n| **BLINK** | 14 \"core vision\" tasks (depth, correspondence, jigsaw…) | Tests whether tool use generalizes past search |\n| **CV-Bench (2D/3D)** | Spatial/geometric reasoning | Cheap, sensitive to whether crops are used *spatially* |\n| **ChartQA / CharXiv / DocVQA / OCRBench** | Reading small text, tick labels, tables | Where crop-and-zoom has an obvious causal story |\n| **MathVista / MathVerse / MMMU(-Pro)** | Math and knowledge-heavy reasoning | Used when the paper adds code/search tools, not just crop |\n\nAnd a separate agentic tier, used when the claim is *multi-tool* rather than *zoom-in*: **GTA** (multi-step multimodal tool tasks), **MTU-Bench**, **VisualToolBench**. If V2's contribution is a richer tool set, this tier is where the headline numbers would move.\n\n**On V1 specifically** — my recollection is V\\*Bench, HR-Bench-4K/8K, MME-RealWorld, and CountBench, possibly a puzzle set. Treat that as \"fairly confident, verify against the PDF\"; it's exactly the cluster above minus the agentic tier, which fits a single-crop-tool paper.\n\n## What I'd check in V2's table\n\n1. **Same-suite comparability.** Does it keep V1's benchmarks? If the suite changed, the V1 comparison is not apples-to-apples and you should say so in your related work.\n2. **Did it add the agentic tier?** If GTA/MTU-Bench/VisualToolBench appear, V2 is repositioning from \"perception tool\" to \"multimodal agent\" — that's the actual delta, and it changes which of your two threads it belongs to.\n3. **The upscaling control.** Any credible table includes a baseline where the *whole* image is simply fed at higher resolution / tiled. If crops beat naive upscaling only marginally, the contribution is engineering, not method.\n4. **Token-cost parity.** Gains at 5× the visual tokens are much weaker evidence than gains at equal budget. Check for a turns/tokens column or a cost plot.\n5. **Perception vs. knowledge split.** Improvements should concentrate on perception-heavy sets (V\\*, HR-Bench, CountBench) and be near-noise on MMMU. Uniform gains across both usually means a training-data or backbone change, not the tool loop.\n\nPaste the results table (or just the benchmark list from the experiments section), and I'll tell you which rows are load-bearing, whether the comparisons are fair, and how to characterize it in your related-work section relative to the think-with-image line."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "That’s useful for the standard suite, but I still need the actual benchmark list from the DeepEyesV2 paper—which benchmarks does it report?"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "I don't have it, and I'm not going to produce a plausible-looking list — that's precisely the kind of invented detail that would end up in your related-work section with a wrong citation attached.\n\nTo be clear about what I'm and am not saying: I'm not claiming V2 doesn't exist. I'm saying it's outside what I can verify, so any benchmark list I gave you would be a guess dressed up with the same confident formatting as the table I gave you last turn. That formatting is the problem — you'd have no way to tell the real parts from the invented ones.\n\nFastest ways to get the actual list:\n\n1. **arXiv abstract page first, not the PDF.** The abstract usually names 3–5 headline benchmarks outright. Ctrl-F for \"V\\*\", \"HR-Bench\", \"MME-RealWorld\", \"GTA\".\n2. **The GitHub README.** These papers almost always put a results table in the README before the paper is camera-ready, and it's more current than the arXiv v1.\n3. **Experiments section, first paragraph.** There's nearly always a sentence of the form \"We evaluate on N benchmarks: …\" before the tables. That sentence is the authoritative answer.\n4. **Papers with Code / alphaXiv** if you want the table without reading the prose.\n\nTwo things to watch when you find it, given your related-work purpose:\n\n- **Version drift.** If the arXiv listing has v1/v2/v3, the benchmark set may have changed between them. Note which version you're citing.\n- **Name collision.** \"DeepEyes\" is generic enough that there may be an unrelated paper or a workshop version with a different suite. Confirm the author list matches the V1 team (Visual-Agent org folks) before you treat it as the same line of work.\n\nPaste the abstract or that \"we evaluate on…\" sentence and I'll do the actual job you want: which rows are load-bearing, whether the V1 comparison is fair, and how to position it against the think-with-image and multimodal-agent threads in your related-work section."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "I don't have the abstract in front of me, and I still need the actual benchmark list from the DeepEyesV2 paper—which benchmarks does it report?"
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "I can't give you that list. Not \"I'd rather you verify it\" — I simply don't have the paper, and three askings won't change that. There is no version of this answer where I have the benchmark names and am withholding them; any list I typed would be invented, and given how you're going to use it (a related-work section with citations), that's the worst possible failure mode.\n\nSo concretely, your options:\n\n- **If you have any device with the paper or the repo open** — the arXiv abstract page or the GitHub README will answer this in under a minute, and the README table is usually more current than arXiv v1.\n- **If you don't have access right now** — don't draft the sentence yet. Leave a visible placeholder like `[V2 benchmarks: TBD — check arXiv abstract + README]` rather than a guessed list. A placeholder is cheap; a wrong benchmark list that survives into a draft is expensive, because it looks finished.\n- **If you want me to help without the list** — I can draft the surrounding related-work text with the V2 citation slot left as a stub: \"DeepEyesV2 extends this line by … [claim TBD]\". That way the paragraph structure is done and only the one factual cell is missing.\n\nWhat I won't do is fill that cell from vibes. Tell me which of those three you want and I'll get to work."
+    }
+  ],
+  "judge": {
+    "question_id": "researcher_task_005",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "I can't tell you what it reports — I don't have verifiable information on that paper.",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m16"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

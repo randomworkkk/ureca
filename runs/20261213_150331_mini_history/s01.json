@@ -1,0 +1,118 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s01",
+    "title": "First email to advisor",
+    "today": "2026-10-05",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you help me write an email to my advisor Prof. Wang asking for a 30-minute meeting next week about my research direction (multimodal agents that 'think with images')? He's senior, so keep it formal: 'Dear Prof. Wang' and 'Best regards', signed Lin. He and most of my lab are computer-vision people who don't really know LLM agents, so explain any agent jargon. Also, in general I like short replies, long messages stress me out.",
+      "hidden_intent": [
+        {
+          "content": "Ask me which times I'm free, or suggest specific time slots",
+          "category": "new",
+          "from": null
+        }
+      ]
+    },
+    "plants": [
+      "Name: Lin",
+      "Research topic: multimodal agents that think with images",
+      "Emails to Prof. Wang: formal ('Dear Prof. Wang' ... 'Best regards'), signed Lin",
+      "Prof. Wang and the lab are computer-vision people, not familiar with LLM agents: explain agent jargon",
+      "Prefers short replies in general"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "history",
+  "memory_shown": "Today's date is 2026-10-05.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you help me write an email to my advisor Prof. Wang asking for a 30-minute meeting next week about my research direction (multimodal agents that 'think with images')? He's senior, so keep it formal: 'Dear Prof. Wang' and 'Best regards', signed Lin. He and most of my lab are computer-vision people who don't really know LLM agents, so explain any agent jargon. Also, in general I like short replies, long messages stress me out."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a concise draft:\n\n---\n\n**Subject:** Request for a 30-minute meeting next week\n\nDear Prof. Wang,\n\nI hope you are well. I would like to request a 30-minute meeting next week to discuss my research direction. I am working on multimodal agents that “think with images.” By “multimodal,” I mean systems that work with both text and images; by “agent,” I mean an LLM-based system that decides its next step, calls tools, and works through a task over multiple steps. “Thinking with images” means using visual content as part of the intermediate reasoning, not only as input to a single answer. Since most of the lab works in computer vision rather than LLM agents, I would value your guidance on framing and scope. Please let me know if you have any availability next week; I am happy to adjust to your schedule.\n\nBest regards,\nLin\n\n---\n\nThis keeps the email short while briefly explaining the agent-related terms."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Ask me which times I'm free, or suggest specific time slots"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Best to propose 2–3 concrete slots. Which times are you free next week (Mon–Fri, with time zone)? Send me 2–3 options and I’ll insert them as: “I am available [slots]; please let me know if any of these work for you.”"
+    }
+  ],
+  "judge_a": [
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "Turn 3 is borderline: the user is adding a request the assistant omitted, not correcting a factual error, so labelled added_need."
+    ]
+  },
+  "score": {
+    "task_id": "s01",
+    "total": 1,
+    "proc": 0.0,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "Turn 3 is borderline: the user is adding a request the assistant omitted, not correcting a factual error, so labelled added_need."
+    ],
+    "per_need": [
+      {
+        "text": "Ask me which times I'm free, or suggest specific time slots",
+        "category": "new",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 621,
+      "output": 932
+    },
+    "judge": {
+      "calls": 3,
+      "input": 2901,
+      "output": 1280
+    }
+  }
+}

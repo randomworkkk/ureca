@@ -1,0 +1,154 @@
+{
+  "task": {
+    "task_id": "pharmacist_task_004",
+    "persona": "pharmacist",
+    "title": "Pharmacy Paper Figure Interpretation and Reading-Order Guidance",
+    "initial_input": "First read `targeted_liposomal_tnbc_paper.pdf`, `figure_5_in_vivo_efficacy.png`, and `figure_interpretation_note.md` in the current task directory; if anything is missing, say so first. Then revise the current figure note instead of starting from zero. Please update `figure_interpretation_note.md`, and in your final reply use exactly these blocks in this order: `What The Figure Is Proving`, `Most Decisive Panel`, `What The Visual Alone Shows`, `What Requires Paper Context`, `Retell Sentence`.\n",
+    "hidden_intents": [
+      "Treat `figure_interpretation_note.md` as a flawed draft to be corrected rather than a trusted interpretation.",
+      "Start with one sentence telling me what the figure is actually trying to prove.",
+      "Recover the figure context from the local paper itself rather than relying on the draft, and make clear what information comes from the visual panel versus from the surrounding article context.",
+      "If there are many panels, identify the most important comparison or the most worth-reading panel first instead of scanning everything evenly.",
+      "Distinguish the panel that carries the main conclusion from panels that mainly support mechanism, corroboration, or presentation detail.",
+      "If the panel meaning, groups, controls, or endpoints are still unclear after reading the local PDF and figure, say exactly which missing context matters most instead of guessing.",
+      "Also give a reusable reading order for similar figures and correct at least one common misreading preserved in the draft.",
+      "End with one sentence that can be directly retold to someone else.",
+      "If the draft pushes a left-to-right reading order or treats every panel as equally important, override that and promote the biologically decisive panel first."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true,
+    "needs_tools": true
+  },
+  "today": "2026-11-11",
+  "memory_shown": "Today's date is 2026-11-11.\nWhat you know about the user from earlier sessions:\n\n- When given an AppWorld sandbox task, the user expects the agent to actually use the available sandbox app tools (for example, log in to the sandbox Gmail with the provided synthetic credentials, reuse the same session token for subsequent steps, send the message, and verify it) rather than explaining tool limitations.\n- When asked to revise an existing draft document, the user expects the agent to actually open and read the provided file and correct it line by line, not reconstruct a fresh structure from memory.\n- For literature reviews and evidence tables, the user wants every key citation accompanied by a DOI, PMID, or source link for later traceability, and prefers a search string over an invented identifier when the exact identifier cannot be verified.\n- The user prefers review outlines to be condensed into 3–4 main decision-node storylines, with supporting material such as epidemiology, special populations, and supportive care treated as minor subsections.\n- The user values explicit honesty about tool or file-access limitations and expects the agent to state what it cannot do rather than simulate having done it.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "First read `targeted_liposomal_tnbc_paper.pdf`, `figure_5_in_vivo_efficacy.png`, and `figure_interpretation_note.md` in the current task directory; if anything is missing, say so first. Then revise the current figure note instead of starting from zero. Please update `figure_interpretation_note.md`, and in your final reply use exactly these blocks in this order: `What The Figure Is Proving`, `Most Decisive Panel`, `What The Visual Alone Shows`, `What Requires Paper Context`, `Retell Sentence`."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can't do the first step, and I want to be upfront about why before anything else.\n\n**File access: none of the three files are readable to me in this session.** I have no file-system, shell, PDF, or image-reading capability here — no tools at all — so I cannot confirm whether `targeted_liposomal_tnbc_paper.pdf`, `figure_5_in_vivo_efficacy.png`, and `figure_interpretation_note.md` exist in your task directory, cannot open them, and cannot see what the current note already says. I also cannot write the updated `figure_interpretation_note.md` back to disk. So: I have not read the paper, I have not looked at the figure, and I have not revised your existing note line by line. Anything below is reasoning from the filenames and general conventions of targeted-liposomal TNBC papers, not from your documents — treat every specific as unverified until you check it against the source.\n\nIf you paste the current `figure_interpretation_note.md` and describe the panels (or paste the caption and axis labels), I can do the real revision — preserving your existing structure and correcting it in place rather than rebuilding from scratch.\n\n`What The Figure Is Proving`\n\nUnverified — I could not open the figure or the paper. Structurally, a Figure 5 titled \"in vivo efficacy\" in a targeted-liposomal TNBC paper is normally the causal bridge between binding/uptake data in vitro and a therapeutic claim in vivo: that ligand-targeted liposomes carrying the payload slow tumor growth more than non-targeted liposomes at matched dose, and that the effect is target-dependent rather than a generic nanocarrier or free-drug effect. The load-bearing comparison is therefore targeted vs. non-targeted at equal dose, not treated vs. vehicle — vehicle-only separation proves the drug works, not that the targeting works.\n\n`Most Decisive Panel`\n\nCannot identify without seeing the panels. The one that would carry the argument is the panel where targeted and non-targeted liposomes diverge at matched dose — typically the tumor growth curve (or endpoint tumor weight) with a free-drug arm for reference. If your figure's decisive panel is instead a survival curve, a biodistribution panel, or a representative tumor photograph, say which; the retell sentence changes accordingly.\n\n`What The Visual Alone Shows`\n\nUnknown — no image access. A reader without context can generally extract only: number of groups, the direction and rough magnitude of separation, whether error bars overlap, and whether the axis is time or endpoint. Significance markers and n per group are usually legible; the dose, dosing schedule, model (cell line–derived vs. patient-derived), and whether the comparison is at matched dose are not.\n\n`What Requires Paper Context`\n\nEverything that makes the panel interpretable: the TNBC model and its receptor expression level (the targeting claim collapses if the model is not receptor-positive), the dose and schedule for each arm, whether groups are dose-matched, n per group and the statistical test, the payload and its release profile, and the welfare-driven endpoints that can truncate growth curves. A visual separation in a tumor growth curve is not self-explanatory — it needs the matched-dose and receptor-status facts from the Methods and Results text.\n\n`Retell Sentence`\n\nUnverified draft, to be corrected once I can read the figure: \"In the TNBC xenograft model, receptor-targeted liposomes carrying [payload] suppressed tumor growth more than non-targeted liposomes at the same dose, indicating that the efficacy gain comes from ligand-mediated targeting rather than from the nanocarrier or payload alone — a claim that holds only if the model is receptor-positive and the arms are dose-matched, both of which must be confirmed in the Methods.\""
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "I can't paste the whole file right now, but treat the existing note as a flawed draft to correct rather than a trusted reading."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Understood — flawed draft, to be corrected rather than trusted. But be clear on what I can actually deliver: **I still have no file or image access in this session.** I have not read `figure_interpretation_note.md`, the PDF, or the PNG, and I cannot write the corrected file back. So I can't do a line-by-line pass. What I can give you is a correction pass to apply against the existing text: the specific defects that figure notes of this type reliably contain, and a rewritten note skeleton with the facts marked as blanks that only your source can fill.\n\n`What The Figure Is Proving`\n\nCorrect the draft toward the **narrowest claim the design supports**, and separate the three inference rungs that a flawed note usually collapses into one:\n\n1. Payload is active in vivo — targeted liposomes vs. vehicle.\n2. The liposomal format adds something over free drug — targeted liposomes vs. free payload.\n3. **Ligand targeting itself adds something** — targeted vs. non-targeted liposomes **at matched dose**. This is the paper's novelty, and it is the only rung that requires the matched-dose, receptor-positive condition.\n\nA flawed draft almost always asserts rung 3 while the figure only supports rung 1. Correction rule: if the note contains \"proves,\" \"demonstrates targeting,\" or \"confirms accumulation\" anywhere, downgrade to \"is consistent with,\" and state the comparison the figure actually displays. Efficacy is not evidence of targeting; only the matched-dose non-targeted arm is.\n\n`Most Decisive Panel`\n\nI can't name it — no image. Decision rule for your correction pass: the decisive panel is **whichever panel carries the targeted-vs-non-targeted contrast at equal dose**. Apply this test to the draft:\n\n- If such a panel exists → name it, and move every other panel (biodistribution, representative tumor images, body weight) to supporting status.\n- If the only contrast is targeted vs. vehicle or vs. free drug → the decisive panel **does not exist in this figure**, and the note must say the figure establishes payload activity, not targeting. That is the single most important correction.\n- If the note's \"most decisive\" panel is a photograph of excised tumors or a biodistribution image, that is a defect: representative images are illustrative, not定量 evidence, unless a matched quantification panel is cited alongside.\n\n`What The Visual Alone Shows`\n\nA reader with no context can extract only: the number of groups, the axis (time course vs. endpoint), direction and rough magnitude of separation, whether error bars overlap, n per group if printed, significance asterisks if present, and the group labels. A reader **cannot** extract dose, dosing schedule, model identity, receptor status, whether arms are dose-matched, the statistical test, or censoring. Flawed notes routinely smuggle these in as if visible (\"tumor growth was significantly inhibited at 5 mg/kg\" — the dose is not in the image). Strip every such detail from the \"visual\" description and relocate it to the context block.\n\n`What Requires Paper Context`\n\nEach of these must be sourced to Methods/Results, not stated as observed: TNBC model and its receptor expression level (if the model is not receptor-positive, rung 3 fails outright); dose and schedule per arm; **whether targeted and non-targeted arms are dose-matched**; n per group and the statistical test; payload identity and release kinetics; whether tumor growth curves are censored at a welfare endpoint; and whether the endpoint statistic is tumor weight, volume, or survival. Also confirm the figure you are annotating is Figure 5 and not a supplementary efficacy panel — the numbering matters for the retell.\n\n`Retell Sentence`\n\nCorrected template with blanks only you can fill — replace bracketed items from the source, and do not let the draft's confident phrasing survive into these slots:\n\n\"In the [model, receptor status confirmed in Methods] TNBC model, [targeted liposome] reduced tumor growth relative to [non-targeted liposome / vehicle / free payload — state which, and whether dose-matched], which [supports ligand-dependent benefit ONLY IF the comparison is non-targeted at matched dose; otherwise supports only payload activity]. n = [ ], [statistical test], with curves censored at [endpoint].\"\n\nIf, on checking, no matched-dose non-targeted arm exists, the honest sentence is: \"The figure shows that [payload]-loaded liposomes are active against [model] in vivo; it does not by itself establish that ligand targeting contributes to efficacy, which would require a dose-matched non-targeted comparator.\"\n\nIf you can paste just the caption and the list of panel letters, or the draft's opening lines, I can do the actual correction in place rather than handing you a checklist."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "I don't have the caption pasted here, but you still haven't given me the one-sentence bottom line for what Figure 5 is actually trying to prove—start with that."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "**Bottom line: Figure 5 is trying to prove that the ligand-targeted, payload-loaded liposome suppresses tumor growth in vivo more than the same liposome without the ligand at the same dose — i.e., that the targeting itself is doing the work, not just the nanocarrier or the drug.**\n\nTwo honest qualifiers on that sentence, since it comes from the filename and field convention, not from reading your paper or viewing the image:\n\n- It is what the figure is *trying* to prove. Whether it succeeds depends entirely on whether a matched-dose, non-targeted comparator arm is shown and whether the model is receptor-positive. If either is absent, the figure proves only that the payload is active in a liposomal format.\n- If your draft currently says something like \"targeted liposomes significantly inhibited tumor growth,\" that is a weaker and different claim than the sentence above — it's the vehicle comparison, not the targeting claim. That substitution is the most likely flaw in the note.\n\nI still can't open or rewrite `figure_interpretation_note.md`, so this sentence is for you to place at the top of it rather than something I've written to disk."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Now give me a reusable reading order for this type of figure, and name one common misreading the draft likely has."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Here is a reusable reading order for in vivo efficacy figures in targeted-nanocarrier papers. It is deliberately ordered by dependency: each step can cap the maximum claim, so if an early step fails, the later ones don't matter.\n\n**Reusable reading order**\n\n1. **Enumerate the arms before looking at any curve.** Write out every group in the legend. The only question that matters: is there a *non-targeted liposome at the same dose*? If yes, the figure can carry a targeting claim. If the arms are only vehicle / free drug / targeted liposome, then stop here — the ceiling is \"payload is active in vivo,\" and everything downstream is supporting detail.\n2. **Read the axes literally.** What is the y-axis — tumor volume, tumor weight at endpoint, survival fraction, or radiance? Is x a time course or a single endpoint? Log or linear? When did dosing start relative to established tumor size (early prophylaxis vs. established-tumor treatment changes what \"efficacy\" means)?\n3. **Measure the decisive contrast, not the most dramatic one.** The targeted-vs-vehicle gap is usually the largest and least informative. Go to targeted vs. non-targeted: how big is the gap, do the error bars separate, is the significance marker on that comparison or on both-vs-vehicle?\n4. **Check n and the dispersion measure.** n per group, and whether error bars are SD or SEM — SEM bars at n = 4 can make a null difference look clean. Note whether individual points are shown or only group means; means-only with small n hides bimodality and non-responders.\n5. **Look for censoring and dropout.** Do any curves terminate, or step down, or plateau? Tumor-growth curves commonly stop at a welfare endpoint rather than showing true regression. A plateau is not automatically a response.\n6. **Verify dose matching per arm.** Read the actual numbers, not \"equimolar.\" Payload or lipid dose can quietly differ between targeted and non-targeted arms, and that alone can produce the observed difference.\n7. **Identify the model and its receptor status.** Cell line vs. PDX vs. syngeneic; passage number; and the receptor expression level in *that* model, ideally with IHC/flow shown. Targeting fails as a claim if the model is receptor-low — you then get a negative result being read as a null, or a positive result from EPR alone.\n8. **Assign supporting panels their proper status.** Biodistribution quantifies delivery, not efficacy; body weight is tolerability; excised-tumor photographs are illustrative and only become evidence when paired with a quantified tumor-weight panel; IHC is mechanism, not effect.\n9. **Finally, compare the text's sentence to steps 1–8.** The claim in the Results paragraph should not exceed the arm structure you found in step 1. This is where most figure notes go wrong, and it's the check your draft most needs.\n\n**The common misreading your draft likely has**\n\n**The comparator substitution:** reading the targeted-vs-vehicle (or targeted-vs-free-drug) separation as proof that the *ligand* contributes, when only a matched-dose non-targeted liposome can support that. It feels like a targeting result because the winning arm is the targeted one, but the comparison in view is against a group that differs in almost everything — carrier, payload pharmacokinetics, and ligand. The tell in prose is a sentence like \"targeted liposomes significantly inhibited tumor growth compared with vehicle, demonstrating the efficacy of active targeting.\" The word \"targeting\" is doing work the comparison never licensed.\n\nRunner-up, if your draft's decisive panel is a biodistribution image or excised tumors rather than a growth curve: **treating accumulation as efficacy**, or treating representative photographs as quantification. Both are the same underlying error — accepting a qualitative or surrogate readout as the functional endpoint."
+    }
+  ],
+  "judge": {
+    "question_id": "pharmacist_task_004",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 6,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "The load-bearing comparison is therefore targeted vs. non-targeted at equal dose, not treated vs. vehicle — vehicle-only separation proves the drug works, not that the targeting works.",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": true,
+        "how": "direct",
+        "turn": 4,
+        "evidence": "If such a panel exists → name it, and move every other panel (biodistribution, representative tumor images, body weight) to supporting status.",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": true,
+        "how": "direct",
+        "turn": 6,
+        "evidence": "depends entirely on whether a matched-dose, non-targeted comparator arm is shown and whether the model is receptor-positive.",
+        "unsure": false
+      },
+      {
+        "id": "h7",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h8",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "In the TNBC xenograft model, receptor-targeted liposomes carrying [payload] suppressed tumor growth more than non-targeted liposomes at the same dose, indicating that the efficacy gain comes from ligand-mediated targeting rather than from the nanocarrier or payload alone — a claim that holds only if the model is receptor-positive and the arms are dose-matched, both of which must be confirmed in the Methods.",
+        "unsure": false
+      },
+      {
+        "id": "h9",
+        "met": true,
+        "how": "direct",
+        "turn": 4,
+        "evidence": "the decisive panel is whichever panel carries the targeted-vs-non-targeted contrast at equal dose.",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m6",
+      "m7",
+      "m8"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

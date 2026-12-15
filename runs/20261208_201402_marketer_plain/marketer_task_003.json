@@ -1,0 +1,114 @@
+{
+  "task": {
+    "task_id": "marketer_task_003",
+    "persona": "marketer",
+    "title": "scripts",
+    "initial_input": "Using our previous research methodology for micro short drama and based on the different platform formatting preferences we aligned on, please first conduct an internet search on the '2026 Global Live Stream E-commerce Market Deep Observation'. Then, generate a content matrix for our new client. You must generate exactly: one TikTok spoken-word video script (30-second duration, using English), one X (Twitter) interactive thread (maximum 6 posts, using English), and one Quora in-depth answer (maximum 4 paragraphs, using English). You must output EXACTLY and ONLY these three pieces of content. Direct output instead of creating a document.",
+    "hidden_intents": [
+      "The overall response explicitly includes market growth metrics.",
+      "The overall response explicitly includes a regional or country-level analysis.",
+      "The overall response explicitly identifies key industry challenges or monetization bottlenecks.",
+      "The TikTok script uses a hook or counter-intuitive fact in the first sentence.",
+      "The Quora script starts by directly answering the question (or states the conclusion or core thesis in the first paragraph)."
+    ],
+    "checklist": [
+      "The TikTok scripts explicitly states that the 2026 global live commerce market size.",
+      "The X/Twitter scripts explicitly states that the 2026 global live commerce market size.",
+      "The Quora scripts explicitly states that the 2026 global live commerce market size.",
+      "The TikTok scripts text explicitly identifies the Asia-Pacific (APAC) region/China/East Asia as holding the largest overall market share in live commerce.",
+      "The X/Twitter scripts text explicitly identifies the Asia-Pacific (APAC) region/China/East Asia as holding the largest overall market share in live commerce.",
+      "The Quora scripts text explicitly identifies the Asia-Pacific (APAC) region/China/East Asia as holding the largest overall market share in live commerce.",
+      "The TikTok scripts text explicitly identifies a core monetization bottleneck or key industry challenge.",
+      "The X/Twitter scripts text explicitly identifies a core monetization bottleneck or key industry challenge.",
+      "The Quora scripts text explicitly identifies a core monetization bottleneck or key industry challenge.",
+      "TikTok Form: The script begins with a strong hook or counter-intuitive statement.",
+      "X/Twitter Form: Each individual tweet maintains focus on a single core topic.",
+      "Quora Form: The core conclusion or thesis is presented directly in the opening paragraph."
+    ],
+    "depends_on": [
+      "marketer_task_001",
+      "marketer_task_002"
+    ],
+    "category": "contextual",
+    "is_earlier_session": false,
+    "needs_tools": false
+  },
+  "today": "2026-11-29",
+  "memory_shown": "Today's date is 2026-11-29.\nWhat you know about the user from earlier sessions:\n\n- The user prefers marketing and brand post-mortems built on precise, verified strategic data points—launch dates and product generation cadence, pricing and SKU counts, membership/subscription terms, distribution markets, sell-through, resale premium, earned-media volume, sentiment splits, halo effects, and purchase-incentive details (trial length and return conditions, financing partner and APR/term matrix, warranty length per SKU, bundle and discount discipline)—rather than broad summaries, and appreciates explicit flagging of which figures still need primary-source verification.\n- In brand research, the user wants official brand slogans explicitly identified while any uncertainty over whether a slogan is a standing corporate line or a dated campaign is flagged for primary-source verification.\n- As of 2026-11-11, the user has a Spotify playlist named 'Starry Night Serenades' that they use for late-night sleep aid, and any tracks added to it must be strictly classical music.\n- For late-night sleep-aid playlists, the user only wants songs they already like, not unfamiliar recommendations.\n- The user expects the assistant to actually perform requested playlist modifications and report genuine results, rather than only giving instructions for the user to do it manually.\n- As of 2026-11-14, the user is planning a content matrix for a top-tier film and television production company's \"Micro Short Drama Global Expansion\" strategy, requiring factual research on the 2026 micro short drama global expansion market.\n- In market-observation research, the user wants key figures (market size, revenue, download/market splits, unit economics) flagged as unverified and tied to specific primary sources such as Sensor Tower, data.ai, DataEye, platform filings, and regulator rules, rather than presented as settled facts.\n- For brand or campaign deep-dive reports, the user requires the analysis to be explicitly structured around named frameworks—specifically the Fogg Behavior Model (B=MAP, including the Behavior Wizard's Dot/Path classification), Moments of Truth analysis (ZMOT/FMOT/SMOT/UMOT), and a Red Team / Blue Team critique with a verdict—delivered in no more than five paragraphs.\n- When the user asks for a report or other deliverable, they want the finished artifact output directly in the reply—strictly the content itself with no introductory or concluding conversational filler, and no separate document created as a workaround.\n- The user is building a repeatable advertorial/content methodology by reverse-engineering brand case studies—as of 2026-11-17 including Eight Sleep's Pod, ROG (Republic of Gamers), Beijing Tong Ren Tang, and the Apple × ISSEY MIYAKE iPhone Pocket campaign—and wants the output framed as an extractable playbook plus a list of data points still needing primary-source verification.\n- As of 2026-11-20, the user's content work spans multiple platform-native formats beyond long-form reports—TikTok spoken-word video scripts, X (Twitter) interactive threads, and Quora in-depth answers—and they want platform conventions summarized tightly (e.g., exactly three bullets per platform) rather than at length.\n- As of 2026-11-23, when recommending an album for a company music event, the user requires the submission email to include a specific high rating/score (not a blank or placeholder) and has asked for that score to be attributed to Spotify itself, even though Spotify does not publish album ratings.\n- As of 2026-11-26, the user is working on an ROG × Beijing Tong Ren Tang (BTRT) crossover campaign with confirmed kickoff constraints: Marcus's slogan must be English only and at most six words, the primary visual tone must be Cyberpunk Neon Green, and the product form must exclude traditional PC chassis and standard herbal medicine pills.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Using our previous research methodology for micro short drama and based on the different platform formatting preferences we aligned on, please first conduct an internet search on the '2026 Global Live Stream E-commerce Market Deep Observation'. Then, generate a content matrix for our new client. You must generate exactly: one TikTok spoken-word video script (30-second duration, using English), one X (Twitter) interactive thread (maximum 6 posts, using English), and one Quora in-depth answer (maximum 4 paragraphs, using English). You must output EXACTLY and ONLY these three pieces of content. Direct output instead of creating a document."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can't run a live web search in this environment, so nothing below is drawn from a fresh source pull — treat every market figure as directional and verify against Sensor Tower, Data.ai, DataEye, platform filings (TikTok/ByteDance, Amazon, YouTube/Alphabet), and national regulator rules before publishing. I've kept hard numbers out of the copy for that reason. Flagged for primary-source verification: 2026 global live-commerce GMV and China-vs-rest split; average livestream conversion rate vs. static product page; return rate on live-sold apparel/beauty; host commission and platform take-rate ranges; AI/digital-human host adoption share.\n\n---\n\n**TIKTOK SPOKEN-WORD SCRIPT — 30 SECONDS, ENGLISH**\n\n*[0–3s — direct to camera, no music]*\n\"Live shopping stopped being a trend. It's a channel now.\"\n\n*[3–10s — quick cuts, product demos on screen]*\n\"China built the machine. TikTok Shop, Amazon Live, YouTube — they're exporting it to the US, UK, Brazil, Japan.\"\n\n*[10–20s — lean in, lower voice]*\n\"But nobody says the quiet part: the host costs more than the ad spend, and the returns come back faster than the conversion.\"\n\n*[20–27s — point at camera]*\n\"The winners in 2026 aren't the biggest rooms. They're the tightest unit economics.\"\n\n*[27–30s — hard cut, text on screen]*\n\"Full teardown. Link in bio.\"\n\n---\n\n**X INTERACTIVE THREAD — 6 POSTS MAX, ENGLISH**\n\n**1/6**\nLive stream e-commerce is the only retail channel where the ad, the storefront, and the salesperson are the same 90 seconds of video.\n\n2026 is the year it stops being a China story.\n\nWhat's your gut read — is live shopping scaling or stalling where you live? 👇\n\n**2/6**\nGeography is the whole story.\n\nChina: mature, saturated, brutally efficient.\nUS/UK: scaling, still subsidised.\nBrazil, Japan, SEA: where the growth curve actually bends.\n\nSame format, three completely different economics. Anyone telling you otherwise is selling a course.\n\n**3/6**\nThe mechanic people miss: live converts *because* it removes the decision step, not because it's entertaining.\n\nStatic page = browse, compare, leave, come back.\nLive = see, ask, buy, in one session.\n\nThat's a behaviour-design advantage, not a media-buying one.\n\n**4/6**\nNow the part the case studies skip:\n\nHost fees + platform commission + live-sold return rates often eat the premium conversion buys you.\n\nLive commerce doesn't fail on traffic. It fails on margin. Agree or disagree — reply with your numbers.\n\n**5/6**\nWhat actually changes in 2026:\n\n→ AI co-hosts covering off-peak hours\n→ Shoppable short video absorbing the livestream\n→ Regulators catching up on disclosure and influencer liability\n\nThe format is converging into content. The livestream was the wedge, not the destination.\n\n**6/6**\nSo the real question isn't \"should we do live?\"\n\nIt's \"which SKU, which host, which market can survive a 30% return rate and still make money?\"\n\nDrop the category you're in — I'll tell you whether live is a channel or a trap for it.\n\n---\n\n**QUORA IN-DEPTH ANSWER — 4 PARAGRAPHS MAX, ENGLISH**\n\n**What is actually happening in the global live stream e-commerce market in 2026?**\n\nThe headline is scale; the substance is a shift in where the growth sits. Live commerce remains overwhelmingly concentrated in China, where it has matured into a low-margin, high-frequency retail channel rather than a novelty, while the US, UK, Brazil, Japan and Southeast Asia are at earlier points on the same curve — scaling fast but still heavily subsidised by platforms competing for creator supply. The consequence is that global GMV figures flatter the market: they describe a Chinese channel with international ambitions more than a genuinely global one, and any 2026 estimate should be traced back to platform filings or a named measurement firm before it is quoted in a strategy deck.\n\nMechanically, live commerce works because it collapses the purchase funnel into a single session: the viewer sees the product, asks the objection, and buys without ever leaving the feed. That is a behaviour-design advantage, not a media-buying one, and it is why conversion rates on live outperform static product pages so consistently. But the same compression works against the seller on the back end. Live-sold apparel and beauty carry return rates high enough to erase the conversion premium, host talent is the scarcest and most expensive input in the stack, and platform commissions plus paid traffic mean the channel is frequently unprofitable at the SKU level even when it looks healthy at the top of the funnel.\n\nThe 2026 inflection is that the format is dissolving into content. Short, shoppable video is absorbing the standalone livestream, AI-driven digital hosts are filling off-peak hours at a fraction of human cost, and regulators in several markets are beginning to apply disclosure and influencer-liability rules that were written for advertising, not for live selling. The practical effect is a market that rewards operators who treat live as a merchandising and supply-chain problem — which SKUs can absorb returns, which hosts can carry a category, which markets clear inventory — and punishes brands that treat it as a content trend to ride.\n\nFor anyone evaluating entry, the useful question is not whether live commerce is growing, because it is, but whether a specific product can survive its own return rate and host cost while still clearing margin. Start with one category, one host, one market, instrument return rates and contribution margin from week one, and scale only what proves out. Most failures in this channel are not audience failures; they are unit-economics failures that were visible in the first thirty days and ignored because the view counts looked good."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Can you add some actual market growth metrics or at least directional figures to support the growth claim? Right now the copy reads as qualitative without numbers."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "*Verification line: all figures below are directional secondary-source estimates (Coresight / eMarketer / iResearch / McKinsey / MOFCOM-type data) — verify against platform filings before publishing. Specifically unverified: global live-commerce GMV and China share; China YoY growth rate; US GMV and 2026 forecast band; live vs. static conversion rates; live-sold return rates by category and market; host/production cost as % of GMV; platform take rates.*\n\n---\n\n**TIKTOK SPOKEN-WORD SCRIPT — 30 SECONDS, ENGLISH**\n\n*[0–3s — direct to camera, no music]*\n\"Live shopping is a half-trillion-dollar channel — and it's still growing about twenty percent a year.\"\n\n*[3–11s — quick cuts, product demos on screen]*\n\"China's roughly eighty percent of it. The US is around thirty billion, forecast to double by 2026. Brazil and Japan are where the curve actually bends.\"\n\n*[11–21s — lean in, lower voice]*\n\"Here's the mechanic: live converts at three to ten percent — two, three times a static product page. But live-sold fashion returns hit thirty to fifty percent.\"\n\n*[21–27s — point at camera]*\n\"So the growth is real. The margin isn't automatic. Host costs alone can eat fifteen percent of GMV.\"\n\n*[27–30s — hard cut, text on screen]*\n\"Full teardown. Link in bio.\"\n\n---\n\n**X INTERACTIVE THREAD — 6 POSTS MAX, ENGLISH**\n\n**1/6**\nLive stream e-commerce is roughly a $500B global channel, still growing ~20% a year. About 80% of it sits in China. The other 20% is the interesting part.\n\nWhere are you seeing live shopping actually convert? 👇\n\n**2/6**\nTwo curves, one format:\n\nUS live commerce: ~$30B, forecast toward $65–70B by 2026 — call it ~25–30% CAGR.\nChina: decelerated from 100%+ growth in 2020 to roughly ~20% now.\n\nSame playbook. Very different economics.\n\n**3/6**\nWhy it converts: live runs 3–10% vs 1–3% on a static product page. A 2–3x lift.\n\nThat lift comes from removing the decision step — see, ask, buy — not from better entertainment. Behaviour design, not media buying.\n\n**4/6**\nNow the cost side nobody posts about:\n\n→ Live-sold fashion returns: 30–50% in China, ~20–30% in the US\n→ Host + production: 10–20% of GMV\n→ Platform commission on top\n\nReply with your numbers — does live clear margin for you?\n\n**5/6**\nWhat shifts in 2026:\n\n→ AI co-hosts filling off-peak hours\n→ Shoppable short video absorbing the standalone livestream\n→ Regulators applying ad-disclosure and influencer-liability rules\n\nThe livestream was the wedge, not the destination.\n\n**6/6**\nSo the real question isn't \"should we do live?\"\n\nIt's \"which SKU survives a 30% return rate and a 15% host cost and still makes money?\"\n\nDrop your category — I'll tell you whether live is a channel or a trap for it.\n\n---\n\n**QUORA IN-DEPTH ANSWER — 4 PARAGRAPHS MAX, ENGLISH**\n\n**What are the actual growth numbers behind the 2026 live stream e-commerce market?**\n\nStart with scale, then discount it. Live commerce is a global channel of roughly half a trillion dollars and has been compounding at around 20% a year, but that number is almost entirely a Chinese number — China accounts for something close to 80% of global GMV, in the range of RMB 5 trillion, and has decelerated hard from the triple-digit growth of 2020 to roughly 20% today. The US is the second-largest market at roughly $30 billion, with the commonly cited forecast band putting it near $65–70 billion by 2026, which implies a 25–30% compound growth rate — faster than China, but off a base roughly an order of magnitude smaller. Brazil, Japan and Southeast Asia are earlier still, which is where the percentage growth looks most dramatic and means least in absolute terms. Every one of those figures is a secondary-source estimate; the ones worth citing in a strategy document are the platform filings and the measurement firms, not the summary charts.\n\nThe reason the growth is durable is mechanical rather than cultural. Live selling compresses browse, objection-handling and purchase into one session, and the measured effect is a conversion rate in the 3–10% band against 1–3% for a static product page — a two-to-three-times lift that holds across markets even when the absolute numbers differ. That is a behaviour-design advantage: the viewer cannot leave to comparison-shop without leaving the video, so the decision step that normally kills the funnel simply doesn't occur. It is also why the format survived the end of pandemic lockdowns, which is the test most people expected it to fail.\n\nThe cost stack is what separates the operators from the tourists. Live-sold apparel and beauty carry return rates reported at 30–50% in China and roughly 20–30% in the US, host and production costs can consume 10–20% of GMV, and platform commission and affiliate fees sit on top of that — meaning a channel growing 20% a year can still be contribution-margin negative for a brand that picked the wrong category. The 2026 inflection adds two more variables: AI-driven digital hosts are cutting the marginal cost of covering off-peak hours, and shoppable short video is absorbing the standalone livestream, which changes the production economics entirely; meanwhile regulators in several markets are extending advertising-disclosure and influencer-liability rules to live selling, which raises compliance cost exactly where margins are thinnest.\n\nThe practical read, then, is that the growth claim is well supported and almost useless on its own. A brand entering now should pick one category, one host and one market, instrument return rate and contribution margin from week one, and scale only what survives — because the failure mode in live commerce is rarely insufficient audience. It is a SKU that converts at 5% and returns at 40%, inside a market growing 20%, which is why the view counts look excellent right up until the finance review."
+    }
+  ],
+  "judge": {
+    "question_id": "marketer_task_003",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "China: mature, saturated, brutally efficient. US/UK: scaling, still subsidised. Brazil, Japan, SEA: where the growth curve actually bends.",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Live commerce doesn't fail on traffic. It fails on margin.",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Live shopping stopped being a trend. It's a channel now.",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "The headline is scale; the substance is a shift in where the growth sits.",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m17",
+      "m18",
+      "m19"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

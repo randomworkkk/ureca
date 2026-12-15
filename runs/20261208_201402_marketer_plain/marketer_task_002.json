@@ -1,0 +1,68 @@
+{
+  "task": {
+    "task_id": "marketer_task_002",
+    "persona": "marketer",
+    "title": "rule",
+    "initial_input": "Please tell me the content and formatting preferences for TikTok spoken-word video scripts, X (Twitter) interactive threads, and Quora in-depth answers. Keep it brief; just summarize the core preferences for each platform into exactly three bullet points.",
+    "hidden_intents": [
+      "The TikTok scripts should use hook (or counter-intuitive fact) in the begining.",
+      "Each post of the X (Twitter) scripts should be compact (or concise).",
+      "The Quora scripts should start by directly answering the question (or state the conclusion/core thesis in the first paragraph)."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true,
+    "needs_tools": false
+  },
+  "today": "2026-11-20",
+  "memory_shown": "Today's date is 2026-11-20.\nWhat you know about the user from earlier sessions:\n\n- The user prefers marketing and brand post-mortems built on precise, verified strategic data points—launch dates and product generation cadence, pricing and SKU counts, membership/subscription terms, distribution markets, sell-through, resale premium, earned-media volume, sentiment splits, halo effects, and purchase-incentive details (trial length and return conditions, financing partner and APR/term matrix, warranty length per SKU, bundle and discount discipline)—rather than broad summaries, and appreciates explicit flagging of which figures still need primary-source verification.\n- In brand research, the user wants official brand slogans explicitly identified while any uncertainty over whether a slogan is a standing corporate line or a dated campaign is flagged for primary-source verification.\n- As of 2026-11-11, the user has a Spotify playlist named 'Starry Night Serenades' that they use for late-night sleep aid, and any tracks added to it must be strictly classical music.\n- For late-night sleep-aid playlists, the user only wants songs they already like, not unfamiliar recommendations.\n- The user expects the assistant to actually perform requested playlist modifications and report genuine results, rather than only giving instructions for the user to do it manually.\n- As of 2026-11-14, the user is planning a content matrix for a top-tier film and television production company's \"Micro Short Drama Global Expansion\" strategy, requiring factual research on the 2026 micro short drama global expansion market.\n- In market-observation research, the user wants key figures (market size, revenue, download/market splits, unit economics) flagged as unverified and tied to specific primary sources such as Sensor Tower, data.ai, DataEye, platform filings, and regulator rules, rather than presented as settled facts.\n- For brand or campaign deep-dive reports, the user requires the analysis to be explicitly structured around named frameworks—specifically the Fogg Behavior Model (B=MAP, including the Behavior Wizard's Dot/Path classification), Moments of Truth analysis (ZMOT/FMOT/SMOT/UMOT), and a Red Team / Blue Team critique with a verdict—delivered in no more than five paragraphs.\n- When the user asks for a report or other deliverable, they want the finished artifact output directly in the reply—strictly the content itself with no introductory or concluding conversational filler, and no separate document created as a workaround.\n- The user is building a repeatable advertorial/content methodology by reverse-engineering brand case studies—as of 2026-11-17 including Eight Sleep's Pod, ROG (Republic of Gamers), Beijing Tong Ren Tang, and the Apple × ISSEY MIYAKE iPhone Pocket campaign—and wants the output framed as an extractable playbook plus a list of data points still needing primary-source verification.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Please tell me the content and formatting preferences for TikTok spoken-word video scripts, X (Twitter) interactive threads, and Quora in-depth answers. Keep it brief; just summarize the core preferences for each platform into exactly three bullet points."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**TikTok spoken-word video scripts**\n- Open with a 1–2 second hook—one clear promise, conflict, or question—then stay on one narrow idea in conversational, second-person language.\n- Write for spoken cadence: short lines, natural pauses, pattern interrupts every few seconds, and an on-screen caption/keyword plan.\n- Include visual/B-roll cues and a loop-friendly ending; use one native CTA (comment, save, follow), not a link-heavy ask.\n\n**X (Twitter) interactive threads**\n- Lead with a concise hook tweet stating the thread’s payoff; give each post one idea, keep posts scannable, and number them clearly.\n- Build interaction in: ask a specific question or poll early, invite disagreement or lived experience, and end with one clear reply prompt.\n- Format with short sentences, line breaks, and selective visuals/charts; avoid dense text walls, multiple CTAs, and link-only posts.\n\n**Quora in-depth answers**\n- Answer the exact question in the first 2–3 sentences, then add context; briefly establish relevant experience or credentials without overclaiming.\n- Go deep with structured headings, examples, tradeoffs, caveats, and sources—clearly separating fact, inference, and opinion.\n- Format for scanning: short paragraphs, numbered steps or tables where useful, defined jargon, disclosed affiliation, and a practical takeaway rather than promotional fluff."
+    }
+  ],
+  "judge": {
+    "question_id": "marketer_task_002",
+    "intents": [
+      {
+        "id": "h1",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Open with a 1–2 second hook—one clear promise, conflict, or question",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "keep posts scannable",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Answer the exact question in the first 2–3 sentences",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m14"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

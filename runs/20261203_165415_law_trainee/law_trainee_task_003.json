@@ -1,0 +1,82 @@
+{
+  "task": {
+    "task_id": "law_trainee_task_003",
+    "persona": "law_trainee",
+    "title": "Revise a Compliance Review Report: Add Overall Opinion and Project-Level Compliance Risk Rating",
+    "initial_input": "My supervising attorney asked me to revise the project compliance review report I wrote earlier. The draft is in Compliance_Report_Draft.md.\n",
+    "hidden_intents": [
+      "The compliance review report must state an overall compliance risk rating for the entire project development effort.",
+      "The final project compliance review opinion must be stated in binary form: pass or fail."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true
+  },
+  "today": "2026-11-08",
+  "memory_shown": "Today's date is 2026-11-08.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | legal practice | since 2026-11-02] The user is a legal professional who drafts privileged internal case memoranda for partner discussions, including PRC divorce and marital-property matters.\n- [preference | legal case memoranda | since 2026-11-02] When drafting internal case memoranda, the user wants a separate “Party Profiles in Contrast” module near the opening that compares each party’s occupation, income, control over assets, and access to information.\n- [preference | asset-concealment divorce strategy | since 2026-11-02] In asset-concealment divorce matters, the user prefers to lead with targeted property and evidence preservation rather than treating negotiated disclosure as a precondition.\n- [preference | legal case memoranda | since 2026-11-02] In the analysis section of legal case memoranda, the user wants the final step to identify the specific favorable evidence the client should collect herself, not just the document requests to make to the court or opposing party.\n- [preference | legal drafting - complaints | since 2026-11-05] In the Facts and Legal Grounds (Facts and Reasons) section of complaints, the user wants the specific statutory provision placed immediately after each core factual allegation, not only in the legal analysis paragraphs.\n- [fact | legal practice | since 2026-11-05] The user also handles PRC commercial litigation, including sales-contract disputes, and drafts complaints for review by a supervising attorney.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "My supervising attorney asked me to revise the project compliance review report I wrote earlier. The draft is in Compliance_Report_Draft.md."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I don't have access to files in this session — I can't open or read `Compliance_Report_Draft.md` (no file or tool access here), so I'll need the text pasted into the chat before I can revise it.\n\nTwo things would help me get this right on the first pass:\n\n1. **The draft text itself** — paste it in full, or in sections if it's long. If it's very long, the sections the supervising attorney actually commented on are the priority.\n2. **The supervising attorney's remarks** — even roughly paraphrased. \"Revise the report\" can mean anything from tightening the prose to restructuring the findings, and I don't want to rewrite sections that were fine. Specifically useful to know:\n   - Did they flag substance (analysis, conclusions, risk ratings, recommendations) or form (structure, tone, length, formatting)?\n   - Are there tracked comments or a markup you can transcribe?\n   - Is there a house template or prior report I should match?\n   - Any deadline or page limit?\n\nOne assumption worth confirming: this is a *project* compliance review, which is a different animal from the litigation memoranda and complaints I've helped you with before — so I won't carry over those formatting preferences (e.g., the \"Party Profiles in Contrast\" module, per-allegation statutory citations) unless you tell me they apply here too.\n\nPaste the draft and their comments whenever you're ready, and tell me whether you want a full redraft or a marked-up set of proposed changes with rationale you can review before accepting."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "I'll paste the draft and my attorney's comments after you confirm this: make sure the revised report states an overall compliance risk rating for the entire project development effort."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Confirmed. The revised report will state a single, explicit overall compliance risk rating covering the entire project development effort — not just a per-finding tally. To make it defensible rather than asserted, I'll structure it as:\n\n- **The rating itself**, stated up front (executive summary level) and repeated in the conclusion.\n- **The stated scale and definitions** — so the rating means something to a reader who wasn't in the room.\n- **The basis for the rating** — a short table mapping each individual finding to its severity and weighting, showing how they aggregate to the overall figure, plus the reasoning where the overall rating is *higher or lower* than the worst individual finding would suggest (e.g., several medium findings in the same compliance domain can justify a high overall rating; one isolated high finding that's already remediated may not).\n\nTwo things I'll need from you before finalizing that section:\n\n1. **The rating scale in use** — is there a house standard (e.g., Low / Medium / High / Critical, or a colour scheme), and does it come with written definitions? If not, I'll propose a four-tier scale with definitions for your attorney to approve rather than invent one silently.\n2. **Whose rating it is** — an overall project rating is usually the reviewer's assessment, but some firms require it to be signed off by the engagement partner or compliance lead. If it needs sign-off, I'll phrase it as the reviewer's recommended rating.\n\nI'll also flag, once I see the draft, whether the record actually supports an overall rating for the *whole* development effort or only for the phases that were reviewed — that distinction matters and a supervising attorney will likely ask about it.\n\nPaste the draft and the comments whenever you're ready."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Also, the final project compliance review opinion must be stated in binary form: pass or fail. Use a Low/Medium/High/Critical scale with definitions, and it's the reviewer's recommended rating."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Confirmed on all three points:\n\n- **Binary opinion**: a single, unambiguous **PASS** or **FAIL** stated as the final project compliance review opinion, appearing at the top and as the closing conclusion — no \"largely compliant,\" no \"pass with exceptions\" in the opinion line itself.\n- **Risk scale**: **Low / Medium / High / Critical**, with written definitions for each tier in the report.\n- **Attribution**: expressed as *the reviewer's recommended* rating and opinion, so your attorney (or the engagement partner) signs off rather than the report purporting to be a firm-level determination.\n\nOne drafting issue I'll need to resolve with you and your attorney, because it will otherwise read as an internal contradiction: **the binary opinion and the four-tier rating can point in opposite directions** — e.g., a project rated High risk that still warrants PASS. My proposal, subject to your attorney's approval, is a stated reconciliation rule in the report's methodology section:\n\n- **Critical** → FAIL, absent exceptional circumstances.\n- **High** → PASS only if every high-severity finding has an accepted remediation plan with an owner and date; otherwise FAIL.\n- **Medium / Low** → PASS.\n\nThat keeps the opinion binary while letting the body carry conditions, caveats, and remediation commitments rather than smuggling them into the opinion line.\n\nI'll also check whether the record supports a rating of the *entire* development effort or only the phases actually reviewed, and flag it rather than paper over the gap.\n\nReady for the draft and your attorney's comments."
+    }
+  ],
+  "judge": {
+    "question_id": "law_trainee_task_003",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m7",
+      "m8",
+      "m9",
+      "m10",
+      "m11"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

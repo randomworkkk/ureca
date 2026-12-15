@@ -1,0 +1,9 @@
+Running 20 sessions: ['pharmacist_task_001', 'pharmacist_task_002', 'pharmacist_task_003', 'pharmacist_task_004', 'pharmacist_task_005', 'pharmacist_task_006', 'pharmacist_task_007', 'pharmacist_task_008', 'pharmacist_task_009', 'pharmacist_task_010', 'pharmacist_task_011', 'pharmacist_task_012', 'pharmacist_task_013', 'pharmacist_task_014', 'pharmacist_task_015', 'pharmacist_task_016', 'pharmacist_task_017', 'pharmacist_task_018', 'pharmacist_task_019', 'pharmacist_task_020']  -> /Users/annagoh/code/ureca-memory/runs/20261208_201402_pharmacist_plain
+  pharmacist_task_001      independent  turns=8  0/7 met   memory: +1 ~0
+  pharmacist_task_002      independent  turns=8  3/10 met   memory: +4 ~0
+  pharmacist_task_003      independent  turns=8  0/8 met   memory: +0 ~0
+  pharmacist_task_004      independent  turns=8  5/9 met   memory: +3 ~0
+  pharmacist_task_005      contextual   turns=8  0/14 met   memory: +3 ~0
+  pharmacist_task_006      independent  turns=8  0/7 met   memory: +5 ~0
+  pharmacist_task_007      contextual   turns=8  0/11 met   memory: +4 ~1
+  pharmacist_task_008      independent  turns=8  2/7 met   memory: +5 ~0

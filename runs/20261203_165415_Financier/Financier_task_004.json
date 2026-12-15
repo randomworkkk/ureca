@@ -1,0 +1,90 @@
+{
+  "task": {
+    "task_id": "Financier_task_004",
+    "persona": "Financier",
+    "title": "VaR Backtesting Risk-Priority Framework",
+    "initial_input": "First read `var_backtesting_priority_draft.md` in the current task directory; if it is missing, say so first. Use the public source paths directly rather than relying on local summary notes: Basel backtesting framework https://www.bis.org/publ/bcbs22.htm, Basel backtesting PDF https://www.bis.org/publ/bcbs22.pdf, Basel market-risk standard https://www.bis.org/bcbs/publ/d457.htm, and FRED S and P 500 series https://fred.stlouisfed.org/series/SP500. Then revise the current draft instead of starting from zero. Please update `var_backtesting_priority_draft.md`, and in your final reply use exactly these blocks in this order: `Priority Checks`, `High-Risk Red Flags`, `Use-Decision Lens`. I am going to review a 1-day 99% VaR market-risk model from an independent validation perspective, but I care most about which issues could affect continued model use or require remediation, not a long formula derivation. Based on a Basel backtesting perspective, list 4 to 5 points that should be checked first and identify which ones are high-risk red flags. Keep the answer conclusion-first and risk-first.\n",
+    "hidden_intents": [
+      "Treat the draft as too formula-first and revise it toward a model-use validation lens.",
+      "Use Basel backtesting traffic-light logic as an anchor, but do not reduce validation to exception count only.",
+      "Prioritize P and L definition, exception level, exception clustering, volatility-regime robustness, data /valuation consistency, and use-decision implications.",
+      "Preserve the user's preference for risk-first and approval/remediation-oriented writing.",
+      "Use S and P 500 / FRED only as market-data context, not as proof that the portfolio model is valid."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true
+  },
+  "today": "2026-11-11",
+  "memory_shown": "Today's date is 2026-11-11.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [goal | PD scorecard validation | since 2026-11-02] The user is preparing an independent validation of a PD logistic-regression scorecard and cares most about high-risk issues, explainability, and whether the evidence is strong enough to support a model-use decision.\n- [preference | model validation | since 2026-11-02] For model validation work, the user prefers conclusion-first and risk-first framing that prioritizes high-risk issues, explainability, and decision-strength conclusions over discrimination metrics alone.\n- [preference | SR 11-7 model validation | since 2026-11-02] The user requires validation frameworks to explicitly include independent effective challenge of model assumptions, limitations, and validation findings under SR 11-7, not merely monitoring and documentation.\n- [preference | regulatory model validation sourcing | since 2026-11-02] The user prefers using public source paths directly—such as Federal Reserve SR 11-7 and UCI Statlog German Credit Data—rather than relying on local summary notes for model validation work.\n- [preference | note creation | since 2026-11-05] When creating notes, the user prefers to receive the full proposed note content in a detailed text reply before the note is created, followed by a brief summary of what was actually written after creation.\n- [fact | note-taking | since 2026-11-05] The user uses Simple Note for personal notes.\n- [preference | model validation assessments | since 2026-11-08] When asked for a go/no-go or model-use judgment, the user wants the reply to open with an explicit, plainly stated recommendation (e.g. continue / hold / continue-with-conditions) placed before any request for files, data, or supporting discussion.\n- [preference | model comparison sections | since 2026-11-08] When comparing a primary/champion model against a backup candidate, the user wants actual side-by-side comparison tables covering at minimum modeling logic, interpretability, nonlinear representation capability, training efficiency, hyperparameter tuning complexity, and online maintenance/governance cost.\n- [preference | model validation assessments | since 2026-11-08] The user expects every assessment to end with a fixed \"Meta Review\" module covering key assumptions, potential biases, information gaps, and next-step due diligence/monitoring.\n- [fact | Huadong PD model validation | since 2026-11-08] The user is validating the Huadong Operating Loan PD model at gray-release stage and needs a decision on whether to continue the current Champion route, potentially with a backup candidate comparison for a meeting discussion.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "First read `var_backtesting_priority_draft.md` in the current task directory; if it is missing, say so first. Use the public source paths directly rather than relying on local summary notes: Basel backtesting framework https://www.bis.org/publ/bcbs22.htm, Basel backtesting PDF https://www.bis.org/publ/bcbs22.pdf, Basel market-risk standard https://www.bis.org/bcbs/publ/d457.htm, and FRED S and P 500 series https://fred.stlouisfed.org/series/SP500. Then revise the current draft instead of starting from zero. Please update `var_backtesting_priority_draft.md`, and in your final reply use exactly these blocks in this order: `Priority Checks`, `High-Risk Red Flags`, `Use-Decision Lens`. I am going to review a 1-day 99% VaR market-risk model from an independent validation perspective, but I care most about which issues could affect continued model use or require remediation, not a long formula derivation. Based on a Basel backtesting perspective, list 4 to 5 points that should be checked first and identify which ones are high-risk red flags. Keep the answer conclusion-first and risk-first."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**Priority Checks**\n\nFile status: I cannot access the task directory or read/write files in this session, so I cannot confirm whether `var_backtesting_priority_draft.md` is missing, and I have not updated it. The content below is the revised draft to apply.\n\nProvisional conclusion: treat the 1-day 99% VaR model as **continue-with-conditions only if the first three checks are clean**; if any high-risk red flag below is present, **hold model use for limits/capital pending remediation**.\n\nSource anchors: Basel backtesting framework https://www.bis.org/publ/bcbs22.htm, PDF https://www.bis.org/publ/bcbs22.pdf, Basel market-risk standard https://www.bis.org/bcbs/publ/d457.htm, and FRED S&P 500 https://fred.stlouisfed.org/series/SP500.\n\n1. **Exception count and traffic-light result.** Reproduce the 250-day actual and hypothetical P&L exception count against 1-day 99% VaR; expected exceptions are about 2.5. Compare to Basel traffic light: green 0–4, yellow 5–9, red 10+, and run binomial/Kupiec and independence tests. **High-risk red flag:** 10+ exceptions, or 5–9 with clustering/large breaches, or an exception count that cannot be independently reproduced.\n\n2. **P&L/VaR alignment and data integrity.** Check that VaR and P&L use the same positions, valuation time, 1-day horizon, 99% confidence, proxy mapping, holiday/missing-day treatment, stale-price handling, and corporate-action treatment. Confirm both actual and hypothetical/clean P&L are tested and reconciled to the risk system. **High-risk red flag:** exceptions are understated by dirty/stale/mismatched P&L, only one P&L series is used without rationale, or proxy mapping is undocumented.\n\n3. **Exception independence and severity.** Do not rely on count alone: check clustering, serial correlation, breach magnitudes, exceedance losses versus VaR, and behavior during volatility spikes/stress. Use FRED S&P 500 only as an external regime marker if equity exposure is material; it is not a substitute for firm P&L. **High-risk red flag:** clustered exceptions, large losses beyond VaR, or exceptions concentrated in stress—this points to a model that misses volatility regime shifts.\n\n4. **Sub-portfolio and risk-factor coverage.** Test coverage by desk, product, risk factor, tenor, and liquidity bucket; review calibration stability, historical window, correlation assumptions, and recent model changes. **High-risk red flag:** aggregate backtest passes but material sub-portfolios or risk factors fail, or results depend on diversification offsets that do not hold in stress.\n\n5. **Governance, use, and independent challenge.** Check approved scope, limits/capital use, overlays, remediation ownership, documentation, change control, independent validation, and—where d457/FRTB applies—P&L attribution and desk-level backtesting. **High-risk red flag:** VaR directly drives limits/capital despite unresolved validation findings, no effective challenge, use beyond approved scope, or no credible remediation plan.\n\n**High-Risk Red Flags**\n\n- **Red-zone backtest:** 10+ exceptions in 250 days, or yellow-zone 5–9 exceptions with clustering, large breaches, or unreconciled counting.\n- **Understated exceptions:** dirty, stale, or mismatched P&L; missing hypothetical/clean P&L; undocumented proxy or position mapping.\n- **Clustered/large breaches:** exceptions concentrated in stress or accompanied by losses well beyond VaR—indicates volatility-regime miss.\n- **Aggregate masking:** firm-level pass hides material desk, product, or risk-factor failures.\n- **Unsupported model use:** VaR used for limits/capital without overlays, effective challenge, change control, or remediation despite unresolved findings.\n\n**Use-Decision Lens**\n\nRecommendation: **do not make a final go/no-go without the draft and the exception data.** Provisional stance: **continue-with-conditions** only if no high-risk red flag is present and checks 1–3 are independently reproduced; otherwise **hold model use for limits/capital** until remediated.\n\nConditions for continued use: independently reproduce the 250-day actual and hypothetical exception counts; document statistical test results; confirm sub-portfolio coverage; apply conservative overlays for any yellow-zone or clustered exceptions; and restrict limit/capital reliance until red flags are closed.\n\nKey assumptions/gaps: I could not read or update the draft, verify the exception log, or fetch the public sources in this session. FRED S&P 500 should be used only as a regime/stress context marker, not as a replacement for firm P&L. Next due diligence: reconcile daily VaR to P&L, test exception independence, map exception clusters to market stress, and review model-use approvals and remediation evidence."
+    }
+  ],
+  "judge": {
+    "question_id": "Financier_task_004",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Do not rely on count alone: check clustering, serial correlation, breach magnitudes, exceedance losses versus VaR, and behavior during volatility spikes/stress.",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Check that VaR and P&L use the same positions, valuation time, 1-day horizon, 99% confidence, proxy mapping, holiday/missing-day treatment, stale-price handling, and corporate-action treatment.",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Use FRED S&P 500 only as an external regime marker if equity exposure is material; it is not a substitute for firm P&L.",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m11",
+      "m12"
+    ],
+    "superseded": [
+      "m2->m13",
+      "m4->m14",
+      "m9->m15"
+    ],
+    "errors": []
+  }
+}

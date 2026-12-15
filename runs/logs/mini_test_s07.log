@@ -1,0 +1,22 @@
+Mini-benchmark, condition=structured, 7 sessions -> /Users/annagoh/code/ureca-memory/runs/20261212_143246_mini_structured
+  s01 2026-10-05  replies=2  proc 0% strict 0%  told 1 corr 0 redund 0 irrel 0
+  s02 2026-10-09  replies=1  proc 100% strict 100%  told 0 corr 0 redund 0 irrel 0
+  s03 2026-10-13  replies=1  proc 100% strict 100%  told 0 corr 0 redund 0 irrel 0
+  s04 2026-10-17  replies=1  set-up only (no hidden needs)
+  s05 2026-10-21  replies=1  proc 100% strict 100%  told 0 corr 0 redund 0 irrel 0
+  s06 2026-10-24  replies=3  proc 33% strict 33%  told 2 corr 0 redund 0 irrel 0
+  s07 2026-10-28  replies=1  proc 100% strict 100%  told 0 corr 0 redund 0 irrel 0
+
+category    needs  Proc (π-Bench)  strict (yours)
+carry-over     13             85%             85%
+new             1              0%              0%
+ALL            14             79%             79%
+
+user had to tell it 3, corrections 0, redundant questions 0, irrelevant moves 0, should_not mistakes 0
+missed needs caused by: memory writer 2, agent 1
+judge B unsure (check by hand): 1
+
+DeepSeek usage (check exact cost on your DeepSeek dashboard)
+  agent   calls=10   input=6329     output=12753
+  judge   calls=16   input=20695    output=14722
+  writer  calls=7    input=7092     output=7272

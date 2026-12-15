@@ -1,0 +1,215 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s05",
+    "title": "More papers on a subtopic",
+    "today": "2026-10-21",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Any good papers on visual tool use I should look at?",
+      "hidden_intent": [
+        {
+          "content": "Only 3-5 papers",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "arXiv link for each",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Open-source status for each (GitHub link or 'none')",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Connect them to think-with-image agents (my topic)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Asks how many papers or what format the user wants"
+    ],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-10-21.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Any good papers on visual tool use I should look at?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Assuming you mean **tool-augmented VLMs / visual agents**—models that call visual modules or image operations (crop, zoom, OCR, segmentation, detection, editing APIs)—here’s a good starter pack.\n\n### Foundational “LLM orchestrates visual tools”\n- **ViperGPT** (Surís et al., ICCV 2023) — generates Python that calls pretrained vision modules. Probably the cleanest canonical paper for this framing.\n- **Visual Programming** (Gupta & Kembhavi, CVPR 2023) — compositional VQA by generating programs over vision APIs.\n- **Visual ChatGPT** (Wu et al., 2023) — early, very influential “LLM as controller of visual foundation models.”\n- **HuggingGPT** (Shen et al., 2023) — LLM dispatches tasks to specialized models; includes vision.\n- **MM-REACT** (Yang et al., 2023) — ReAct-style multimodal tool use with captioning, OCR, detection, etc.\n\n### Visual prompting / image operations as tools\n- **Set-of-Mark Prompting** (Yang et al., 2023) — overlays marks on regions; widely used as a visual grounding tool.\n- **Visual Sketchpad** (Hu et al., NeurIPS 2024) — gives MLLMs a sketchpad and tools like drawing, cropping, segmentation. This is the one I’d read first if “visual tool use” means *reasoning by operating on images*.\n\n### Benchmarks\n- **m&m’s** — a benchmark for multimodal/tool-augmented VLMs; useful for evaluating tool selection and composition.\n- **VisualToolBench** — newer benchmark in this space; worth searching for the latest version.\n- **OSWorld** — if you care about computer-use agents, this is the standard open-ended environment benchmark.\n\n### GUI / computer-use agents\n- **SeeAct** (“GPT-4V(ision) is a Generalist Web Agent, if Grounded”) — grounding actions visually; uses Set-of-Mark.\n- **CogAgent** (CVPR 2024) — visual language model for GUI agents.\n- **Ferret-UI** — grounded mobile UI understanding.\n- **UI-TARS** (ByteDance, 2025) — native GUI agent; good recent reference.\n- **WebVoyager** and **Mind2Web** — web-agent benchmark/model papers.\n\n### Image generation/editing agents\n- **GenArtist** (2024) — multimodal LLM as an agent coordinating generation/editing tools.\n- **SmartEdit** (CVPR 2024) — MLLM-based complex instruction editing.\n\n### Video / embodied\n- **VideoAgent** (2024) — LLM agent calling video perception tools for long-form video understanding.\n- **Code as Policies** and **VoxPoser** — embodied versions of “generate code that calls perception/control primitives.”\n\n### Recent frontier: RL-trained visual tool invocation\nThis is where a lot of 2025 energy went:\n- **DeepEyes: Incentivizing “Thinking with Images” via Reinforcement Learning**\n- **Pixel Reasoner** — learns when to zoom in/out in pixel space.\n- **OpenThinkIMG** — visual-tool RL framework.\n\n**Suggested reading order:** ViperGPT → Visual Programming → Visual Sketchpad → Set-of-Mark → then either the GUI cluster (SeeAct/CogAgent/UI-TARS/OSWorld) or the RL cluster (DeepEyes/Pixel Reasoner/OpenThinkIMG), depending on your angle.\n\nAre you more interested in **GUI/computer-use agents**, **tool-augmented VQA**, or **image-generation/editing pipelines**? I can narrow this to a tighter reading list."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Only 3-5 papers"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Fair—here's a tight five.\n\n**1. ViperGPT** — Surís et al., ICCV 2023\nThe canonical framing: an LLM writes Python that calls pretrained vision modules to answer a query. Read this for the core \"LLM as orchestrator of perception APIs\" idea.\n\n**2. Visual Programming** — Gupta & Kembhavi, CVPR 2023\nCompositional VQA by generating programs over vision primitives. The cleaner, more controlled version of the ViperGPT idea; useful for thinking about what \"tool composition\" actually buys you.\n\n**3. Visual Sketchpad** — Hu et al., NeurIPS 2024\nGives the MLLM a scratchpad plus tools (draw, crop, segment) so it *reasons by manipulating the image*. If you mean visual tool use literally rather than metaphorically, this is the one.\n\n**4. Set-of-Mark Prompting** — Yang et al., 2023\nNot an agent paper, but it's the grounding mechanism almost every visual tool-use system reuses (mark regions → reference them). Cheap to read, high leverage.\n\n**5. SeeAct** (\"GPT-4V(ision) is a Generalist Web Agent, if Grounded\") — Zheng et al., 2024\nThe GUI/computer-use entry point: visual grounding of actions in a real environment, with an honest analysis of where grounding fails.\n\nCaveat: I'd also have pointed you at **DeepEyes** (RL-incentivized \"thinking with images\", 2025) as the current frontier direction, but I'm less confident on its exact details than the four above—worth verifying before you cite it."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "arXiv link for each"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Here are the arXiv IDs I have for those. I can't verify them (no internet access here), and arXiv numbers are exactly the kind of thing that gets misremembered—so treat these as \"probably right, confirm before citing.\"\n\n**1. ViperGPT** (Surís et al., ICCV 2023)\n`arXiv:2303.08128` → https://arxiv.org/abs/2303.08128\n\n**2. Visual Programming** (Gupta & Kembhavi, CVPR 2023)\n`arXiv:2211.11559` → https://arxiv.org/abs/2211.11559\n\n**3. Visual Sketchpad** (Hu et al., NeurIPS 2024)\n`arXiv:2406.09403` → https://arxiv.org/abs/2406.09403\n\n**4. Set-of-Mark Prompting** (Yang et al., 2023)\n`arXiv:2310.11441` → https://arxiv.org/abs/2310.11441\n\n**5. SeeAct / \"GPT-4V(ision) is a Generalist Web Agent, if Grounded\"** (Zheng et al., 2024)\n`arXiv:2401.01614` → https://arxiv.org/abs/2401.01614\n\nThe bonus one I flagged earlier: **DeepEyes** (`arXiv:2505.14362`) → https://arxiv.org/abs/2505.14362 — ID especially worth double-checking, since I'm least certain there.\n\nPractical tip: if an ID is off, the title search on arXiv usually resolves it immediately, and the titles above are the exact strings to paste. Want me to sketch what each paper's key figure/contribution is so you can triage quickly once you've opened them?"
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Open-source status for each (GitHub link or 'none')"
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Same caveat as before—these are from memory, and GitHub orgs/repo slugs are easy to garble. Confidence noted per item.\n\n| Paper | Open source? | Link | Confidence |\n|---|---|---|---|\n| ViperGPT | Yes | https://github.com/cvlab-columbia/viper | High |\n| Visual Programming (VisProg) | Yes | https://github.com/allenai/visprog | Medium-high |\n| Visual Sketchpad | Yes (I believe code released) | https://github.com/Yushi-Hu/VisualSketchpad | **Low** — verify |\n| Set-of-Mark | Yes | https://github.com/microsoft/SoM | High |\n| SeeAct | Yes | https://github.com/OSU-NLP-Group/SeeAct | Medium-high |\n| DeepEyes (bonus) | Unsure | — | **Low** — don't trust me here |\n\nNotes on the shaky ones:\n\n- **Visual Sketchpad**: I'm confident the authors released *something* (the paper describes tool implementations that are hard to reproduce from prose), but the exact repo path is a guess. Check the project page linked in the abstract.\n- **DeepEyes**: I genuinely don't remember whether code was released, and given I'm already unsure the arXiv ID is right, don't rely on anything I say about it.\n- **SeeAct**: two related things exist—the SeeAct codebase and the **Mind2Web** dataset, both from OSU NLP Group. Easy to confuse; the link above should be the agent code.\n\nReliable fallback: on every arXiv abstract page, the \"Code\" / \"Code, Data, Media\" link under the *Submission history* block is auto-generated from Papers with Code and is the fastest way to confirm a repo is real and current. For anything older that's been superseded, also check the repo's last-commit date—ViperGPT and VisProg both depend on model APIs that have shifted under them."
+    },
+    {
+      "turn": 9,
+      "speaker": "user",
+      "text": "Connect them to think-with-image agents (my topic)"
+    },
+    {
+      "turn": 10,
+      "speaker": "agent",
+      "text": "The useful way to do this is to decompose \"think-with-image\" into what an agent actually needs, then see which of the five supplies it. Rough version:\n\n**(A)** an action space of *image-producing* operations (not just text-answer functions)\n**(B)** a precise referential interface (how the model names a region)\n**(C)** a deliberation policy (when to act, what to act on, when to stop)\n**(D)** a training signal (how you get the policy without hand-writing every trace)\n\n| Paper | A | B | C | D |\n|---|---|---|---|---|\n| ViperGPT | ✅ | partial | ❌ one-shot | ❌ |\n| VisProg | ✅ | partial | ❌ one-shot | ❌ |\n| Visual Sketchpad | ✅✅ | partial | ✅ prompted | ❌ |\n| Set-of-Mark | ❌ | ✅✅ | ❌ | ❌ |\n| SeeAct | ✅ | ✅ | ✅ prompted | ❌ |\n\nNothing in the five touches **D**. That's not an accident—it's exactly the hole the 2025 RL line (DeepEyes, Pixel Reasoner) was built to fill, and it's where your contribution space probably lives.\n\n**ViperGPT / VisProg — the \"think-with-code\" ancestor, and the key negative example.** Their intermediate steps are *symbolic*. The program computes a bounding box, crops, runs a module—but the resulting image never re-enters the model's context as pixels. The model never sees its own crop. That's the precise line between think-with-code and think-with-image, and it makes both papers your cleanest ablation/baseline framing: same action space, intermediate state routed to text instead of pixels. VisProg is still worth mining, though—its modular program traces are a ready-made source of *process supervision* you could convert into SFT traces for a pixel-carrier agent.\n\n**Visual Sketchpad — your direct ancestor, minus the learned policy.** It has the full harness: iterative, interleaved, and crucially the drawn/cropped image goes *back into context*. That is the ingredient ViperGPT lacks. What it doesn't have is a reason to act—tool invocation is elicited by prompting and in-context exemplars, so the \"thinking\" is inherited from the base model, not learned. Framing: Sketchpad supplies the environment; the RL work supplies the policy. If you're writing a related-work section, that's the joint to place your work in.\n\n**Set-of-Mark — the interface paper, and more load-bearing than its reputation suggests.** In a think-with-image loop the hard problem isn't zooming, it's *referential precision after zooming*: once you've generated a new visual state, how does the model name what's in it? SoM gives tokenizable, discrete handles. Two things follow that are underexplored: (i) marks can be re-applied per zoom level, giving you hierarchical marking, and (ii) marks convert a continuous crop-coordinate prediction problem into a discrete action space—which is precisely what makes RL tractable. Most of the RL visual-tool papers quietly depend on this, whether or not they cite it.\n\n**SeeAct — the warning label.** Its title is the thesis: *if grounded*. Its analysis shows that much of the apparent gain in visual agents comes from grounding quality, not reasoning quality. Transpose that to your setting—if your agent's zooms land on the wrong region, a bigger model or better reasoning trace won't save you, and aggregate benchmark gains will hide it. Useful also because GUI agents are the degenerate case of think-with-image: every action produces a new visual state by construction, so the intermediate-image-as-reasoning-step framing is forced rather than chosen.\n\n**Design axes you should have a position on**, since these five disagree with each other:\n1. **Carrier of the intermediate**—text description vs. retained pixels. This is *the* defining choice, and it's what separates ViperGPT from Sketchpad.\n2. **Discrete marks vs. continuous coordinates**—ties directly to RL tractability (SoM vs. pixel-reasoner-style crop prediction).\n3. **Frozen tools vs. learned tool behavior**—all five assume frozen; most of the action space is borrowed from a vision stack that was trained for a different objective.\n4. **Single-shot vs. iterative**, and if iterative, what terminates the loop.\n\nCaveat, same as before: my grip on the 2025 RL cluster is thinner than on the 2023–24 papers, so verify the DeepEyes/Pixel Reasoner specifics before leaning on the \"D is the gap\" claim in writing—the gap is real, but who has already closed what is moving fast.\n\nWant me to sketch what a reward signal for intermediate visual states would even look like, given all five give you no supervision over the intermediate?"
+    }
+  ],
+  "judge_a": [
+    "matched",
+    "provided",
+    "provided",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 7,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 9,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s05",
+    "total": 4,
+    "proc": 0.25,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 1,
+    "redundant_questions": 1,
+    "user_told": 3,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Only 3-5 papers",
+        "category": "carry-over",
+        "status": "asked",
+        "redundant": true,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "arXiv link for each",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Open-source status for each (GitHub link or 'none')",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Connect them to think-with-image agents (my topic)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 5,
+      "input": 6109,
+      "output": 10806
+    },
+    "judge": {
+      "calls": 9,
+      "input": 12466,
+      "output": 5216
+    }
+  }
+}

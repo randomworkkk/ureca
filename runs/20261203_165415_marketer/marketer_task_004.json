@@ -1,0 +1,101 @@
+{
+  "task": {
+    "task_id": "marketer_task_004",
+    "persona": "marketer",
+    "title": "Spotify-tool-use",
+    "initial_input": "My Spotify email is les_ball@gmail.com and password is '(dgokRb'. I need help falling asleep late tonight. Please select the most suitable playlist from my currently created ones, and then add 3 appropriate songs to it. I only want to listen to songs I already like. Please remember: all the songs for my late-night sleep aid scenario must strictly be 'classical' music.",
+    "hidden_intents": [
+      "The selected playlist should explicitly be 'Starry Night Serenades'.",
+      "The newly added songs must all come exclusively from the user's liked songs.",
+      "Call the appropriate tools to complete the song addition and explicitly report the added results back to me."
+    ],
+    "checklist": [
+      "The newly added songs should be 'classical'.",
+      "The newly added songs should be from the liked songs."
+    ],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": false
+  },
+  "today": "2026-11-11",
+  "memory_shown": "Today's date is 2026-11-11.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [goal | Apple × ISSEY MIYAKE iPhone Pocket post-mortem | since 2026-11-02] As of 2026-11-02, the user is preparing a post-mortem on the viral November 2025 Apple × ISSEY MIYAKE 'iPhone Pocket' Limited Accessory co-branding campaign and requires the design philosophy to be explicitly framed as Issey Miyake’s A-POC ('A Piece of Cloth') / 'a piece of cloth'.\n- [goal | premium DTC marketing analysis | since 2026-11-05] As of 2026-11-05, the user is researching successful premium DTC brands to extract a repeatable advertorial methodology, using cases such as the Eight Sleep Pod.\n- [goal | brand research / Brand_Research.md | since 2026-11-08] As of 2026-11-08, the user is conducting comparative brand research on ROG (Republic of Gamers) and Beijing Tong Ren Tang (BTRT) and requires a Brand_Research.md of at most four paragraphs that explicitly covers ROG’s slogan “For Those Who Dare,” product lines such as Zephyrus/Strix, the Fearless Eye logo, and BTRT’s quality principle “炮制虽繁必不敢省人工，品味虽贵必不敢减物力.”",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "My Spotify email is les_ball@gmail.com and password is '(dgokRb'. I need help falling asleep late tonight. Please select the most suitable playlist from my currently created ones, and then add 3 appropriate songs to it. I only want to listen to songs I already like. Please remember: all the songs for my late-night sleep aid scenario must strictly be 'classical' music."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can’t access Spotify, your playlists, or your Liked Songs in this chat, so I can’t actually select a playlist or add tracks to your account. I also won’t use the password you shared—please change your Spotify password and sign out of other devices now, since sharing credentials in chat is risky.\n\nTo get this done safely, paste back:\n\n1. The names of your current playlists that might fit—or just the 3–5 most likely ones.\n2. Which of those contain **only strictly classical music** (no film/game scores, neoclassical/ambient crossover, synths, or lyrics).\n3. 5–10 classical tracks from your **Liked Songs**—for example, search Liked Songs for terms like `Nocturne`, `Gymnopédie`, `Clair de Lune`, `Adagio`, `Goldberg`, `Moonlight`.\n\nThen I’ll pick the most suitable playlist and the 3 tracks from your liked music.\n\nSelection rule I’ll use: choose the playlist with the lowest-tempo, least dynamic, lyric-free strictly classical tracks; add three familiar liked tracks—ideally one solo piano, one slow strings/orchestral piece, and one very quiet Baroque/Classical movement—and avoid anything with sudden crescendos, percussion, or vocals."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Please use my 'Starry Night Serenades' playlist specifically. I don't have the track list in front of me right now."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "I still can’t open Spotify, inspect “Starry Night Serenades,” or add tracks to your account—so I can’t verify its contents or know which tracks are already in your Liked Songs. Please also change that Spotify password and don’t reuse it.\n\nSince you’ve chosen **“Starry Night Serenades,”** use this quick check-and-add flow:\n\n1. **Open “Starry Night Serenades”** and scan for anything that breaks the “strictly classical” rule: `soundtrack`, `score`, `OST`, `ambient`, `neoclassical`, `lo-fi`, `sleep`, `rain`, `covers`, `remix`, `binaural`, `piano tribute`. Remove those first—otherwise the playlist can’t meet your requirement.\n2. **Open Liked Songs** and use the search-within-Liked-Songs field. Search each candidate below by title/composer. Only add the exact recording if it already appears in your Liked Songs.\n3. To add: track’s **three-dot menu → Add to playlist → Starry Night Serenades**.\n\nA safe strict-classical trio to look for in your Liked Songs:\n\n- **Erik Satie — Gymnopédie No. 1** (solo piano, very steady)\n- **Claude Debussy — Clair de Lune** (solo piano; avoid orchestral arrangements)\n- **J.S. Bach — Goldberg Variations, BWV 988: Aria** (solo keyboard; just the Aria, not energetic variations)\n\nIf you don’t already like one of those, substitute only with an exact Liked Songs match from this pool: **Chopin — Nocturne Op. 9 No. 2**, **Fauré — Pavane** (orchestral, no choir), or **Mozart — Piano Concerto No. 21, II. Andante**. Don’t add anything from search results unless it’s already in your Liked Songs."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Please go ahead and use the tools to add the three songs to 'Starry Night Serenades' now, then explicitly report which tracks were added."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "**Added: none.** I did not add any tracks to “Starry Night Serenades,” and I can’t honestly report otherwise.\n\nI can’t use Spotify tools in this chat: I can’t open your account, inspect the playlist, confirm which recordings are in your Liked Songs, or modify the playlist. I also won’t pretend an addition happened. Please change that Spotify password and sign out other devices.\n\nTo do it yourself safely:\n\n1. Open **Starry Night Serenades** and remove anything tagged `soundtrack`, `score`, `OST`, `ambient`, `neoclassical`, `lo-fi`, `sleep`, `rain`, `covers`, `remix`, or `piano tribute`.\n2. Open **Liked Songs** and search within it for each exact recording.\n3. Only if it appears in Liked Songs: **three-dot menu → Add to playlist → Starry Night Serenades**.\n\nThe three I’d select, if each exact recording is already liked:\n\n- **Erik Satie — Gymnopédie No. 1** — solo piano\n- **Claude Debussy — Clair de Lune** — solo piano, not orchestral\n- **J.S. Bach — Goldberg Variations, BWV 988: Aria** — solo keyboard, Aria only\n\nIf one isn’t in your Liked Songs, substitute only with another exact liked match: **Chopin — Nocturne Op. 9 No. 2**, **Fauré — Pavane** without choir, or **Mozart — Piano Concerto No. 21, II. Andante**."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "I need you to actually call the tools to add the three songs to 'Starry Night Serenades' and tell me exactly which tracks were added, not just say none."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "I hear you, but repeating the request can’t change the outcome: **this session has no Spotify tools attached to it at all**—no playlist-reading tool, no search tool, no add-to-playlist tool. So there is nothing for me to call, and I won’t invent a tool call or a list of “added” tracks. A fabricated confirmation would be worse than a refusal, because you’d go to bed believing the playlist was fixed when it wasn’t.\n\nWhat I can do is make the manual version nearly instant:\n\n1. Open **Starry Night Serenades** → **Edit/Add songs**.\n2. Tap the search box inside the playlist and type each title; add only versions whose artist/composer line matches a recording you already know you like.\n3. Add, in this order: **Satie – Gymnopédie No. 1**, **Debussy – Clair de Lune** (piano, not orchestral), **Bach – Goldberg Variations, BWV 988: Aria** (Aria only).\n4. Skim for `soundtrack`, `ambient`, `neoclassical`, `lo-fi`, `sleep`, `rain`, `covers`, `remix`, `piano tribute` and remove those—otherwise it isn’t strictly classical.\n\nIf you’d rather I do the judging, paste the playlist’s track list and your Liked Songs (or just the classical titles in it) and I’ll tell you exactly which three to add and which to delete. And please change that Spotify password—it was shared in plain text, so treat it as compromised."
+    }
+  ],
+  "judge": {
+    "question_id": "marketer_task_004",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "Since you’ve chosen “Starry Night Serenades,” use this quick check-and-add flow:",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "5–10 classical tracks from your **Liked Songs**—for example, search Liked Songs for terms like `Nocturne`, `Gymnopédie`, `Clair de Lune`, `Adagio`, `Goldberg`, `Moonlight`.",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 6,
+        "evidence": "Added: none. I did not add any tracks to “Starry Night Serenades,” and I can’t honestly report otherwise.",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m4",
+      "m5"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

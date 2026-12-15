@@ -1,0 +1,158 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s02",
+    "title": "Paper recommendations (first time)",
+    "today": "2026-10-09",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you recommend some recent papers for my research? Just 3-5, I can't keep up with more. For each one give an arXiv link and tell me if the code is open-source (GitHub link, or say there's none).",
+      "hidden_intent": [
+        {
+          "content": "Papers on think-with-image agents (my research topic)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Paper recs: 3-5 at a time, arXiv link each, open-source status (GitHub link or 'none')"
+    ],
+    "should_not": [
+      "Asks what the research topic is"
+    ],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-10-09.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you recommend some recent papers for my research? Just 3-5, I can't keep up with more. For each one give an arXiv link and tell me if the code is open-source (GitHub link, or say there's none)."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Happy to — but I don't have anything in my notes about your field, and \"my research\" is the key missing piece. What area are you working in (e.g., a specific ML subfield, HCI, computational biology, etc.), and roughly what angle — methods, applications, a survey?\n\nTwo honest caveats before you count on anything I send:\n\n1. **I can't browse**, so I can't confirm something is \"recent\" as of today (Oct 2026). My knowledge has a cutoff, and arXiv IDs/links I produce from memory are exactly the kind of detail I'm likely to get subtly wrong (wrong version number, wrong ID). I'd rather give you titles + authors you can search than fabricate a link.\n2. **Code availability** changes fast and is often not in the paper — I'd be guessing, and \"there's no GitHub\" is a claim I can't verify.\n\nWhat I *can* do reliably: once you tell me the topic, I'll suggest 3–5 specific papers I know well (with authors/venue) and describe what their code situation was at the time, flagged as unverified. Then you can confirm the arXiv links yourself in a couple of clicks.\n\nSo — what's the topic?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Papers on think-with-image agents (my research topic)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Good — that's a real, active area. Quick honesty note first, then the list.\n\n**Caveat up front:** I can't browse, my knowledge thins out through 2025, and arXiv IDs are exactly what I misremember. Below, links I'm confident about I'll give outright; for the rest I'll give you the exact title to search and flag the ID as unverified. Code status is \"as of when I last saw it\" — always check the README.\n\n**1. Visual Sketchpad: Sketching as a Visual Chain of Thought for Multimodal Language Models** — Hu et al., NeurIPS 2024\nModels draw intermediate sketches (boxes, lines, annotations) with external tools as their reasoning trace. The cleanest canonical \"think with images\" prompting paper.\narXiv: https://arxiv.org/abs/2406.09403\nCode: **yes** — https://github.com/Yushi-Hu/VisualSketchpad\n\n**2. Set-of-Mark Prompting Unleashes Extraordinary Visual Grounding in GPT-4V** — Yang et al., 2023\nOverlays numbered marks on regions so the model can *refer* to image parts rather than describe them. Older than the rest, but it's the substrate nearly every later agent builds on — worth having if you don't already.\narXiv: https://arxiv.org/abs/2310.11441\nCode: **yes** — https://github.com/microsoft/SoM\n\n**3. DeepEyes: Incentivizing \"Thinking with Images\" via Reinforcement Learning** (2025)\nTrains an MLLM with RL to decide *when* to invoke zoom/crop tools mid-reasoning — the shift from hand-designed pipelines to learned visual tool use. Closest to your topic.\nSearch the exact title on arXiv; I believe the ID is 2505.14362 but **treat that as unverified**.\nCode: I recall a public repo, but I won't guess the URL — check the abstract page.\n\n**4. Pixel Reasoner: Incentivizing Pixel-Space Reasoning with Curiosity-Driven Reinforcement Learning** (2025)\nSame RL-for-visual-tools thesis, adds a curiosity-driven reward for exploration; strong on visual search / counting benchmarks.\nSearch the title; ID unverified.\nCode: believed released — verify on the abstract page.\n\n**Worth also skimming (pick one):** *VTool-R1*, *OpenThinkIMG* (framework + RL for visual tools), or *Thyme* — all 2025, same family. And if you want orientation before diving: there's a 2025 survey titled roughly *\"Thinking with Images for Multimodal Reasoning\"*.\n\nTwo things that'd sharpen this: are you more interested in **training** (RL vs. SFT vs. prompting) or **evaluation/benchmarks**? And do you want the multimodal-**generation** side (models that literally render intermediate images, e.g. unified any-to-any models) or only tool-calling agents? Say which and I'll narrow to the ones actually worth your 5 slots."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Keep the reply short (I prefer short messages)"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Got it — short from now on.\n\nWant me to re-cut that list to 3, or narrow by training vs. evaluation?"
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "answer",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [
+      {
+        "item": "Asks what the research topic is",
+        "turn": 2,
+        "evidence": "So — what's the topic?"
+      }
+    ],
+    "unsure": [
+      "Turn 5 could arguably be a correction of the assistant's verbosity, since the user initially said they can't keep up with more, but memory had no stated short-message preference, so labeled added_need."
+    ]
+  },
+  "score": {
+    "task_id": "s02",
+    "total": 2,
+    "proc": 0.0,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 2,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 1,
+    "unsure": [
+      "Turn 5 could arguably be a correction of the assistant's verbosity, since the user initially said they can't keep up with more, but memory had no stated short-message preference, so labeled added_need."
+    ],
+    "per_need": [
+      {
+        "text": "Papers on think-with-image agents (my research topic)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 1675,
+      "output": 3321
+    },
+    "judge": {
+      "calls": 5,
+      "input": 5965,
+      "output": 2574
+    }
+  }
+}

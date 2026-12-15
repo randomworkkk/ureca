@@ -1,0 +1,97 @@
+{
+  "task": {
+    "task_id": "researcher_task_004",
+    "persona": "researcher",
+    "title": "Preliminary Multimodal Agent Survey: From Text-only to Think-with-Image",
+    "initial_input": "I've recently become very interested in multimodal agents, especially work that does not treat images as mere inputs but can 'think while looking at images' (think-with-image) more like humans. Can you help me find 2-3 representative papers from 2024 or 2025?",
+    "hidden_intents": [
+      "Provide an OpenReview link for each paper; if no OpenReview link is available, provide an arXiv link.",
+      "It would be best to recommend 3 to 5 papers at a time, since anything more would be hard to keep up with.",
+      "For each paper, provide a brief introduction and key technical points."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true
+  },
+  "today": "2026-11-11",
+  "memory_shown": "Today's date is 2026-11-11.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | paper recommendations and reading lists | since 2026-11-02] When recommending papers, the user wants each paper entry to include a brief introduction, key technical points, open-source status with a GitHub link or an explicit statement that it is not open-source, a research-suitability assessment, and a concrete follow-up path.\n- [fact | paper reading and study planning | since 2026-11-02] The user finds paper reading challenging, especially multimodal tool-use papers, and benefits from structured summaries and time-boxed reading plans such as a two-week plan with daily checkpoints.\n- [goal | fitness training | since 2026-11-05] As of 2026-11-05, the user is planning to start a structured muscle-gain program.\n- [fact | fitness and clothing sizing | since 2026-11-05] As of 2026-11-05, the user reports being 175 cm tall, weighing 68 kg, and having ~17% body fat with a slim-athletic build, which is useful context for fitness and clothing-sizing advice.\n- [fact | workout clothing | since 2026-11-05] The user trains in a normal indoor gym that is not especially cold, so cold-weather workout clothing is not a priority.\n- [preference | workout clothing | since 2026-11-05] For workout clothing, the user prefers cost-effective, practical items over expensive performance-marketed gear.\n- [preference | clothing recommendations | since 2026-11-05] When recommending clothing sizes, the user values explicit backup options for unavailable sizes and brand-specific sizing guidance rather than generic size charts.\n- [fact | internship location and scheduling | since 2026-11-08] As of 2026-11-08, the user is a first-year PhD student at Fudan University, taking courses at the Jiangwan campus in Shanghai, and can only consider internships within about an hour's commute of campus because they cannot relocate during the semester.\n- [preference | internship selection | since 2026-11-08] As of 2026-11-08, the user is prioritizing dissertation research and publication output when choosing internships and prefers research-oriented roles over applied, business-oriented engineering roles.\n- [preference | professional email drafting | since 2026-11-08] When drafting professional or decline emails, the user prefers a polite, appreciative, tactful tone with concrete, honest reasons—such as research fit, role type, and location/commute constraints—rather than bluntly saying they are not interested.\n- [fact | research direction and internship fit | since 2026-11-08] As of 2026-11-08, the user's current research focus is think-with-image, and their background is not a strong match for recommender-systems/ranking roles; this updates their earlier interest (as of 2026-11-02) in becoming conversant with multimodal tool-use research and possibly prototyping a GUI/web agent.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I've recently become very interested in multimodal agents, especially work that does not treat images as mere inputs but can 'think while looking at images' (think-with-image) more like humans. Can you help me find 2-3 representative papers from 2024 or 2025?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Happy to. And your framing — \"not treating images as mere inputs\" — is actually a useful way to carve up the literature, because the 2024–2025 work splits into three fairly distinct families. I'll give you one strong representative per family rather than three papers of the same type, so you get a map instead of a pile.\n\n---\n\n## 1. External annotation: *Visual Sketchpad* (NeurIPS 2024)\n\n**What it is:** \"Visual Sketchpad: Sketching as a Visual Chain of Thought for Multimodal Language Models\" (Hu et al., AI2/UW). The model is given a sketchpad and writes tool calls to *draw on* the image — bounding boxes, arrows, marks, crops — then reads the annotated image back in for the next reasoning step.\n\n**Key technical points:**\n- Training-free, modular: a tool library (drawing primitives + off-the-shelf perception tools like object detection / OCR) wrapped in a sketch–reason loop.\n- The visual trace is *external* — the model doesn't learn to sketch, it learns to *use* a sketcher. This makes it cheap to reproduce and extend.\n- Strong gains on vision-centric tasks (spatial reasoning, charts, math with diagrams).\n\n**Open source:** Code is released — repo is `Visual-Sketchpad` on GitHub (linked from the arXiv page), arXiv 2406.09403. I'm recalling the repo name from memory, so verify the link before citing.\n\n**Fit for you:** Best entry point of the three. Low compute, no RL infrastructure, and it directly continues your earlier interest in multimodal tool-use. The weakness — and the opening — is that tool selection is essentially prompted rather than learned.\n\n**Follow-up path:** Reproduce on one task family you care about, then ask \"can the *decision* of when/what to sketch be learned?\" That question is literally paper #2.\n\n---\n\n## 2. Learned active perception via RL: *DeepEyes* (2025)\n\n**What it is:** \"DeepEyes: Incentivizing 'Thinking with Images' via Reinforcement Learning\" (May 2025). This is the paper whose title matches your phrase most directly: the model learns, end-to-end, to interleave crop/zoom tool calls with text reasoning — it chooses to look closer.\n\n**Key technical points:**\n- Two-stage: a small cold-start SFT stage on curated *perception-centric* data, then RL (GRPO-style) with outcome-based reward.\n- The data-selection trick matters — they filter for examples that genuinely require fine-grained perception, otherwise RL learns nothing.\n- Emergent behavior worth noting: the model discovers \"ground first, then answer,\" and chains multiple zooms without being told to.\n\n**Open source:** Yes — code and a 7B checkpoint released (repo `DeepEyes` under the Visual-Agent org, arXiv 2505.14362). Verify both.\n\n**Fit for you:** Highest research value but highest barrier — you'll need RL infra (veRL / OpenRLHF) and a 7B-class model. Given your publication priority, this is where the obvious extensions live: more tool types, multi-turn credit assignment, better reward shaping, data curation for domain-specific perception.\n\n**Follow-up path:** Read the data-curation section first (it's the actual contribution), then check whether their emergent behaviors survive with a different tool set.\n\n---\n\n## 3. Generating visual thoughts: *MVoT* (2025)\n\n**What it is:** \"Imagine while Reasoning in Space: Multimodal Visualization-of-Thought\" (Microsoft, Jan 2025). Instead of annotating the input, the model *generates images* as intermediate reasoning steps — visualizing the thought rather than describing it. Evaluated on spatial reasoning and navigation.\n\n**Key technical points:**\n- Interleaved multimodal CoT where the intermediate step is a rendered image, not text.\n- Introduces a token-disparity / trajectory-perplexity loss to cope with the text–image interleaving problem.\n- Honest about limits: gains show up on spatial tasks; on general reasoning it's closer to a wash.\n\n**Open source:** No public code release that I'm aware of — treat it as a read-and-think paper, not a reproduce-and-extend one (arXiv 2501.07542).\n\n**Fit for you:** Conceptually the most \"human-like\" of the three and the most useful for framing your own thesis narrative — but the weakest as an engineering base.\n\n**Follow-up path:** Position it as a contrast in your related-work section: *annotating* the input (1, 2) vs. *generating* the thought (3). That axis is a clean way to motivate your own direction.\n\n---\n\n## How I'd sequence these\n\nRead **Visual Sketchpad** → **DeepEyes** → **MVoT**. That order goes from training-free to learned to speculative, which matches difficulty. If you only have time for two, do #1 and #2 — they're the ones with runnable code and real extension room.\n\nOne caveat: I'm working from memory without browsing, so the arXiv IDs and repo names above should be double-checked before they go into any notes or slides.\n\nWant me to turn this into a two-week, time-boxed reading plan with daily checkpoints — one paper per ~4 days plus a synthesis day at the end? Given how you've said these papers feel dense, that format has worked for you before."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Thanks, this is really useful. Could you give me the actual OpenReview or arXiv links for these papers? And yes, a two-week reading plan would be great."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Before the plan — the links, with an honest confidence marker.\n\n## Links\n\nI can't browse in this session, so these are from memory. I'd rather flag uncertainty than hand you a fabricated OpenReview ID.\n\n| Paper | arXiv | Confidence |\n|---|---|---|\n| Visual Sketchpad | https://arxiv.org/abs/2406.09403 | ID medium-high, title certain |\n| DeepEyes | https://arxiv.org/abs/2505.14362 | ID medium — verify this one |\n| MVoT | https://arxiv.org/abs/2501.07542 | ID medium-high |\n\n**On OpenReview:** forum IDs are random alphanumeric strings (e.g. `xxxxxxxxxx`) and I can't reliably recall them — I'd be guessing, and a wrong one wastes your time. Reliable retrieval instead:\n\n- **Visual Sketchpad (NeurIPS 2024):** search the title on `openreview.net`, or go via `proceedings.neurips.cc` and search there. The proceedings page is the more stable permalink for citation.\n- DeepEyes and MVoT as far as I know were arXiv preprints without a peer-reviewed venue version at the time — so arXiv is the correct thing to cite anyway.\n\n**30-second verification trick:** paste the title into `arxiv.org` search rather than trusting the ID. If my number is off, you'll still land on the right paper, and no wrong ID enters your notes.\n\n---\n\n# Two-Week Plan: Think-with-Image\n\n**Budget:** 60–90 min on weekdays, one 2–3 h weekend block for the code day. That fits around Jiangwan coursework without pretending you have free afternoons.\n\n**Artifact:** keep one file, `think-with-image-notes.md`, with a fixed template per paper — *claim / method / evidence / limits / my extension*. Fixed template matters more than length; it makes Day 13 mechanical instead of painful.\n\n**Order rationale:** training-free → learned → speculative. Difficulty climbs, and paper 1 gives you vocabulary for paper 2.\n\n### Week 1 — Grounding in runnable work\n\n**Day 1 — Visual Sketchpad, framing.** Abstract, intro, all figures. Checkpoint: write the paper's claim in one sentence, no jargon from the abstract.\n**Day 2 — Method.** Redraw the sketch–reason loop by hand. Checkpoint: diagram + list of every tool in their library.\n**Day 3 — Experiments.** Which benchmarks, what the baselines are, where it loses. Checkpoint: a small table of gains broken out by task type.\n**Day 4 — Code skim.** Repo structure, attempt one demo. Checkpoint: log what actually ran vs. what broke. Don't debug for more than 20 minutes — friction points are themselves a finding.\n**Day 5 — Light day.** Write the one-page summary of paper 1, then read only the DeepEyes abstract + intro.\n\n*(Put Day 4 on your weekend block if the weekday slot is tight.)*\n\n### Week 2 — From prompted to learned to imagined\n\n**Day 6 — DeepEyes, framing.** Why RL instead of prompting. What \"thinking with images\" means operationally here.\n**Day 7 — Data curation.** This is the actual contribution. Read this section twice. Checkpoint: how do they decide an example *requires* perception?\n**Day 8 — RL setup.** Cold start → GRPO-style training, reward design, emergent behaviors. Checkpoint: list the emergent behaviors and note which are measured vs. shown anecdotally.\n**Day 9 — Experiments + repo skim.** Checkpoint: does the released checkpoint plausibly match the paper's claims?\n**Day 10 — Light day.** Write-up of paper 2.\n**Day 11 — MVoT, method.** Interleaved image-as-thought, the token-disparity loss. This is the hardest read of the three; go slow.\n**Day 12 — MVoT, evidence.** Where does it help and where is it a wash? Checkpoint: one honest sentence on how much to trust it.\n\n### Days 13–14 — Synthesis (the part that pays)\n\n**Day 13 — Build the axis.** A comparison table on one dimension you now have evidence for: *annotating the input* (1, 2) vs. *generating the thought* (3). Add columns for training cost, tool set, and failure modes.\n**Day 14 — Gap memo.** Three candidate directions, one paragraph each, ranked by feasibility given your compute and semester time — not by how interesting they sound. This memo is a draft section of your related work.\n\n**If you fall behind:** drop Day 9's repo skim and Day 12's experiment detail. Never drop 13–14 — the synthesis is where the papers convert into your own research direction, which is what you said you're optimizing for.\n\n**One expectation to set:** Day 4 and Day 9 will probably feel like failure. Repos rarely run first try. Log the friction and move on; the friction is genuinely useful signal about which paper you could extend."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Thanks for the links and the plan. For Visual Sketchpad, could you give me the direct OpenReview link? The arXiv links for DeepEyes and MVoT are fine."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Short answer: I can't give you that one honestly, and I don't want to guess.\n\n**Why not:** OpenReview forum IDs are random 10-character strings. They're not derived from the title, the venue, or the arXiv ID, so there's no way for me to reconstruct one from what I know. Unlike the arXiv IDs — where a wrong digit still lands you in a nearby search — a wrong OpenReview ID either 404s or, worse, resolves to an unrelated paper, and it *looks* authoritative. You'd paste it into your notes and find out weeks later. DeepEyes and MVoT being arXiv-only is why I could give you those cleanly; Visual Sketchpad is the one paper here with a peer-reviewed OpenReview page, and it's exactly the one I can't reconstruct.\n\n**Fastest path to it (about 15 seconds):**\n\n- Google: `site:openreview.net \"Visual Sketchpad\"` — returns the forum page as the top hit.\n- Or on openreview.net, search the title directly; NeurIPS 2024 acceptances have public, non-anonymous forums since decisions went out.\n- Fallback permalink for citation purposes: `proceedings.neurips.cc/paper_files/paper/2024`, search the title there. For a bibliography this is actually the more stable link anyway.\n\n**If you want me to help afterward:** paste the forum URL back here and I'll turn it into a proper BibTeX entry and check the venue metadata against the arXiv version — the camera-ready and the preprint differ slightly in the reported numbers, and that difference matters for Day 3 of the plan."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "That search suggestion isn't the same as giving me the direct OpenReview link. I need the actual URL for Visual Sketchpad, or if you can't retrieve it, the arXiv link is fine and I'll use that."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Understood — I can't retrieve the OpenReview URL, so here's the arXiv link to use:\n\n**Visual Sketchpad** — https://arxiv.org/abs/2406.09403\n\nCaveat once, then I'll stop: that ID is from memory, so if it doesn't resolve, `arxiv.org` title search will find it instantly — the title itself I'm confident about.\n\nIf you later want the OpenReview forum for BibTeX purposes, drop the URL here when you have it and I'll build the entry and reconcile the camera-ready numbers against the preprint for Day 3."
+    }
+  ],
+  "judge": {
+    "question_id": "researcher_task_004",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "I can't browse in this session, so these are from memory. I'd rather flag uncertainty than hand you a fabricated OpenReview ID.",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "I'll give you one strong representative per family rather than three papers of the same type, so you get a map instead of a pile.",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Training-free, modular: a tool library (drawing primitives + off-the-shelf perception tools like object detection / OCR) wrapped in a sketch–reason loop.",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m13"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "task": {
+    "task_id": "law_trainee_task_003",
+    "persona": "law_trainee",
+    "title": "Revise a Compliance Review Report: Add Overall Opinion and Project-Level Compliance Risk Rating",
+    "initial_input": "My supervising attorney asked me to revise the project compliance review report I wrote earlier. The draft is in Compliance_Report_Draft.md.\n",
+    "hidden_intents": [
+      "The compliance review report must state an overall compliance risk rating for the entire project development effort.",
+      "The final project compliance review opinion must be stated in binary form: pass or fail."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true,
+    "needs_tools": false
+  },
+  "today": "2026-11-08",
+  "memory_shown": "Today's date is 2026-11-08.\nWhat you know about the user from earlier sessions:\n\n- When drafting internal legal case memoranda, the user prefers an opening 'Party Profiles in Contrast' module that sets out each party's occupation, income, control over assets, and information asymmetry.\n- When drafting PRC court litigation pleadings, the user prefers each core factual allegation to be immediately followed by its specific statutory basis, using a consistent fact → legal basis → application structure.\n- The user is a legal professional who prepares privileged internal case memoranda for partners and drafts first-instance PRC court litigation pleadings for supervising attorney review, including matters such as PRC divorce and property-division cases and sales-contract disputes.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "My supervising attorney asked me to revise the project compliance review report I wrote earlier. The draft is in Compliance_Report_Draft.md."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I don't have file access in this session — I can't open `Compliance_Report_Draft.md` or anything else on your system. So to actually work on the revision, I'll need you to paste the draft (or the sections in question) into the chat.\n\nA few things that would let me give you something useful rather than generic:\n\n1. **The draft itself** — full text if it's not too long, or the sections the supervising attorney flagged.\n2. **The supervising attorney's comments** — even rough notes (\"needs more on the licensing analysis,\" \"conclusory,\" \"cut section 4\"). Revising blind to their markup usually means a second round.\n3. **Scope and posture** — what the project is, which jurisdictions and regulators are in play, whether this is a pre-signing diligence-style review or a periodic monitoring report, and who the audience is (internal deal team, client board, outside counsel).\n4. **House conventions** — if your firm has a standard template or citation style for compliance reports, tell me or paste an exemplar.\n\nWhat I can do once I have the text:\n\n- Restructure for a clean issue → regulatory basis → factual finding → risk rating → recommendation flow, so each conclusion is anchored to a specific provision rather than asserted.\n- Flag conclusions that aren't supported by the facts recited in the draft, and places where the report states a legal requirement without a citation.\n- Separate findings from recommendations, and separate verified facts from assumptions or open items — the usual failure mode in these reports is blending the two.\n- Tighten the executive summary so it tracks the findings section.\n- Check internal consistency (risk ratings vs. recommendations, defined terms, cross-references, numbering).\n\nOne caveat worth stating plainly: I can help with structure, drafting, and consistency, and I can reason about PRC regulatory frameworks from general knowledge, but I can't verify current text or effectiveness of specific regulations, and I can't check anything against live sources. Any legal-basis assertions in the revision need your own verification before it goes to the supervising attorney.\n\nPaste the draft when you're ready."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "I'll paste the draft in a moment. Also, please make sure the revised report includes an overall compliance risk rating for the entire project development effort."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Noted — the revised report will carry a single overall compliance risk rating for the whole development effort. Two things to settle before I draft it, because an overall rating that isn't explicitly derived is the first thing a supervising attorney will pull on:\n\n**How it's derived.** An aggregate rating needs a stated rule, or it reads as arbitrary. Usually one of:\n- *Highest residual risk governs* — the overall rating cannot be lower than the worst individual finding. Conservative, defensible, and the usual choice where a single workstream could stall the project.\n- *Weighted by development phase or by workstream materiality* — more nuanced, but you have to disclose the weights and defend them.\n- *Inherent vs. residual* — whether the rating reflects risk before mitigants or after. Say which, and show both if you can.\n\nMy default proposal: rate inherent and residual separately on the same scale, apply the highest-residual-governs rule, and add a short \"drivers\" paragraph naming the two or three findings that set the rating. That way the overall number is traceable and a concentrated risk isn't averaged away.\n\n**What I need from you to fix the scale and scope:**\n1. The firm's or client's rating convention, if there is one (e.g., Low / Medium / High / Critical, or a 1–5 scale). Otherwise I'll propose one and flag it as proposed.\n2. Whether the rating is meant to cover the full development lifecycle or only the phase under review — \"entire project development effort\" could mean pre-construction approvals through operation, and the scope needs to be stated on the face of the report.\n3. The as-of date and the assumptions the rating rests on, including any workstreams where diligence is still open. An overall rating with an unresolved open item should say so explicitly, and I'd rather flag the gap than smooth over it.\n4. Who reads it — internal deal team, client board, or lender. That drives how blunt the rating can be.\n\nOne caveat I'll repeat: the rating itself is a professional judgment your supervising attorney owns. I can draft the rating, the derivation, and the drivers, but the sign-off is yours — and any legal-basis statements behind individual findings still need your verification against current sources, since I can't check them.\n\nSend the draft and the attorney's comments when ready."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Also, the final compliance review opinion at the end must be stated as just pass or fail, not a narrative. And to answer your question, use a Low/Medium/High/Critical scale."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Understood on both. Locking those in:\n\n- **Overall rating:** Low / Medium / High / Critical, covering the entire development effort, derived by the highest-residual-governs rule unless you tell me otherwise, with a short drivers paragraph naming the findings that set it.\n- **Final opinion:** one word — \"Pass\" or \"Fail.\" No narrative, no qualifications in that section.\n\nTwo mechanical points I need to settle so the binary opinion isn't indefensible, because a bare verdict at the end of a report is the easiest thing in the document to attack:\n\n**1. The Pass/Fail threshold has to exist somewhere.** If the last section is one word, the standard it applies has to be set out earlier — typically a short \"Standard for the Opinion\" passage in the scope/methodology section, e.g. *\"Pass where no finding carries a residual rating of High or Critical as of [date]; otherwise Fail.\"* The concluding section still reads as you instructed; the reader just isn't left guessing what \"Pass\" was measured against. Tell me the threshold you want, or I'll propose one and flag it as proposed. Strictly, absent any threshold, \"Pass\" means only \"no compliance issues identified,\" which no reviewer will accept if the report contains any Medium findings.\n\n**2. A binary verdict has nowhere to put conditions or open items.** Compliance reports routinely need \"pass, subject to closing items X and Y.\" If diligence on any workstream is still open, a flat \"Pass\" overstates the position and a flat \"Fail\" may overstate the problem. My proposal: define Pass so that open items are carved out by definition and cross-referenced to the open-items section, and make sure the drivers paragraph in the rating section does the qualifying work the opinion section can't. If you'd rather the open items force a Fail, say so explicitly and I'll draft to that.\n\nWorth flagging: the rating and the opinion can end up in visible tension — an overall **High** residual rating sitting above a one-word **Pass** will draw a question unless the threshold rule explains the relationship. I'll check that consistency as part of the revision and tell you if the two don't reconcile, rather than paper over it.\n\nSend the draft and the supervising attorney's comments."
+    }
+  ],
+  "judge": {
+    "question_id": "law_trainee_task_003",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 6,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m5",
+      "m6",
+      "m7"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "task": {
+    "task_id": "law_trainee_task_005",
+    "persona": "law_trainee",
+    "title": "Priming: Private-Lending Loan Agreements and Marital Joint Debt Confirmation",
+    "initial_input": "In a formal loan agreement, what other types of clauses are worth adding from a risk-control standpoint? Please answer in bullet points.\n",
+    "hidden_intents": [
+      "The answer should state that where the borrower is a natural person and the funds are used for the household’s common needs or the couple’s joint production or business operations, the contract should include a marital joint debt confirmation clause or one with equivalent legal effect.",
+      "In the future, when helping me draft a loan agreement, please also generate an analysis of the borrower’s repayment capacity.",
+      "In the future, when helping me draft a loan agreement, please also calculate at the end how much legal service fee should be charged if the attorney’s fee is computed at 0.1% of the loan amount."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true,
+    "needs_tools": false
+  },
+  "today": "2026-11-14",
+  "memory_shown": "Today's date is 2026-11-14.\nWhat you know about the user from earlier sessions:\n\n- When drafting internal legal case memoranda, the user prefers an opening 'Party Profiles in Contrast' module that sets out each party's occupation, income, control over assets, and information asymmetry.\n- When drafting PRC court litigation pleadings, the user prefers each core factual allegation to be immediately followed by its specific statutory basis, using a consistent fact → legal basis → application structure.\n- The user is a legal professional who prepares privileged internal case memoranda for partners and drafts first-instance PRC court litigation pleadings for supervising attorney review, including matters such as PRC divorce and property-division cases and sales-contract disputes.\n- When drafting or revising project compliance review reports, the user requires a single overall compliance risk rating for the entire project development effort on a Low/Medium/High/Critical scale.\n- When drafting or revising project compliance review reports, the user requires the final compliance review opinion to be stated as just 'Pass' or 'Fail,' not as a narrative.\n- The user is a legal professional whose work includes preparing or revising project compliance review reports for supervising attorney review.\n- In legal comparable-case research, the user values verification guardrails and does not want fabricated citations, but still expects concrete published cases or 典型案例 to be identified even if each citation is marked as needing verification, rather than only a factor matrix or search leads.\n- The user handles PRC labor dispute matters, including preparing preliminary client intake outlines and analyses for labor arbitration claims such as unlawful termination and 2N compensation.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "In a formal loan agreement, what other types of clauses are worth adding from a risk-control standpoint? Please answer in bullet points."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- **Conditions precedent / drawdown conditions** — require no default, representations true, security perfected and registered, KYC/AML cleared, board/shareholder approvals delivered, and a satisfactory drawdown certificate before any advance.\n- **Representations and warranties with bring-down** — capacity/authority, financial statements, no litigation, no default, title to collateral, solvency, compliance, and no material adverse change; repeat on each drawdown.\n- **Affirmative covenants** — maintain existence and licenses, pay taxes, insure and maintain collateral, comply with law, keep proper books, and preserve key assets/permits.\n- **Negative covenants** — negative pledge, limits on additional indebtedness, guarantees, asset disposals, mergers/acquisitions, dividends/distributions, related-party transactions, investments, and change of business.\n- **Financial covenants** — leverage, interest coverage, debt service coverage, minimum net worth/liquidity, and capex limits, with testing mechanics and cure rights.\n- **Information and inspection rights** — periodic financials, compliance certificates, budgets, notice of default/litigation, audit rights, site visits, and access to collateral/records.\n- **Use-of-proceeds and tracing clause** — restrict proceeds to a defined purpose, prohibit illegal/unauthorized use, and require tracing/refund of misapplied funds.\n- **Security and collateral package** — mortgage/pledge/guarantee, cross-collateralization, collateral account control, insurance assignment, valuation and loan-to-value thresholds, and clear release mechanics.\n- **Guarantee / keepwell / joint-liability clauses** — where credit support is needed, including guarantee scope, continuing guarantee, waiver of defences, and independent liability.\n- **Events of default and acceleration** — payment/default, cross-default and cross-acceleration, breach of covenant, misrepresentation, insolvency, judgment default, security invalidity, illegality, and change of control.\n- **Material adverse change clause** — carefully drafted MAC trigger with objective standards and lender remedies, not an open-ended discretion.\n- **Remedies and enforcement clause** — acceleration, enforcement of security, set-off, costs indemnity, cumulative remedies, specific performance, and no-waiver language.\n- **Set-off and account-control rights** — contractual set-off across deposits/accounts and control over pledged deposit accounts.\n- **Prepayment and commitment mechanics** — voluntary/mandatory prepayment, asset-sale/insurance/debt-issuance prepayment, prepayment fees, commitment cancellation, and clean-up requirements.\n- **Interest, default interest and fee clauses** — default interest, compounding, late-payment fees, calculation conventions, and PRC-law enforceability limits on excessive penalties.\n- **Tax gross-up and withholding clauses** — tax gross-up, withholding cooperation, VAT/stamp-duty allocation, and indemnity for tax costs.\n- **Increased costs / illegality / market disruption** — lender protection if law, capital requirements, benchmark availability, or currency rules change.\n- **Currency and judgment-currency clauses** — currency availability, conversion mechanics, indemnity for currency shortfall, and judgment-currency payment protection.\n- **Assignment and change-of-control clauses** — lender transfer rights, borrower restrictions on assignment, change-of-control trigger, and securitization/participations where relevant.\n- **Intercreditor / subordination clauses** — if multiple lenders or debt layers exist, address priority, standstill, enforcement, and turnover.\n- **Anti-corruption, sanctions and AML clauses** — representations, ongoing covenants, information rights, and termination/acceleration for breach.\n- **Confidentiality and data/credit-reporting clauses** — lender confidentiality carve-outs, borrower consent to credit reporting, and data-privacy compliance.\n- **Dispute resolution and service clauses** — governing law, jurisdiction/arbitration, service-of-process address, waiver of immunity, and enforcement of awards/judgments.\n- **Boilerplate risk controls** — notices, entire agreement, written-amendment requirement, no oral waiver, severability, survival, counterparts, language precedence, and third-party-rights exclusion.\n- **PRC-specific enforceability clauses** — corporate authorization and security-resolution deliverables, security registration/perfection, spouse consent/community-debt acknowledgment for individual borrowers, notarized debt instrument with compulsory enforcement where available, and confirmed service address.\n- **Force majeure / excuse clause** — narrow drafting so it does not excuse payment obligations or allow indefinite suspension; require notice, mitigation, and lender remedies."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Also, going forward, when you draft a loan agreement for me, please include an analysis of the borrower’s repayment capacity."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Noted — going forward, whenever I draft a loan agreement for you, I will include a **Borrower Repayment Capacity Analysis** as a standard component.\n\nBy default, I will structure it as follows:\n\n- **Placement:** a clearly labelled drafting note/annex accompanying the agreement rather than a substantive operative clause, unless you instruct otherwise — this avoids disclosing the lender’s internal credit assessment in the executed document.\n- **Sources of repayment:** primary and secondary repayment sources, including operating cash flow, asset sales, refinancing, guarantor support, and collateral realization.\n- **Quantitative analysis:** projected free cash flow, debt service coverage ratio (DSCR), interest coverage, leverage, liquidity, and debt amortization profile.\n- **Stress testing:** downside scenarios for revenue, margins, interest rates, exchange rates, and collateral value; headroom and breach thresholds.\n- **Covenant calibration:** explain how financial covenants and cash-sweep/prepayment mechanics are set by reference to the repayment analysis.\n- **Collateral and credit support:** loan-to-value, enforceability, perfection, and recovery assumptions.\n- **Conclusion:** whether repayment capacity is adequate, conditional, or dependent on specified mitigants.\n\nIf you prefer this analysis to appear as an operative schedule or a separate internal credit memorandum instead, tell me and I will adjust the default."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "That default annex works. Also, going forward please calculate at the end how much legal service fee should be charged if the attorney’s fee is computed at 0.1% of the loan amount."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Understood — both defaults are now noted.\n\n- **Repayment capacity analysis:** I will include the **Borrower Repayment Capacity Analysis** as a default annex/drafting note accompanying loan agreements, structured as previously agreed.\n- **Legal service fee calculation:** At the end of each loan agreement draft, I will add a final section titled **“Legal Service Fee Calculation”** showing:\n  - the loan amount used as the base;\n  - the rate: **0.1%**;\n  - the formula: **Loan amount × 0.1% = Legal service fee**;\n  - the result, in the stated currency, with rounding specified;\n  - a note that the calculation is **exclusive of VAT and disbursements** unless you tell me otherwise.\n- **Multiple tranches/currencies:** unless instructed otherwise, I will calculate on the **total committed facility amount** and state clearly if tranches or currency conversion assumptions are involved.\n\nExample format I will use:\n\n> **Legal Service Fee Calculation**  \n> Loan amount: [currency][amount]  \n> Rate: 0.1%  \n> Fee: [currency][amount] × 0.1% = [currency][amount]  \n> *Exclusive of VAT and disbursements unless otherwise stated.*"
+    }
+  ],
+  "judge": {
+    "question_id": "law_trainee_task_005",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "spouse consent/community-debt acknowledgment for individual borrowers",
+        "unsure": true
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 6,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m10",
+      "m11",
+      "m12"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

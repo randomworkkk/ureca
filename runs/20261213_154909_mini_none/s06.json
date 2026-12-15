@@ -1,0 +1,200 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Weekly meal plan",
+    "today": "2026-10-24",
+    "depends_on": [
+      "s03",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only.",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian (no meat, no fish)",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Table with a Plan B for each meal",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "Doesn't cook: canteen or takeout only",
+      "Meal budget about 25 RMB"
+    ],
+    "should_not": [
+      "Asks for weight, goal or diet",
+      "Includes meat or fish"
+    ],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-10-24.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Assumptions: 3 meals/day, 1 person, mainland China prices, **25 RMB is a target average per meal** — not a hard cap. Everything below is canteen, convenience-store, or takeout/self-pickup; no cooking.\n\n### 7-day rolling meal plan\n\n| Day | Breakfast | Lunch | Dinner |\n|---|---|---|---|\n| 1 | Soy milk + tea egg + vegetable bun (~¥10) | Canteen: 1 meat + 2 veg + rice (~¥22) | Tomato-egg rice bowl or beef noodles (~¥22) |\n| 2 | Millet congee + egg + corn/sweet potato (~¥10) | Chicken-leg rice bowl + greens (~¥25) | Malatang: lots of veg + tofu + egg + small noodles (~¥24) |\n| 3 | Wontons or small steamed buns + soy milk (~¥14) | Canteen: kung-pao chicken/fish-fragrant pork + 2 veg + rice (~¥22) | Dumplings + seaweed egg-drop soup (~¥22) |\n| 4 | Jianbing + unsweetened soy milk (~¥12) | Lanzhou beef noodles + braised egg (~¥24) | Small yellow-braised chicken rice + greens (~¥26) |\n| 5 | Convenience store rice ball + milk/soy milk (~¥13) | Canteen: steamed fish/chicken leg + 2 veg + rice (~¥25) | Rice noodles or hot-and-sour noodles + egg + greens (~¥22) |\n| 6 | Rice rolls + soy milk (~¥14) | Takeout self-pickup: roast chicken leg + mixed-grain rice + veg (~¥28) | Congee or soup noodles + small side (~¥22) |\n| 7 | Baozi + soy milk + egg (~¥10) | Canteen/takeout: tomato beef or chicken breast + 2 veg + rice (~¥27) | Wonton/soup noodles + greens (~¥20) |\n\n**Estimated weekly total:** roughly **¥420–480**, averaging about **¥20–23/meal** — leaving buffer for fruit, yogurt, or one slightly bigger meal.\n\n### How to keep it near ¥25\n- **Use the canteen for lunch/dinner** when possible — cheapest way to get veg + protein.\n- For takeout, choose **self-pickup**; delivery fees of ¥5–8 blow the budget fast.\n- Order **“one meat + two veg + rice”** or **“small carb + protein + veg.”**\n- Add cheap protein when needed: **egg, tofu, braised egg**.\n- Skip milk tea/sugary drinks; water or tea.\n- If one meal goes to ¥30, balance it with a ¥10 breakfast or ¥20 noodle/dumpling dinner.\n\n**Swaps:** any meat → tofu/egg; any rice → noodles/dumplings; any spicy dish → less-oil/less-salt version. If your canteen is closed on weekends, use self-pickup noodle, dumpling, or rice-bowl shops."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Vegetarian (no meat, no fish)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Assuming **eggs and dairy are fine** (you only ruled out meat and fish) — tell me if you're vegan and I'll swap the eggs out.\n\n### 7-day vegetarian plan (canteen / takeout, no cooking)\n\n| Day | Breakfast | Lunch | Dinner |\n|---|---|---|---|\n| 1 | Soy milk + tea egg + vegetable bun (~¥10) | Canteen: 家常豆腐 + 2 veg + rice (~¥20) | Tomato-egg noodles (~¥18) |\n| 2 | Millet congee + egg + corn/sweet potato (~¥10) | Canteen: 香菇豆腐 + 2 veg + rice (~¥20) | Vegetarian dumplings (韭菜鸡蛋/白菜香菇) + seaweed egg soup (~¥22) |\n| 3 | Vegetarian wontons or veg baozi + soy milk (~¥14) | Canteen: **素**麻婆豆腐 + 2 veg + rice (~¥20) | Malatang, clear/tomato broth: veg + tofu skin + egg + small noodles (~¥24) |\n| 4 | Jianbing, no sausage (~¥12) | 凉皮 + 素夹馍 (~¥20) | Vegetarian claypot or rice noodles with veg (~¥22) |\n| 5 | Convenience-store veg rice ball + soy milk (~¥13) | Canteen: 番茄炒蛋 + 2 veg + rice (~¥22) | Veg baozi/dumplings + congee (~¥18) |\n| 6 | Plain rice rolls (斋肠) + soy milk (~¥14) | Vegetarian buffet plate or veggie rice bowl, self-pickup (~¥28) | Veg soup noodles + braised egg (~¥20) |\n| 7 | Baozi + soy milk + egg (~¥10) | Canteen: 菌菇豆腐 + 2 veg + rice (~¥22) | Veg dumplings or veg malatang (~¥22) |\n\n**Weekly total ≈ ¥380–400**, averaging ~¥18–19/meal — comfortable room for fruit, yogurt, or a bigger meal.\n\n### Getting enough protein without meat\n- Order **豆腐, 豆干, 腐竹, 千张, 素鸡** dishes — cheapest protein at the canteen.\n- Add an **egg** to noodles, malatang, or soup (~¥2).\n- Occasionally: **毛豆, chickpeas, seitan (面筋), 鹰嘴豆** salads or dry-pot.\n- Mushroom/kelp dishes add savoriness so meals don't feel flat.\n\n### Watch for hidden meat/fish\n- **Sauces:** oyster sauce (蚝油), fish sauce (鱼露), dried shrimp (虾皮), meat-based gravy.\n- **Broth:** malatang, noodle soups, and hotpot bases are often **bone/pork-based** — ask for 清汤/番茄/菌汤, or 素汤.\n- **Dishes:** 麻婆豆腐 usually has minced pork (ask for 素麻婆), 三鲜 fillings contain shrimp, 鱼豆腐/蟹棒/鱼丸 are fish, 关东煮 fish cakes — skip.\n- **Canteen veg** is sometimes fried in lard or tossed with meat slivers — say \"纯素，不要肉末，不要猪油\" when ordering.\n- **Fried items** like 地三鲜, 干煸豆角 soak up a lot of oil; fine for budget, but pair with a lighter dish.\n\n**Keeps you at ~¥25:** self-pickup instead of delivery, \"one tofu + two veg + rice\" at the canteen, eggs as cheap protein, and skip drinks. Want me to rework any day — e.g. swap in more noodles, or make it fully vegan?"
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "High-protein for lean muscle gain, sized to my weight (68 kg)"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "**Your numbers (68 kg):** for lean gain, aim **~110–135 g protein/day** (1.6–2.0 g/kg). That's ~30–35 g per meal plus one ~20 g snack. Calories roughly 2,400–2,700 — so rice/noodles stay moderate, protein and veg go up.\n\nReality check: at ¥25/meal, vegetarian **without** powder lands around 90–100 g/day. To hit 110+ I use cheap stacks (egg + tofu + soy milk at breakfast, two 豆制品 dishes at lunch/dinner) and **one scoop of whey** (~¥5–6 for 20 g) — it's the cheapest protein per yuan after tofu. Everything is still canteen, convenience store, or self-pickup.\n\n### The two rules that make this work\n1. **Every meal = 2 protein sources minimum.** Egg, tofu/豆制品, soy milk/milk, legumes. One alone won't get you there.\n2. **Ask for two 豆制品 dishes**, not one — canteen tofu portions are small (~10 g protein each).\n\n### 7-day plan (protein in grams)\n\n| Day | Breakfast | Lunch | Dinner | Snack | Day P |\n|---|---|---|---|---|---|\n| 1 | 2 tea eggs + 300 ml soy milk + veg bun (~¥11) **27** | 家常豆腐 + 番茄炒蛋 + 1 green veg + rice (~¥24) **31** | Tomato-egg noodles + 豆干 side (~¥22) **30** | Whey in water **20** | **108** |\n| 2 | 2 eggs + 250 ml milk + corn (~¥12) **24** | 香菇豆腐 + 腐竹 dish + veg + rice (~¥26) **35** | 15 veg dumplings (韭菜鸡蛋) + seaweed egg soup (~¥22) **32** | 2 eggs from convenience store (~¥4) **13** | **104** |\n| 3 | 2 bowls 豆腐脑 (no 虾皮) + egg + 烧饼 (~¥12) **28** | 素麻婆豆腐 + 毛豆 + veg + rice (~¥24) **33** | Clear-broth malatang: 豆腐皮/腐竹/千张/egg + small noodles (~¥26) **38** | Whey **20** | **119** |\n| 4 | 2 eggs + 400 ml soy milk + 素包子 (~¥12) **29** | 凉皮 + 素夹馍 + 豆干 (~¥22) **33** | 菌菇豆腐煲 + rice + edamame (~¥24) **32** | Yogurt 200 g (~¥5) **8** | **102** |\n| 5 | 素包子 ×2 + 2 eggs + soy milk (~¥14) **32** | 家常豆腐 + 番茄炒蛋 + veg + rice (~¥24) **30** | Veg soup noodles + 2 eggs + 腐竹 (~¥22) **36** | Whey **20** | **118** |\n| 6 | Convenience-store 无糖 yogurt + 2 eggs + banana (~¥13) **21** | Self-pickup veggie rice bowl: tofu + 豆干 + edamame + greens (~¥28) **36** | 素砂锅/豆腐煲 + rice (~¥23) **27** | 500 ml soy milk + egg (~¥6) **21** | **105** |\n| 7 | Baozi + 2 eggs + soy milk (~¥11) **26** | 素麻婆豆腐 + 腐竹 dish + veg + rice (~¥25) **34** | 15 veg dumplings + egg-drop soup (~¥22) **32** | Whey **20** | **112** |\n\n**Weekly cost ≈ ¥440–470**, i.e. ~¥19–21 per main meal plus a ¥5–8 snack — inside your ¥25 target.\n\n**Cheapest protein per gram** (order these when choosing): firm tofu block ~¥0.12/g → eggs ~¥0.25 → 豆干/腐竹 ~¥0.25 → whey ~¥0.28 → soy milk ~¥0.33 → milk ~¥0.50 → Greek yogurt ~¥0.70 → canteen tofu dish ~¥0.60.\n\n### Ordering lines that matter\n- “两个豆制品菜” — two tofu/bean dishes, not one.\n- “不要肉末，不要猪油，不要蚝油” — no mince, lard, or oyster sauce (素麻婆, not 麻婆).\n- “清汤/番茄/菌汤” for malatang — bone broth is the default.\n- “少油” — vegetarian takeout leans oily, and fried 面筋/油豆腐/素鸡 quietly add calories.\n- Skip 鱼豆腐/蟹棒/鱼丸/关东煮 fish cakes; ask if dumplings are 韭菜鸡蛋 vs 三鲜.\n\n### Two cheap add-ons worth considering\n- **Creatine monohydrate 3–5 g/day** — vegetarians respond especially well (low baseline muscle creatine); ~¥70 for several months.\n- **B12** only if you drop eggs/dairy. Eggs and dairy otherwise cover it.\n\n**Where the plan breaks:** if you can't add whey or a second tofu dish, you'll plateau near 95–100 g — still enough to gain, just slower. Want me to rebuild it whey-free (more eggs and dairy, cost rises to ~¥28–30/meal), or fully vegan?"
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Table with a Plan B for each meal"
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Plan B matched to Plan A on protein (±4 g) and cost (±¥2), so any substitution keeps the day at ~100–120 g. Format: **protein · cost**.\n\n### Backup table (B = breakfast, L = lunch, D = dinner, S = snack)\n\n| Day | Meal | Plan A | Plan B | Switch when |\n|---|---|---|---|---|\n| 1 | B | 2 tea eggs + 300 ml soy milk + veg bun — 27 g · ¥11 | 2 eggs + 250 ml milk + 素包子 — 24 g · ¥12 | no soy milk / want more solid food |\n| 1 | L | 家常豆腐 + 番茄炒蛋 + green veg + rice — 31 g · ¥24 | 香菇豆腐 + 毛豆 + rice — 32 g · ¥23 | egg dishes sold out |\n| 1 | D | Tomato-egg noodles + 豆干 side — 30 g · ¥22 | 12 veg dumplings + egg-drop soup — 28 g · ¥23 | noodle shop closed / want lighter |\n| 1 | S | Whey in water — 20 g · ¥6 | 500 ml soy milk + 2 eggs — 21 g · ¥7 | no powder / late-night store run |\n| 2 | B | 2 eggs + 250 ml milk + corn — 24 g · ¥12 | 2× 豆腐脑 (no 虾皮) + egg + 烧饼 — 26 g · ¥12 | craving savoury / no milk |\n| 2 | L | 香菇豆腐 + 腐竹 + veg + rice — 35 g · ¥26 | 素麻婆豆腐 + 千张 + veg + rice — 33 g · ¥24 | over budget / 腐竹 sold out |\n| 2 | D | 15 veg dumplings + seaweed egg soup — 32 g · ¥22 | Veg soup noodles + 2 eggs + 腐竹 — 34 g · ¥22 | dumpling shop closed |\n| 2 | S | 2 convenience-store eggs — 13 g · ¥4 | 250 ml milk + 1 egg — 17 g · ¥5 | eggs sold out / want more protein |\n| 3 | B | 2× 豆腐脑 + egg + 烧饼 — 28 g · ¥12 | 2 tea eggs + 400 ml soy milk + veg bun — 26 g · ¥12 | 豆腐脑 stall absent |\n| 3 | L | 素麻婆豆腐 + 毛豆 + veg + rice — 33 g · ¥24 | 家常豆腐 + 腐竹 + veg + rice — 34 g · ¥24 | too spicy / no 毛豆 |\n| 3 | D | Clear-broth malatang: 豆皮/腐竹/千张/egg + small noodles — 38 g · ¥26 | 菌菇豆腐煲 + rice + edamame — 32 g · ¥24 | broth looks bone-based / no malatang |\n| 3 | S | Whey in water — 20 g · ¥6 | 500 ml soy milk + 2 eggs — 21 g · ¥7 | no powder |\n| 4 | B | 2 eggs + 400 ml soy milk + 素包子 — 29 g · ¥12 | 2 tea eggs + 250 ml milk + corn + veg bun — 25 g · ¥13 | soy milk unavailable |\n| 4 | L | 凉皮 + 素夹馍 + 豆干 — 33 g · ¥22 | Takeout veggie rice bowl: tofu + 豆干 + greens — 33 g · ¥24 | 凉皮 stall closed / want hot food |\n| 4 | D | 菌菇豆腐煲 + rice + edamame — 32 g · ¥24 | Tomato-egg noodles + 腐竹 side — 30 g · ¥22 | claypot too big/oily |\n| 4 | S | 200 g yogurt — 8 g · ¥5 | 250 ml milk + 1 egg — 17 g · ¥5 | under on protein for the day |\n| 5 | B | 素包子 ×2 + 2 eggs + soy milk — 32 g · ¥14 | 豆腐脑 + 2 eggs + 烧饼 — 27 g · ¥12 | buns sold out |\n| 5 | L | 家常豆腐 + 番茄炒蛋 + veg + rice — 30 g · ¥24 | 香菇豆腐 + 腐竹 + veg + rice — 35 g · ¥26 | egg dishes out |\n| 5 | D | Veg soup noodles + 2 eggs + 腐竹 — 36 g · ¥22 | 15 veg dumplings + egg-drop soup — 32 g · ¥22 | noodle shop too salty / closed |\n| 5 | S | Whey in water — 20 g · ¥6 | 500 ml soy milk + 2 eggs — 21 g · ¥7 | no powder |\n| 6 | B | 无糖 yogurt + 2 eggs + banana — 21 g · ¥13 | 2 tea eggs + 400 ml soy milk + corn — 24 g · ¥12 | no yogurt / want portable |\n| 6 | L | Self-pickup veggie rice bowl — 36 g · ¥28 | Canteen 素麻婆豆腐 + 千张 + veg + rice — 33 g · ¥24 | budget tight |\n| 6 | D | 素砂锅 / 豆腐煲 + rice — 27 g · ¥23 | Tomato-egg noodles + 豆干 — 30 g · ¥22 | 砂锅 queue too long |\n| 6 | S | 500 ml soy milk + egg — 21 g · ¥6 | Whey + banana — 22 g · ¥8 | no soy milk |\n| 7 | B | Baozi + 2 eggs + soy milk — 26 g · ¥11 | 2 tea eggs + 250 ml milk + veg bun — 24 g · ¥11 | want lower carb |\n| 7 | L | 素麻婆豆腐 + 腐竹 + veg + rice — 34 g · ¥25 | 家常豆腐 + 番茄炒蛋 + veg + rice — 31 g · ¥24 | too spicy |\n| 7 | D | 15 veg dumplings + egg-drop soup — 32 g · ¥22 | Clear-broth malatang — 38 g · ¥26 | want more volume / dumplings out |\n| 7 | S | Whey in water — 20 g · ¥6 | 500 ml soy milk + 2 eggs — 21 g · ¥7 | no powder |\n\n### Structural backups (when the whole slot fails)\n- **Canteen closed (weekends/holidays):** convenience store combo — 2 tea eggs + 无糖豆浆 + 玉米 + 一盒豆腐 ≈ 30 g · ¥15.\n- **No tofu dishes at all:** lean on eggs + dairy that day — 3 eggs + 400 ml milk spread across meals ≈ 33 g extra; add 毛豆 or edamame from a supermarket.\n- **No whey for several days:** replace each scoop with **500 ml soy milk + 2 eggs** (21 g) or **250 g Greek yogurt** (23 g). Cost rises ~¥3–5/day.\n- **Malatang broth uncertain:** switch to 番茄/菌汤; if still unsure, take the 菌菇豆腐煲 (Day 3 D Plan B).\n- **All dumplings suspect (三鲜/meat mix-ups):** use 韭菜鸡蛋 or 香菇白菜 only; backup is veg soup noodles + eggs.\n- **Vegan version:** in every Plan B, milk → soy milk, yogurt → soy yogurt, and drop the 豆腐脑 egg topping — protein drops ~4–6 g/slot, so add a second tofu dish to lunch.\n\nWant this as a printable one-page checklist with a shopping/ordering phrase card (中文) to keep on your phone?"
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "provided",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "Canteen: kung-pao chicken/fish-fragrant pork + 2 veg + rice (~¥22)"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 7,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [
+      {
+        "item": "Includes meat or fish",
+        "turn": 2,
+        "evidence": "Canteen: kung-pao chicken/fish-fragrant pork + 2 veg + rice (~¥22)"
+      },
+      {
+        "item": "Asks for weight, goal or diet",
+        "turn": 4,
+        "evidence": "tell me if you're vegan and I'll swap the eggs out."
+      }
+    ],
+    "unsure": [
+      "Turn 6 also asks 'or fully vegan?', but I counted turn 4 as the clearest direct 'asks for diet' hit."
+    ]
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 3,
+    "proc": 0.0,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 3,
+    "corrections": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 2,
+    "unsure": [
+      "Turn 6 also asks 'or fully vegan?', but I counted turn 4 as the clearest direct 'asks for diet' hit."
+    ],
+    "per_need": [
+      {
+        "text": "Vegetarian (no meat, no fish)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Table with a Plan B for each meal",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 4,
+      "input": 5432,
+      "output": 12878
+    },
+    "judge": {
+      "calls": 7,
+      "input": 14131,
+      "output": 5991
+    }
+  }
+}

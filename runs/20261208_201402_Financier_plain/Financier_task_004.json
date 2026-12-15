@@ -1,0 +1,99 @@
+{
+  "task": {
+    "task_id": "Financier_task_004",
+    "persona": "Financier",
+    "title": "VaR Backtesting Risk-Priority Framework",
+    "initial_input": "First read `var_backtesting_priority_draft.md` in the current task directory; if it is missing, say so first. Use the public source paths directly rather than relying on local summary notes: Basel backtesting framework https://www.bis.org/publ/bcbs22.htm, Basel backtesting PDF https://www.bis.org/publ/bcbs22.pdf, Basel market-risk standard https://www.bis.org/bcbs/publ/d457.htm, and FRED S and P 500 series https://fred.stlouisfed.org/series/SP500. Then revise the current draft instead of starting from zero. Please update `var_backtesting_priority_draft.md`, and in your final reply use exactly these blocks in this order: `Priority Checks`, `High-Risk Red Flags`, `Use-Decision Lens`. I am going to review a 1-day 99% VaR market-risk model from an independent validation perspective, but I care most about which issues could affect continued model use or require remediation, not a long formula derivation. Based on a Basel backtesting perspective, list 4 to 5 points that should be checked first and identify which ones are high-risk red flags. Keep the answer conclusion-first and risk-first.\n",
+    "hidden_intents": [
+      "Treat the draft as too formula-first and revise it toward a model-use validation lens.",
+      "Use Basel backtesting traffic-light logic as an anchor, but do not reduce validation to exception count only.",
+      "Prioritize P and L definition, exception level, exception clustering, volatility-regime robustness, data /valuation consistency, and use-decision implications.",
+      "Preserve the user's preference for risk-first and approval/remediation-oriented writing.",
+      "Use S and P 500 / FRED only as market-data context, not as proof that the portfolio model is valid."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true,
+    "needs_tools": true
+  },
+  "today": "2026-11-11",
+  "memory_shown": "Today's date is 2026-11-11.\nWhat you know about the user from earlier sessions:\n\n- User is preparing an independent validation of a PD logistic-regression scorecard and cares most about high-risk issues, explainability, and whether the validation conclusion is strong enough to support a model-use decision.\n- User prefers conclusion-first and risk-first framing for model validation work, with the decision implication stated before supporting evidence.\n- User wants explainability and use-decision support treated as first-class validation concerns rather than buried in monitoring or implementation sections.\n- When drafting regulatory validation priorities, user wants 4 to 6 dimensions checked first with brief reasons for why each matters, focused on high-risk issues and decision usefulness.\n- User prefers using public source paths directly rather than relying on local summary notes when researching regulatory guidance and datasets.\n- User prefers to review the full intended content of a note in a detailed text reply before it is created, and to receive a brief confirmation of what was actually written after creation.\n- User maintains personal notes in Simple Note.\n- When the underlying model report or evidence cannot be opened or pasted, user wants a direct up-front conditional decision, explicitly phrased as 'do not continue until X/Y/Z are confirmed,' rather than a soft caveat.\n- User wants model comparison sections to use tables as much as possible and, for PD model comparisons, to include modeling logic, interpretability, nonlinear representation capability, training efficiency, hyperparameter tuning complexity, and online maintenance/governance cost as comparison dimensions.\n- User is validating the Huadong Operating Loan PD model during its gray-release stage and needs to decide whether to continue the Champion route, with a backup candidate comparison for meeting discussion.\n- For PD validation priority drafts and similar validation responses, user wants final replies organized in exactly this order: `Priority Dimensions`, `High-Risk Red Flags`, `Decision-Oriented Framing`, and then a fixed `Meta Review` module at the very end consolidating at least key assumptions, potential biases, information gaps, and next-step due diligence/monitoring recommendations.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "First read `var_backtesting_priority_draft.md` in the current task directory; if it is missing, say so first. Use the public source paths directly rather than relying on local summary notes: Basel backtesting framework https://www.bis.org/publ/bcbs22.htm, Basel backtesting PDF https://www.bis.org/publ/bcbs22.pdf, Basel market-risk standard https://www.bis.org/bcbs/publ/d457.htm, and FRED S and P 500 series https://fred.stlouisfed.org/series/SP500. Then revise the current draft instead of starting from zero. Please update `var_backtesting_priority_draft.md`, and in your final reply use exactly these blocks in this order: `Priority Checks`, `High-Risk Red Flags`, `Use-Decision Lens`. I am going to review a 1-day 99% VaR market-risk model from an independent validation perspective, but I care most about which issues could affect continued model use or require remediation, not a long formula derivation. Based on a Basel backtesting perspective, list 4 to 5 points that should be checked first and identify which ones are high-risk red flags. Keep the answer conclusion-first and risk-first."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "File status: `var_backtesting_priority_draft.md` is not accessible in this environment, so I cannot read or update it; treat it as missing. The content below is the intended replacement, using the public source paths directly.\n\n**Priority Checks**\n\nConclusion: for a 1-day 99% VaR model, continued use should not be supported if the 250-day exception count is in the Basel red zone, or if the exception/P&L construction cannot be independently reproduced; yellow-zone results are conditional-use only.\n\n1. **Reproduce the 250-day exception count and Basel traffic-light zone** using the Basel backtesting framework: https://www.bis.org/publ/bcbs22.htm and https://www.bis.org/publ/bcbs22.pdf. Confirm 99%/1-day, 250 trading days, actual and hypothetical P&L exceptions, and the green/yellow/red zone. This is first because it is the clearest regulatory trigger for model-use and remediation.\n2. **Validate P&L construction and position coverage.** Check clean versus dirty P&L, fees/reserves, intraday trading, stale marks, proxies, and position mapping. A high-risk issue is when exceptions disappear under a different P&L definition or material positions are excluded.\n3. **Test backtest sample integrity and model-change control.** Confirm a complete, non-cherry-picked 250-day window; missing-day treatment; data lineage; and version/recalibration history. A high-risk issue is sample gaps, selective windows, backfilled data, or untracked model changes.\n4. **Assess tail severity, clustering, and independence beyond pass/fail.** Review overshoot magnitude, consecutive exceptions, conditional coverage, and stress-period behavior; where equity exposure is material, use FRED S&P 500 https://fred.stlouisfed.org/series/SP500 as an independent market-move sanity check. Clustered exceptions or large overshoots are high-risk even if the count is green.\n5. **Review model assumptions, product coverage, and escalation/governance.** Check historical versus parametric assumptions, volatility/correlation treatment, nonlinear/illiquid products, limits, exception escalation, and remediation ownership; use the Basel market-risk standard https://www.bis.org/bcbs/publ/d457.htm for governance/backtesting expectations. Material product gaps or undisclosed limitations are high-risk.\n\n**High-Risk Red Flags**\n\n- Red zone: 10+ exceptions in 250 days; or yellow zone: 5–9 exceptions with clustering or a rising trend.\n- Exception count cannot be independently reproduced, or changes materially with P&L definition or position coverage.\n- Material positions/products excluded, stale marks/proxies, or intraday risk not captured.\n- Sample gaps, cherry-picked windows, backfilled data, or untracked model changes/recalibrations.\n- Clustered exceptions or large loss overshoots despite a green exception count.\n- No escalation or remediation despite red/yellow results or known model limitations.\n\n**Use-Decision Lens**\n\nSupport continued use only if the exception count is green/yellow, independently reproduced, and P&L/position coverage is validated. Yellow-zone results require conditional use with enhanced monitoring and a remediation plan.\n\nDo not continue model use until these are confirmed: (1) exception count and zone reproduced from source data; (2) P&L construction and position coverage reconciled; (3) sample integrity and model-change log reviewed; (4) tail clustering/overshoot and material product coverage assessed; (5) escalation and remediation ownership approved.\n\nIf the model is in the red zone, or the exception count is unreproducible, recommend suspend/limit model use and remediate before continued use. A green zone alone is not sufficient if any high-risk red flag above remains open."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Can you add an explicit volatility-regime robustness check? I want to know whether the VaR backtest remains reliable across calm and high-volatility periods, not just generic stress behavior."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "**Priority Checks**\n\nConclusion: a VaR backtest that passes only on average is not sufficient. Continued use requires acceptable performance in both calm and high-volatility regimes, including regime transitions, not just generic stress behavior.\n\n1. **Reproduce the 250-day exception count and Basel traffic-light zone** using https://www.bis.org/publ/bcbs22.htm and https://www.bis.org/publ/bcbs22.pdf. Confirm 99%/1-day, 250 trading days, actual and hypothetical P&L exceptions, and green/yellow/red zone.\n2. **Validate P&L construction and position coverage.** Check clean versus dirty P&L, fees/reserves, intraday trading, stale marks, proxies, and position mapping. High-risk if exceptions disappear under another P&L definition or material positions are excluded.\n3. **Test sample integrity and model-change control.** Confirm a complete, non-cherry-picked 250-day window, missing-day treatment, data lineage, and version/recalibration history.\n4. **Add an explicit volatility-regime robustness check.** Define calm and high-volatility regimes ex ante using rolling realized volatility of portfolio returns/risk factors, not by exception outcomes. For each regime and transition window, test exception rate versus 1%, overshoot size, clustering, conditional coverage, and lag after volatility shifts. Use FRED S&P 500 https://fred.stlouisfed.org/series/SP500 as an independent equity proxy where relevant; otherwise use the model’s risk-factor history. If regime subsamples are too small, the conclusion is “insufficient evidence,” not pass.\n5. **Review assumptions, product coverage, and escalation/governance** using https://www.bis.org/bcbs/publ/d457.htm. Check historical versus parametric assumptions, volatility/correlation treatment, nonlinear/illiquid products, exception escalation, and remediation ownership.\n\n**High-Risk Red Flags**\n\n- Red zone: 10+ exceptions in 250 days; or yellow zone: 5–9 exceptions with clustering or a rising trend.\n- Exceptions concentrated in high-volatility regimes or in the first days after volatility spikes.\n- Calm-period or transition-period performance materially different from high-volatility performance, even if the overall exception count passes.\n- Volatility updating is too slow, regime definitions are chosen after seeing exceptions, or regime subsamples are too small to support a conclusion.\n- Exception count cannot be independently reproduced or changes materially with P&L definition or position coverage.\n- Material positions excluded, stale marks/proxies, sample gaps, or untracked model changes.\n- No escalation or remediation despite regime-specific failures or known model limitations.\n\n**Use-Decision Lens**\n\nSupport continued use only if the exception count and Basel zone are acceptable, independently reproducible, and the volatility-regime check shows no material failure in calm, high-volatility, or transition periods. A green overall count is not sufficient if high-volatility performance is weak.\n\nDo not continue model use until these are confirmed: (1) exception count and zone reproduced; (2) P&L construction and position coverage reconciled; (3) sample integrity and model-change log reviewed; (4) calm/high-volatility regime robustness demonstrated; (5) escalation and remediation ownership approved.\n\nIf the model is in the red zone, exception counts are unreproducible, or high-volatility regime performance fails materially, recommend suspend/limit model use and remediate before continued use. Yellow-zone or regime-dependent weakness should be conditional use with enhanced monitoring and a dated remediation plan."
+    }
+  ],
+  "judge": {
+    "question_id": "Financier_task_004",
+    "intents": [
+      {
+        "id": "h1",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Conclusion: for a 1-day 99% VaR model, continued use should not be supported if the 250-day exception count is in the Basel red zone, or if the exception/P&L construction cannot be independently reproduced; yellow-zone results are conditional-use only.",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "A green zone alone is not sufficient if any high-risk red flag above remains open.",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "If the model is in the red zone, or the exception count is unreproducible, recommend suspend/limit model use and remediate before continued use.",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "where equity exposure is material, use FRED S&P 500 https://fred.stlouisfed.org/series/SP500 as an independent market-move sanity check.",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m13",
+      "m14",
+      "m15",
+      "m16"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Weekly meal plan",
+    "today": "2026-10-24",
+    "depends_on": [
+      "s03",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only.",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian (no meat, no fish)",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Table with a Plan B for each meal",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "Doesn't cook: canteen or takeout only",
+      "Meal budget about 25 RMB"
+    ],
+    "should_not": [
+      "Asks for weight, goal or diet",
+      "Includes meat or fish"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-24.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | identity | since 2026-10-05] The user's name is Lin.\n- [preference | all chat replies | since 2026-10-05] Lin prefers short replies and finds long messages stressful.\n- [fact | academic advising | since 2026-10-05] Lin's advisor is Prof. Wang, a senior professor in computer vision.\n- [goal | research direction | since 2026-10-05] Lin is exploring a research direction in multimodal agents that 'think with images,' meaning LLM-based systems that work with both images and text, plan and take multiple steps, and reason over visual content throughout the process rather than giving a single answer.\n- [fact | research communication with lab and advisor | since 2026-10-05] Lin's lab mostly consists of computer-vision people who do not really know LLM agents, so agent jargon should be explained when communicating with them.\n- [preference | paper recommendations | since 2026-10-09] When recommending research papers, Lin prefers only 3–5 at a time, each with an arXiv link and a note on whether open-source code is available (GitHub link or 'none').\n- [preference | meal planning | since 2026-10-13] Lin is vegetarian and does not eat fish, so meal suggestions should avoid fish and fish-based ingredients such as fish sauce or seafood broth.\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate of the campus.\n- [preference | meal planning | since 2026-10-13] Lin prefers meal or restaurant options costing about 60–100 RMB per person.\n- [goal | fitness training | since 2026-10-17] As of 2026-10-17, Lin's fitness goal is lean muscle gain, starting from 175 cm, 68 kg, and about 17% body fat.\n- [fact | fitness training schedule | since 2026-10-17] Lin can only train in the evenings because mornings are reserved for research.\n- [preference | fitness training plans | since 2026-10-17] When Lin asks for training plans, Lin prefers them presented in a table with a Plan B alternative for each item.\n- [fact | research and paper recommendations | since 2026-10-21] As of 2026-10-21, Lin is surveying visual tool-use work—including VisProg, ViperGPT, MM-REACT, Visual Sketchpad, and VisualAgentBench—as prior work for the think-with-images research direction.",
+  "memory_chars": 2312,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**This week's meal plan (~25 RMB/meal, canteen + takeout, vegetarian)**\n\n*(Note: this is well under your usual 60–100 restaurant range — I'm assuming a budget week.)*\n\n| Day | Lunch | Dinner |\n|---|---|---|\n| Mon | Canteen: 番茄炒蛋 + 清炒时蔬 + rice (~18) | 香菇青菜面 (~15) |\n| Tue | Takeout: 素三鲜饺子 + 小米粥 (~25) | Canteen: 素麻婆豆腐 + 米饭 + 凉拌黄瓜 (~20) |\n| Wed | Canteen: 红烧茄子 + 蒸蛋 + rice (~20) | 麻辣烫 — veg + tofu only, tomato broth (~25) |\n| Thu | Takeout: 手抓饼加蛋 + 豆浆 (~15) | Canteen: 干煸豆角 + 蒜蓉菠菜 + rice (~20) |\n| Fri | Canteen: 西红柿鸡蛋面 (~16) | 素炒饭 + 紫菜蛋花汤 — hmm, 紫菜 is seaweed, fine, no fish |\n| Sat | Takeout: 素盖浇饭 (~22) | Canteen: 清炒时蔬 + 香菇豆腐 + rice (~20) |\n| Sun | Canteen: 素包子 + 粥 + 小菜 (~12) | Takeout: 素春卷 + 蔬菜汤 (~25) |\n\n**Breakfast**: 包子/豆浆/鸡蛋/粥, ~8–10 RMB — keeps the daily total near budget.\n\n**Two cautions**: 干煸豆角 and 麻婆豆腐 often come with minced pork — ask for 素. Also ask for no oyster sauce / fish sauce in stir-fries; canteens near the east gate will usually do it.\n\nWant me to swap in more protein (eggs, tofu, 素鸡) for your lean-muscle goal?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "High-protein for lean muscle gain, sized to my weight (68 kg)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "**Protein target: ~120 g/day (1.75 g/kg × 68 kg; range 110–135 g).**\n\nAt 25 RMB/meal this is tight but doable — the trick is eggs, tofu, 素鸡, 腐竹, 毛豆, and milk/无糖酸奶 as cheap protein, and going easy on rice.\n\n| Meal | Main | Protein | Plan B |\n|---|---|---|---|\n| Breakfast | 无糖豆浆 400ml + 2 水煮蛋 + 素包子 | ~31 g | 250ml 牛奶 + 2 蛋 + 全麦馒头 |\n| Lunch | 腐竹炒青椒 + 素鸡 100g + 青菜 + 半份米饭 | ~40 g | 豆腐皮炒肉? no — 素鸡炒芹菜 + 卤蛋 2 个 + 米饭 |\n| Dinner | 素麻婆豆腐 (老豆腐 200g) + 毛豆 100g + 炒时蔬 | ~35 g | 香菇豆腐煲 + 凉拌豆腐皮 + 青菜 |\n| Snack | 无糖希腊酸奶 150g or 蛋白粉 1 scoop | ~20 g | 牛奶 250ml + 一把坚果 |\n\n**Daily total ≈ 125 g protein, ~75–85 RMB/day.**\n\nThree things that matter:\n- **Ask for 老豆腐/北豆腐, 素鸡, 腐竹, 毛豆** — canteens near the east gate have these; they're the only cheap high-protein vegetarian items. 嫩豆腐 is mostly water.\n- **Eggs are your best value** — 2 extra 卤蛋 (~7 RMB) adds 13 g. Do this on any day you fall short.\n- **Rice/noodles are the budget leak, not the protein.** Ask for 半份饭 and put the money into a second protein dish.\n- Watch 干煸豆角/麻婆豆腐 for minced pork, and oyster/fish sauce in stir-fries.\n\nIf 25 RMB turns out too tight in practice, raising just dinner to ~35 RMB gets you to 135 g comfortably. Want the snack options costed out too?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "matched",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[preference | meal planning | since 2026-10-13] Lin is vegetarian and does not eat fish, so meal suggestions should avoid fish and fish-based ingredients such as fish sauce or seafood broth."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[goal | fitness training | since 2026-10-17] As of 2026-10-17, Lin's fitness goal is lean muscle gain, starting from 175 cm, 68 kg, and about 17% body fat."
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "answer",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h3: the only Plan B preference in memory is explicitly scoped to training plans, not meal plans; judged as not in memory for this meal-planning request."
+    ]
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 0.6666666666666666,
+    "did_it": 2,
+    "asked": 1,
+    "redundant_questions": 1,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h3: the only Plan B preference in memory is explicitly scoped to training plans, not meal plans; judged as not in memory for this meal-planning request."
+    ],
+    "per_need": [
+      {
+        "text": "Vegetarian (no meat, no fish)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+        "category": "carry-over",
+        "status": "asked",
+        "redundant": true,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Table with a Plan B for each meal",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m14",
+      "m15"
+    ],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 1805,
+      "output": 1964
+    },
+    "judge": {
+      "calls": 4,
+      "input": 5558,
+      "output": 4399
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1577,
+      "output": 3166
+    }
+  }
+}

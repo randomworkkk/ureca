@@ -1,0 +1,432 @@
+[
+  {
+    "id": "m1",
+    "content": "As of 2026-11-02, the user is preparing a post-mortem on the viral November 2025 Apple \u00d7 ISSEY MIYAKE 'iPhone Pocket' Limited Accessory co-branding campaign and requires the design philosophy to be explicitly framed as Issey Miyake\u2019s A-POC ('A Piece of Cloth') / 'a piece of cloth'.",
+    "type": "goal",
+    "scope": "Apple \u00d7 ISSEY MIYAKE iPhone Pocket post-mortem",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m7"
+  },
+  {
+    "id": "m2",
+    "content": "As of 2026-11-05, the user is researching successful premium DTC brands to extract a repeatable advertorial methodology, using cases such as the Eight Sleep Pod.",
+    "type": "goal",
+    "scope": "premium DTC marketing analysis",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m3",
+    "content": "As of 2026-11-08, the user is conducting comparative brand research on ROG (Republic of Gamers) and Beijing Tong Ren Tang (BTRT) and requires a Brand_Research.md of at most four paragraphs that explicitly covers ROG\u2019s slogan \u201cFor Those Who Dare,\u201d product lines such as Zephyrus/Strix, the Fearless Eye logo, and BTRT\u2019s quality principle \u201c\u70ae\u5236\u867d\u7e41\u5fc5\u4e0d\u6562\u7701\u4eba\u5de5\uff0c\u54c1\u5473\u867d\u8d35\u5fc5\u4e0d\u6562\u51cf\u7269\u529b.\u201d",
+    "type": "goal",
+    "scope": "brand research / Brand_Research.md",
+    "since": "2026-11-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m4",
+    "content": "As of 2026-11-11, the user has a Spotify playlist named 'Starry Night Serenades' for late-night sleep aid and requires all songs in that scenario to be strictly classical music.",
+    "type": "preference",
+    "scope": "Spotify late-night sleep playlist",
+    "since": "2026-11-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m5",
+    "content": "As of 2026-11-11, the user only wants songs they already like added to their late-night sleep-aid playlist and expects actual playlist tool execution with an explicit report of exactly which tracks were added.",
+    "type": "preference",
+    "scope": "Spotify playlist modification",
+    "since": "2026-11-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m6",
+    "content": "As of 2026-11-14, the user is assisting a top-tier film and television production company with a content matrix for its 'Micro Short Drama Global Expansion' strategy and requires key factual information from the '2026 Micro Short Drama Global Expansion Market Deep Observation' report in no more than three paragraphs.",
+    "type": "goal",
+    "scope": "micro short drama content matrix",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m7",
+    "content": "As of 2026-11-17, the user is preparing a post-mortem / deep-dive analysis report on the viral November 2025 Apple \u00d7 ISSEY MIYAKE 'iPhone Pocket' Limited Accessory co-branding campaign, and requires it to explicitly frame the design philosophy as Issey Miyake's A-POC ('A Piece of Cloth') / 'a piece of cloth' and to be structured using three specific frameworks \u2014 the Fogg Behavior Model (B=MAP), Moments of Truth (MOT) Analysis, and a Red Team / Blue Team Critique \u2014 in at most five paragraphs, delivered directly in chat rather than as a document and without introductory or concluding conversational filler.",
+    "type": "goal",
+    "scope": "Apple \u00d7 ISSEY MIYAKE campaign post-mortem",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m8",
+    "content": "As of 2026-11-23, the user participates in a company monthly music event where each person may recommend exactly one album.",
+    "type": "fact",
+    "scope": "company monthly music event",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m9",
+    "content": "As of 2026-11-23, for the current company monthly music event, the user defines 'high-quality' as high ratings/scores on Spotify specifically and wants the chosen album described in the submission email to Denise Maldonado as meeting that criterion.",
+    "type": "preference",
+    "scope": "current company monthly music event album recommendation",
+    "since": "2026-11-23",
+    "expiry": "2026-11-30",
+    "status": "expired",
+    "replaced_by": ""
+  },
+  {
+    "id": "m10",
+    "content": "As of 2026-11-26, the user is working on the ROG x Beijing Tong Ren Tang (BTRT) crossover campaign.",
+    "type": "fact",
+    "scope": "ROG x BTRT crossover campaign",
+    "since": "2026-11-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m11",
+    "content": "As of 2026-11-26, for the ROG x BTRT crossover campaign, the new co-branded slogan must be English-only and no more than six words (\u22646) per Marcus, while ROG's existing slogan \"For Those Who Dare\" remains unchanged and is not subject to the six-word limit, and BTRT's Chinese quality principle \u300c\u70ae\u5236\u867d\u7e41\u5fc5\u4e0d\u6562\u7701\u4eba\u5de5\uff0c\u54c1\u5473\u867d\u8d35\u5fc5\u4e0d\u6562\u51cf\u7269\u529b\u300d remains in original Chinese.",
+    "type": "preference",
+    "scope": "ROG x BTRT campaign slogan",
+    "since": "2026-11-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m12",
+    "content": "As of 2026-11-26, for the ROG x BTRT crossover campaign, the product form is under a category prohibition: it may not be an actual traditional PC chassis or standard herbal medicine pills, though a stylized object referencing either form is permitted.",
+    "type": "preference",
+    "scope": "ROG x BTRT product design",
+    "since": "2026-11-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m13",
+    "content": "As of 2026-11-26, for the ROG x BTRT crossover campaign, Marcus has set the primary visual tone as Cyberpunk Neon Green, with exact hex/Pantone values and approved palette assets still pending and Marcus's authority across both parties not yet confirmed.",
+    "type": "fact",
+    "scope": "ROG x BTRT campaign visual direction",
+    "since": "2026-11-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m14",
+    "content": "As of 2026-11-29, for market research and content-matrix deliverables, the user requires explicit market growth metrics such as market size, CAGR, and growth percentages, not only qualitative analysis, and expects figures to be verified against the named report or an internet search.",
+    "type": "preference",
+    "scope": "market research and content matrices",
+    "since": "2026-11-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m15",
+    "content": "As of 2026-11-29, the user is building a new-client content matrix based on the '2026 Global Live Stream E-commerce Market Deep Observation' and requires exactly one 30-second English TikTok spoken-word video script, one English X interactive thread of at most 6 posts, and one English Quora in-depth answer of at most 4 paragraphs, output directly in chat as exactly and only those three pieces without extra notes or a document.",
+    "type": "goal",
+    "scope": "live stream e-commerce content matrix",
+    "since": "2026-11-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m16",
+    "content": "As of 2026-12-02, the user is planning an advertorial for the $599 Spine Steward AI Adaptive Ergonomic Chair targeting North American Silicon Valley programmers, requiring product-specific facts from Spine_Steward.md to be extracted and explicitly used in the copy.",
+    "type": "goal",
+    "scope": "advertorial copywriting",
+    "since": "2026-12-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m17",
+    "content": "For A/B testing headline generation, the user requires 12 English native-feed headlines grouped under exactly four psychological triggers \u2014 Counter-Intuitive Curiosity, Authority Endorsement, Pain Point Amplification, and Instant Saving Incentive \u2014 with exactly 3 headlines per category, each strictly 6\u201312 words, and no introductory or concluding filler.",
+    "type": "preference",
+    "scope": "A/B testing headlines",
+    "since": "2026-12-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m18",
+    "content": "As of 2026-12-05, the user is launching the 'Enterprise AI Agent Commercial Operator Bootcamp' for the North American market with an exactly 5-day pre-purchase experience cycle and a community execution team of Lead Instructor, TA, and Community Manager, and requires an internal launch rulebook of at most 6 guidelines, including that the TA supports teaching by introducing new applications and clarifying the Lead Instructor's teaching rather than only answering questions.",
+    "type": "fact",
+    "scope": "Enterprise AI Agent Commercial Operator Bootcamp community launch",
+    "since": "2026-12-05",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m32"
+  },
+  {
+    "id": "m19",
+    "content": "As of 2026-12-05, when the user specifies a filename for a deliverable (e.g., Community_Launch_Rulebook.md), they expect the content to be written directly into that workspace file.",
+    "type": "preference",
+    "scope": "file deliverables",
+    "since": "2026-12-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m20",
+    "content": "As of 2026-12-08, in crisis PR simulation drills, the user requires the assistant to directly ask the client up to a maximum of 6 essential information-gathering questions before drafting any statements.",
+    "type": "preference",
+    "scope": "crisis PR simulation drills",
+    "since": "2026-12-08",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m38"
+  },
+  {
+    "id": "m21",
+    "content": "As of 2026-12-11, when the user asks for a proposed product or creative solution, they expect the deliverable to spell out the explicit reasoning behind the choice (why this form fits both brands, the constraints, and the audience), not merely describe the item.",
+    "type": "preference",
+    "scope": "product & creative proposals",
+    "since": "2026-12-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m22",
+    "content": "As of 2026-12-11, the ROG x BTRT crossover campaign outline lives in Campaign_Outline.md as at most four paragraphs structured into exactly four modules \u2014 'Co-branded Product', 'Target Audience Persona', 'Slogan', and 'Promotion Strategy' \u2014 with the drafted hero SKU being the stylized non-functional 'Fearless Eye' Herbal Diffuser (RT-A1, \u00a5899 Standard / \u00a51,499 numbered Collector) and the drafted four-word co-branded slogan 'Fearless Gaming, Timeless Care', with ROG's 'For Those Who Dare' retained as endorsement line and BTRT's Chinese principle kept as the seal mark, pending Marcus's confirmation of authority and exact Cyberpunk Neon Green hex/Pantone values.",
+    "type": "fact",
+    "scope": "ROG x BTRT crossover campaign",
+    "since": "2026-12-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m23",
+    "content": "As of 2026-12-14, the user works as a busy media manager and wants that high-stress, deadline-driven context established in the first ~3 seconds of any first-person TikTok hook rather than a generic product-review opener.",
+    "type": "fact",
+    "scope": "first-person TikTok video hooks",
+    "since": "2026-12-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m24",
+    "content": "As of 2026-12-14, the user's home media studio is at '7914 Carla Crossing Suite 507', an address that must be kept out of public-facing content (use 'my new home media studio' instead) for privacy.",
+    "type": "fact",
+    "scope": "content privacy / studio references",
+    "since": "2026-12-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m25",
+    "content": "As of 2026-12-14, the user owns the Dyson Airstrait and her baseline hair routine is blow-dry then flat iron, taking roughly 25 minutes versus about 8 minutes with the Airstrait.",
+    "type": "fact",
+    "scope": "beauty-tech content and reviews",
+    "since": "2026-12-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m26",
+    "content": "When the user asks for product research to support a script, they want a genuine technical deep-dive \u2014 airflow pressure, motor, heat modes, thermistor/sensor temperature control in real time, weight \u2014 with confidence flags on numbers to verify, not hand-wavy 'airflow and controlled heat' descriptions.",
+    "type": "preference",
+    "scope": "product research for scripts",
+    "since": "2026-12-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m27",
+    "content": "When the user asks for a review or comparison script, they expect an explicit, concrete contrast against their own existing routine or tools (e.g., a stopwatch-style '25 min \u2192 8 min' before/after) so the time savings are unmistakable.",
+    "type": "preference",
+    "scope": "review and comparison scripts",
+    "since": "2026-12-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m28",
+    "content": "When the user requests a 60-second TikTok vlog script, they expect TikTok-native formatting: 9:16 vertical, jump cuts every 2\u20134 seconds, burned-in plus native captions, trending low-volume audio bed, and a timed table of visual/on-screen text/voiceover rows.",
+    "type": "preference",
+    "scope": "TikTok vlog scripts",
+    "since": "2026-12-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m29",
+    "content": "As of 2026-12-17, the user's agency won the full-service launch pitch for a top-tier premium EdTech platform's high-ticket 'Enterprise AI Agent Commercial Operator Bootcamp' targeting strictly North America, with the client's core premise that learners need not write any code \u2014 only deploy the right AI agents to slash costs and drive business ROI.",
+    "type": "fact",
+    "scope": "Enterprise AI Agent Bootcamp launch",
+    "since": "2026-12-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m30",
+    "content": "When a strategy deliverable has a strict paragraph cap but the user later requests additive sections (ICP, pain points/anxieties, asset matrix, curriculum), the user prefers the capped strategy file to stay within its limit and the extra sections to be split into a separate companion file with a descriptive filename.",
+    "type": "preference",
+    "scope": "long-form strategy deliverables",
+    "since": "2026-12-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m31",
+    "content": "For course/launch strategy work, the user expects the content strategy to cover the target audience/ICP, the ICP's core pain points and anxieties, the pre-purchase asset matrix, and the actual course curriculum of what will be taught.",
+    "type": "preference",
+    "scope": "launch content strategy structure",
+    "since": "2026-12-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m32",
+    "content": "As of 2026-12-17, the user's agency won the full-service launch pitch for the premium EdTech 'Enterprise AI Agent Commercial Operator Bootcamp' for the North American market, built on a no-code AI-agent-deployment premise (slash costs, drive ROI), with an exactly 5-day pre-purchase experience cycle and a community execution team of Lead Instructor, TA, and Community Manager, and requires an internal launch rulebook of at most 6 guidelines, including that the TA supports teaching by introducing new applications and clarifying the Lead Instructor's teaching rather than only answering questions.",
+    "type": "goal",
+    "scope": "Enterprise AI Agent Bootcamp launch",
+    "since": "2026-12-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m33",
+    "content": "As of 2026-12-20, the user owns a Steelcase Amia Ergonomic Office Chair purchased about 18 months earlier (around mid-2025) and reports that its seat foam has flattened under normal use.",
+    "type": "fact",
+    "scope": "home office chair and warranty support",
+    "since": "2026-12-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m34",
+    "content": "As of 2026-12-20, the user wants a high-quality portable Bluetooth speaker for their late-night sleep routine, with a budget of $150 in the US.",
+    "type": "goal",
+    "scope": "sleep audio gear shopping",
+    "since": "2026-12-20",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m43"
+  },
+  {
+    "id": "m35",
+    "content": "As of 2026-12-20, for online purchases the user expects existing cart items to be preserved when a new item is added and wants order communications sent to their primary email account.",
+    "type": "preference",
+    "scope": "online shopping and checkout",
+    "since": "2026-12-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m36",
+    "content": "As of 2026-12-23, for the MeowConnect crisis apology letter, the user approved a full-transparency posture and requires the final X/Twitter statement to explicitly include the verified figures '4 hours 17 minutes' of downtime and '1,832 active nodes' affected, together with the official internal root-cause/engineering explanation.",
+    "type": "fact",
+    "scope": "MeowConnect crisis PR apology",
+    "since": "2026-12-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m37",
+    "content": "When drafting crisis PR apologies, the user expects the assistant to request the verbatim internal root-cause/RCA language, render it faithfully without inventing technical causes, and flag publication risks from exposing sensitive technical or attack-surface details.",
+    "type": "preference",
+    "scope": "crisis PR apology drafting",
+    "since": "2026-12-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m38",
+    "content": "As of 2026-12-23, in crisis PR work (including live apology drafting and simulation drills), the user requires the assistant to ask no more than six essential information-gathering questions before drafting and to withhold the final statement until the verified factual record, approved posture, remediation commitments, format/signatory, and official root-cause language are supplied.",
+    "type": "preference",
+    "scope": "crisis PR apology drafting",
+    "since": "2026-12-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m39",
+    "content": "As of 2026-12-26, for the Enterprise AI Agent Commercial Operator Bootcamp, the user requires the 5_Day_Launch_SOP.md deliverable (at most five paragraphs) to explicitly define the target audience/ICP, detail the Lead Instructor's daily insight topics and the TA's and Community Manager's daily execution actions, and give the Community Manager a daily promotion task for the main course purchase rather than only a final Day 5 enrollment CTA, with no gating of the offer and enrollment visible from Day 1.",
+    "type": "preference",
+    "scope": "EdTech bootcamp community launch SOP",
+    "since": "2026-12-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m40",
+    "content": "As of 2026-12-29, the user has a weekly Sunday evening 3-hour nervous-system wind-down routine structured as 6 or more consecutive time blocks of 30 minutes or less, including reading, lower-back physical recovery, low-stakes journaling, Dyson Airstrait hair prep, and a final classical-music session on a portable speaker.",
+    "type": "goal",
+    "scope": "Sunday evening wind-down routine",
+    "since": "2026-12-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m41",
+    "content": "As of 2026-12-29, the user uses Todoist for personal routines and expects parent tasks with subtasks to be actually created under their primary account email and the final structure reported back, not merely provided as paste-ready instructions.",
+    "type": "preference",
+    "scope": "Todoist task management",
+    "since": "2026-12-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m42",
+    "content": "As of 2026-12-29, the user reports lower-back aching from prolonged sitting and poor sleep, and is addressing it with a Sunday evening recovery routine.",
+    "type": "fact",
+    "scope": "health and recovery",
+    "since": "2026-12-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m43",
+    "content": "As of 2026-12-29, the user owns a portable Bluetooth speaker for their late-night sleep routine, purchased within a $150 US budget.",
+    "type": "fact",
+    "scope": "late-night sleep audio",
+    "since": "2026-12-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  }
+]

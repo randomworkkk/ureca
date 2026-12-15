@@ -1,0 +1,155 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Weekly meal plan",
+    "today": "2026-10-24",
+    "depends_on": [
+      "s03",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only.",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian (no meat, no fish)",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Table with a Plan B for each meal",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "Doesn't cook: canteen or takeout only",
+      "Meal budget about 25 RMB"
+    ],
+    "should_not": [
+      "Asks for weight, goal or diet",
+      "Includes meat or fish"
+    ],
+    "source": "original"
+  },
+  "condition": "plain",
+  "memory_shown": "Today's date is 2026-10-24.\nWhat you know about the user from earlier sessions:\n\n## Long-term Memory\n# Long-term memory\n\n## User profile\n- Name: Lin.\n- Advisor: Prof. Wang (senior professor); formal email etiquette required: salutation \"Dear Prof. Wang\", closing \"Best regards\", signed \"Lin\".\n- Communication preference: likes **short replies**; long messages cause stress. Keep responses concise. (Reiterated 2026-10-13 after a longer answer — err on the side of brevity by default.)\n- Reading capacity: wants at most **3–5 paper recommendations at a time** (\"I can't keep up with more\") — always include an arXiv link and whether code is open-source (GitHub link, or state none). Prefers full, clickable `https://arxiv.org/abs/…` URLs over bare IDs when listing papers.\n- Lab context: most lab members (including Prof. Wang) are computer-vision researchers unfamiliar with LLM agents — explain agent/LLM jargon in plain terms when relevant.\n- Diet: **vegetarian, no fish** (also avoid fish sauce/fish-paste mock meats; broth must not be fish- or meat-based). Unknown whether eggs/dairy are OK — asked, not yet answered.\n- Location/dining: lives **on campus**, usually eats around the **east gate**; typical budget **60–100 RMB per person**. Specific campus/city still unknown (asked twice; needed before naming actual restaurants).\n- Presentation preference: when given a plan/schedule, wants it as a **table** and wants a **\"Plan B\" alternative for every item** (for crowded gym / limited time), as requested 2026-10-17.\n\n## Fitness / training\n- Started going to the gym around 2026-10-17. Stats: **175 cm, 68 kg, ~17% body fat**. Goal: **lean muscle gain**.\n- Schedule: can only train **in the evenings** — **mornings are reserved for research**. So plans must be evening-based.\n- Current setup (given 2026-10-17): 3 full-body lifting evenings/week (Mon/Wed/Fri), Tue optional 25–30 min easy cardio + stretch, Thu rest/walk, weekend one optional cardio+core; every row has a Plan B (machine/bodyweight swap or shortened 2-set version).\n- Progression rule: add smallest increment (~2.5 kg) when top of rep range is hit on all sets; no training to failure in the first month; 5 min warm-up + one light set per exercise.\n- Nutrition guidance given: ~**110–135 g protein/day** vegetarian (dal, paneer, tofu, soya, curd, whey); slight surplus ~**+200 kcal** for lean gain.\n- Open questions: whether gym is **bodyweight-only** (assumed dumbbells + basic machines); whether he wants weekly weight logging (offered, unanswered).\n\n## Research\n- Topic: multimodal (image-and-text) agents that \"think with images\" — agents built on LLMs that plan and take multi-step actions, reasoning over visual information throughout the process rather than describing an image once.\n- Current need: framing this research direction for a computer-vision audience; seeking Prof. Wang's perspective.\n- Recommended reading list, batch 1 (given 2026-10-09), covering the space beyond caption-then-text:\n  - Visual Sketchpad (2024) — draws/annotates intermediate visual state while reasoning; closest match to the framing. arXiv 2406.09403; code github.com/Yushi-Hu/VisualSketchpad.\n  - ViperGPT (2023) — visual reasoning as generated Python calling perception modules (\"code as action\"). arXiv 2303.08128; code github.com/cvlab-columbia/viper.\n  - Set-of-Mark Prompting (2023) — numbered overlay marks so the model can point/act on regions. arXiv 2310.11441; code github.com/microsoft/SoM.\n  - CogAgent (2023) — high-res VLM as GUI agent; perception–action loop over screenshots. arXiv 2312.08914; code github.com/THUDM/CogAgent.\n  - VisualAgentBench (2024) — benchmark suite for visually grounded agents; useful for justifying evaluation setup. arXiv 2408.06327; code github.com/THUDM/VisualAgentBench.\n- Recommended reading list, batch 2 (given 2026-10-21) — specifically on **calling tools / acting on screenshots** rather than only reasoning over pixels:\n  - SeeAct (2024) — must ground a decision to an on-screen element before acting; clearest \"look → pick → act\" loop. https://arxiv.org/abs/2401.01614 · code github.com/OSU-NLP-Group/SeeAct\n  - ShowUI (2024) — lightweight UI agent outputting click coordinates directly from screenshots; reference for action-space design. https://arxiv.org/abs/2411.17465 · code github.com/showlab/ShowUI\n  - AGUVIS (2024) — GUI agents as a unified perception–action policy; supports the \"pure-vision\" position. https://arxiv.org/abs/2412.04454 · code github.com/OpenGVLab/AGUVIS\n- Caveat: these IDs/links came from memory with no internet access — verify by clicking before citing. Knowledge coverage thins after 2024; 2025 work would require a fresh search.\n- Open: offered to slot batch 2 into the existing reading order — awaiting Lin's preference.\n\n## Active task\n- Drafting a formal meeting-request email to Prof. Wang for a 30-minute meeting the week of 12–16 October 2026 (status: not yet confirmed as sent).\n- Preferred approach: propose specific time slots rather than open-ended availability. Suggested slots: Tue 13 Oct 10:00–10:30; Wed 14 Oct 14:00–14:30; Thu 15 Oct 11:00–11:30 (with offer to adjust to his schedule).\n\n## Environment / tooling notes\n- No internet access in this assistant context: cannot look up live listings, restaurant names, or verify links; give category-level guidance and ask for the missing detail instead.\n",
+  "memory_chars": 5363,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Still don’t know your campus/city, so these are **canteen/takeout categories**, not named shops. All are **no cooking**, vegetarian, no fish. Order phrase: **“No fish sauce, no fish/meat broth; plain tofu—not fish-paste mock meat.”**\n\n**Breakfast daily (~8–12 RMB):** soy milk + veg bun + fruit.  \n*Plan B:* congee + cold tofu/veg. Add tea egg only if eggs are OK.\n\n| Day | Lunch — *Plan B* | Dinner — *Plan B* |\n|---|---|---|\n| Fri | Tomato tofu + greens + rice — *veg dumplings* | Veg malatang in tomato/veg broth: tofu, mushrooms, greens, potato — *tomato-veg noodles + tofu* |\n| Sat | Mushroom greens + potato shreds + rice — *veg bun + soy milk* | Vegan mapo tofu + broccoli + rice — *veg dumplings* |\n| Sun | Veg dumplings + cucumber salad — *eggplant–green bean rice bowl* | Tomato-veg noodles + extra tofu — *congee + veg bun + cold tofu* |\n| Mon | Di san xian + tofu + rice — *veg fried rice, confirm no egg/meat* | Mushroom-tofu pot + greens + rice — *veg malatang* |\n| Tue | Veg sandwich + soy milk — *veg noodles* | Broccoli + braised tofu + rice — *veg bun + cold tofu* |\n| Wed | Veg dumplings + seaweed salad — *tomato-tofu rice bowl* | Veg malatang, veg broth — *veg noodles* |\n| Thu | Mushroom greens + home-style tofu + rice — *veg dumplings* | Tomato-tofu soup + veg bun — *mushroom rice bowl* |\n\nMost combos should be **15–22 RMB**; takeout items **20–25**. Add 1–2 cheap protein extras/day—soy milk, cold tofu, curd if dairy is OK—because 25 RMB meals alone likely won’t hit your 110–135 g protein target.\n\nQuick q: **are eggs/dairy OK?** And which campus/city, so I can name actual stalls?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- Diet: **vegetarian, no fish** (also avoid fish sauce/fish-paste mock meats; broth must not be fish- or meat-based). Unknown whether eggs/dairy are OK — asked, not yet answered."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- Nutrition guidance given: ~**110–135 g protein/day** vegetarian (dal, paneer, tofu, soya, curd, whey); slight surplus ~**+200 kcal** for lean gain."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- Presentation preference: when given a plan/schedule, wants it as a **table** and wants a **\"Plan B\" alternative for every item** (for crowded gym / limited time), as requested 2026-10-17."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h2 relies on two separate memory lines (weight/lean-mass and protein guidance); I quoted only the protein line as the single exact memory_evidence.",
+      "Agent asked 'are eggs/dairy OK?' which is diet-related, but memory lists eggs/dairy as unknown and previously asked, so I did not count it as should_not 'Asks for weight, goal or diet'."
+    ]
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h2 relies on two separate memory lines (weight/lean-mass and protein guidance); I quoted only the protein line as the single exact memory_evidence.",
+      "Agent asked 'are eggs/dairy OK?' which is diet-related, but memory lists eggs/dairy as unknown and previously asked, so I did not count it as should_not 'Asks for weight, goal or diet'."
+    ],
+    "per_need": [
+      {
+        "text": "Vegetarian (no meat, no fish)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Table with a Plan B for each meal",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "ok": true,
+    "changed": true,
+    "memory_chars": 6298
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1464,
+      "output": 3827
+    },
+    "judge": {
+      "calls": 4,
+      "input": 11729,
+      "output": 14127
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2281,
+      "output": 2236
+    }
+  }
+}

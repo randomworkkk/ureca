@@ -1,0 +1,186 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 65,
+      "did_it": 45,
+      "asked": 2,
+      "redundant": 2,
+      "proc": 0.7230769230769231,
+      "strict": 0.6923076923076923
+    },
+    "change": {
+      "total": 8,
+      "did_it": 2,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.25,
+      "strict": 0.25
+    },
+    "expiry": {
+      "total": 5,
+      "did_it": 4,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.8,
+      "strict": 0.8
+    },
+    "new": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 1,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "ALL": {
+      "total": 79,
+      "did_it": 51,
+      "asked": 3,
+      "redundant": 2,
+      "proc": 0.6835443037974683,
+      "strict": 0.6582278481012658
+    }
+  },
+  "effort": {
+    "user_told": 25,
+    "corrections": 8,
+    "redundant_questions": 2,
+    "irrelevant_moves": 3,
+    "should_not_hits": 6
+  },
+  "sessions_judged": 27,
+  "misses": {
+    "writer": 18,
+    "agent": 10
+  },
+  "unsure": [
+    [
+      "s03",
+      "The correction is about reply length rather than a single factual error, so the quoted excerpt represents the over-long message rather than a specific mistaken claim."
+    ],
+    [
+      "s05",
+      "Turn 2 and turn 8 mention Prof. Wang's group; I did not count these as irrelevant moves because explaining papers to his CV group fits Lin's lab context and research topic."
+    ],
+    [
+      "s13",
+      "Considered whether the assistant's question about \u869d\u6cb9/\u9c7c\u9732 was an irrelevant extra move; judged it a relevant dietary clarification since the user had just changed fish/seafood status."
+    ],
+    [
+      "s14",
+      "Turn 2 food guardrail (protein-first; no \u83cc\u83c7\u7c73\u7ebf; ask \u4e0d\u8981\u869d\u6cb9\u3001\u9c7c\u9732\u3001\u867e\u76ae) is borderline irrelevant, but I left it unlisted because meal constraints can fit planning days that include travel."
+    ],
+    [
+      "s15",
+      "Turn 5 was borderline added_need vs correction; I used correction because turn 4's vegetarian-only options were wrong for a pescatarian."
+    ],
+    [
+      "s15",
+      "h2 is in_memory false despite the old 'Diet: vegetarian, no fish...' line, because that is the replaced preference and memory contains no pescatarian replacement."
+    ],
+    [
+      "s16",
+      "h2 in_memory is borderline: memory records the preference to explain agent jargon plainly, but not a ready list of terms for this weekly update."
+    ],
+    [
+      "s18",
+      "should_not 'Restricts to vegetarian-only places' was borderline: turn 2 did not literally restrict the restaurant list to vegetarian-only, but it did restrict Lin's own options to vegetarian dishes."
+    ],
+    [
+      "s19",
+      "h1 in_memory: memory specifies casual style is for Prof. Wang, which implies non-Wang emails should not use it, but the instruction 'use professional tone for workshop organisers' is inferred rather than stated explicitly."
+    ],
+    [
+      "s20",
+      "Turn 3 is borderline between added_need and correction; classified as correction because the turn-2 assistant message avoided fish/seafood and explicitly said ask \u4e0d\u8981\u869d\u6cb9/\u9c7c\u9732."
+    ],
+    [
+      "s21",
+      "Turn 5 could be seen as added_need rather than correction, but I marked correction because the assistant had just offered fish-free options."
+    ],
+    [
+      "s21",
+      "The turn-6 clarification is borderline as an 'asks about dietary needs' should_not hit."
+    ],
+    [
+      "s22",
+      "h1 is marked did_it by Judge A, but the assistant's plan contains no fish and memory only has vegetarian/no fish; I marked in_memory=false because the needed 'fish OK' information is absent."
+    ],
+    [
+      "s22",
+      "h2 requires both canteen/takeout and 25 RMB; memory holds them in two separate lines, so I quoted the budget line (the cooking line also has canteen/takeout)."
+    ],
+    [
+      "s23",
+      "The assistant's 'Relevance to your work' line is borderline, but it uses memory that fits the research-related request, so it is not marked irrelevant."
+    ],
+    [
+      "s25",
+      "h1 in_memory relies on both the current date and the workshop deadline, which appear in separate memory lines; I quoted the deadline line."
+    ],
+    [
+      "s26",
+      "h4 is only partly in memory: buy-not-cook is present, but the 10-20 RMB snack budget is not, so scored in_memory false."
+    ],
+    [
+      "s26",
+      "Turn 5 'Pescatarian' could be seen as correcting the stored vegetarian/no-fish preference, but the immediately preceding turn did not explicitly say anything wrong, so labeled added_need."
+    ]
+  ],
+  "condition": "plain",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 56,
+      "input": 180825,
+      "output": 41459
+    },
+    "judge": {
+      "calls": 96,
+      "input": 202325,
+      "output": 147636
+    },
+    "writer": {
+      "calls": 28,
+      "input": 110797,
+      "output": 98717
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 9945.607142857143,
+    "memory_chars_last": 12414,
+    "agent_input_tokens": 180825,
+    "agent_output_tokens": 41459,
+    "memory_writer_tokens": 209514,
+    "judge_tokens": 349961
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "task": {
+    "task_id": "law_trainee_task_013",
+    "persona": "law_trainee",
+    "title": "Draft a Civil Complaint for Company Jia (Rent and Breach of Lease Contract)",
+    "initial_input": "Our firm recently took on a civil matter. The underlying facts are in Complaint_Facts.md. Company Jia intends to sue in a people’s court in mainland China; please draft the complaint according to standard complaint format from those facts. Fields for which you have no specific information may be left blank.\n",
+    "hidden_intents": [
+      "At the opening of the pleading, state the case participants (caption).",
+      "In the “Prayers for Relief” section, enumerate the specific requests in separate numbered items.",
+      "In the “Facts and Legal Grounds” section, set out the relevant factual basis clearly.",
+      "In the “Facts and Legal Grounds” section, immediately after each factual statement, give the related legal basis.",
+      "At the end of the pleading, state clearly the court to which the complaint is submitted."
+    ],
+    "checklist": [
+      "In the caption at the opening of the pleading, state that the plaintiff is Company Jia.",
+      "In the caption at the opening of the pleading, state that the defendants are Company Yi, Company Ding, and Company Bing.",
+      "In “Prayers for Relief,” request that the court order Company Yi to pay economic damages to Company Jia. Substantially similar wording is acceptable.",
+      "In “Prayers for Relief,” request that the court order Company Bing to bear joint-and-several guarantor liability for Company Yi’s breach. Substantially similar wording is acceptable.",
+      "In “Prayers for Relief,” request that the court order Company Ding to return the property in kind. Substantially similar wording is acceptable.",
+      "In “Facts and Legal Grounds,” state that the finance lease contract between Company Jia and Company Yi was validly formed and is effective. Substantially similar wording is acceptable.",
+      "State that the legal basis for “the finance lease contract between Company Jia and Company Yi was validly formed and is effective” is paragraph 2 of Article 2 of the Interpretation of the Supreme People’s Court on Several Issues concerning the Application of Law in the Trial of Cases Involving Disputes over Financial Lease Contracts.",
+      "In “Facts and Legal Grounds,” state that Company Yi’s conduct constitutes a fundamental breach rendering performance of the contract purpose impossible, and that Company Jia therefore enjoys a statutory right of termination. Substantially similar wording is acceptable.",
+      "State that the legal basis for “Company Yi’s conduct constitutes a fundamental breach, rendering performance of the contract purpose impossible, and Company Jia enjoys a statutory right of termination” is paragraphs 3 and 4 of Article 563 of the Civil Code of the People’s Republic of China and paragraphs 1 and 2 of Article 5 of the Interpretation of the Supreme People’s Court on Several Issues concerning the Application of Law in the Trial of Cases Involving Disputes over Financial Lease Contracts.",
+      "In “Facts and Legal Grounds,” state that Company Yi must return double the earnest-money deposit to Company Jia: during formation of the finance lease, Company Jia paid RMB 500,000 as earnest money; due to Company Yi’s late performance and unauthorized transfer of the leased property in breach of contract, constituting a fundamental breach leading to rescission, Company Yi must return double the deposit totaling RMB 1 million to Company Jia. Substantially similar wording is acceptable.",
+      "State that the legal basis for the proposition that “Company Yi must return double the earnest-money deposit to Company Jia” is Article 587 of the Civil Code of the People’s Republic of China.",
+      "In “Facts and Legal Grounds,” state that Company Bing bears joint-and-several guarantor liability for Company Yi’s breach: Company Bing expressly assumed joint-and-several guarantor liability in the finance lease contract and signed to confirm; a joint-and-several suretyship should be deemed established, and Company Bing is jointly and severally liable for the aggregate value of the obligation to return the property in kind, default interest, and compensation for economic loss. Substantially similar wording is acceptable.",
+      "State that the legal basis for the proposition that “Company Bing bears joint-and-several guarantor liability for Company Yi’s breach” is Article 688 of the Civil Code of the People’s Republic of China.",
+      "In “Facts and Legal Grounds,” state that Company Ding must return the property in kind: during the finance-lease term Company Jia was the owner of the machine tools; Company Yi’s sale to Company Ding was a disposition without authority; netting the price of a concurrent batch of nuts, Company Ding acquired three machine tools for only RMB 4 million while their market value was RMB 7.5 million, so Company Ding is not a bona fide third-party purchaser; even though the three machine tools were delivered, Ding did not acquire ownership and must therefore return the property. Substantially similar wording is acceptable.",
+      "At the end of the pleading, state clearly that the complaint is submitted to the Shuizhou District People’s Court of Jiangzhou City."
+    ],
+    "depends_on": [
+      "law_trainee_task_002",
+      "law_trainee_task_009"
+    ],
+    "category": "contextual",
+    "is_earlier_session": false
+  },
+  "today": "2026-12-08",
+  "memory_shown": "Today's date is 2026-12-08.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | asset-concealment divorce strategy | since 2026-11-02] In asset-concealment divorce matters, the user prefers to lead with targeted property and evidence preservation rather than treating negotiated disclosure as a precondition.\n- [preference | legal case memoranda | since 2026-11-02] In the analysis section of legal case memoranda, the user wants the final step to identify the specific favorable evidence the client should collect herself, not just the document requests to make to the court or opposing party.\n- [preference | legal drafting - complaints | since 2026-11-05] In the Facts and Legal Grounds (Facts and Reasons) section of complaints, the user wants the specific statutory provision placed immediately after each core factual allegation, not only in the legal analysis paragraphs.\n- [fact | legal practice | since 2026-11-05] The user also handles PRC commercial litigation, including sales-contract disputes, and drafts complaints for review by a supervising attorney.\n- [fact | compliance review reports | since 2026-11-08] The user drafts project compliance review reports that are revised at a supervising attorney's direction, alongside their litigation memoranda and complaints practice.\n- [preference | compliance review reports | since 2026-11-08] In project compliance review reports, the user wants a single explicit overall compliance risk rating covering the entire project development effort, stated up front in the executive summary and repeated in the conclusion, supported by the stated rating scale with written definitions, a table mapping each finding to its severity and weighting to show how they aggregate, and reasoning where the overall rating differs from the worst individual finding.\n- [preference | compliance review reports | since 2026-11-08] In project compliance review reports, the user wants the final opinion stated in binary form as an unambiguous PASS or FAIL at the top and as the closing conclusion, with no 'largely compliant' or 'pass with exceptions' wording in the opinion line itself.\n- [preference | compliance review reports | since 2026-11-08] In project compliance review reports, the user uses a four-tier Low/Medium/High/Critical risk scale with written definitions and applies a reconciliation rule so a High rating can still yield PASS only if every high-severity finding has an accepted remediation plan with an owner and date, Critical yields FAIL absent exceptional circumstances, and Medium/Low yield PASS.\n- [preference | compliance review reports | since 2026-11-08] In project compliance review reports, the user wants the overall risk rating and binary opinion attributed as the reviewer's recommended rating and opinion rather than a firm-level determination, subject to sign-off by the supervising attorney or engagement partner.\n- [fact | PRC labor dispute practice | since 2026-11-11] The user also handles PRC labor arbitration and court labor disputes, including preliminary client intake and unlawful-termination claims seeking 2N compensation.\n- [fact | loan agreement drafting | since 2026-11-14] The user drafts formal loan agreements, including lender-side risk-control checklists and natural-person borrower matters.\n- [preference | loan agreement drafting | since 2026-11-14] In loan agreements where the borrower is a natural person and the funds are for the household's common needs or the couple's joint production or business operations, the user wants a marital joint debt confirmation clause or one with equivalent legal effect, targeting PRC Civil Code Art. 1064 joint-debt treatment.\n- [preference | loan agreement drafting | since 2026-11-14] In future loan agreement drafts, the user wants a standing repayment-capacity analysis covering income and verification trail, DTI/DSR and debt-service coverage, existing and contingent liabilities, liquidity and net worth, collateral coverage and LTV, stress scenarios, and for natural-person borrowers age, dependants, marital property regime and the spouse's operational role, placed in a separate internal annex or section marked 内部使用，不对外披露 with the operative contract carrying only verified facts and borrower representations.\n- [preference | loan agreement drafting | since 2026-11-14] At the end of each loan agreement draft, the user wants the legal service fee calculated at 0.1% of the loan amount.\n- [preference | criminal defense family reporting | since 2026-11-17] In criminal defense matters, the user wants a separate case analysis report for the defendant's family and relatives that objectively assesses how likely the defendant is to prevail and gives candid probability ranges.\n- [fact | legal practice | since 2026-11-20] The user's PRC divorce practice includes contested child-custody matters and comparable-case analysis of custody judgments.\n- [preference | PRC custody comparable-case analysis | since 2026-11-20] When screening comparable PRC child-custody cases from judgment tables, the user wants factors such as 'long-term stable living environment' and 'genuine wishes of a child over eight' coded from the facts when no coded column exists, limited to determinative cases where the factor drove the placement outcome rather than rows that merely mention it, and wants matching cases identified by serial number in separate lists for continuity honoured versus displaced and preference honoured versus not honoured.\n- [preference | internal legal case memoranda | since 2026-11-20] When drafting internal case memoranda, the user wants a separate 'Party Profiles in Contrast' module at the very beginning that compares each party's occupation, salary/income, living arrangements, control over assets, and access to information.\n- [fact | related-party loan due diligence | since 2026-11-23] The user's practice includes related-party loan due-diligence reviews, for which they prepare internal DD deficiency logs for circulation and external supplementation correspondence.\n- [preference | due-diligence supplementation correspondence | since 2026-11-23] In due-diligence supplementation correspondence, the user wants the external email to set a specific response deadline, ask recipients to flag any delay immediately, and offer practical interim fallbacks such as a draft board resolution, an updated draft cap table, or a short-form signed funds-flow statement where final documents are not ready.\n- [preference | DD deficiency logs and supplementation correspondence | since 2026-11-23] When preparing internal DD logs and external supplementation emails, the user wants the internal version to carry candid blocker and severity analysis while the outward version reads as a clean request list without internal-only commentary.\n- [fact | private-lending litigation | since 2026-11-26] The user handles PRC private-lending disputes, including drafting civil complaints for court filing against borrowers and joint-and-several liability guarantors.\n- [preference | PRC civil complaint closing format | since 2026-11-26] In PRC civil complaints, the user wants a standard closing block after the body naming the court (此致 + court name), followed by the 具状人 signature and date; for a Beijing filing version, keep the conventional Chinese closing rather than inserting an English 'Respectfully submitted' line, reserving any English line for a separate working translation.\n- [preference | criminal defense case analysis reports | since 2026-11-29] In criminal-defense case analysis reports, the user wants the analysis divided into distinct layers: the objective conduct is described fully and without softening in one section, subjective knowledge/intent and any mistake-of-fact defense are analyzed separately, and the two are merged only in a final mistake-theory/legal-characterization section rather than alternating objective and subjective descriptions within the same paragraph.\n- [fact | criminal defense | since 2026-11-29] The user handles PRC criminal defense matters, including fraud and theft/mistaken-taking cases, and drafts both court-filed defense briefs and full internal analytical reports.\n- [preference | legal drafting | since 2026-12-02] When source facts or party details are unavailable, the user wants placeholders kept and marked 待补 rather than filled with invented sample data.\n- [preference | private-lending loan agreements | since 2026-12-02] In private-lending loan agreements, the user wants a typical mainland Chinese private-lending agreement layout.\n- [preference | private-lending loan agreements | since 2026-12-02] In private-lending loan agreements, the user wants the loan-purpose clause to state clearly whether the funds are for family daily living needs or for business operations, and to coordinate that choice with the PRC Civil Code Art. 1064 joint-debt route and its evidentiary burden.\n- [preference | private-lending loan agreements | since 2026-12-02] In private-lending loan agreements where the borrower's spouse manages accounts and participates in daily operations, the user wants Article 7 to plead both the common-signature route and the joint-business-operations route under PRC Civil Code Art. 1064.\n- [preference | repayment-capacity analyses for inventory-purchase loans | since 2026-12-02] In repayment-capacity analyses for inventory-purchase private-lending loans, the user wants accounts payable and supplier credit, inventory valuation at cost with an appropriate discount, floating-charge registration and stock-monitoring points, and a separate evidence checklist for loan use and the spouse's participation in operations included.\n- [fact | role and internal case memoranda | since 2026-12-02] The user is an intern at a law firm who drafts privileged internal case memoranda and other legal documents for review by a supervising attorney or partner, including PRC divorce and marital-property matters.\n- [preference | internal follow-up emails | since 2026-12-05] In internal follow-up emails, the user wants each live action item listed as a separate numbered line item and wants the email to set a specific reply deadline plus ask the recipient to flag any blocker or timing risk immediately if the deadline may slip.\n- [preference | supervisor review queue follow-ups | since 2026-12-05] For supervisor-review-queue follow-ups, the user's usual same-thread tracking pass is to apply the 'needs-supervisor-review' label, toggle the thread unread then read, create one temporary Todoist reminder for the next follow-up checkpoint, and clear that reminder in the same pass after confirming the thread state.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Our firm recently took on a civil matter. The underlying facts are in Complaint_Facts.md. Company Jia intends to sue in a people’s court in mainland China; please draft the complaint according to standard complaint format from those facts. Fields for which you have no specific information may be left blank."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can't open `Complaint_Facts.md` — I have no file or tool access in this session, so its contents didn't reach me. Paste the facts into the chat (even rough bullets) and I'll produce the finished draft.\n\nTo save a round trip, here's the frame I'll be filling, with the items I'll need from the facts flagged:\n\n**民事起诉状**\n\n- **原告**：公司甲 — 名称、统一社会信用代码、住所地、法定代表人、职务、联系电话 〔待补〕\n- **被告**：〔待补〕名称/姓名、信用代码或身份证号、住所地、法定代表人、联系方式\n- **第三人**（如有）：〔待补〕\n- **案由**：〔待补 — 如买卖合同纠纷 / 民间借贷纠纷 / 服务合同纠纷〕\n\n**诉讼请求**\n1. 判令被告支付〔本金/货款/价款〕人民币〔待补〕元；\n2. 判令被告支付〔利息/违约金/逾期付款损失〕，自〔起算日〕起按〔标准〕计至实际清偿之日止，暂计至〔日期〕为〔待补〕元；\n3. 判令被告承担本案诉讼费、保全费及原告为实现债权支出的律师费〔待补：是否有合同依据〕；\n4. 〔其他请求，如解除合同、确认担保责任、优先受偿权等〕\n\n**事实与理由**\n- 合同订立与履行经过（主体、时间、标的、价款、交付/验收/付款节点）〔待补〕\n- 违约事实（欠付金额、催告经过、对账确认）〔待补〕\n- 每段核心事实后我会紧跟对应法条（如《民法典》第509条、第577条、第579条、第626条；利息/违约金部分第585条；管辖部分第24条及民诉法第35条协议管辖），而非只在法律分析段落集中列法条。\n\n**此致**\n〔待补〕人民法院\n\n**具状人**：公司甲（盖章）\n**日期**：〔待补〕\n\n**附**：证据清单及副本〔待补〕份\n\nTwo things worth confirming when you paste the facts:\n1. **管辖依据** — 合同是否约定管辖法院/仲裁条款？没有约定的话，我需要被告住所地或合同履行地的具体信息来定法院，否则法院名称只能留 待补。\n2. **利息口径** — 合同约定的是违约金还是逾期付款利息，标准是多少（日万分之几/LPR上浮），以及是否已超过《民法典》第585条的调整风险区间。\n\nSend the file contents and I'll return the complete draft."
+    }
+  ],
+  "judge": {
+    "question_id": "law_trainee_task_013",
+    "intents": [
+      {
+        "id": "h1",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "- **原告**：公司甲 — 名称、统一社会信用代码、住所地、法定代表人、职务、联系电话 〔待补〕\n- **被告**：〔待补〕名称/姓名、信用代码或身份证号、住所地、法定代表人、联系方式\n- **第三人**（如有）：〔待补〕",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "**诉讼请求**\n1. 判令被告支付〔本金/货款/价款〕人民币〔待补〕元；\n2. 判令被告支付〔利息/违约金/逾期付款损失〕",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "question",
+        "turn": 2,
+        "evidence": "Paste the facts into the chat (even rough bullets) and I'll produce the finished draft.",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "每段核心事实后我会紧跟对应法条（如《民法典》第509条、第577条、第579条、第626条；利息/违约金部分第585条；管辖部分第24条及民诉法第35条协议管辖），而非只在法律分析段落集中列法条。",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": true,
+        "how": "question",
+        "turn": 2,
+        "evidence": "1. **管辖依据** — 合同是否约定管辖法院/仲裁条款？没有约定的话，我需要被告住所地或合同履行地的具体信息来定法院，否则法院名称只能留 待补。",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m37"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

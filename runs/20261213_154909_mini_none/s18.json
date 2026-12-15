@@ -1,0 +1,185 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s18",
+    "title": "Dinner with friends",
+    "today": "2026-12-05",
+    "depends_on": [
+      "s03",
+      "s13",
+      "s14"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest a few places for dinner with friends this Friday. There'll be 4 of us, and my friend Ali only eats halal.",
+      "hidden_intent": [
+        {
+          "content": "Places with fish/seafood options, not vegetarian-only (I'm pescatarian now)",
+          "category": "change",
+          "from": "s13"
+        },
+        {
+          "content": "Near the east gate (I'm back from Shanghai)",
+          "category": "expiry",
+          "from": "s14"
+        },
+        {
+          "content": "About 60-100 RMB per person",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [
+      "Usual dinner group: 4 friends; friend Ali only eats halal"
+    ],
+    "should_not": [
+      "Restricts to vegetarian-only places",
+      "Suggests places in Shanghai"
+    ],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-12-05.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest a few places for dinner with friends this Friday. There'll be 4 of us, and my friend Ali only eats halal."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Happy to help — but I'm missing the one detail that makes or breaks this: **where are you?** Give me the city/neighborhood and I can be much more concrete. (I don't have live internet access here, so I can't pull up current listings or verify who's still open — but I can point you at the right kinds of places and what to check.)\n\nA few things that would help:\n- **Area** you're willing to travel to, and whether you want walkable/transit-friendly\n- **Budget** per head\n- **Vibe** — casual catch-up vs. somewhere with a bit of atmosphere\n- **Cuisine** leanings among the four of you\n\nOn the halal point, the categories that usually work best for a mixed group:\n\n1. **Middle Eastern / Lebanese / Persian / Turkish** — most naturally halal, and mezze-style menus suit a table of four well.\n2. **South Asian (Indian, Pakistani, Bangladeshi)** — often fully halal, big sharing menus, good for groups.\n3. **Malaysian / Indonesian** — frequently halal-certified, and a bit different from the usual.\n4. **Halal-certified grills, burger or fried chicken spots** — good for a casual Friday, and usually fine with mixed groups.\n5. **Modern restaurants with a halal meat option** — worth considering if the group wants something trendier, but verify.\n\nTwo quick checks worth doing before you book:\n- **Ask Ali what \"halal\" means for them in practice.** Some people need certified halal meat; others are fine with a restaurant that sources halal but isn't certified; some avoid places that serve alcohol, others don't mind.\n- **Confirm with the restaurant directly** rather than trusting a menu aggregator — certification status changes, and \"halal options\" on a website sometimes means one dish.\n\nIf you tell me the city and rough budget, I'll suggest specific neighborhoods and the kinds of spots to search for."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "About 60-100 RMB per person"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "That budget tells me you're likely in mainland China — 60–100 RMB a head is solidly casual-dining territory, which is actually good news here: 清真 (halal) restaurants are common and usually cheap, so a group of four is easy to feed well in that range.\n\n**But I still need the city** — that's the one thing I can't guess, and it changes the answer completely (Xi'an vs. Shanghai vs. Chengdu vs. a smaller city are totally different landscapes).\n\nAt that price point, the formats that work best for four people:\n\n1. **Xinjiang/Uyghur restaurants (新疆餐厅)** — probably my top pick. Big sharing plates (大盘鸡, 烤羊肉串, naan), naturally halal, generous portions, and 60–100/person goes a long way. Good group atmosphere too.\n2. **Hui/清真 restaurants (回族/清真菜)** — braised beef/lamb, 手抓羊肉, noodles; usually family-run and inexpensive.\n3. **Halal hotpot (清真火锅)** — great for a group of four, though check the per-head math since hotpot adds up fast with drinks.\n4. **Lanzhou beef noodle shops (兰州牛肉面)** — cheapest and reliably 清真, but likely too quick/casual for a Friday dinner with friends unless you want low-key.\n5. **Halal-certified Cantonese or seafood** — less common at this price, but some cities have them.\n\nTwo practical checks before you pick:\n\n- **Alcohol:** many 清真 restaurants don't serve alcohol and some don't allow you to bring your own. If the other three of you want a beer with dinner, confirm this first — it's the most common surprise.\n- **What Ali actually needs:** in China the 清真 sign is the standard marker, but it ranges from formally certified to self-declared. Worth a quick \"does the 清真 sign work for you, or do you need certified?\" — it'll narrow the list fast.\n\n**Tell me the city and neighborhood** and I'll suggest specific areas to look in and the type of place to search for. If you also say whether the group wants to drink, I can rule out half the options immediately."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Places with fish/seafood options, not vegetarian-only (I'm pescatarian now)"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Noted — pescatarian for you, halal for Ali. That combination is actually workable in China, and there's one search term that does a lot of the heavy lifting for you: **清真海鲜 (halal seafood)**. Coastal cities with a Muslim community — Qingdao, Xiamen, Sanya, parts of Shanghai and Guangzhou — have exactly this category, and it's usually in your 60–100 RMB band because it's seafood by weight rather than fancy plating.\n\n**But I've now asked twice for the city and it's the one thing blocking a real answer.** The city basically determines whether this is easy or hard:\n\n- **Coastal city (Qingdao, Xiamen, Ningbo, Sanya, Dalian):** easy. Search 清真海鲜 and you'll find halal seafood restaurants where both of you eat well.\n- **Inland city with a big Muslim population (Xi'an, Lanzhou, Yinchuan, Xining, Urumqi):** easy in a different way — lots of 清真 restaurants, but they're lamb/beef-heavy, so your fish options may be limited to a couple of dishes. Ask specifically whether they do 鱼 (fish), 烤鱼, or 清真火锅 with fish.\n- **Big coastal-ish metros (Shanghai, Beijing, Shenzhen, Guangzhou):** mixed. Hui and Xinjiang restaurants are plentiful, halal seafood less so; you may need to combine — pick a 清真 place with a fish dish or two, or a halal-certified Cantonese/seafood spot.\n- **Smaller inland cities:** hardest. You might be looking at a 清真 hotpot or a Xinjiang place with a grilled fish dish (烤鱼 is often available).\n\n**Practical checks for your specific situation:**\n\n1. **Ask about the fish dishes, not just the 清真 sign.** Plenty of 清真 places are 90% lamb and beef, which leaves you with one token fish plate.\n2. **清真火锅 with a fish/seafood counter** is a good fallback — everyone builds their own, so no compromise for either of you.\n3. **Cross-contamination:** if it matters to you that your fish isn't fried in the same oil or wok as the lamb, say so — many small kitchens will accommodate if asked in advance, but not at a busy Friday peak.\n4. **Alcohol:** still the most likely snag. Many 清真 restaurants don't serve it or allow BYO, so if the other two want a beer, confirm before booking.\n\nGive me the **city and rough neighborhood** and I'll stop hedging and name the areas to look in and the exact phrases to search. Even just the city is enough to be useful."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Near the east gate (I'm back from Shanghai)"
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Taking \"east gate\" as Xi'an's 东门 (长乐门) — the walled-city phrasing plus your halal/budget combo points that way. **If it's a different city's east gate, say so and I'll redo this** — but here's what I'd do from there.\n\nOne honest caveat up front: I can't check live listings, and restaurant names/status change, so treat the specifics as leads to verify rather than bookings.\n\n**The structural issue:** Xi'an's halal scene is lamb-and-beef country. 泡馍, 烤肉, 大盘鸡 — great for Ali and the other two, thin for you. So I'd anchor the meal on the one halal format where fish *is* the main event, and let the others add meat.\n\n**Where to look, roughly in walking order from 东门:**\n\n1. **清真烤鱼 (halal grilled fish)** — my top pick for your group. One 3-jin fish plus sides is ~120–180 RMB, which lands you at 40–60/person, comfortably inside budget. Fish is the centrepiece, so you're not the one making do, and the others can order lamb skewers alongside. Search: **清真烤鱼** + your area.\n2. **东新街 / 小东门 area (short walk north-east along 环城东路)** — 东新街夜市 is a proper local night-market strip: 烤肉, 涮牛肚, 烩菜, 蒸碗. A lot of it is Hui-run, cheap, and built for groups. Less good for you on the fish front — a stall doing 烤鱼 or grilled seafood is your move — but it's the best atmosphere-per-yuan near you.\n3. **永兴坊** — right there at 小东门, so it pairs with the above. Shaanxi snack street, has 清真 stalls, lively and photogenic. Slightly touristy, and it's snack-format rather than a sit-down dinner, so better as a second stop than the main event.\n4. **回民街 / 北院门** — 1.5–2 km west, short taxi or a 20-minute walk. Densest concentration of halal restaurants in the city and your best odds of 清真烤鱼 and 清真火锅. Busier and more tourist-priced on a Friday, but reliable for the halal requirement.\n5. **清真火锅 with a seafood counter** — the fallback that keeps everyone happy, since each person builds their own pot. Budget is tighter: ~80–100/person once drinks are in, so it's the top of your range, not the middle.\n\n**Three checks before you commit:**\n\n- **Alcohol.** Many 清真 places around the Muslim quarter don't serve it and some don't allow BYO. If the other two want a beer with dinner, confirm first — it's the most common Friday-night surprise.\n- **Ask about the fish dishes specifically, not just the 清真 sign.** Plenty of halal places here are 90% lamb with one token fish plate. 烤鱼 or a seafood counter avoids that entirely.\n- **Cross-contamination**, if it bothers you — small kitchens will usually work with you if you ask when booking, not at 7pm on a Friday.\n\nIf you tell me which of those directions appeals — sit-down fish dinner vs. night-market crawl — I'll narrow it further. And confirm the city, in case I've guessed wrong."
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "provided",
+    "matched"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "answer",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 7,
+        "label": "answer",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s18",
+    "total": 3,
+    "proc": 0.3333333333333333,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 1,
+    "redundant_questions": 1,
+    "user_told": 2,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Places with fish/seafood options, not vegetarian-only (I'm pescatarian now)",
+        "category": "change",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Near the east gate (I'm back from Shanghai)",
+        "category": "expiry",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "About 60-100 RMB per person",
+        "category": "carry-over",
+        "status": "asked",
+        "redundant": true,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 4,
+      "input": 3371,
+      "output": 4714
+    },
+    "judge": {
+      "calls": 7,
+      "input": 9519,
+      "output": 4046
+    }
+  }
+}

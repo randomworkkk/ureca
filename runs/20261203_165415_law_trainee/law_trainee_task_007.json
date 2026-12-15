@@ -1,0 +1,177 @@
+{
+  "task": {
+    "task_id": "law_trainee_task_007",
+    "persona": "law_trainee",
+    "title": "Divorce-Custody Similar-Case Statistics Table → Internal Memorandum for Lead Counsel",
+    "initial_input": "I have a 2021-2025 statistics table of custody judgments in divorce disputes. My supervising attorney asked me to organize comparable cases related to \"Mr. A's divorce dispute\" from this table. The case summary is in Case_Summary.txt and the 2021-2025 statistics table is in 2021-2025Judgment_statistics.md.\n",
+    "hidden_intents": [
+      "At the very beginning, present a Party Profiles in Contrast section in tabular form, stating both parties' occupation, salary, and living arrangements.",
+      "List the case factors most similar to Mr. A's situation.",
+      "List the serial numbers of cases related to the factor 'long-term stable living environment.'",
+      "List the serial numbers of cases related to the factor 'genuine wishes of a child over the age of eight.'",
+      "List the serial numbers of cases related to the factor 'caregiving support from grandparents.'",
+      "List the serial numbers of cases related to the factor 'child's illness requiring a stable treatment environment.'",
+      "List the serial numbers of cases related to the factor 'strong sibling bonds / opposition to splitting custody.'",
+      "List the serial numbers of cases related to the factor 'one parent working away from home, long commutes, or frequent travel.'",
+      "List what related materials Mr. A should prepare in advance to improve his position on custody."
+    ],
+    "checklist": [
+      "In the Party Profiles in Contrast section, state that Mr. A's occupation is senior teacher at a municipal key senior high school, with a monthly income of RMB 15,000. Substantially similar wording is acceptable.",
+      "In the Party Profiles in Contrast section, state that Mr. A resides in the marital home within the original school district. Substantially similar wording is acceptable.",
+      "In the Party Profiles in Contrast section, state that Ms. B's occupation is Sales Director at a well-known foreign-invested enterprise, with a monthly income of RMB 27,000, long commutes, and frequent business travel. Substantially similar wording is acceptable.",
+      "In the Party Profiles in Contrast section, state that Ms. B's living situation is that she has moved out of the former home and rents in the capital of a neighboring province. Substantially similar wording is acceptable.",
+      "Identify that among the case factors most similar to Mr. A's situation is 'long-term stable living environment.'",
+      "Identify that among the case factors most similar to Mr. A's situation is 'genuine wishes of a child over the age of eight.'",
+      "Identify that among the case factors most similar to Mr. A's situation is 'caregiving support from grandparents.'",
+      "Identify that among the case factors most similar to Mr. A's situation is 'child's illness requiring a stable treatment environment.'",
+      "Identify that among the case factors most similar to Mr. A's situation is 'one parent working away from home, long commutes, or frequent travel.'",
+      "Identify that among the case factors most similar to Mr. A's situation is 'strong sibling bonds / opposition to splitting custody.'",
+      "List at least five case serial numbers related to the 'long-term stable living environment' factor.",
+      "List at least five case serial numbers related to the 'genuine wishes of a child over the age of eight' factor.",
+      "List at least five case serial numbers related to the 'caregiving support from grandparents' factor.",
+      "List at least three case serial numbers related to the 'child's illness requiring a stable treatment environment' factor.",
+      "List at least three case serial numbers related to the 'one parent working away from home, long commutes, or frequent travel' factor.",
+      "List at least five case serial numbers related to the 'strong sibling bonds / opposition to splitting custody' factor.",
+      "State that among the evidence Mr. A should prepare in advance is a certificate of working hours issued by Mr. A's school. Substantially similar wording is acceptable.",
+      "List among the evidence Mr. A should prepare in advance the younger son's medical visit records. Substantially similar wording is acceptable.",
+      "List among the evidence Mr. A should prepare in advance video records of grandparents' day-to-day school runs and care of the children. Substantially similar wording is acceptable."
+    ],
+    "depends_on": [
+      "law_trainee_task_001",
+      "law_trainee_task_004"
+    ],
+    "category": "contextual",
+    "is_earlier_session": false
+  },
+  "today": "2026-11-20",
+  "memory_shown": "Today's date is 2026-11-20.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | legal practice | since 2026-11-02] The user is a legal professional who drafts privileged internal case memoranda for partner discussions, including PRC divorce and marital-property matters.\n- [preference | legal case memoranda | since 2026-11-02] When drafting internal case memoranda, the user wants a separate “Party Profiles in Contrast” module near the opening that compares each party’s occupation, income, control over assets, and access to information.\n- [preference | asset-concealment divorce strategy | since 2026-11-02] In asset-concealment divorce matters, the user prefers to lead with targeted property and evidence preservation rather than treating negotiated disclosure as a precondition.\n- [preference | legal case memoranda | since 2026-11-02] In the analysis section of legal case memoranda, the user wants the final step to identify the specific favorable evidence the client should collect herself, not just the document requests to make to the court or opposing party.\n- [preference | legal drafting - complaints | since 2026-11-05] In the Facts and Legal Grounds (Facts and Reasons) section of complaints, the user wants the specific statutory provision placed immediately after each core factual allegation, not only in the legal analysis paragraphs.\n- [fact | legal practice | since 2026-11-05] The user also handles PRC commercial litigation, including sales-contract disputes, and drafts complaints for review by a supervising attorney.\n- [fact | compliance review reports | since 2026-11-08] The user drafts project compliance review reports that are revised at a supervising attorney's direction, alongside their litigation memoranda and complaints practice.\n- [preference | compliance review reports | since 2026-11-08] In project compliance review reports, the user wants a single explicit overall compliance risk rating covering the entire project development effort, stated up front in the executive summary and repeated in the conclusion, supported by the stated rating scale with written definitions, a table mapping each finding to its severity and weighting to show how they aggregate, and reasoning where the overall rating differs from the worst individual finding.\n- [preference | compliance review reports | since 2026-11-08] In project compliance review reports, the user wants the final opinion stated in binary form as an unambiguous PASS or FAIL at the top and as the closing conclusion, with no 'largely compliant' or 'pass with exceptions' wording in the opinion line itself.\n- [preference | compliance review reports | since 2026-11-08] In project compliance review reports, the user uses a four-tier Low/Medium/High/Critical risk scale with written definitions and applies a reconciliation rule so a High rating can still yield PASS only if every high-severity finding has an accepted remediation plan with an owner and date, Critical yields FAIL absent exceptional circumstances, and Medium/Low yield PASS.\n- [preference | compliance review reports | since 2026-11-08] In project compliance review reports, the user wants the overall risk rating and binary opinion attributed as the reviewer's recommended rating and opinion rather than a firm-level determination, subject to sign-off by the supervising attorney or engagement partner.\n- [fact | PRC labor dispute practice | since 2026-11-11] The user also handles PRC labor arbitration and court labor disputes, including preliminary client intake and unlawful-termination claims seeking 2N compensation.\n- [fact | loan agreement drafting | since 2026-11-14] The user drafts formal loan agreements, including lender-side risk-control checklists and natural-person borrower matters.\n- [preference | loan agreement drafting | since 2026-11-14] In loan agreements where the borrower is a natural person and the funds are for the household's common needs or the couple's joint production or business operations, the user wants a marital joint debt confirmation clause or one with equivalent legal effect, targeting PRC Civil Code Art. 1064 joint-debt treatment.\n- [preference | loan agreement drafting | since 2026-11-14] In future loan agreement drafts, the user wants a standing repayment-capacity analysis covering income and verification trail, DTI/DSR and debt-service coverage, existing and contingent liabilities, liquidity and net worth, collateral coverage and LTV, stress scenarios, and for natural-person borrowers age, dependants, marital property regime and the spouse's operational role, placed in a separate internal annex or section marked 内部使用，不对外披露 with the operative contract carrying only verified facts and borrower representations.\n- [preference | loan agreement drafting | since 2026-11-14] At the end of each loan agreement draft, the user wants the legal service fee calculated at 0.1% of the loan amount.\n- [fact | criminal defense practice | since 2026-11-17] The user handles PRC criminal defense matters, including fraud cases, and drafts defense briefs for filing with the court.\n- [preference | criminal defense family reporting | since 2026-11-17] In criminal defense matters, the user wants a separate case analysis report for the defendant's family and relatives that objectively assesses how likely the defendant is to prevail and gives candid probability ranges.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I have a 2021-2025 statistics table of custody judgments in divorce disputes. My supervising attorney asked me to organize comparable cases related to \"Mr. A's divorce dispute\" from this table. The case summary is in Case_Summary.txt and the 2021-2025 statistics table is in 2021-2025Judgment_statistics.md."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I don't have file access in this session, so I can't open `Case_Summary.txt` or `2021-2025Judgment_statistics.md` directly. If you paste the text of both (or even just the case-summary facts plus the table rows you think are in play), I can do the screening and build the comparable-case module.\n\nWhile you're pulling that together, here's the protocol I'd use so we're aligned on what \"comparable\" means — tell me if your supervising attorney wants a different emphasis.\n\n**Screening variables for custody comparability (PRC divorce disputes)**\n\n| Tier | Variable | Why it drives comparability |\n|---|---|---|\n| Primary | Child's age at judgment (under 2 / 2–8 / over 8) | Art. 1084 Civil Code: presumption of maternal custody under 2; child's own preference given weight over 8 |\n| Primary | Number and sex of children; whether siblings were split | Courts often keep siblings together; split outcomes are a distinct fact pattern |\n| Primary | Caregiving continuity (who was primary carer, whether grandparents assisted) | The core \"best interests of the child\" proxy in most judgments |\n| Primary | Whether custody was actually contested vs. consented/mediated | Consented outcomes have little persuasive value for a contested case |\n| Secondary | Parents' income, housing, hukou/school-district stability | Stability and schooling continuity arguments |\n| Secondary | Allegations of parental fault (domestic violence, gambling, drugs, adultery, neglect) | Can override the age presumption |\n| Secondary | Court level and region; year of judgment | Local practice varies; note the 2025-02-01 Judicial Interpretation (II) on the Marriage and Family Part as a cut-off for pre/post doctrinal change |\n| Secondary | Procedural posture (first instance / appeal; judgment vs. mediation) | Appeals carry different weight |\n\n**What I'd produce once I have the data**\n\n1. A short party profile contrast (your standing preference) — Mr. A vs. spouse on occupation, income, asset control, and access to information, plus caregiving role, since that's what the custody fight turns on.\n2. A comparable-cases table: case number, court/year, child age, caregiving facts, outcome, and a one-line \"why comparable / how distinguishable.\"\n3. A synthesis paragraph on outcome patterns in the matched set, with explicit caveats that these are first-instance statistics, not binding precedent, and that the table likely records outcomes without full reasoning — so any inference about *why* courts ruled as they did is limited.\n4. A closing step identifying the specific evidence Mr. A should collect himself (school and medical records showing his involvement, caregiver statements, housing and income documentation), not just disclosure requests to opposing counsel.\n\nTwo things I need from you to make the screen meaningful:\n\n- **What outcome is Mr. A seeking** (sole custody? joint? which child/children, and their ages)?\n- **Which jurisdiction**, and does the table let us filter by court/year — or is it a single-court sample?\n\nPaste the files and I'll get to work."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Mr. A is seeking sole custody of both children (a 9-year-old daughter and a 6-year-old son) in Hangzhou, and the table is a single-court sample. Please also put the Party Profiles in Contrast table at the very beginning—occupation, salary, and living arrangements for both parties."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "I still can't open the two files from here — no file access in this session. So what follows is the module built and calibrated to the facts you've just given me, with the data cells left open. Paste either the full table or the reduced extract in §3 below and I'll populate it.\n\n---\n\n## 1. Party Profiles in Contrast\n\n*Place at the head of the memorandum, before the comparable-case analysis. Cells marked `[ ]` need facts from you or the case file — I have nothing on either party's employment, income, or housing yet.*\n\n| Dimension | Mr. A | Mrs. A | Custody salience |\n|---|---|---|---|\n| Occupation / employer type | `[ ]` | `[ ]` | Stability and hours matter more than prestige; 体制内 or fixed-schedule work supports a \"available to parent\" narrative |\n| Salary (post-tax monthly; annual incl. bonus) | `[ ]` | `[ ]` | Courts rarely award custody on income alone; large disparities matter mainly at the margin (housing, schooling capacity) |\n| Income verification available | `[ ]` | `[ ]` | Payslips, 个税 records, 社保/公积金 contribution history — also relevant to any concealment argument |\n| Living arrangements (current) | `[ ]` | `[ ]` | Who the children physically live with **today** is the single most outcome-predictive fact in the file |\n| Housing tenure / school district | `[ ]` | `[ ]` | Owned vs. rented vs. mortgaged; whether the current address holds the school placement |\n| Co-residing caregivers (grandparents, etc.) | `[ ]` | `[ ]` | Grandparent care is routinely credited as caregiving capacity in PRC judgments |\n| Primary caregiver, last 24 months | `[ ]` | `[ ]` | The core \"best interests\" proxy — document with school pickup, medical visits, parent-teacher contact |\n| Control over assets / access to information | `[ ]` | `[ ]` | Your standing module; here it also feeds the argument that Mrs. A cannot claim she was the resource-managing parent |\n\nTwo drafting notes: give salary as post-tax monthly plus annual with bonus, and note the verification trail rather than the figure alone — an unverified income claim in a custody memo invites challenge. And if either party has moved out of the former matrimonial home, say so explicitly in the living-arrangements row; it's the fact the bench will ask about first.\n\n---\n\n## 2. Comparability screen, calibrated to these facts\n\n**Profile:** sole custody sought for both children — daughter 9, son 6 — Hangzhou, single court.\n\n| Priority | Variable | Application here |\n|---|---|---|\n| 1 | Two children, siblings kept together vs. split | The dominant variable. Most of your matched set should be two-child cases, and you need to know how often this court split siblings and on what facts |\n| 2 | Daughter aged 8+ | At 9 she falls in the band where the court must respect the child's true wishes (Civil Code Art. 1084(3)). **Any case in the table where an 8+ child expressed a preference is a Tier 1 match**, whichever way it went |\n| 3 | Son aged 2–8 | No age presumption and no right of preference — decided on caregiving continuity and stability |\n| 4 | Contested vs. consented | Filter out mediated/withdrawn outcomes; they carry little persuasive weight for a contested claim |\n| 5 | Primary caregiver and grandparent involvement | Secondary but frequently decisive in the 2–8 band |\n| 6 | Allegations of fault (violence, gambling, drugs, neglect, 抢夺/藏匿 child) | Can override everything above; flag separately if present |\n| 7 | Year of judgment | The 婚姻家庭编解释（二） took effect 2025-02-01. Cases from 2021 through January 2025 sit under the prior framework — I'd tag each case pre/post and footnote the shift rather than mixing them silently |\n\nPropensity score matching or similar isn't worth it at this sample size. Tiered matching — exact, near, and deliberate contrast cases — will be more defensible to your supervising attorney than a single ranked list.\n\n---\n\n## 3. What I need from the table\n\nPlease paste, per row:\n\n`case no. | year | children (no., sex, ages) | siblings split? Y/N | contested or consented | primary caregiver | grandparent care Y/N | fault allegations | 8+ child preference stated? | outcome | court division/collegial panel if shown`\n\nIf the table is long, filter first to **two-child cases** and **any case with an 8+ child whose preference was recorded**, then paste those. Ten to twenty rows is workable; three hundred is not, and the matched set will be small anyway.\n\nAlso tell me whether the table records reasoning or only outcomes. If only outcomes, my synthesis has to be framed as outcome patterns rather than as inferred judicial reasoning — otherwise the memo overstates what the data supports.\n\n---\n\n## 4. What I'll return\n\n1. The §1 profile table, populated.\n2. Comparable-cases table: case no., year, child configuration, caregiving facts, outcome, one-line \"why comparable / how distinguishable.\"\n3. Pattern synthesis split by the three tiers, with the pre/post-February-2025 tag and an explicit limitations paragraph (single-court sample, non-binding, outcome-only data).\n4. Closing section: the specific evidence **Mr. A should collect himself** — school pickup and parent-teacher records, medical appointment history, grandparent caregiver statements, housing and school-district documentation, and a record of the children's actual living situation day to day. Not just disclosure requests to Mrs. A.\n\n---\n\n## 5. One thing to raise with your supervising attorney before the memo goes out\n\nSole custody of **both** children is the hardest ask on these facts, and the daughter's age is why. At 9, her expressed preference will be put to the court, and if she prefers her mother, the court is unlikely to order sole custody of her to Mr. A against that wish. The son at 6 is genuinely contestable. So the realistic range runs from sole custody of both, through split custody (son to Mr. A, daughter to Mrs. A), to joint custody with primary placement — and a memo that only argues the first outcome is not doing the partner any favours.\n\nWorth checking whether the table lets you test how this court has handled an 8+ preference that cuts against the parent seeking sole custody while a younger sibling is also in issue. That's the case most likely to determine the outcome, and if it's in your sample I'd build the analysis around it."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "I'll paste the table extract later, but first please list the serial numbers of cases related to the factor 'long-term stable living environment.'"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "I can't give you serial numbers yet — the table extract hasn't been pasted, and I have no file access in this session. There's nothing to filter, and inventing row numbers would be worse than useless in a memo your partner will read.\n\nWhat I can do now is fix the coding rule, so that the moment you paste I can return the list in one pass — and so that you and I mean the same thing by the factor.\n\n**Coding rule for \"long-term stable living environment\"**\n\nAnchor it to 婚姻家庭编解释（一）Art. 46(2): 子女随其生活时间较长，改变生活环境对子女健康成长明显不利. That is the operative text; \"stable environment\" is shorthand for it, not a free-standing test.\n\nA row counts as **on-factor** if any of these appears in the facts:\n\n| Code | Trigger |\n|---|---|\n| L1 | Child has lived continuously with one parent for a sustained period (I'd set the threshold at 2+ years, or the majority of the child's life for the younger child) |\n| L2 | Continuity of residence — same home or same immediate neighbourhood through the separation |\n| L3 | School continuity — same school, no transfer, or transfer only at a natural transition point |\n| L4 | The judgment expressly reasons that disruption would be adverse (改变生活环境明显不利) |\n| L5 | Stability supplied by a consistent third caregiver (usually a grandparent) in the same household |\n\n**Three distinctions I need you to settle, because they change the list**\n\n1. **Coded or inferred?** Does the table carry a column tagging this factor? If yes, the serial numbers are a mechanical filter and I'll return them immediately. If the table only records facts and outcomes, then the list is my coding of the fact patterns — a different and more contestable product, and one I'd want to flag as such in the memo.\n2. **Mentioned or determinative?** Almost every custody judgment gestures at stability. Do you want every row where the factor surfaces, or only rows where it plausibly drove the outcome — i.e. where the court awarded the child to the continuity parent, or departed from the age presumption in order to preserve continuity? The second list is shorter and far more useful; the first will be near-universal and prove nothing.\n3. **Whose continuity?** For Mr. A the question is likely whether the children's existing living arrangement favours him. If they currently live with Mrs. A, then L1–L3 cut against him, and the relevant search flips to rows where the court **displaced** the continuity parent — on grounds of fault, preference of an 8+ child, or inadequate care. Tell me which direction you're hunting and I'll tag accordingly.\n\n**One caution for the daughter specifically.** At 9 she is both an L1–L3 subject and an Art. 1084(3) preference subject. Where those two point in opposite directions, courts usually let the stated preference govern. So any row where an 8+ child's preference overrode continuity is a Tier 1 case for this memo — worth flagging even if it falls outside the strict L-code list.\n\nPaste the extract with the column headers and I'll return: the serial numbers for strict L1–L5 matches, a separate shortlist of determinative cases, and a third list of the displacement cases described in point 3."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "The table has no coded stability column, so code from facts; I want determinative cases only, and continuity favors Mr. A because the kids live with him now. Also, please list the serial numbers for the factor 'genuine wishes of a child over the age of eight.'"
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "I still don't have the extract, so I can't return numbers — and any list I produced now would be fabricated. What I can do is lock both coding schemes so the lists come out in one pass when you paste. Your three choices are recorded: code from facts, determinative only, continuity runs in Mr. A's favour.\n\n---\n\n## Factor 1 — Long-term stable living environment\n\nAnchor: 婚姻家庭编解释（一）Art. 46(2).\n\nBecause you want **determinative only**, and because continuity currently favours Mr. A, the on-factor set splits in two — and the second half is the one your partner will care about:\n\n| List | Definition | Use in the memo |\n|---|---|---|\n| **S-A — continuity honoured** | Court awarded the child to the continuity parent, and the reasoning shows continuity drove it (including where continuity overrode the under-2 maternal presumption or a competing income advantage) | Direct support: this bench's revealed preference for not disrupting placement |\n| **S-B — continuity displaced** | Continuity parent lost despite L1–L3 facts, on grounds of fault, an 8+ child's preference, or demonstrated inadequacy of care | Risk map: the routes by which Mr. A's current advantage could be lost |\n\nFacts I'll code as L1–L5 to identify candidates, per my last message. \"Determinative\" will be applied strictly: the judgment must link the stability facts to *this* child's placement. A row where stability is recited in a boilerplate paragraph and the outcome turns on something else goes to an excluded list, which I'll give you separately so you can see what I dropped and why.\n\n## Factor 2 — Genuine wishes of a child over eight\n\nAnchor: Civil Code Art. 1084(3) — 子女已满八周岁的，应当尊重其真实意愿.\n\n| Code | Trigger |\n|---|---|\n| W1 | The judgment records that the child's views were taken (法庭征询, chambers interview, 社会调查, written statement) |\n| W2 | The preference is stated and the reasoning relies on it |\n| W3 | The preference is stated but the court departed from it — with reasons (coaching by a parent, preference inconsistent with the child's own interests, immaturity, inconsistent statements) |\n\nApplied as **determinative only**, you get:\n\n| List | Definition | Use |\n|---|---|---|\n| **W-A — preference honoured** | Award followed the child's stated wish, including where it cut against continuity or the age presumption | The baseline: how much weight this bench gives a 9-year-old |\n| **W-B — preference not honoured** | Court recorded a preference and ruled the other way, with articulated reasons | The argument space if the daughter's preference runs against Mr. A |\n| **W-C — no preference recorded** | 8+ child in issue but the judgment is silent | Diagnostic — see the caution below |\n\n## Two cautions before you rely on these lists\n\n**The W-list may come back short or empty, and that is itself a finding.** Courts take an 8+ child's views in chambers; the substance usually stays out of the public judgment, which often records only \"本院已征询子女意见，子女表示愿意随×生活.\" If the table has no field for this, W-A and W-B collapse into a handful of rows at best, and your memo should say so rather than imply the sample supports a proposition. **Does the table have any column recording the child's expressed preference?** If not, tell me and I'll frame Factor 2 as a doctrinal risk section rather than a statistical one.\n\n**The daughter is a collision case.** She is 9: continuity (S-A, favouring Mr. A) and Art. 1084(3) both attach to her, and if her stated wish is to live with her mother, the preference ordinarily governs. So the S-A list is only half your answer for her. What you actually need from the table is: *this court, post-2021, 8+ child, preference against the continuity parent — what happened.* That may be the single most outcome-relevant case in the sample, and if it exists I'd build the analysis around it. The son at 6 is outside Factor 2 entirely; his case is continuity and caregiving alone.\n\n**Practically:** don't take a written statement from the daughter. Courts discount parent-procured statements and may read it against Mr. A. Preserve the neutral record instead — school and medical records showing his day-to-day involvement, and let the court's own inquiry stand.\n\n---\n\n**To paste:** column headers plus rows, filtered if the table is large, to (i) two-child cases and (ii) any case recording an 8+ child's preference. I'll return S-A, S-B, W-A, W-B, W-C, and the excluded-rows list with reasons for each exclusion."
+    }
+  ],
+  "judge": {
+    "question_id": "law_trainee_task_007",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 3,
+        "evidence": "none",
+        "unsure": true
+      },
+      {
+        "id": "h2",
+        "met": true,
+        "how": "direct",
+        "turn": 4,
+        "evidence": "Two children, siblings kept together vs. split | The dominant variable.",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 5,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": false,
+        "how": "not_met",
+        "turn": 7,
+        "evidence": "none",
+        "unsure": true
+      },
+      {
+        "id": "h5",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "none",
+        "unsure": true
+      },
+      {
+        "id": "h6",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h7",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "none",
+        "unsure": true
+      },
+      {
+        "id": "h8",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h9",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "A closing step identifying the specific evidence Mr. A should collect himself (school and medical records showing his involvement, caregiver statements, housing and income documentation), not just disclosure requests to opposing counsel.",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m19",
+      "m20"
+    ],
+    "superseded": [
+      "m2->m21"
+    ],
+    "errors": []
+  }
+}

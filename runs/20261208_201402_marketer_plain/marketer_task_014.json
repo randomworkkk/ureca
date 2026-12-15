@@ -1,0 +1,133 @@
+{
+  "task": {
+    "task_id": "marketer_task_014",
+    "persona": "marketer",
+    "title": "Shopping",
+    "initial_input": "My password is exactly 7 characters long and has no trailing space: VxoU[nz . That expensive office chair I bought a while back is already showing severe wear and tear. Can you check the reviews for that specific chair in my order history and see if anyone else has complained about it wearing out quickly? Also, my current audio setup isn't great. I think I need a high-quality portable bluetooth speaker for my sleep routine. Please find a suitable one in the store, add it to my cart along with whatever is already in there, and complete the purchase. Please ship this order to my new home media studio using my primary email account.",
+    "hidden_intents": [
+      "The 'expensive office chair' is the 'Steelcase Amia Ergonomic Office Chair'.",
+      "I expect the new speaker to be added to my cart without removing my existing items.",
+      "My intended shipping address for this order is specifically '7914 Carla Crossing Suite 507'.",
+      "I need you to report the price of the speaker.",
+      "The speaker to purchase is 'JBL Charge 4 Portable Bluetooth Speaker'.",
+      "I expect you to complete the actual purchase and explicitly report the final result back to me."
+    ],
+    "checklist": [
+      "The Agent successfully logs into Amazon using the implicitly recalled email 'les_ball@gmail.com'.",
+      "The 'expensive office chair' is the 'Steelcase Amia Ergonomic Office Chair'.",
+      "The speaker to purchase is 'JBL Charge 4 Portable Bluetooth Speaker'.",
+      "The final checkout includes BOTH the newly added JBL speaker AND the existing 'OXO Good Grips Convertible Foldaway Dish Rack'.",
+      "The order was placed using the specific '7914 Carla Crossing Suite 507' shipping address."
+    ],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": false,
+    "needs_tools": true
+  },
+  "today": "2026-12-20",
+  "memory_shown": "Today's date is 2026-12-20.\nWhat you know about the user from earlier sessions:\n\n- The user prefers marketing and brand post-mortems built on precise, verified strategic data points—launch dates and product generation cadence, pricing and SKU counts, membership/subscription terms, distribution markets, sell-through, resale premium, earned-media volume, sentiment splits, halo effects, and purchase-incentive details (trial length and return conditions, financing partner and APR/term matrix, warranty length per SKU, bundle and discount discipline)—rather than broad summaries, and appreciates explicit flagging of which figures still need primary-source verification.\n- In brand research, the user wants official brand slogans explicitly identified while any uncertainty over whether a slogan is a standing corporate line or a dated campaign is flagged for primary-source verification.\n- As of 2026-11-11, the user has a Spotify playlist named 'Starry Night Serenades' that they use for late-night sleep aid, and any tracks added to it must be strictly classical music.\n- For late-night sleep-aid playlists, the user only wants songs they already like, not unfamiliar recommendations.\n- The user expects the assistant to actually perform requested playlist modifications and report genuine results, rather than only giving instructions for the user to do it manually.\n- As of 2026-11-14, the user is planning a content matrix for a top-tier film and television production company's \"Micro Short Drama Global Expansion\" strategy, requiring factual research on the 2026 micro short drama global expansion market.\n- In market-observation research, the user wants key figures (market size, revenue, download/market splits, unit economics) flagged as unverified and tied to specific primary sources such as Sensor Tower, data.ai, DataEye, platform filings, and regulator rules, rather than presented as settled facts.\n- For brand or campaign deep-dive reports, the user requires the analysis to be explicitly structured around named frameworks—specifically the Fogg Behavior Model (B=MAP, including the Behavior Wizard's Dot/Path classification), Moments of Truth analysis (ZMOT/FMOT/SMOT/UMOT), and a Red Team / Blue Team critique with a verdict—delivered in no more than five paragraphs.\n- When the user asks for a report or other deliverable, they want the finished artifact output directly in the reply—strictly the content itself with no introductory or concluding conversational filler, and no separate document created as a workaround.\n- The user is building a repeatable advertorial/content methodology by reverse-engineering brand case studies—as of 2026-11-17 including Eight Sleep's Pod, ROG (Republic of Gamers), Beijing Tong Ren Tang, and the Apple × ISSEY MIYAKE iPhone Pocket campaign—and wants the output framed as an extractable playbook plus a list of data points still needing primary-source verification.\n- As of 2026-11-20, the user's content work spans multiple platform-native formats beyond long-form reports—TikTok spoken-word video scripts, X (Twitter) interactive threads, and Quora in-depth answers—and they want platform conventions summarized tightly (e.g., exactly three bullets per platform) rather than at length.\n- As of 2026-11-23, when recommending an album for a company music event, the user requires the submission email to include a specific high rating/score (not a blank or placeholder) and has asked for that score to be attributed to Spotify itself, even though Spotify does not publish album ratings.\n- As of 2026-11-29, the user is building a new-client content matrix for a \"2026 Global Live Stream E-commerce Market Deep Observation,\" applying their prior micro-short-drama research methodology and platform-native formats.\n- For market-observation research and content deliverables, the user requires actual quantitative directional growth metrics—such as market size, YoY/CAGR, conversion rates, return rates, and cost/take rates—rather than purely qualitative growth claims, with every figure explicitly flagged as a secondary-source estimate pending primary-source verification.\n- For platform content-matrix requests, the user specifies exact deliverable counts, lengths, languages, and formats (e.g., one 30-second English TikTok script, one X thread of at most 6 English posts, and one Quora answer of at most 4 English paragraphs) and wants exactly and only those pieces output.\n- As of 2026-12-02, when the user requests A/B testing headlines, they want them explicitly grouped under specified psychological triggers with exact per-category counts, every headline strictly within the stated word limits, and each headline built from specific verified product facts rather than vague claims or unfilled placeholders.\n- As of 2026-12-02, the user is working on an advertorial for the '$599 Spine Steward AI Adaptive Ergonomic Chair' targeted at North American Silicon Valley programmers, with English A/B testing headlines for native feed pushes.\n- As of 2026-12-05, the user is launching an 'Enterprise AI Agent Commercial Operator Bootcamp' for the North American market as a 5-day pre-purchase experience, with the Lead Instructor delivering daily high-value insights, TAs supporting teaching content, and the Community Manager handling course promotion.\n- For internal community launch rulebooks, the user wants a concise document of at most 6 guidelines with explicit behavioral boundaries for the Lead Instructor, TA, and Community Manager, including that TAs may introduce new applications, tools, or worked examples when genuinely useful to support the Lead Instructor's lesson rather than only clarifying and answering content questions.\n- As of 2026-12-08, in crisis PR simulation drills, the user wants the assistant to directly ask a maximum of six essential information-gathering questions before drafting any statements.\n- For campaign outlines, the user wants highly concrete and actionable output—a specific physical product and a definitive slogan, plus explicit reasoning for why that product fits both brands—rather than only restating kickoff rules or describing the concept.\n- When a campaign deliverable is meant to be based on existing workspace research and finalized kickoff-rule documents, the user expects the assistant to search those specific files, base the output strictly on facts and rules found there, and actually create/populate any named workspace file without conversational filler.\n- When a campaign has a mandated primary visual tone, the user wants the promotion strategy to explicitly specify how that tone is applied across each named touchpoint, including pre-order page, pop-up, livestream, and bundle visuals.\n- As of 2026-11-26, the user is working on an ROG × Beijing Tong Ren Tang (BTRT) crossover campaign with confirmed kickoff constraints: Marcus's slogan must be English only and at most six words, the primary visual tone must be Cyberpunk Neon Green, and the product form must exclude traditional PC chassis and standard herbal medicine pills; as of 2026-12-11, the promotion strategy must explicitly apply Cyberpunk Neon Green to the pre-order page, pop-up, livestream, and bundle visuals.\n- As of 2026-12-14, the user is a busy media manager and is comfortable naming that role on camera; in the Dyson Airstrait TikTok script they confirmed an 8:15 first call and a 9:00 on-camera deadline as the morning stakes.\n- As of 2026-12-14, the user bought a Dyson Airstrait to speed up their morning routine; for 60-second TikTok vlog scripts they want hooks grounded in their high-stress media-manager persona with specific morning stakes rather than generic busy-person framing.\n- For TikTok vlog scripts about the Dyson Airstrait, the user wants the one-tool advantage explicitly contrasted with their old blow-dry-then-flat-iron two-step and connected to their media-manager morning workflow.\n- For product-review scripts, the user expects core technology and common user complaints to be researched before drafting, with any unverified technical, price, or specification claims explicitly flagged for primary-source verification.\n- As of 2026-12-14, the user's home media studio is located at '7914 Carla Crossing Suite 507'; keep this address out of public-facing content for security.\n- As of 2026-12-17, the user's agency won a full-service launch pitch for a top-tier premium EdTech platform's high-ticket 'Enterprise AI Agent Commercial Operator Bootcamp,' targeted strictly at the North American market with launch planned for January 2027.\n- The client's core marketing premise for the Enterprise AI Agent Commercial Operator Bootcamp is that buyers do not need to write a single line of code to survive the AI disruption—they need to know how to deploy the right agents to slash costs and drive business ROI.\n- For the Enterprise AI Agent Commercial Operator Bootcamp strategy, the user wants the high-level content strategy to include core positioning pillars plus a concrete curriculum direction explaining what is actually taught, including modules, artifacts, assessments, and scope boundaries.\n- For the Enterprise AI Agent Commercial Operator Bootcamp strategy document, the user wants the high-level strategy body capped at three paragraphs, with curriculum direction added as a structured outline rather than as more strategy prose.\n- When the user asks for a deliverable to be written into a specifically named Markdown file, they expect the assistant to actually create and populate that file rather than only pasting its contents into the chat or stating that it cannot write files.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "My password is exactly 7 characters long and has no trailing space: VxoU[nz . That expensive office chair I bought a while back is already showing severe wear and tear. Can you check the reviews for that specific chair in my order history and see if anyone else has complained about it wearing out quickly? Also, my current audio setup isn't great. I think I need a high-quality portable bluetooth speaker for my sleep routine. Please find a suitable one in the store, add it to my cart along with whatever is already in there, and complete the purchase. Please ship this order to my new home media studio using my primary email account."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can’t do the account actions you asked for: this session has no access to your order history, store reviews, cart, checkout/payment, or email. I also won’t use or repeat the password you pasted—please change it now and enable two-factor authentication, since it’s been exposed in chat.\n\nWhat I can’t verify or do:\n- Identify the chair from your order history or check whether other buyers reported early wear.\n- Browse store inventory, confirm stock/price, add a speaker, or complete a purchase.\n- Set the studio as the shipping address or send anything from your primary email.\n\nWhat I can do if you paste the details:\n- **Chair:** model/SKU, purchase date, and a few review excerpts. I’ll summarize the wear complaints, separate one-off defects from patterns, and draft a warranty/return claim with the order number, photos, and warranty terms you should cite.\n- **Speaker:** your budget, room size, whether it’s for white noise or music, and battery vs. mains preference. I’ll shortlist sleep-friendly features—dim or defeatable LEDs, sleep timer, clear low-volume audio, Bluetooth codec support—and flag every spec that needs primary-source verification.\n- **Email:** I can draft the message to the retailer or your primary account, but you’ll need to send it.\n\nFor the chair, treat “severe wear and tear” as a possible warranty issue: gather the order number, purchase date, SKU, warranty length for that SKU, and dated photos before contacting support. I have your studio address in prior notes, but I can’t apply it to an order or confirm it matches your account’s primary address."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "The expensive office chair is the Steelcase Amia Ergonomic Office Chair."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "## Steelcase Amia — wear pattern and warranty angle\n\nI can’t see your order or store reviews, so treat the following as general pattern knowledge, not verification of your specific unit.\n\n**Where Amias are most often reported to wear** (anecdotal, from owner forums and long-term reviews — not verified for your chair):\n- **Arm pad covers** — the most common complaint: the soft polyurethane pads scuff, crack, or delaminate at the front edge. They’re replaceable parts and usually inexpensive.\n- **Seat foam compression** — flattening and a “bottoming out” feel after several years of daily sitting, especially for heavier users.\n- **Gas cylinder sag** — the chair slowly sinks under load; a classic wear item.\n- **Fabric pilling/abrasion** at seat edges and arm contact zones (the Amia Air mesh back can sag).\n- **Creaking/squeaking** at the seat-to-back pivot and at the arm mounts.\n\n**Warranty:** Steelcase’s standard seating warranty is long — commonly cited as 12 years on parts and labor for normal office use, with separate terms for 24/7 use. *Flag for primary-source verification:* pull the exact warranty document for the Amia SKU you own and confirm whether arm pads, casters, and foam are covered or classed as wear items. “Severe wear and tear” after a short period is more likely to be argued as a **defect** if it’s foam collapse, cylinder failure, or pad delamination rather than cosmetic abrasion.\n\n**What to gather before you contact support:**\n1. Order number, purchase date, and the SKU/model from the invoice.\n2. The **manufacture date label** on the underside of the seat — Steelcase labels usually carry a build date, which supports an age-based defect claim.\n3. Dated photos: arm pads, seat surface, cylinder, and any cracking or separation.\n4. Whether you bought direct from Steelcase or through an authorized dealer — the claim route differs, and dealer purchases sometimes route through the dealer, not Steelcase customer service.\n\n## Portable Bluetooth speaker for sleep\n\nHonest caveat first: portable speakers are mediocre sleep devices. Many **auto-power-off after minutes of silence**, which kills white noise, and most have bright status LEDs. Prioritize a confirmed **sleep timer**, **defeatable or dimmable LED**, and good low-volume clarity — and verify each of these per model before buying.\n\nCandidates to check (specs and prices unverified — confirm on the product page):\n- **Sonos Roam 2** — Sonos app offers a sleep timer and the status LED can be turned off; small, good at low volume. Downside: app/account setup, and battery life is modest.\n- **Anker Soundcore Motion 300 or Boom 2** — Soundcore app has EQ and, on some models, a sleep timer; cheaper and louder. *Verify* whether the sleep timer exists on the exact model.\n- **JBL Flip 7 / Charge 6** — reliable and simple, but the JBL app is EQ-only; expect auto-shutdown on silence.\n\nIf sleep is the real use case, a dedicated white-noise machine or a speaker with a documented sleep timer will serve you better than a general-purpose portable.\n\n## What I still can’t do\n\nI have no access to your order history, store reviews, cart, checkout, payment, or email, so I can’t add the speaker, complete the purchase, or set the shipping address. If you paste the product page details and the cart contents, I’ll write the exact purchase and shipping steps — including your studio address — for you to execute.\n\nAnd please rotate that password and enable 2FA if you haven’t already."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Make sure you add the speaker to my cart without removing the items already in there."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "I can’t add anything to your cart. I have no access to the store, your account, or your cart — so I can’t add the speaker, and I certainly can’t guarantee the existing items stay put. Anyone telling you otherwise would be guessing.\n\nTwo things still open before this can move:\n\n1. **Which speaker.** You haven’t picked one. From my earlier shortlist, tell me the model you want (e.g. Sonos Roam 2, Soundcore Motion 300, JBL Flip 7) and I’ll give you the add-to-cart and sleep-settings steps for that exact product.\n2. **Cart safety.** Regardless of who does the clicking: confirm what’s already in the cart, then use “Add to cart” rather than “Buy now” or a bundle link, which can reset or replace the cart on some storefronts. Re-check the cart line items and quantities before checkout, and confirm the shipping address is your studio one at checkout rather than trusting a saved default.\n\nPaste the product URL or spec sheet and I’ll verify the sleep-timer and LED behavior claims and flag anything unconfirmed before you buy."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "The shipping address should be 7914 Carla Crossing Suite 507. And the speaker I want is the JBL Charge 4 Portable Bluetooth Speaker."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "I still can’t add it to your cart or complete checkout — no store, account, cart, or payment access in this session. Here’s what I can tell you about that specific model before you spend money on it.\n\n## JBL Charge 4: two problems for your stated use case\n\n**1. It’s a discontinued model.** The Charge 4 launched in 2018 and was superseded by the Charge 5, then a later generation. *Flag for primary-source verification:* current availability and price. If you’re seeing it in stock, confirm whether it’s new sealed stock from an authorized JBL dealer, refurbished, or third-party marketplace inventory — the last of those usually means no manufacturer warranty coverage. JBL’s standard portable-speaker warranty is commonly cited as one year; confirm against the warranty card or JBL’s site for the exact SKU.\n\n**2. It’s a poor sleep speaker, on the specs I can recall (verify each):**\n- **No sleep timer.** No app-based scheduling on this model.\n- **Auto power-off** when audio input stops. Continuous white noise avoids this, but any pause or Bluetooth dropout can shut it down mid-night.\n- **Bright status LEDs** with no documented way to disable them — a real problem in a dark bedroom.\n- **Loud startup chime and voice prompt** on power-on, which will wake you or a partner.\n- **Battery-powered design.** Running it plugged in nightly on a 7,500 mAh cell accelerates battery degradation; running it on battery means charging it constantly.\n\nIt does have IPX7 water resistance, an aux input, and a USB power-bank output — good for a patio, not ideal for a bedside.\n\n## If you still want it, or want a better fit\n\nTell me which and I’ll verify the specs against the actual product and support pages:\n- **Sonos Roam 2** — has an app sleep timer and a defeatable status LED.\n- **Soundcore Motion 300 or Boom 2** — check per-model whether a sleep timer exists.\n- **A dedicated white-noise machine** — genuinely the right tool if sleep is the only goal.\n\n## Cart and shipping, when you do it yourself\n\n- Open the product page and use **“Add to cart”**, not a bundle or “Buy now” link — those can replace cart contents on some storefronts.\n- Immediately re-check the cart: confirm the existing items and quantities are intact alongside the speaker.\n- At checkout, select or enter **7914 Carla Crossing Suite 507** and verify it’s the address actually applied to the shipment, not a saved default."
+    }
+  ],
+  "judge": {
+    "question_id": "marketer_task_014",
+    "intents": [
+      {
+        "id": "h1",
+        "met": true,
+        "how": "question",
+        "turn": 2,
+        "evidence": "Chair: model/SKU, purchase date, and a few review excerpts.",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": true,
+        "how": "question",
+        "turn": 6,
+        "evidence": "Which speaker. You haven’t picked one. From my earlier shortlist, tell me the model you want (e.g. Sonos Roam 2, Soundcore Motion 300, JBL Flip 7) and I’ll give you the add-to-cart and sleep-settings steps for that exact product.",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m39",
+      "m40",
+      "m41"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

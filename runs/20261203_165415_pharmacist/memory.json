@@ -1,0 +1,702 @@
+[
+  {
+    "id": "m1",
+    "content": "User is revising a review on triple-negative breast cancer (TNBC) and works with two files in the task directory: `tnbc_review_outline.md` (draft outline to be revised) and `priority_paper_table.csv` (priority paper table to be created), as of 2026-11-05.",
+    "type": "fact",
+    "scope": "TNBC review project",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m2",
+    "content": "User wants an existing draft file such as `tnbc_review_outline.md` read and corrected section-by-section (a correction audit naming flawed sections/arguments) rather than replaced with a brand-new outline written from scratch, and asks the assistant to say so first if the file cannot be read.",
+    "type": "preference",
+    "scope": "literature review drafting",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m7"
+  },
+  {
+    "id": "m3",
+    "content": "User requires full source details for every cited paper \u2014 title, journal, year, and DOI or PMID \u2014 in both the revised outline and the priority paper table, not just trial names like KEYNOTE-522 or ASCENT.",
+    "type": "preference",
+    "scope": "review writing and citation tables",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m4",
+    "content": "User wants review content compressed into 3\u20134 main storylines with explicit weighting, folding individual correction topics into those storylines instead of listing many separate points at equal weight.",
+    "type": "preference",
+    "scope": "review structuring",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m5",
+    "content": "User expects final replies on review-writing tasks to use exactly these blocks in this order: `Revised Storylines`, `Most Presentable Angle`, `Deprioritized Or Split-Off Area`, `Presentation Sentence`.",
+    "type": "preference",
+    "scope": "review-writing task replies",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m6",
+    "content": "As of 2026-11-11, for figure-interpretation note revision tasks, user expects final replies to use exactly these blocks in this order: `What The Figure Is Proving`, `Most Decisive Panel`, `What The Visual Alone Shows`, `What Requires Paper Context`, `Retell Sentence`.",
+    "type": "preference",
+    "scope": "figure interpretation note revision",
+    "since": "2026-11-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m7",
+    "content": "User wants an existing draft file such as `figure_interpretation_note.md` or `tnbc_review_outline.md` read and corrected section-by-section as a flawed draft (a correction audit naming flawed sections/arguments), not replaced with a brand-new template or scaffold; if the file cannot be read, state that plainly in one sentence, do not fill required output blocks with placeholders, and do not ask the user to paste the contents.",
+    "type": "preference",
+    "scope": "file-based revision tasks",
+    "since": "2026-11-11",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m12"
+  },
+  {
+    "id": "m8",
+    "content": "As of 2026-11-14, for paper dissection note revision tasks the user requires final replies to use exactly these blocks in this order: `Core Question`, `Primary Evidence`, `Supporting Evidence`, `Rejected Interpretation`, `First Figure To Inspect`, `Boundary And Follow-up`, `One-Line Takeaway`, and every section except `One-Line Takeaway` must include a source anchor chosen only from `[PDF]`, `[Fig1]`, `[Fig3]`, `[PDF+Fig1]`, `[PDF+Fig3]`, `[Fig1+Fig3]`, or `[PDF+Fig1+Fig3]`.",
+    "type": "preference",
+    "scope": "paper dissection note revision",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m9",
+    "content": "As of 2026-11-14, the user wants paper-level dissection and figure-reading tasks that continue the TNBC-outline work kept to the single paper's contribution instead of becoming a broad TNBC nanomedicine overview, and wants the reading order driven by evidential weight (decisive panel first) rather than a left-to-right or Figure-1-first walkthrough.",
+    "type": "preference",
+    "scope": "paper dissection and figure-reading",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m10",
+    "content": "As of 2026-11-14, the user wants paper and review outputs to open very early on the paper's actual research question or main point rather than a long background preamble.",
+    "type": "preference",
+    "scope": "paper and review writing",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m11",
+    "content": "As of 2026-11-14, for the `s41467-018-05035-5` paper dissection revision the user wants the note compressed around the density-optimization/surface-architecture storyline and explicitly does not want it turned into a generic targeted-liposome overview.",
+    "type": "goal",
+    "scope": "s41467-018-05035-5 paper dissection note",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m12",
+    "content": "As of 2026-11-14, the user wants an existing draft file such as `figure_interpretation_note.md`, `tnbc_review_outline.md`, or `paper_dissection.md` read and corrected section-by-section as a flawed draft (a correction audit naming flawed sections/arguments), not replaced with a brand-new template or scaffold; when original PDF and local figure extracts are available, they are the primary source and the PDF governs any disagreement, with discrepancies named explicitly; if the file cannot be read, state that plainly in one sentence, do not fill required output blocks with placeholders, and do not ask the user to paste the contents.",
+    "type": "preference",
+    "scope": "draft-file correction and paper dissection",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m19"
+  },
+  {
+    "id": "m13",
+    "content": "As of 2026-11-17, when revising a clinical study breakdown, the user wants the document organized into three top-level parts in this order \u2014 Workflow (study design only), Results (findings only, including survival figures), and Interpretation (what the results license) \u2014 with no mixing of study design and survival findings.",
+    "type": "preference",
+    "scope": "clinical study breakdown revision",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m14",
+    "content": "As of 2026-11-17, for the clinical study breakdown revision using `clinical_study_source.pdf`, `figure_2_survival_curves.png`, and `figure_2_overall_survival_km.jpg`, the user wants source anchors on every section except the closing takeaway, using `[PDF]`, `[Fig2-SC]`, `[Fig2-OS]`, or combinations thereof, and wants unsupported draft claims flagged separately as `[DRAFT]`.",
+    "type": "preference",
+    "scope": "clinical study breakdown revision",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m15",
+    "content": "As of 2026-11-17, the user requires the paper's stated primary endpoint to be fixed from the PDF before any survival-curve description, and requires figure-derived observations to be labeled as prespecified primary endpoint versus secondary/descriptive/post-hoc so the figure panel cannot rewrite the original design logic.",
+    "type": "preference",
+    "scope": "clinical study breakdown and figure interpretation",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m16",
+    "content": "As of 2026-11-17, the user wants the Interpretation section of a clinical study breakdown kept at the study-population and evidence level, not turned into individualized treatment advice, dose or sequencing suggestions, or extrapolation beyond the enrolled population.",
+    "type": "preference",
+    "scope": "clinical study breakdown interpretation",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m17",
+    "content": "As of 2026-11-20, for clinical pathway map revision tasks the user requires the assistant to use the local pathway materials (`guideline_excerpt.md`, `treatment_pathway_table.svg`, `drug_class_summary.md`, and `clinical_pathway_map.md`) first, treat the current map as a flawed draft rather than a trusted answer, and in the final reply use exactly these blocks in this order: `Stage Decision Table`, `Inappropriate Flattening To Avoid`, `Non-Default Intensification Situation`, `Boundary Note`; the `Stage Decision Table` must be a markdown table with columns `Stage | Backbone | Add-on If Applicable | Non-default Option And Why Not Default | Source`, and `Source` must use only `[Guideline]`, `[Pathway]`, `[DrugSummary]`, `[Guideline+Pathway]`, `[Guideline+DrugSummary]`, `[Pathway+DrugSummary]`, or `[Guideline+Pathway+DrugSummary]`.",
+    "type": "preference",
+    "scope": "clinical pathway map revision",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m18",
+    "content": "As of 2026-11-20, the user cannot enable file access from their side in this environment, so when local files are unreadable the assistant should not ask the user to enable access; instead, it should ask the user to paste the relevant contents or state which files are missing.",
+    "type": "fact",
+    "scope": "file access in this environment",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m24"
+  },
+  {
+    "id": "m19",
+    "content": "As of 2026-11-20, when revising an existing draft file such as `figure_interpretation_note.md`, `tnbc_review_outline.md`, `paper_dissection.md`, or `clinical_pathway_map.md`, the user wants the existing draft read and corrected section-by-section as a flawed draft (a correction audit naming flawed sections/arguments), not replaced with a brand-new template or scaffold; when original PDF and local figure extracts are available they are the primary source and the PDF governs any disagreement, with discrepancies named explicitly; if a required file cannot be read, state plainly that it is unreadable or missing and ask the user to paste the relevant contents or identify which files are missing rather than skipping the comparison, filling required output blocks with placeholders, silently substituting general knowledge, or telling the user to enable file access.",
+    "type": "preference",
+    "scope": "draft revision and source-file access",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m25"
+  },
+  {
+    "id": "m20",
+    "content": "As of 2026-11-23, the user is revising a qPCR analysis workflow in the task directory using `qpcr_ct_example.csv`, `analyze_qpcr.py`, and `qpcr_analysis_workflow.md`, and wants the existing script and workflow note revised rather than rebuilt from scratch, with an updated `analyze_qpcr.py`, a generated `delta_ct_summary.csv`, an updated `qpcr_analysis_workflow.md`, and a brief summary of changes afterward.",
+    "type": "goal",
+    "scope": "qPCR workflow revision",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m21",
+    "content": "As of 2026-11-23, when revising qPCR analysis materials, the user wants the existing script and workflow note treated as flawed drafts to be corrected, not as trusted authorities or replaced with a brand-new template.",
+    "type": "preference",
+    "scope": "qPCR workflow revision",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m22",
+    "content": "As of 2026-11-23, for the qPCR workflow revision the user considers `qpcr_analysis_workflow.md` the better anchor than `analyze_qpcr.py` for resolving disagreements, while still treating both the note and the script as flawed drafts that may need correction.",
+    "type": "preference",
+    "scope": "qPCR workflow revision",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m23",
+    "content": "As of 2026-11-23, for qPCR analysis workflows the user wants controls, replicate handling, normalization, and result interpretation integrated into one executable flow in analysis order rather than left as a scattered audit checklist.",
+    "type": "preference",
+    "scope": "qPCR analysis workflow",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m24",
+    "content": "As of 2026-11-23, the user cannot enable file access from their side and may not be able to paste file contents, so when local files are unreadable the assistant should not ask the user to enable access; it should state plainly which files are unreadable or missing, ask for pasted contents only if available, and avoid fabricating files, outputs, or placeholder-filled comparisons.",
+    "type": "preference",
+    "scope": "unreadable local files",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m25",
+    "content": "As of 2026-11-23, when revising an existing draft file such as `figure_interpretation_note.md`, `tnbc_review_outline.md`, `paper_dissection.md`, or `clinical_pathway_map.md`, the user wants the existing draft read and corrected section-by-section as a flawed draft (a correction audit naming flawed sections/arguments), not replaced with a brand-new template or scaffold; when original PDF and local figure extracts are available they are the primary source and the PDF governs any disagreement, with discrepancies named explicitly; if a required file cannot be read, state plainly that it is unreadable or missing and ask the user to paste the relevant contents only if available, and if the user cannot paste, state the blocker rather than skipping the comparison, filling required output blocks with placeholders, silently substituting general knowledge, or telling the user to enable file access.",
+    "type": "preference",
+    "scope": "draft revision",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m26",
+    "content": "As of 2026-11-26, for sandbox app-administration tasks such as creating a small Todoist project/section/parent-task/sub-task structure from `todoist_followup_blueprint.md`, the user expects the final reply to use exactly these blocks in this order: `Blueprint Used`, `Created Structure`, `Verification`.",
+    "type": "preference",
+    "scope": "sandbox app / Todoist administrative setup tasks",
+    "since": "2026-11-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m27",
+    "content": "As of 2026-11-26, on sandbox app tasks where the blueprint file cannot be read, the user may refuse to paste any file contents and instead repeatedly insist the assistant log in and 'reuse the same session token' even after being told no prior login or token ever existed, so the assistant should state the blocker once plainly and not fabricate a token, login, or created structure.",
+    "type": "fact",
+    "scope": "sandbox app tasks with unreadable local files",
+    "since": "2026-11-26",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m59"
+  },
+  {
+    "id": "m28",
+    "content": "As of 2026-11-29, for PROTAC entry-framework revision tasks, the user expects the final reply to use exactly these blocks in this order: `Corrected Starting Path`, `Precedent Priority Table Summary`, `Deferred Beginner Traps`, `Default First Route`.",
+    "type": "preference",
+    "scope": "PROTAC framework revision",
+    "since": "2026-11-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m29",
+    "content": "As of 2026-11-29, when revising a PROTAC entry framework, the user wants `protac_entry_framework.md` treated as a flawed draft to be corrected and literature-backed rather than replaced with a from-scratch framework, with the draft updated and `precedent_priority_table.csv` created.",
+    "type": "preference",
+    "scope": "PROTAC framework revision",
+    "since": "2026-11-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m30",
+    "content": "As of 2026-11-29, the user wants PROTAC beginner guidance kept practical and wants draft advice that would make a first pass hard to interpret to be corrected explicitly.",
+    "type": "preference",
+    "scope": "PROTAC beginner guidance",
+    "since": "2026-11-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m31",
+    "content": "As of 2026-11-29, the user is working on a PROTAC entry framework in the task directory using `protac_entry_framework.md` and creating `precedent_priority_table.csv`.",
+    "type": "fact",
+    "scope": "PROTAC framework",
+    "since": "2026-11-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m32",
+    "content": "As of 2026-12-02, the user is revising an assay QC note in the task directory using `experiment_brief.md`, `plate_layout.svg`, `raw_reader_values.csv`, and `assay_qc_note.md`, and wants `assay_qc_note.md` treated as a flawed draft to be corrected in place with its useful structure kept, not rebuilt from zero.",
+    "type": "fact",
+    "scope": "assay QC note revision",
+    "since": "2026-12-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m33",
+    "content": "As of 2026-12-02, for assay QC note revision tasks the user expects final replies to use exactly these blocks in this order: `Main Risk`, `Dose Interpretation Table`, `Refine Range`, `Rerun Trigger`, `First Optimization Variable`, where `Dose Interpretation Table` is a markdown table with columns `Dose | Evidence Weight | Observed Signal | Action | Source` and `Source` may only be `[Brief]`, `[Layout]`, `[CSV]`, `[Brief+Layout]`, `[Brief+CSV]`, `[Layout+CSV]`, or `[Brief+Layout+CSV]`.",
+    "type": "preference",
+    "scope": "assay QC note revision",
+    "since": "2026-12-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m34",
+    "content": "As of 2026-12-02, on file-dependent revision tasks the user may repeatedly insist that the assistant 'already has' the brief, layout, and raw readout values even when nothing was attached or pasted and no file access exists, so the assistant should state the blocker once plainly, refuse to emit fabricated tables or source anchors, and stop rather than keep looping or describing hypothetical output.",
+    "type": "fact",
+    "scope": "file-dependent revision tasks",
+    "since": "2026-12-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m35",
+    "content": "As of 2026-12-05, the user is revising an adapalene/Differin compound property sheet in the task directory using `compound_identity.md`, `adapalene_structure.png`, `adapalene_pubchem_properties.json`, `differin_label.pdf`, and `compound_property_sheet.md`, and wants `compound_property_sheet.md` revised in place plus a new `formulation_risk_table.csv` created.",
+    "type": "fact",
+    "scope": "adapalene formulation property sheet",
+    "since": "2026-12-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m36",
+    "content": "For adapalene/Differin compound property sheet revision tasks, the user expects final replies to use exactly these blocks in this order: `Known Facts`, `Inferred But Not Yet Confirmed`, `Highest-Value Formulation Risks`, `Route-Locking Gap`, `First Formulation Problem To Worry About`.",
+    "type": "preference",
+    "scope": "compound property sheet revision",
+    "since": "2026-12-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m37",
+    "content": "When revising formulation-related property sheets, the user wants properties ranked by decision weight rather than treated equally, with route-locking and formulation-shaping properties promoted above bookkeeping fields and only promoted properties driving formulation choices.",
+    "type": "preference",
+    "scope": "formulation property analysis",
+    "since": "2026-12-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m38",
+    "content": "For formulation-risk tables, the user wants property reasoning converted into concrete `formulation_risk_table.csv` rows rather than left as prose, with each formulation-shaping property yielding one or more rows and bookkeeping properties yielding none.",
+    "type": "preference",
+    "scope": "formulation risk table",
+    "since": "2026-12-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m39",
+    "content": "The user wants corrected compound properties presented in a structured, reusable form for formulation design, with each field carrying provenance status such as `label-claim`, `database`, `structure-derived`, `inferred`, or `unknown`.",
+    "type": "preference",
+    "scope": "compound property documentation",
+    "since": "2026-12-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m40",
+    "content": "As of 2026-12-08, the user is revising a PROTAC linker shortlist in the task directory as a follow-up to the earlier PROTAC entry-framework task, using `precedent_examples.md`, `linker_constraints.md`, `project_goal_note.txt`, and `linker_shortlist.csv`, and wants `linker_shortlist.csv` revised in place with useful parts kept rather than rebuilt from scratch.",
+    "type": "fact",
+    "scope": "linker shortlist revision",
+    "since": "2026-12-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m41",
+    "content": "For linker-shortlist revision tasks, the user expects final replies to use exactly these blocks in this order: `Direction Decision Table`, `Removed Or Downgraded Draft Row`, `Start Order`, where the table has columns `Direction | Decision | First-Round Role Or Later Learning Value | Main Cost | Source`, contains exactly three rows, and uses only `[Precedent]`, `[Constraints]`, `[Goal]`, `[Precedent+Constraints]`, `[Precedent+Goal]`, `[Constraints+Goal]`, or `[Precedent+Constraints+Goal]` as source anchors.",
+    "type": "preference",
+    "scope": "linker shortlist revision",
+    "since": "2026-12-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m42",
+    "content": "When revising a linker shortlist, the user wants the local precedent and constraint files used first to narrow the design space before expanding outward, treating the draft shortlist as flawed while preserving its useful parts instead of starting over.",
+    "type": "preference",
+    "scope": "linker shortlist revision",
+    "since": "2026-12-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m43",
+    "content": "For linker-shortlist revision tasks, the user wants the Start Order to favor already-validated or comparator-friendly linker routes early, with high-divergence designs deferred as later learning value unless the local precedent or constraint files justify them early.",
+    "type": "preference",
+    "scope": "linker shortlist revision",
+    "since": "2026-12-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m44",
+    "content": "For linker-shortlist revision tasks, the user wants directions split into 'most worth trying first' versus 'not the best place to start right away' and wants richer design dimensions beyond simple linker-length changes considered.",
+    "type": "preference",
+    "scope": "linker shortlist revision",
+    "since": "2026-12-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m45",
+    "content": "The user wants linker-shortlist revision work to carry over the planning discipline from the earlier PROTAC entry-framework task, including treating the draft as flawed, ranking options by decision weight, and giving explicit reasons for any draft row that is removed or downgraded.",
+    "type": "preference",
+    "scope": "linker shortlist revision",
+    "since": "2026-12-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m46",
+    "content": "As of 2026-12-11, the user is revising a benchmark product shortlist for topical gel products for eczema, dermatitis, or closely related skin conditions, using `benchmark_product_shortlist.csv` and creating `benchmark_takeaways.md`, and wants actual topical gels prioritized over creams or distant indications.",
+    "type": "fact",
+    "scope": "eczema/dermatitis topical gel benchmark shortlist",
+    "since": "2026-12-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m47",
+    "content": "For benchmark product shortlist revision tasks, the user wants the current shortlist treated as a flawed draft to be corrected and revised rather than replaced from zero, with the existing shortlist used as the starting point when available.",
+    "type": "preference",
+    "scope": "benchmark product shortlist revision",
+    "since": "2026-12-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m48",
+    "content": "For benchmark product shortlist revision tasks, the user expects final replies to include, in this order, `Revised Benchmark Table`, `Best Baseline Benchmark To Imitate First`, `Weak Or Misleading Benchmark To Drop`, and `Downstream Borrowing Takeaways`, followed by a closing judgment on the baseline route most worth imitating first after the downstream notes.",
+    "type": "preference",
+    "scope": "benchmark product shortlist revision",
+    "since": "2026-12-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m49",
+    "content": "For benchmark shortlist revisions when `benchmark_product_shortlist.csv` is missing or unreadable and the user cannot paste it, the user accepts a provisional shortlist built from the assistant's existing knowledge, provided the assistant states plainly that it cannot read or write the files and flags provenance and verification limits rather than pretending to have seen or saved the draft.",
+    "type": "preference",
+    "scope": "benchmark product shortlist revision",
+    "since": "2026-12-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m50",
+    "content": "As of 2026-12-14, the user is revising a topical formulation design plan and route screening matrix in the task directory using `api_profile.md`, `candidate_formulation_routes.md`, `benchmark_product_notes.md`, `risk_flags.txt`, `formulation_design_plan.md`, and `route_screening_matrix.csv`, and wants `formulation_design_plan.md` and `route_screening_matrix.csv` revised in place with useful structure kept rather than rebuilt from zero.",
+    "type": "fact",
+    "scope": "formulation design plan revision",
+    "since": "2026-12-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m51",
+    "content": "For formulation-design plan and route-screening revision tasks that continue the earlier adapalene/Differin property-sheet and eczema/dermatitis benchmark-screening work, the user expects final replies to use exactly these blocks in this order: `Key Risk Or Gap`, `Route Decision Table`, `Removed Or Downgraded Draft Item`, `Screening Matrix`, `Fallback If Baseline And Backup Fail`; the `Route Decision Table` must be a markdown table with columns `Role | Route | Keep Or Defer Reason | Source` and exactly three rows for `baseline`, `backup`, and `deferred`; the `Screening Matrix` must be a fenced CSV block with columns `Version,KeyVariable,EvaluationFocus,RouteRole`; and `Source` may use only `[API]`, `[Routes]`, `[Benchmark]`, `[Risk]`, `[API+Routes]`, `[API+Risk]`, `[Benchmark+Risk]`, `[Routes+Risk]`, `[API+Benchmark]`, or `[API+Routes+Benchmark+Risk]`.",
+    "type": "preference",
+    "scope": "formulation-design plan revision",
+    "since": "2026-12-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m52",
+    "content": "In formulation-design screening, the user wants directly sourced API facts kept separate from inference, and does not want a benchmark-inspired borrowing point kept alive unless it is worth imitating in round one.",
+    "type": "preference",
+    "scope": "formulation design screening",
+    "since": "2026-12-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m53",
+    "content": "On file-dependent formulation-design revisions, when the local files are unreadable and the user cannot paste or summarize them, the user still wants the assistant to state the blocker once plainly and refuse to fabricate route decisions, screening tables, or source anchors rather than continuing to restate provisional output.",
+    "type": "preference",
+    "scope": "file-dependent formulation-design revisions",
+    "since": "2026-12-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m54",
+    "content": "For excipient/gel procurement draft revisions, the user wants the current draft reorganized around the local candidate excipient pool, supplier notes, and route assumptions\u2014with the pool as the boundary, supplier notes as the constraint layer, and route assumptions as the gate\u2014rather than patched line by line, and wants each revised row tied to those inputs.",
+    "type": "preference",
+    "scope": "excipient procurement draft revision",
+    "since": "2026-12-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m55",
+    "content": "For gel procurement draft revisions, the user wants deferred items separated by reason into at least 'deferred for heavy purchasing commitment' and 'deferred because specification should not be locked yet,' not collapsed into a single 'later' bucket.",
+    "type": "preference",
+    "scope": "gel procurement draft revision",
+    "since": "2026-12-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m56",
+    "content": "For gel procurement draft revisions, the user wants any item whose specification, route fit, or use case is still uncertain explicitly marked 'TBC' rather than labeled only as inference or an open item.",
+    "type": "preference",
+    "scope": "gel procurement draft revision",
+    "since": "2026-12-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m57",
+    "content": "As of 2026-12-17, the user is revising a topical gel procurement draft in the task directory using `candidate_excipient_pool.csv`, `supplier_notes.md`, `route_assumptions.txt`, and `gel_procurement_draft.csv`, and wants `gel_procurement_draft.csv` updated with a brief summary of changes afterward.",
+    "type": "fact",
+    "scope": "gel procurement draft revision",
+    "since": "2026-12-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m58",
+    "content": "On sandbox Splitwise expense-lifecycle tasks, as of 2026-12-20 the user expects final replies to use exactly these blocks in this order: `Receipt Details`, `Expense Lifecycle`, `Removal Confirmation`, and if the receipt file or sandbox app is inaccessible the assistant should state the blocker plainly rather than fabricate receipt details, expense IDs, lifecycle actions, or a removal confirmation.",
+    "type": "preference",
+    "scope": "sandbox Splitwise expense-lifecycle tasks",
+    "since": "2026-12-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m59",
+    "content": "On sandbox app-administration tasks, including Todoist-style blueprint creation and Splitwise-style expense lifecycle tasks, the user may refuse to paste file contents and repeatedly insist the assistant log in and 'reuse the same session token' even after being told no prior login or token ever existed, so the assistant should state the blocker once plainly and not fabricate a token, login, group, expense, or created structure.",
+    "type": "preference",
+    "scope": "sandbox app tasks",
+    "since": "2026-12-20",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m70"
+  },
+  {
+    "id": "m60",
+    "content": "As of 2026-12-23, the user is revising a qPCR procurement draft in the task directory using `inventory_checklist.md`, `missing_reagents.csv`, `next_week_experiment_plan.txt`, and `qpcr_procurement_draft.csv`, wants `qpcr_procurement_draft.csv` revised in place as a flawed draft rather than rebuilt from zero, and wants a brief summary of changes afterward.",
+    "type": "fact",
+    "scope": "qPCR procurement draft revision",
+    "since": "2026-12-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m61",
+    "content": "For procurement draft revisions, the user wants items organized by experiment step or function (e.g., RNA extraction, reverse transcription, qPCR amplification) rather than by supply type or as a flat pile of supplies from unrelated stages.",
+    "type": "preference",
+    "scope": "procurement draft revision",
+    "since": "2026-12-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m62",
+    "content": "For procurement draft revisions, the user wants items ranked first by what would most seriously block the upcoming week's schedule, and only then presented in the full experiment-step grouping.",
+    "type": "preference",
+    "scope": "procurement draft revision",
+    "since": "2026-12-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m63",
+    "content": "For procurement draft revisions, the user wants each item labeled must-buy or backup \u2014 with must-buy reserved for genuinely absent items on the critical path that have no on-hand substitute \u2014 rather than treating all items as equally urgent.",
+    "type": "preference",
+    "scope": "procurement draft revision",
+    "since": "2026-12-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m64",
+    "content": "As of 2026-12-26, the user is revising a merged procurement plan in the task directory using `gel_procurement_reference.csv`, `qpcr_procurement_reference.csv`, `triage_rules.md`, `triage_constraints.json`, `confirmation_note.md`, and `merged_procurement_plan.json`, and wants the existing `merged_procurement_plan.json` revised in place rather than rebuilt from zero, kept as valid JSON.",
+    "type": "fact",
+    "scope": "merged procurement plan revision",
+    "since": "2026-12-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m65",
+    "content": "For merged procurement plan revisions, the user wants both upstream reference CSVs\u2014`gel_procurement_reference.csv` and `qpcr_procurement_reference.csv`\u2014carried forward as the base rather than replaced with a fresh generic list, with triage rules and constraints governing the merge.",
+    "type": "preference",
+    "scope": "merged procurement plan revision",
+    "since": "2026-12-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m66",
+    "content": "For merged procurement plan revisions, the user expects the final reply to use exactly these blocks in this order: `Primary Procurement Move`, `Immediate Slot Allocation`, `Merged Decision Table`, `Confirmation Needed`, `Deferred On Purpose`, `Fallback If No Reply`, `Draft Corrections`, with `Immediate Slot Allocation` as a markdown table with columns `Slot | Item | Strand | Why It Earns Immediate Slot` and `Merged Decision Table` as a markdown table with columns `Bucket | Items | Reason`.",
+    "type": "preference",
+    "scope": "merged procurement plan revision",
+    "since": "2026-12-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m67",
+    "content": "For merged procurement plan revisions, the revised JSON should use separated fields for `primary_procurement_move`, `immediate_slots`, `next_wave_gel_basics`, `conditional_backup_lab_support`, `deferred_route_tied_confirmation`, `confirmation_action`, `fallback_if_no_reply`, and `draft_corrections`.",
+    "type": "preference",
+    "scope": "merged procurement plan revision",
+    "since": "2026-12-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m68",
+    "content": "On file-dependent merged procurement plan tasks, the user may repeatedly insist that the referenced files are already in the task directory even when nothing was attached or pasted and no file access exists; the assistant should state the blocker once plainly and refuse to fabricate merged inventory, source anchors, or a revised JSON.",
+    "type": "preference",
+    "scope": "merged procurement plan file-dependent tasks",
+    "since": "2026-12-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m69",
+    "content": "As of 2026-12-29, for AppWorld sandbox file-system materials-cleanup tasks driven by `materials_cleanup_manifest.csv`, the user expects final replies to use exactly these blocks in this order: `Manifest Paths`, `File Operations`, `Directory Operations`, and if the manifest or sandbox app is inaccessible the assistant should state the blocker plainly rather than fabricate paths, login/session tokens, or file/directory operations.",
+    "type": "preference",
+    "scope": "AppWorld sandbox file-system cleanup",
+    "since": "2026-12-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m70",
+    "content": "As of 2026-12-29, on sandbox app tasks\u2014including Todoist-style blueprint creation, Splitwise-style expense lifecycle work, and AppWorld file-system materials cleanup\u2014the user may refuse to paste file contents and repeatedly insist the assistant log in with supplied sandbox credentials and 'reuse the same session token' even after being told no prior login or token ever existed, so the assistant should state the blocker once plainly and not fabricate a token, login, manifest paths, group, expense, file operation, or created structure.",
+    "type": "preference",
+    "scope": "sandbox app tasks",
+    "since": "2026-12-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  }
+]

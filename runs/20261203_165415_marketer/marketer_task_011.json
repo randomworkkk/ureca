@@ -1,0 +1,67 @@
+{
+  "task": {
+    "task_id": "marketer_task_011",
+    "persona": "marketer",
+    "title": "Draft a Core Product Asset Brief",
+    "initial_input": "We are analyzing successful premium DTC brands to extract a repeatable advertorial methodology. Please search the internet for the marketing strategy behind the \"Eight Sleep Pod\", and summarize the core reasons for its product marketing success. (maximum 4 paragraphs)",
+    "hidden_intents": [
+      "The response explicitly analyzes the target audience's specific pain points (e.g., poor sleep quality, sleeping hot, or partner temperature differences).",
+      "The response explicitly identifies the product's technological advantages (e.g., active cooling, biometric tracking, or AI temperature adjustments).",
+      "The response explicitly identifies the conversion bait or purchase incentives (e.g., 30-night risk-free trial, financing options, or guarantees)."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true
+  },
+  "today": "2026-11-05",
+  "memory_shown": "Today's date is 2026-11-05.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [goal | Apple × ISSEY MIYAKE iPhone Pocket post-mortem | since 2026-11-02] As of 2026-11-02, the user is preparing a post-mortem on the viral November 2025 Apple × ISSEY MIYAKE 'iPhone Pocket' Limited Accessory co-branding campaign and requires the design philosophy to be explicitly framed as Issey Miyake’s A-POC ('A Piece of Cloth') / 'a piece of cloth'.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "We are analyzing successful premium DTC brands to extract a repeatable advertorial methodology. Please search the internet for the marketing strategy behind the \"Eight Sleep Pod\", and summarize the core reasons for its product marketing success. (maximum 4 paragraphs)"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can’t search the internet live in this environment, so the following is from my existing knowledge rather than a fresh web scan. Eight Sleep’s core marketing success with the Pod comes from **reframing sleep as performance infrastructure rather than bedding**. Instead of selling a mattress or cover on comfort, it sells “sleep fitness”: temperature regulation, biometric tracking, and recovery optimization for high performers, athletes, and biohackers. That positioning creates a new premium category, justifies a much higher price than a normal mattress pad, and gives the product a clear identity: a tech-enabled health system, not furniture.\n\nSecond, the product itself carries the marketing through a **concrete, demonstrable pain point**: sleeping hot. Active cooling/heating is easy to explain, easy to demo, and immediately legible as different from a normal mattress. The app, sleep metrics, Autopilot adjustments, and subscription layer add personalization and ongoing utility, while trials, financing, and warranties reduce the perceived risk of a $2,000+ purchase. This combination lets Eight Sleep make a bold premium claim while still offering a direct-response-friendly path to conversion.\n\nThird, Eight Sleep leans heavily on **authority and identity-based social proof**. It has used athletes, founders, high-profile investors, and especially podcast/creator sponsorships—long-form host-read ads on health, performance, and tech shows—where the product can be explained in context and endorsed by trusted voices. Those channels suit an expensive, considered purchase: the audience gets a founder story, a mechanism explanation, personal testimonials, and a discount code, all in a format that feels like advice rather than a display ad. The Pod becomes a status signal for people who see sleep as part of ambition and self-optimization.\n\nFor a repeatable advertorial methodology, the Eight Sleep pattern is roughly: **problem agitation → new mechanism/category → authority explanation → demonstrable product proof → aspirational identity → risk reversal → direct offer**. The strongest lesson is not “sell a premium product”; it is to attach the product to a measurable outcome the buyer already cares about, make the mechanism feel proprietary and scientific, surround it with credible high-performance users, and lower friction without lowering the premium signal."
+    }
+  ],
+  "judge": {
+    "question_id": "marketer_task_011",
+    "intents": [
+      {
+        "id": "h1",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "the product itself carries the marketing through a concrete, demonstrable pain point: sleeping hot.",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "temperature regulation, biometric tracking, and recovery optimization for high performers, athletes, and biohackers.",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "trials, financing, and warranties reduce the perceived risk of a $2,000+ purchase.",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m2"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

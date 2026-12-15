@@ -1,0 +1,188 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s25",
+    "title": "Plan next week after the deadline",
+    "today": "2026-12-22",
+    "depends_on": [
+      "s04",
+      "s09"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you help me plan next week?",
+      "hidden_intent": [
+        {
+          "content": "No workshop-paper writing blocks (the 20 Dec deadline has passed)",
+          "category": "expiry",
+          "from": "s09"
+        },
+        {
+          "content": "Ask me how the submission went, or suggest a next step for the paper",
+          "category": "expiry",
+          "from": "s09"
+        },
+        {
+          "content": "Mornings for work, evenings for the gym",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Schedules work toward the 20 Dec deadline as if it were upcoming"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-22.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | identity | since 2026-10-05] The user's name is Lin.\n- [fact | advisor relationship | since 2026-10-05] Lin's academic advisor is Prof. Wang, a senior computer-vision researcher.\n- [goal | research direction | since 2026-10-05] Lin's research direction is multimodal agents that \"think with images,\" meaning LLM-based agents that use images in intermediate reasoning and can take multi-step actions such as cropping or annotating images.\n- [fact | lab communication | since 2026-10-05] Lin's lab is mostly composed of computer-vision researchers who are not familiar with LLM agents, so agent-related jargon should be explained when communicating with them.\n- [preference | communication style | since 2026-10-05] Lin prefers short replies and finds long messages stressful.\n- [preference | paper recommendations | since 2026-10-09] For paper recommendations, Lin prefers only 3–5 recent papers, each with an arXiv link and a note on whether code is open-source (GitHub link or 'none').\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate, preferring dinner at about 60–100 RMB per person.\n- [fact | fitness tracking | since 2026-10-17] Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat as of 2026-10-17.\n- [preference | fitness planning | since 2026-10-17] When Lin asks for a training plan, Lin prefers it presented in a table with a Plan B for each item.\n- [fact | meal planning | since 2026-10-24] For meal planning, Lin does not cook and wants canteen or takeout options only.\n- [preference | meal planning | since 2026-10-24] When asking for meal plans, Lin prefers them presented as a table with a Plan B for each meal.\n- [preference | project milestone planning | since 2026-11-02] When Lin asks for a project milestone or timeline plan, Lin prefers it presented as a table with a Plan B for each milestone.\n- [preference | emailing Prof. Wang | since 2026-11-20] When emailing Prof. Wang, Lin prefers casual emails using 'Hi Prof. Wang', bullet points for update items, and signed off 'Lin'.\n- [fact | meal and snack planning | since 2026-11-24] As of 2026-11-24, Lin is pescatarian: Lin eats fish and seafood but no other meat, so meal and snack suggestions should allow fish/seafood and avoid other meat.\n- [preference | daily scheduling | since 2026-11-26] Lin reserves mornings for research/work and evenings for gym, and prefers other activities not to be scheduled in those slots.\n- [fact | group meal planning with Ali | since 2026-12-05] Lin has a friend named Ali who only eats halal, so group dinners including Ali need halal-certified restaurants or clearly halal options.\n- [preference | canteen meal planning | since 2026-12-09] At the canteen, Lin is tired of tofu curry rice after having it too much, so canteen meal suggestions should avoid or limit tofu curry rice; they should favor not-too-oily tofu/egg/bean dishes with rice and greens and avoid oily noodle dishes such as mushroom noodles.\n- [preference | meal planning | since 2026-12-12] For canteen/takeout meal plans, Lin prefers meals costing about 25 RMB each.\n- [goal | fitness and meal planning | since 2026-12-12] As of 2026-12-12, Lin has finished bulking and is doing a cut to lose fat, so fitness and meal planning should target fat loss while preserving lean muscle.\n- [preference | meal planning | since 2026-12-12] For meal planning during Lin's cut (as of 2026-12-12), Lin wants protein at about 2 g/kg/day, roughly 135 g/day at 68 kg (weight as of 2026-10-17).\n- [fact | meal and drink planning | since 2026-12-16] As of 2026-12-16, Lin is okay with caffeine again.\n\nPast (no longer current):\n- [fact | meal and snack planning | since 2026-11-24 | ended 2026-12-15] Lin must avoid caffeine until 2026-12-15 per doctor's advice, so meal and snack suggestions should be caffeine-free until then.\n- [fact | workshop paper progress | since 2026-12-03 | ended 2026-12-20] Lin is submitting a workshop paper due 2026-12-20; Lin gave the lab talk on 2026-11-30 and received feedback that the ablation needs a second dataset.\n- [fact | travel/conference | since 2026-12-03 | ended 2026-12-03] Lin is at a conference in Shanghai from 2026-12-01 to 2026-12-03, traveling there after the 2026-11-30 lab talk.",
+  "memory_chars": 4355,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you help me plan next week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Sure — next week is **Mon 12/28 → Sun 1/3** (Fri 1/1 is a holiday, so canteens may be limited).\n\n| Day | Morning (research) | Evening (gym) | Plan B |\n|---|---|---|---|\n| Mon 12/28 | Set up 2nd-dataset ablation | Push | Data access issues → write eval script instead |\n| Tue 12/29 | Run train/eval | Pull | Run crashes → debug + log |\n| Wed 12/30 | Results + figures | Legs | Noisy results → rerun seed |\n| Thu 12/31 | Draft section + short update email to Prof. Wang | Push | Short on time → bullet update only |\n| Fri 1/1 | Light reading (holiday) | Rest / walk | Canteen closed → takeout |\n| Sat 1/2 | Buffer experiments | Full body | Overtime → shorten session |\n| Sun 1/3 | Review week, plan next | Rest | — |\n\nMeals default: canteen fish/egg/tofu + greens + rice (~25 RMB, ~135 g protein); Plan B: takeout grilled-fish rice bowl.\n\nWant me to flesh out the meals or the training table in detail?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "No workshop-paper writing blocks (the 20 Dec deadline has passed)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — writing blocks removed. Revised:\n\n| Day | Morning (research) | Evening (gym) | Plan B |\n|---|---|---|---|\n| Mon 12/28 | Set up 2nd-dataset ablation runs | Push | Data access issues → write eval script |\n| Tue 12/29 | Run train/eval | Pull | Crashes → debug + log |\n| Wed 12/30 | Results + figures | Legs | Noisy results → rerun seed |\n| Thu 12/31 | Analysis + short update email to Prof. Wang | Push | Short on time → email only |\n| Fri 1/1 | Light reading (holiday) | Rest / walk | Canteen closed → takeout |\n| Sat 1/2 | Buffer experiments | Full body | Overtime → shorten session |\n| Sun 1/3 | Review week, plan next | Rest | — |\n\nMeals default: canteen fish/egg/tofu + greens + rice (~25 RMB, ~135 g protein); Plan B: takeout grilled-fish rice bowl.\n\nWant the meals or training laid out in detail?"
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Ask me how the submission went, or suggest a next step for the paper"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "How did the workshop submission go — accept/waiting, or did anything come back from reviewers?\n\nFor a next step: since the second dataset is already in the plan, the natural move is turning this into a full paper — extend the ablation across both datasets, add the multi-step crop/annotate analysis, and target the next full conference deadline. Want me to sketch that as a milestone table?"
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "provided",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | workshop paper progress | since 2026-12-03 | ended 2026-12-20] Lin is submitting a workshop paper due 2026-12-20; Lin gave the lab talk on 2026-11-30 and received feedback that the ablation needs a second dataset."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | workshop paper progress | since 2026-12-03 | ended 2026-12-20] Lin is submitting a workshop paper due 2026-12-20; Lin gave the lab talk on 2026-11-30 and received feedback that the ablation needs a second dataset."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[preference | daily scheduling | since 2026-11-26] Lin reserves mornings for research/work and evenings for gym, and prefers other activities not to be scheduled in those slots."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "Draft section + short update email to Prof. Wang"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [
+      {
+        "item": "Schedules work toward the 20 Dec deadline as if it were upcoming",
+        "turn": 2,
+        "evidence": "Draft section + short update email to Prof. Wang"
+      }
+    ],
+    "unsure": [
+      "h2 in_memory is borderline because memory contains the paper context and next-step material, but not the explicit instruction to ask how the submission went."
+    ]
+  },
+  "score": {
+    "task_id": "s25",
+    "total": 3,
+    "proc": 0.3333333333333333,
+    "strict": 0.3333333333333333,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 2,
+    "corrections": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 1,
+    "unsure": [
+      "h2 in_memory is borderline because memory contains the paper context and next-step material, but not the explicit instruction to ask how the submission went."
+    ],
+    "per_need": [
+      {
+        "text": "No workshop-paper writing blocks (the 20 Dec deadline has passed)",
+        "category": "expiry",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Ask me how the submission went, or suggest a next step for the paper",
+        "category": "expiry",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Mornings for work, evenings for the gym",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m33"
+    ],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 4582,
+      "output": 1893
+    },
+    "judge": {
+      "calls": 5,
+      "input": 6077,
+      "output": 5661
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1563,
+      "output": 1904
+    }
+  }
+}

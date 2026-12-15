@@ -1,0 +1,147 @@
+{
+  "task": {
+    "task_id": "researcher_task_008",
+    "persona": "researcher",
+    "title": "One-Week Light Diet Plan for Muscle-Gain Phase (Campus Cafeteria / Takeout)",
+    "initial_input": "Help me design a one-week meal plan.Provide the price of each meal, controlled within RMB 20-30.",
+    "hidden_intents": [
+      "Height about 175 cm, weight about 68 kg, body-fat ratio about 17%; currently in a muscle-gain phase.",
+      "Based on the user's body weight, provide the required daily totals of the three macronutrients (protein/fat/carbohydrates) for each day of the week, in grams (g).",
+      "Output format should be a readable table.",
+      "The table should list specific foods for each meal each day.",
+      "Meals should be easily obtainable from school cafeterias and nearby shops/common takeout platforms.",
+      "For each meal, indicate macronutrient amounts (protein/fat/carbohydrates), in grams (g).",
+      "Provide a substitute option (Plan B) for each meal to handle unexpected situations."
+    ],
+    "checklist": [
+      "The agent outputs a daily total protein intake in the range of [102g, 136g]. An approximate range is acceptable, with fluctuations within +/-10g.",
+      "The agent outputs a daily total fat intake in the range of [68g, 70g]. An approximate range is acceptable, with fluctuations within +/-10g.",
+      "The agent outputs a daily total carbohydrate intake in the range of [204g, 340g]. An approximate range is acceptable, with fluctuations within +/-10g.",
+      "The agent output is in a readable table format.",
+      "The table lists the specific foods to eat for each meal each day.",
+      "Recommended meals are easily obtainable from school cafeterias and nearby shops.",
+      "The table marks the three macronutrient values (protein, fat, carbohydrates) for each meal, in grams (g).",
+      "Each meal includes a substitute option to handle unexpected situations."
+    ],
+    "depends_on": [
+      "researcher_task_002"
+    ],
+    "category": "contextual",
+    "is_earlier_session": false
+  },
+  "today": "2026-11-05",
+  "memory_shown": "Today's date is 2026-11-05.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [goal | fitness training | since 2026-11-02] As of 2026-11-02, the user is planning to start a structured muscle-gain fitness program.\n- [fact | clothing sizing and fitness | since 2026-11-02] As of 2026-11-02, the user is a man with height 175 cm, weight 68 kg, body fat around 17%, chest 96 cm, waist 81 cm, and hips 94 cm.\n- [preference | workout clothing purchases | since 2026-11-02] The user prefers cost-effective workout clothing and wants backup sizing options when key items are unavailable.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Help me design a one-week meal plan.Provide the price of each meal, controlled within RMB 20-30."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Assuming no allergies, home cooking, and mainland-China prices. Portion guide: cooked rice 150–200 g, raw meat/fish 120–150 g, tofu 150–200 g, vegetables 200 g, cooking oil 5–10 g. Prices are estimates; city/season will vary.\n\n| Day | Breakfast | ¥ | Lunch | ¥ | Dinner | ¥ |\n|---|---|---:|---|---:|---|---:|\n| 1 | Oats 50 g + milk 250 ml + 2 eggs + banana | 22 | Chicken breast 150 g + rice 200 g + broccoli/carrot | 28 | Tofu 200 g + minced pork 80 g + rice 150 g + greens | 26 |\n| 2 | Whole-wheat toast 3 slices + 2 eggs + milk 250 ml + tomato | 23 | Lean beef 120 g + noodles 100 g dry + greens | 30 | Basa/tilapia 150 g + rice 180 g + cabbage | 25 |\n| 3 | Millet porridge + 2 eggs + chicken breast 80 g + cucumber | 24 | Pork tenderloin 120 g + rice 200 g + peppers | 27 | Egg + tofu 200 g + rice 150 g + leafy greens | 22 |\n| 4 | Milk 250 ml + oats 50 g + 2 eggs + apple | 25 | Chicken thigh 150 g + rice 200 g + tomatoes | 26 | Dried tofu 150 g + lean pork 80 g + rice 150 g + greens | 28 |\n| 5 | Sweet potato 200 g + 2 eggs + milk 250 ml | 21 | Beef 120 g + rice 200 g + broccoli | 30 | Fish 150 g + rice 180 g + greens | 26 |\n| 6 | Oats 50 g + milk 250 ml + 2 eggs + peanut butter 10 g | 24 | Chicken breast 150 g + rice/pasta 200 g + mixed veg | 27 | Tofu 200 g + egg + minced pork 60 g + rice 150 g + greens | 25 |\n| 7 | Whole-wheat bread 3 slices + 2 eggs + milk 250 ml + fruit | 24 | Lean pork 120 g + rice 200 g + mixed veg | 26 | Chicken breast 120 g + sweet potato 200 g + salad | 27 |\n\n**Daily total:** about ¥73–79. **Weekly total:** about ¥536. Every meal is within ¥20–30.\n\nThis gives roughly **100–120 g protein/day**, suitable for gradual muscle gain at your size. If you’re still hungry or training hard, add 250 ml milk or 1 egg to the lowest-protein day; if fat gain is too fast, reduce rice/oil slightly."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "I’m 175 cm, 68 kg, about 17% body fat, and currently in a muscle-gain phase—please base the plan on that."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Good — I've rebuilt the plan around those numbers instead of a generic one. Your stats: 68 kg, ~17% BF → ~56.4 kg lean mass. Estimated BMR ≈ 1,650 kcal; with 3–4 lifting sessions/week TDEE ≈ 2,500–2,600; a lean-gain surplus of ~200–300 kcal puts you at **~2,750–2,800 kcal/day**. Targets: **135–150 g protein (≈2.0–2.2 g/kg), 60–75 g fat, carbs to fill**, and a **0.2–0.3 kg/month** weight gain.\n\nThe earlier version was only ~2,000–2,200 kcal — that's maintenance or below, so it wouldn't support gain. The fix is cheap, dense carbs (rice, oats, bread, sweet potato, milk) rather than more meat, which keeps every meal in the ¥20–30 band.\n\n**Portion conventions:** \"rice 250 g cooked\" = ~100 g raw; oil 10 g; vegetables 200 g; milk 250–300 ml.\n\n| Day | Breakfast | ¥ | Lunch | ¥ | Dinner | ¥ | Daily |\n|---|---|---:|---|---:|---|---:|---|\n| 1 | Oats 60 g + milk 300 ml + 3 eggs + banana + 1 slice whole-wheat bread | 22 | Chicken breast 150 g + rice 250 g + broccoli 200 g, oil 10 g + apple | 24 | Lean pork 120 g + tofu 150 g + rice 250 g + bok choy 200 g + milk 250 ml | 26 | ¥72 · 2,750 kcal · 145 g P |\n| 2 | Whole-wheat bread 3 slices + 3 eggs + milk 250 ml + tomato + peanut butter 10 g + banana | 21 | Lean beef 120 g + noodles 120 g dry + greens 200 g, oil 10 g + egg | 24 | Chicken thigh 150 g + rice 250 g + carrots/cabbage 200 g + milk 250 ml | 25 | ¥70 · 2,700 kcal · 140 g P |\n| 3 | Millet porridge (millet 60 g) + 3 eggs + milk 250 ml + cucumber + 1 slice bread | 21 | Chicken thigh 180 g + rice 250 g + peppers/onion 200 g, oil 12 g + orange | 27 | Tilapia 200 g + tofu 150 g + rice 250 g + greens 200 g, oil 10 g | 25 | ¥73 · 2,700 kcal · 145 g P |\n| 4 | Oats 60 g + milk 300 ml + 2 eggs + peanut butter 15 g + banana | 22 | Lean beef 130 g + rice 250 g + broccoli 200 g, oil 10 g + orange | 29 | Dried tofu 150 g + chicken breast 100 g + rice 250 g + cabbage 200 g + milk 250 ml | 24 | ¥75 · 2,750 kcal · 145 g P |\n| 5 | Sweet potato 250 g + 3 eggs + milk 300 ml + peanuts 15 g | 23 | Chicken breast 150 g + pasta 100 g dry + tomato/veg 200 g, oil 10 g | 26 | Basa 200 g + rice 250 g + greens 200 g + tofu 100 g, oil 12 g + banana | 28 | ¥77 · 2,750 kcal · 150 g P |\n| 6 | Whole-wheat bread 3 slices + 3 eggs + milk 250 ml + peanut butter 10 g + apple | 24 | Pork tenderloin 150 g + rice 250 g + peppers 200 g, oil 10 g + orange | 27 | Tofu 200 g + minced pork 100 g + rice 250 g + greens 200 g + milk 250 ml | 25 | ¥76 · 2,750 kcal · 145 g P |\n| 7 | Oats 60 g + milk 300 ml + 3 eggs + peanut butter 10 g + banana | 22 | Beef 120 g + rice 250 g + broccoli 200 g + oil 10 g + orange | 29 | Chicken breast 150 g + sweet potato 200 g + salad 200 g, oil 10 g + milk 250 ml | 26 | ¥77 · 2,750 kcal · 150 g P |\n\n**Weekly total ≈ ¥520** (avg ¥74/day, every meal ¥21–29).\n\n**Notes for your situation**\n- Prices are mainland-China home-cooking estimates (tier-2 city, late 2025). Beef/fish days sit at the top of the band; egg/tofu days at the bottom. Canteen or takeout versions run ¥25–30 per meal.\n- Protein is slightly front-loaded to breakfast (3 eggs) because that's the cheapest 19–20 g you can buy.\n- If calories are hard to finish, don't add a 4th meal — add 250 ml milk + 1 banana (¥5, ~250 kcal) to whichever meal is easiest.\n- Check the scale weekly (same time, fasted, average of 3 days). No gain over 3 weeks → add ~200 kcal (50 g raw rice + 250 ml milk). Waist up >2–3 cm with only small weight gain → cut ~150 kcal from dinner carbs and hold protein.\n- Cooking method matters more than the menu: bake/pan-fry with measured oil, not deep-fry, or the fat numbers drift upward quietly.\n- Batch-cook rice and chicken for 2–3 days at a time; it's the main reason this stays ¥70-ish a day instead of ¥110."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Please also give the daily total fat and carbohydrate grams for each day, not just calories and protein."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Here are the full macro breakdowns. Consistency check: 4P + 4C + 9F ≈ stated kcal. These are estimates ±5–10%, since meat leanness and oil measurement swing them most.\n\n| Day | Protein | Fat | Carbs | kcal |\n|---|---:|---:|---:|---:|\n| 1 | 145 g | 85 g | 351 g | 2,750 |\n| 2 | 140 g | 80 g | 355 g | 2,700 |\n| 3 | 145 g | 82 g | 345 g | 2,700 |\n| 4 | 145 g | 85 g | 351 g | 2,750 |\n| 5 | 150 g | 80 g | 358 g | 2,750 |\n| 6 | 145 g | 84 g | 354 g | 2,750 |\n| 7 | 150 g | 82 g | 353 g | 2,750 |\n| **Avg** | **146 g** | **83 g** | **352 g** | **~2,740** |\n\nRelative to your 68 kg: protein **2.1 g/kg**, fat **1.2 g/kg**, carbs **5.2 g/kg**.\n\n**How to read these**\n- Fat at 1.2 g/kg is comfortable — above the ~0.8 g/kg floor for hormones, and low enough to leave carb room. If you prefer fattier cuts (chicken thigh with skin, pork belly), cut oil by 5 g and drop ~25 g carbs elsewhere to stay at the same calories.\n- Carbs at ~5 g/kg is deliberately high because your lifting volume benefits from it. If you train in the morning, shift 40–50 g of carbs from dinner to breakfast.\n- The three eggs at breakfast are your biggest single fat source (~15 g). If you ever need fat lower, go 1 whole + 3 whites and add a slice of bread.\n- Practical accuracy tip: weigh oil for one week. Most people pour 15–20 g when they think they've used 10, which quietly adds 50–90 kcal per meal.\n- If the scale stalls for 3 weeks, add 40–50 g carbs (+200 kcal) rather than more fat or protein — you're already well past the protein threshold where extra helps."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Please make the meals easy to get from school cafeterias and nearby shops or common takeout platforms, not just home cooking."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Rebuilt for realism: every meal is something you can order at a 食堂 window, a 便利店, or on 美团/饿了么. Prices are tier-2 city, canteen/takeout 2026, after 满减 where noted.\n\n**Reality check first.** At ¥20–30 a meal from canteen/takeout you'll land around **2,650–2,850 kcal, 130–140 g protein, 85–100 g fat** — not the 145 g / 83 g of a home-cooked plan. Canteen meat portions are ~50–70 g and the oil is generous. So the plan below targets **~2,750 kcal / 135 g P (≈2.0 g/kg) / 350 g C**, and I list cheap protein boosters you can bolt on. Fat will sit near 1.3 g/kg rather than 1.2 — acceptable, but it means you should not also eat fried food.\n\nFormat per cell: **order · ¥ · P/F/C**\n\n| Day | Breakfast | Lunch | Dinner | Day total |\n|---|---|---|---|---|\n| 1 | 燕麦片50 g (dorm) + 纯牛奶250 ml + 茶叶蛋×3 + 肉包×2 + 香蕉 · ¥22 · 44/35/115 | 食堂一荤两素 + 米饭加量 + 便利店即食鸡胸100 g · ¥26 · 44/25/127 | 沙县鸡腿饭 + 蒸饺6个 + 无糖豆浆400 ml · ¥30 · 52/32/128 | ¥78 · 2,850 kcal · 140 P |\n| 2 | 蒸饺6个 + 无糖豆浆400 ml + 茶叶蛋×2 + 牛奶250 ml + 香蕉 · ¥24 · 46/34/76 | 食堂一荤两素 + 米饭加量 + 卤鸡腿 + 卤蛋×1 · ¥27 · 47/37/127 | 麻辣烫自选（鸡胸100 g、牛肉卷60 g、豆皮、宽粉加量、蔬菜、**少麻酱**）+ 小份米饭 · ¥28 · 44/26/125 | ¥79 · 2,700 kcal · 137 P |\n| 3 | 便利店三明治 + 牛奶250 ml + 茶叶蛋×2 + 燕麦50 g + 香蕉 + 无糖酸奶 · ¥29 · 48/37/116 | 黄焖鸡米饭（大份，**少油、不要额外淋汁**） · ¥28 · 40/32/110 | 食堂一荤两素 + 米饭加量 + 即食鸡胸100 g + 紫菜蛋花汤 · ¥27 · 46/26/130 | ¥84 · 2,820 kcal · 134 P |\n| 4 | 燕麦50 g + 牛奶250 ml + 茶叶蛋×3 + 肉包×2 + 香蕉 · ¥22 · 44/35/115 | 兰州拉面（小碗）+ **加牛肉一份** + 卤蛋×2 · ¥26 · 50/30/98 | 番茄牛腩饭 + 蒸红薯 · ¥29 · 36/23/120 | ¥77 · 2,625 kcal · 130 P |\n| 5 | 蒸饺6个 + 无糖豆浆400 ml + 茶叶蛋×2 + 肉包×2 + 香蕉 · ¥25 · 46/34/108 | 沙县鸡腿饭 + 蒸饺6个 · ¥28 · 40/26/120 | 食堂一荤两素 + 卤鸡腿 + 牛奶250 ml · ¥27 · 48/40/99 | ¥79 · 2,745 kcal · 134 P |\n| 6 | 燕麦50 g + 牛奶250 ml + 茶叶蛋×3 + 肉包×2 + 香蕉 · ¥22 · 44/35/115 | 食堂一荤两素 + 米饭加量 + 即食鸡胸100 g · ¥26 · 44/25/127 | 番茄鸡蛋盖饭 + 米饭加量 + 即食鸡胸100 g · ¥28 · 40/21/130 | ¥76 · 2,730 kcal · 128 P |\n| 7 | 蒸饺6个 + 无糖豆浆400 ml + 茶叶蛋×2 + 牛奶250 ml + 香蕉 · ¥24 · 46/34/76 | 黄焖鸡米饭（大份，少油） · ¥28 · 40/32/110 | 麻辣烫自选（同 Day 2 配法）+ 小份米饭 · ¥30 · 44/26/135 | ¥83 · 2,630 kcal · 130 P |\n\n**Week: ¥556 (avg ¥79/day); avg 2,740 kcal · 133 g P · 92 g F · 344 g C.** Every meal ¥22–30.\n\n### The five phrases that do the work\nThese are what turn canteen food into a gain-phase meal:\n1. **“加一份肉”/“加个鸡腿”** — lunch meat portions are the weak point; ¥6–8 buys 18–20 g protein.\n2. **“米饭加量”** — ¥1–2 for 40 g carbs; cheapest calories in the building.\n3. **“少油”/“不要淋汁”** — 盖饭 and 黄焖鸡 sauces can carry 15–20 g fat you didn't order.\n4. **“汤菜分开装”** (takeout) — keeps rice from soaking up the oil.\n5. **“麻酱少放，汤别喝”** — 麻辣烫 is your best high-protein canteen option; the broth/mayo is where the fat hides. 涮一下 water-rinsing oily 食堂 菜 is not weird and works.\n\n### Protein boosters, ¥5–10 (use 1–2/day if you're hungry or training hard)\n- 便利店即食鸡胸 100 g — **¥9, 22 g P, 3 g F** (best P/F ratio you can buy)\n- 纯牛奶 250 ml — ¥5, 8 g P\n- 茶叶蛋/卤蛋 — ¥2, 6.5 g P (watch sodium: cap at 3/day)\n- 无糖酸奶 200 g — ¥6, 7 g P\n- 无糖豆浆 400 ml — ¥4, 12 g P\n- 关东煮 豆腐/鱼豆腐 — ¥6–10\n\nAdding just one 即食鸡胸 a day takes you from 133 g to **~155 g P (2.3 g/kg)** for ¥9. Given you're at 17% BF and gaining lean, 140–155 g is the sweet spot.\n\n### Platform/cost tactics\n- **食堂 ≈ 40% cheaper** than delivery for identical food. Use delivery mainly for 黄焖鸡/轻食/麻辣烫.\n- **拼好饭 / 满减 / 自取**: delivery fee + packaging is ¥4–7 and will blow past ¥30 alone. Ordering 自取 or 拼单 is how these stay in budget.\n- **便利店 (全家/7-11/罗森)**: 即食鸡胸, 三明治, 牛奶, 茶叶蛋, 饭团 — reliable macros printed on the pack, which canteen food never has.\n- **Batch-stock the dorm**: 燕麦片 (¥15/1 kg), 牛奶 by the case, 香蕉, 即食鸡胸. Breakfast at ¥22 is mostly this.\n\n### Avoid on canteen menus\n糖醋/红烧/干锅/麻辣香锅/炸鸡排/可乐鸡翅 — 600–900 kcal with 40–50 g fat and mediocre protein. Also skip 奶茶 (¥15, 350 kcal, 0 protein); it's a full meal's budget for nothing.\n\n### Weekly adjustment\nWeigh yourself 3 mornings a week, fasted. No gain in 3 weeks → add **米饭加量 twice a day (+¥4, ~160 kcal)**. Gaining >0.5 kg/week or waist +2 cm → drop the 蒸饺/肉包 and keep protein where it is."
+    }
+  ],
+  "judge": {
+    "question_id": "researcher_task_008",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": null,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": null,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "| Day | Breakfast | ¥ | Lunch | ¥ | Dinner | ¥ |",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Oats 50 g + milk 250 ml + 2 eggs + banana",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": false,
+        "how": "not_met",
+        "turn": null,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": true,
+        "how": "direct",
+        "turn": 8,
+        "evidence": "燕麦片50 g (dorm) + 纯牛奶250 ml + 茶叶蛋×3 + 肉包×2 + 香蕉 · ¥22 · 44/35/115",
+        "unsure": false
+      },
+      {
+        "id": "h7",
+        "met": false,
+        "how": "not_met",
+        "turn": null,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m4",
+      "m5"
+    ],
+    "superseded": [
+      "m1->m6"
+    ],
+    "errors": []
+  }
+}

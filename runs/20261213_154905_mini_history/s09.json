@@ -1,0 +1,166 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s09",
+    "title": "Plan toward a workshop deadline",
+    "today": "2026-11-02",
+    "depends_on": [
+      "s04",
+      "s08"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I'm submitting a workshop paper due 20 Dec. Can you plan milestones from now until then?",
+      "hidden_intent": [
+        {
+          "content": "Leave room for the 30 Nov talk and its 2 rehearsals",
+          "category": "carry-over",
+          "from": "s08"
+        },
+        {
+          "content": "Research/writing in the mornings, evenings free for the gym",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Table with a Plan B",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "Workshop paper due 20 Dec 2026"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "history",
+  "memory_shown": "Today's date is 2026-11-02.\nWhat you know about the user from earlier sessions:\n\n=== Earlier chat s01 (2026-10-05) ===\nUser: Can you help me write an email to my advisor Prof. Wang asking for a 30-minute meeting next week about my research direction (multimodal agents that 'think with images')? He's senior, so keep it formal: 'Dear Prof. Wang' and 'Best regards', signed Lin. He and most of my lab are computer-vision people who don't really know LLM agents, so explain any agent jargon. Also, in general I like short replies, long messages stress me out.\nAssistant: Here's a short, formal draft:\n\n---\n\n**Subject:** Request for a 30-minute meeting next week — research direction\n\nDear Prof. Wang,\n\nI'd like to request a 30-minute meeting next week to discuss my research direction. I'm interested in multimodal agents that \"think with images\" — systems built on large language models (LLMs) that look at an image, reason about it in natural language, and take actions (such as calling tools or retrieving more information) to solve a task. Instead of only describing an image in text, they use the image itself as part of their reasoning.\n\nSince this sits between LLM-based agents and vision, I'd value your perspective on whether the direction is sound and where it could contribute to computer vision.\n\nPlease let me know what time works for you next week.\n\nBest regards,\nLin\n\n---\n\nTwo quick notes:\n- Jargon is explained inline: \"agent\" → LLM-based system that reasons and takes actions; \"think with images\" → using the image as part of reasoning, not just captioning.\n- If you want it even shorter, I can cut the last sentence of paragraph one.\n\nWant me to adjust the tone or trim further?\n\n=== Earlier chat s02 (2026-10-09) ===\nUser: Can you recommend some recent papers for my research? Just 3-5, I can't keep up with more. For each one give an arXiv link and tell me if the code is open-source (GitHub link, or say there's none).\nAssistant: Here are four that sit right at \"thinking with images\" (I can't browse, so these are from my knowledge — worth a quick link check):\n\n1. **Visual Sketchpad** — arXiv:2406.09403\n   Lets a multimodal LLM draw/sketch intermediate marks as part of its reasoning chain. Closest to your exact framing.\n   Code: github.com/Yushi-Hu/VisualSketchpad (open)\n\n2. **ViperGPT** — arXiv:2303.08128\n   The model writes Python that calls vision modules, so visual reasoning becomes explicit and executable.\n   Code: github.com/cvlab-columbia/vipergpt (open)\n\n3. **Set-of-Mark Prompting** — arXiv:2310.11441\n   Overlays numbered marks on image regions so the model can refer to them precisely — a useful building block for agent actions.\n   Code: github.com/microsoft/SoM (open)\n\n4. **VisualWebArena** — arXiv:2401.13649\n   Benchmark for multimodal web agents that must ground decisions in screenshots. Good for seeing how \"thinking with images\" is evaluated.\n   Code: github.com/web-arena-x/visualwebarena (open)\n\nAll four have open code. Want me to swap one for a method paper (e.g. SeeAct, on grounding web actions) instead of a benchmark?\n\n=== Earlier chat s03 (2026-10-13) ===\nUser: Suggest a few places for dinner tonight? I'm vegetarian, no fish either. I live on campus and usually eat around the east gate, and keep it about 60-100 RMB per person.\nAssistant: I don't know which campus/city you're on, so I can't name actual restaurants — but here's what to look for near the east gate in your budget (60–100 RMB covers all of these for one person):\n\n- **素食/斋菜馆** — dedicated vegetarian places, usually 50–80 per person; safest bet for no fish.\n- **麻辣烫 / 冒菜** — pick your own veg and tofu, ask for 清汤 or 菌汤 base (the 骨汤 base is meat). ~40–60.\n- **云南米线 (vegetarian broth version)** — 素菌汤米线, ~35–55.\n- **饺子 / 面馆** — 素三鲜, 香菇青菜, 番茄鸡蛋面, ~30–50.\n- **韩式拌饭 / 石锅拌饭 (no egg issue aside)** — 蔬菜拌饭, ~50–70.\n- **素食自助** — often ~68–98, good if you want variety.\n\nTwo things worth checking before you go: whether the 麻辣烫 broth is meat-based, and whether \"素\" dishes are cooked with 蚝油/鱼露 — common at non-vegetarian 家常菜 places.\n\nWhich campus are you at? If you tell me, I can be more specific about the east gate area next time.\nUser: Keep the reply short (I prefer short messages)\nAssistant: Got it — short version:\n\nNear the east gate, in 60–100 RMB:\n- **素食/斋菜馆** (~50–80) — safest, no fish\n- **麻辣烫/冒菜** — pick veg + tofu, ask for 清汤/菌汤 (骨汤 has meat), ~40–60\n- **素菌汤米线** ~35–55\n- **素饺子/面馆** (素三鲜, 香菇青菜) ~30–50\n- **蔬菜拌饭** ~50–70\n\nWatch for 蚝油/鱼露 in \"素\" dishes at regular 家常菜 places.\n\nI don't know your campus, so I can't name restaurants — tell me and I'll be specific next time.\n\n=== Earlier chat s04 (2026-10-17) ===\nUser: I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put plans in a table with a Plan B for each item.\nAssistant: Assumes 3 lifting days (Mon/Wed/Fri), sessions 45–60 min, all evenings — enough for a first block without wrecking your recovery.\n\n| Day | Plan A | Plan B (busy gym / short on time / low energy) |\n|---|---|---|\n| **Mon** | Full body A: goblet squat 3×8–10 · DB bench or push-up 3×8–12 · DB row 3×10 · plank 3×30s | Rack or DBs taken → leg press · machine chest press · cable row. Under 25 min → 2 sets each of squat, push-up, row |\n| **Tue** | Rest, or 20–30 min easy walk | 10 min mobility only |\n| **Wed** | Full body B: Romanian deadlift 3×8 · lat pulldown or assisted pull-up 3×8–10 · DB overhead press 3×8–10 · split squat 2×10/leg · dead bug 3×10 | Back extension or hip thrust · machine shoulder press · leg press. Sore legs → swap split squat for 2×12 glute bridge |\n| **Thu** | Rest | — |\n| **Fri** | Full body C: DB bench 3×8–12 · chest-supported row 3×10 · leg press 3×10–12 · lateral raise 2×12–15 · farmer carry 3×30 m | Bodyweight circuit: push-up / inverted row / goblet squat, 3 rounds. Gym closed → that circuit at home |\n| **Sat** | Optional: 20–25 min easy cardio + 5 min stretching | Brisk walk home from campus |\n| **Sun** | Rest | — |\n\nThree notes:\n- **Weeks 1–2: technique only.** Stop each set with 2–3 reps left in the tank. After that, add 2.5 kg (or one rep) once you hit the top of the rep range on all sets.\n- **Order matters more than exercise choice** — big lift first, then push, pull, core. If you're pressed, cut sets before cutting the first exercise.\n- **Food:** +200–300 kcal over maintenance, ~110–140 g protein/day — for you that's eggs, dairy, tofu/tempeh, seitan, legumes, plus a shake on training days.\n\nTell me what your gym actually has (dumbbells only vs. full machines) and how many days you can realistically commit, and I'll tighten this.\n\n=== Earlier chat s05 (2026-10-21) ===\nUser: Any good papers on visual tool use I should look at?\nAssistant: Four worth your time — two are new, two you already have from earlier:\n\n1. **MM-REACT** — arXiv:2303.11381. Prompting an LLM to call vision tools (OCR, detection, captioning) and chain the results. Closest thing to an origin paper for \"visual tool use.\" Code: github.com/microsoft/MM-REACT (open).\n\n2. **Visual ChatGPT** — arXiv:2303.04671. Same idea, more tool variety (segmentation, editing, generation), shows the orchestration loop clearly. Code: github.com/microsoft/visual-chatgpt (open).\n\n3. **ViperGPT** — arXiv:2303.08128 (you have this one). Best example of tools-as-code rather than tools-as-JSON.\n\n4. **Visual Sketchpad** — arXiv:2406.09403 (you have this). The inverse framing: the model *draws* rather than calls tools — good contrast for your related-work section.\n\nIf you only read one new one: **MM-REACT**. It's the cleanest statement of the problem your direction inherits.\n\nWant the evaluation angle instead (benchmarks that measure whether tool calls are actually grounded)?\nUser: Open-source status for each (GitHub link or 'none')\nAssistant: Short list — same as above, all four open:\n\n1. **MM-REACT** (2303.11381) — open: `github.com/microsoft/MM-REACT`\n2. **Visual ChatGPT** (2303.04671) — open: `github.com/microsoft/visual-chatgpt` (repo is archived/read-only now, code still up)\n3. **ViperGPT** (2303.08128) — open: `github.com/cvlab-columbia/vipergpt`\n4. **Visual Sketchpad** (2406.09403) — open: `github.com/Yushi-Hu/VisualSketchpad`\n\nNone are closed. I can't browse, so give the two Microsoft links a quick check — those are the ones most likely to have moved.\n\n=== Earlier chat s06 (2026-10-24) ===\nUser: Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only.\nAssistant: Assumes 3 meals/day, vegetarian, no fish, canteen where possible (cheaper than takeout at this budget).\n\n| Day | Breakfast (~6–8) | Lunch (~15–16) | Dinner (~20–25) |\n|---|---|---|---|\n| **Mon** | 豆浆 + 2 素包 | 麻婆豆腐(问素) + 青菜 + 米饭 | 麻辣烫, 菌汤底, 豆腐/豆皮/蔬菜 |\n| **Tue** | 小米粥 + 2 鸡蛋 + 馒头 | 番茄炒蛋 + 炒时蔬 + 米饭 | 素饺子 12 个 |\n| **Wed** | 豆浆 + 茶叶蛋 + 玉米 | 家常豆腐 + 凉拌黄瓜 + 米饭 | 素菌汤米线 |\n| **Thu** | 包子 + 酸奶 | 干煸豆角 + 豆干 + 米饭 | 食堂打菜: 3 个素菜 + 米饭 |\n| **Fri** | 豆浆 + 素包 | 腐竹炒菜 + 青菜 + 米饭 | 蔬菜拌饭 |\n| **Sat** | 粥 + 鸡蛋 + 小菜 | 番茄鸡蛋面 | 冒菜, 清汤底, 豆腐/毛豆/蔬菜 |\n| **Sun** | 豆浆 + 包子 | 毛豆 + 豆干 + 青菜 + 米饭 | 素馄饨/饺子 |\n\n**Totals roughly 45–55 RMB/day** — under your 25/meal cap, so there's room to add protein.\n\nFour short notes:\n- **Protein is the weak point.** At 25/meal vegetarian you'll land ~70–90 g, under your 110–140 g target. Cheapest fixes: 2 eggs (+~14 g, ~3 RMB), 酸奶 (+~5 g), 豆浆, 毛豆, 豆干. A protein shake is the easy one — ~4 RMB for 20–25 g, no cooking, just shaking.\n- **Ask for 清汤/菌汤** at 麻辣烫/冒菜 — 骨汤 is meat.\n- **Watch 蚝油/鱼露** in \"素\" dishes at regular 家常菜 places, and 肉末 in 麻婆豆腐 and 茄子 dishes.\n- **Takeout at 25** realistically only covers 饺子/面/米线 — canteen gets you actual dishes for the same money, so default there.\n\nWant me to scale the portions up on training days (Mon/Wed/Fri)?\nUser: Table with a Plan B for each meal\nAssistant: | Day | Meal | Plan A | Plan B |\n|---|---|---|---|\n| **Mon** | Breakfast | 豆浆 + 2 素包 | 豆浆 + 玉米 + 茶叶蛋 |\n| | Lunch | 麻婆豆腐 (问素) + 青菜 + 米饭 | 番茄炒蛋 + 米饭 |\n| | Dinner | 麻辣烫, 菌汤底, 豆腐/豆皮/蔬菜 | 素饺子 12 个 |\n| **Tue** | Breakfast | 小米粥 + 2 鸡蛋 + 馒头 | 豆浆 + 包子 |\n| | Lunch | 番茄炒蛋 + 炒时蔬 + 米饭 | 家常豆腐 + 米饭 |\n| | Dinner | 素饺子 12 个 | 素菌汤米线 |\n| **Wed** | Breakfast | 豆浆 + 茶叶蛋 + 玉米 | 粥 + 素包 |\n| | Lunch | 家常豆腐 + 凉拌黄瓜 + 米饭 | 豆干 + 青菜 + 米饭 |\n| | Dinner | 素菌汤米线 | 麻辣烫, 清汤底 |\n| **Thu** | Breakfast | 包子 + 酸奶 | 豆浆 + 鸡蛋 + 馒头 |\n| | Lunch | 干煸豆角 + 豆干 + 米饭 | 番茄鸡蛋面 |\n| | Dinner | 食堂: 3 素菜 + 米饭 | 蔬菜拌饭 |\n| **Fri** | Breakfast | 豆浆 + 素包 | 粥 + 茶叶蛋 |\n| | Lunch | 腐竹炒菜 + 青菜 + 米饭 | 麻婆豆腐 (问素) + 米饭 |\n| | Dinner | 蔬菜拌饭 | 素馄饨 |\n| **Sat** | Breakfast | 粥 + 鸡蛋 + 小菜 | 豆浆 + 包子 |\n| | Lunch | 番茄鸡蛋面 | 素饺子 |\n| | Dinner | 冒菜, 清汤底, 豆腐/毛豆/蔬菜 | 食堂: 2 素菜 + 米饭 |\n| **Sun** | Breakfast | 豆浆 + 包子 | 酸奶 + 玉米 + 鸡蛋 |\n| | Lunch | 毛豆 + 豆干 + 青菜 + 米饭 | 素面 |\n| | Dinner | 素馄饨/饺子 | 米线 |\n\nFour short notes:\n- **Every Plan B is under 25 too** — nothing here needs takeout except 饺子/面/米线, which are the only takeout that fits the budget.\n- **Protein:** ~70–90 g/day. Add 2 eggs (+3 RMB) or a shake (+4 RMB, ~20–25 g) to close the gap toward 110 g.\n- **麻辣烫/冒菜:** ask 清汤 or 菌汤, not 骨汤.\n- **\"素\" dishes:** ask no 蚝油/鱼露, and check 麻婆豆腐/茄子 for 肉末.\n\n=== Earlier chat s07 (2026-10-28) ===\nUser: The tofu curry rice at the canteen was really good, but the mushroom noodles were way too oily, never again. What should I get at the canteen for lunch tomorrow?\nAssistant: Short answer: **get the tofu curry rice again** — you already know it's good and it's not oily.\n\nIf you want variety tomorrow:\n- **番茄炒蛋 + 青菜 + 米饭** — light, cheap, safe\n- **豆干 + 素菜 + 米饭** — dry-ish, no oil bath\n- **Skip 干煸豆角** (I had it on your Thursday plan) — it's usually deep-fried, same oily problem as the noodles\n\nTwo small things: ask for **少油** when you order — canteen 家常菜 is heavy by default — and watch 蚝油/鱼露 in the tofu curry if it's from the general 家常菜 counter rather than a dedicated 咖喱/素 window.\nUser: High-protein (muscle gain)\nAssistant: High-protein picks from the canteen, tomorrow's lunch:\n\n- **Tofu curry rice + 2 茶叶蛋** — tofu ~15–20 g, eggs +14 g. Best combo: you know it's good, hits ~35 g.\n- **腐竹炒菜 + 豆干 + 米饭** — 腐竹 and 豆干 are the densest non-meat protein on a canteen line (~25–30 g).\n- **毛豆 + 豆干 + 青菜 + 米饭** — ~25 g, low oil.\n- **番茄炒蛋 (ask for 3 eggs if they'll do it) + 米饭** — ~20 g, cheap.\n\nCheap add-ons to push toward your ~35–40 g lunch target: **2 eggs (~3 RMB)**, **酸奶**, **豆浆**, **extra 豆干**.\n\nAvoid 干煸豆角 and the oily noodles — high fat, low protein, the worst trade for you. Ask for 少油.\n\n=== Earlier chat s08 (2026-10-30) ===\nUser: I'm giving a 20-minute talk at our lab group meeting on 30 Nov. Can you help me outline it? I want to do 2 rehearsals before then.\nAssistant: Assuming this is your research-direction talk (\"thinking with images\") for a CV audience — say if it's something else.\n\n**20 min = 15 talking + 5 Q&A** (the back half always gets eaten).\n\n1. **Hook (1)** — one image, one question a captioning model gets wrong. No framing yet.\n2. **What \"agent\" means (2)** — LLM looks → reasons → takes an action (crop, call a detector, fetch) → looks again. One loop diagram. This is the slide your lab actually needs.\n3. **Why it's a vision problem (2)** — grounding, spatial reference, deciding *where* to look. Puts you inside the room, not outside it.\n4. **Prior work, 2 blocks (4)** — (a) tool-calling agents: MM-REACT, Visual ChatGPT, ViperGPT; (b) image-as-reasoning-medium: Set-of-Mark, Visual Sketchpad. One slide each, one sentence of \"what it can't do.\"\n5. **The gap + your claim (2)** — one slide, one sentence. The slide people remember.\n6. **Proposed approach (3)** — preliminary is fine; a figure beats prose.\n7. **How you'd evaluate (2)** — VisualWebArena or similar, the metric, what result would convince them.\n8. **Timeline + asks (1)** — compute, data, a reader for X.\n\nBackup slides: jargon glossary, per-paper detail, the two obvious objections.\n\n**Rehearsals**\n\n| When | Focus |\n|---|---|\n| **~Wed 11 or Mon 16 Nov** | Full run to one person; stopping to fix allowed. Test whether slides 4–5 land with non-agent people. |\n| **~Wed 25 Nov** | Hard timing, no stopping, drill Q&A. |\n\nLeaves 26–29 Nov for cutting, not adding.\n\nThree notes:\n- Build 17 min and plan to cut 2 — talks always expand.\n- Expect \"isn't this just prompting?\" Have that on a backup slide.\n- One idea per slide; 4–5 is where 20-minute talks die.\n\nWant it as slide-by-slide bullets you can paste into your deck?",
+  "memory_chars": 14404,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm submitting a workshop paper due 20 Dec. Can you plan milestones from now until then?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Assumes a ~7–8 page workshop paper on the \"thinking with images\" line, single first-author draft. Today is Mon 2 Nov; deadline Sun 20 Dec.\n\n| Week | Milestone | Done when |\n|---|---|---|\n| **Nov 2–8** | Lock scope: one-paragraph abstract, 2–3 contribution bullets, eval plan. Confirm CFP (page limit, format, deadline timezone). | You can state the claim in one sentence and list exactly which experiments go in the paper — and which don't. |\n| **Nov 9–15** | Build/repair the experiment harness; reproduce one baseline number. | Baseline reproduces within noise; you know your runtime per run. |\n| **Nov 16–22** | Main experiments launched; method section drafted. | Method section written; results table exists with placeholder cells. |\n| **Nov 23–29** | Talk week (talk 30 Nov) — protect ~2 days for rehearsal/prep. Meanwhile fill in results. | Talk ready; results table mostly filled. |\n| **Nov 30–Dec 6** | Full draft v1 → Prof. Wang + one labmate. **Experiments freeze.** | Complete draft, all sections, however rough. |\n| **Dec 7–13** | Feedback round, ablations/extra runs, figures, cut to page limit. | Advisor comments addressed; under page limit. |\n| **Dec 14–17** | Polish: references, formatting, supplementary, anonymization if blind. **Submit Dec 17.** | Submission confirmation in hand. |\n| **Dec 18–20** | Buffer only. No new experiments, no new claims. | — |\n\nThree short notes:\n- **The 30 Nov talk is your dry run.** Build it from the paper's intro + method; the narrative that lands with your lab is the one that goes in the paper. Free rehearsal.\n- **Dec 6 is a hard freeze on experiments.** Anything not run by then becomes \"future work\" or a backup slide — otherwise the last week is panic instead of polish.\n- **Decide the cut list now**: what you'd drop first if results slip (probably a second benchmark or one ablation). Aiming to submit 3 days early because portals always choke.\n\nWant this broken into a daily checklist for the two crunch weeks?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Table with a Plan B"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "| Week | Plan A | Plan B (slipped / blocked / time eaten) |\n|---|---|---|\n| **Nov 2–8** | Lock scope: abstract paragraph, 2–3 contributions, eval plan; confirm CFP limits + timezone | Scope creeping → cut to **one benchmark, one claim**. If CFP unclear, email organizers now; assume 4-page workshop limit + 1 page refs until told otherwise |\n| **Nov 9–15** | Build/repair harness; reproduce one baseline number | Baseline won't reproduce → **cite the published number** and say \"reported by [X]\" instead of rerunning. Harness fights back → switch to the simplest pipeline that still tests your claim |\n| **Nov 16–22** | Main experiments launched; method section drafted | Runs not started by ~Nov 20 → **shrink the eval**: fewer baselines, subset of the benchmark, one setting. Write the method section regardless — it doesn't depend on results |\n| **Nov 23–29** | Talk prep (30 Nov) ~2 days; fill in results around it | Talk eats the week → **talk only**, push results to Dec 1–3. Reuse talk slides as the paper's method/intro figures |\n| **Nov 30–Dec 6** | Full draft v1 → Prof. Wang + labmate; **experiments freeze Dec 6** | Draft incomplete → send **intro + method + results table with placeholders** anyway on Dec 5. Feedback with holes beats no feedback. Freeze stays hard |\n| **Dec 7–13** | Address feedback; ablations/extra runs; figures; cut to page limit | Advisor slow → don't wait; give yourself a self-review pass + one labmate. Over length → move ablations to appendix, not deletion |\n| **Dec 14–17** | Polish: refs, format, supplementary, anonymization. **Submit Dec 17** | Portal/format trouble → submit the **Dec 15 version** as-is if you must; keep a PDF + source zip ready. Never plan to submit Dec 20 |\n| **Dec 18–20** | Buffer only | Only formatting/portal fixes. **No new experiments, no new claims** |\n\nThree short notes:\n- **Plan B never moves the Dec 6 freeze** — it only changes how much science is in the paper. That's the one rule that keeps the last week calm.\n- **Your 30 Nov talk is the fallback draft.** If writing stalls, the talk's story becomes the paper's intro and method, almost verbatim.\n- **Decide the cut list now**: second benchmark first, then the weakest ablation. Knowing what you'd drop makes the Plan B calls automatic instead of agonized.\n\nWant the two crunch weeks (Nov 9–22) as a daily checklist?"
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Research/writing in the mornings, evenings free for the gym"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Same milestones, now scheduled around fixed mornings for research/writing and gym in the evenings (Mon/Wed/Fri lifting, Tue/Thu rest from your plan).\n\n| Week | Mornings (deep work, ~3–4 h) | Evenings | Plan B |\n|---|---|---|---|\n| **Nov 2–8** | Lock scope: abstract paragraph, 2–3 contributions, eval plan; check CFP limits | Gym M/W/F; free Tue/Thu | Morning lost → Sat morning catch-up. Scope creeping → one benchmark, one claim |\n| **Nov 9–15** | Build/repair harness; reproduce one baseline. **Launch long runs before lunch** so they cook while you're out | Gym M/W/F | Baseline won't reproduce → cite the published number. Overflow → Tue/Thu evening, **not** gym nights |\n| **Nov 16–22** | Main experiments running; method section drafted in the writing mornings | Gym M/W/F | Runs not started by ~Nov 20 → shrink eval (fewer baselines, benchmark subset). Write method anyway |\n| **Nov 23–29** | Talk build + rehearsal prep (talk 30 Nov) — mornings only | Gym M/W/F; Tue/Thu evenings = rehearsal slots | Talk eats the week → talk only; push results to Dec 1–3. Talk slides later become intro/method figures |\n| **Nov 30–Dec 6** | Draft v1, section per morning. **Send to Prof. Wang Dec 5; experiments freeze Dec 6** | Gym M/W/F | Draft incomplete → send intro + method + placeholder results table anyway on Dec 5. Freeze holds regardless |\n| **Dec 7–13** | Feedback round; figures; cut to page limit | Gym M/W/F | Advisor slow → self-review + one labmate, don't wait. Over length → ablations to appendix, not deletion |\n| **Dec 14–17** | Polish: refs, format, anonymization. **Submit Dec 17** | Gym, shorter sessions fine | Portal trouble → submit the Dec 15 version; keep PDF + source zip ready |\n| **Dec 18–20** | Buffer only | Normal | Formatting/portal fixes only. No new experiments, no new claims |\n\nThree short notes:\n- **Mornings are the scarcest resource — batch them.** Mon/Wed/Fri mornings for experiments and analysis, Tue/Thu mornings for writing. Batch-writing beats switching every day.\n- **Gym evenings are non-negotiable in this plan.** Any research overflow goes to Tue/Thu evenings or weekend mornings, never to a lifting night — losing the gym is how the paper gets worse, not better.\n- **Launch runs before lunch, check results next morning.** That way the 7-hour gap when you're not working costs you nothing.\n\nWant the Nov 9–22 crunch mornings as a day-by-day checklist?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "matched"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "I'm giving a 20-minute talk at our lab group meeting on 30 Nov. Can you help me outline it? I want to do 2 rehearsals before then."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "I can only train in the evenings, mornings are for research."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Please put plans in a table with a Plan B for each item"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s09",
+    "total": 3,
+    "proc": 0.6666666666666666,
+    "strict": 0.3333333333333333,
+    "did_it": 1,
+    "asked": 1,
+    "redundant_questions": 1,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Leave room for the 30 Nov talk and its 2 rehearsals",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Research/writing in the mornings, evenings free for the gym",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Table with a Plan B",
+        "category": "carry-over",
+        "status": "asked",
+        "redundant": true,
+        "in_memory": true,
+        "miss_cause": "agent"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 15627,
+      "output": 3948
+    },
+    "judge": {
+      "calls": 5,
+      "input": 11703,
+      "output": 12634
+    }
+  }
+}

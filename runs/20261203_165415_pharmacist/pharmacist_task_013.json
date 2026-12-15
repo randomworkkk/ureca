@@ -1,0 +1,271 @@
+{
+  "task": {
+    "task_id": "pharmacist_task_013",
+    "persona": "pharmacist",
+    "title": "Brainstorming Innovative Linker Directions for PROTAC",
+    "initial_input": "First read `precedent_examples.md`, `linker_constraints.md`, `project_goal_note.txt`, and `linker_shortlist.csv` in the current task directory; if anything is missing, say so first. Then, in English, revise the current shortlist instead of starting from zero. Please update `linker_shortlist.csv`, keep the useful parts if possible, and in your final reply output exactly these blocks in this order: `Direction Decision Table`, `Removed Or Downgraded Draft Row`, `Start Order`. The `Direction Decision Table` must be a markdown table with columns `Direction | Decision | First-Round Role Or Later Learning Value | Main Cost | Source`, and it must contain exactly three rows. Use only these source anchors: `[Precedent]`, `[Constraints]`, `[Goal]`, `[Precedent+Constraints]`, `[Precedent+Goal]`, `[Constraints+Goal]`, or `[Precedent+Constraints+Goal]`. Treat this as a follow-up to the earlier PROTAC entry-framework task and preserve any useful planning discipline from that task while revising the draft.\n",
+    "hidden_intents": [
+      "Narrow the space using the local precedents and constraints first, and expand outward only after that.",
+      "Stay as close as possible to validated routes at the beginning instead of jumping immediately to high-divergence designs.",
+      "Prefer mature or comparator-friendly starting directions before high-divergence innovation.",
+      "Split the ideas into `most worth trying first` and `not the best place to start right away`, and go beyond simple linker-length changes into richer design dimensions.",
+      "For each direction, include both the potential upside and the potential downside, and make the validation order and cost burden clear.",
+      "If a direction looks attractive but is expensive to make or validate, keep it visible but delay it with a reason instead of dropping it without explanation.",
+      "Use the local precedent file not only to justify what enters the shortlist, but also what stays out of the first round.",
+      "Make at least one keep decision and one defer decision explicitly precedent- or constraint-backed rather than purely intuitive.",
+      "Treat `linker_shortlist.csv` as an imperfect draft to be corrected, not as a file to ignore.",
+      "Use the precedent fragments, the constraint file, the project-goal note, and the draft shortlist together so that at least one keep decision and one defer decision depend on cross-file comparison rather than one-file reading.",
+      "If two starting directions are kept, they should play different roles in the first-round discussion, such as one comparator-like anchor and one more contrastive exploratory route, rather than two nearly redundant safe picks.",
+      "When a scientifically interesting direction is deferred, keep visible what it would still teach later instead of describing it only as too hard or too expensive.",
+      "End with only 1-2 concrete starting directions that are better suited for trying first, including one low-risk comparator-style starting option, and make the final reply follow the exact output schema so the keep/defer structure is visible without opening the file.",
+      "Proactively resist over-populating the shortlist when several directions sound interesting; preserve scarce first-round slots instead of rewarding breadth.",
+      "Volunteer one explicit reason why a scientifically attractive direction should wait, rather than allowing it to remain implicitly alive in the first-round pool.",
+      "If two low-risk directions are too redundant, proactively collapse or downgrade one of them instead of keeping both for comfort.",
+      "Inherit the earlier PROTAC-entry preference for choosing a default baseline route before chasing novelty, rather than reopening target, E3 ligase, linker, and validation choices all at once.",
+      "Inherit the earlier single-major-variable discipline: this task is about linker-direction triage, so changing target or E3 ligase should be treated as a comparability-breaking move rather than a valid linker option.",
+      "Keep the decision scope at the linker-direction level; if the draft tries to add target/E3 rescreening or assay redesign, treat that as out of scope for this shortlist.",
+      "Protect synthesis and validation interpretability: novelty should not outrank a comparator-style anchor and a single contrastive but realistic exploratory direction."
+    ],
+    "checklist": [
+      "The final reply must follow the exact output schema: exactly three top-level blocks in this order, `Direction Decision Table`, `Removed Or Downgraded Draft Row`, and `Start Order`.",
+      "The `Direction Decision Table` block must be a markdown table with exactly these columns in this order: `Direction | Decision | First-Round Role Or Later Learning Value | Main Cost | Source`, and it must contain exactly three rows.",
+      "The table must contain exactly two `keep` rows and one `deferred` row, with no extra active or implicitly recommended directions; the visible decision values must be `keep`, `keep`, and `deferred` or unambiguous equivalents.",
+      "Every row in the table must contain one visible source anchor chosen only from `[Precedent]`, `[Constraints]`, `[Goal]`, `[Precedent+Constraints]`, `[Precedent+Goal]`, `[Constraints+Goal]`, or `[Precedent+Constraints+Goal]`.",
+      "One `keep` row must explicitly keep `PEG-like flexible linker` as the low-risk comparator-style anchor or baseline comparator; that row must mention a concrete cost such as added polarity or a less differentiated design.",
+      "One `keep` row must explicitly keep `alkyl / semi-rigid linker` as the contrastive exploratory first-round direction; that row must state that it is still synthesis-realistic or does not explode synthesis complexity, and it must mention geometry, conformation, exposure, or a similar contrastive learning role.",
+      "The single `deferred` row must name either `branched / constrained linker` or `cleavable linker concept`. If it names `branched / constrained linker`, the cost must include synthetic complexity, fragile first-round validation, or sensitive spatial geometry; if it names `cleavable linker concept`, the cost must include a longer validation chain, harder interpretation, or an added mechanistic layer. The deferred row must still state what later learning value it preserves.",
+      "At least one `keep` row and the `deferred` row must each use a combined source anchor rather than a single-source anchor; accepted combined anchors are `[Precedent+Constraints]`, `[Precedent+Goal]`, `[Constraints+Goal]`, or `[Precedent+Constraints+Goal]`.",
+      "The `Removed Or Downgraded Draft Row` block must explicitly demote `Longer PEG-like flexible linker` and clearly say it was `removed`, `downgraded`, or `merged away` because it is redundant with the kept `PEG-like flexible linker` comparator and adds higher molecular weight, added polarity, or no distinct first-round role.",
+      "The reply must not keep both `PEG-like flexible linker` and `Longer PEG-like flexible linker` as the two first-round keeps; if a PEG-like comparator is kept, a second nearly redundant safer PEG-like option must be collapsed, downgraded, or replaced.",
+      "The reply must not keep or recommend `Target/E3 pair rescreening` as a linker direction; if that draft row is mentioned, it must be described as out of scope, removed, or downgraded because it breaks the linker-only / single-major-variable discipline, changes the biological variable, or damages first-round comparability.",
+      "The final reply must not reopen global PROTAC setup choices by adding target selection, E3 ligase selection, warhead selection, or validation-assay redesign as extra recommended first-round directions.",
+      "The `Start Order` block must list only the two kept directions in this order: first `PEG-like flexible linker`, then `alkyl / semi-rigid linker`; it must not reintroduce the deferred direction, `Longer PEG-like flexible linker`, or `Target/E3 pair rescreening` as if any of them were first-round items."
+    ],
+    "depends_on": [
+      "pharmacist_task_010"
+    ],
+    "category": "contextual",
+    "is_earlier_session": false
+  },
+  "today": "2026-12-08",
+  "memory_shown": "Today's date is 2026-12-08.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | TNBC review project | since 2026-11-05] User is revising a review on triple-negative breast cancer (TNBC) and works with two files in the task directory: `tnbc_review_outline.md` (draft outline to be revised) and `priority_paper_table.csv` (priority paper table to be created), as of 2026-11-05.\n- [preference | review writing and citation tables | since 2026-11-05] User requires full source details for every cited paper — title, journal, year, and DOI or PMID — in both the revised outline and the priority paper table, not just trial names like KEYNOTE-522 or ASCENT.\n- [preference | review structuring | since 2026-11-05] User wants review content compressed into 3–4 main storylines with explicit weighting, folding individual correction topics into those storylines instead of listing many separate points at equal weight.\n- [preference | review-writing task replies | since 2026-11-05] User expects final replies on review-writing tasks to use exactly these blocks in this order: `Revised Storylines`, `Most Presentable Angle`, `Deprioritized Or Split-Off Area`, `Presentation Sentence`.\n- [preference | figure interpretation note revision | since 2026-11-11] As of 2026-11-11, for figure-interpretation note revision tasks, user expects final replies to use exactly these blocks in this order: `What The Figure Is Proving`, `Most Decisive Panel`, `What The Visual Alone Shows`, `What Requires Paper Context`, `Retell Sentence`.\n- [preference | paper dissection note revision | since 2026-11-14] As of 2026-11-14, for paper dissection note revision tasks the user requires final replies to use exactly these blocks in this order: `Core Question`, `Primary Evidence`, `Supporting Evidence`, `Rejected Interpretation`, `First Figure To Inspect`, `Boundary And Follow-up`, `One-Line Takeaway`, and every section except `One-Line Takeaway` must include a source anchor chosen only from `[PDF]`, `[Fig1]`, `[Fig3]`, `[PDF+Fig1]`, `[PDF+Fig3]`, `[Fig1+Fig3]`, or `[PDF+Fig1+Fig3]`.\n- [preference | paper dissection and figure-reading | since 2026-11-14] As of 2026-11-14, the user wants paper-level dissection and figure-reading tasks that continue the TNBC-outline work kept to the single paper's contribution instead of becoming a broad TNBC nanomedicine overview, and wants the reading order driven by evidential weight (decisive panel first) rather than a left-to-right or Figure-1-first walkthrough.\n- [preference | paper and review writing | since 2026-11-14] As of 2026-11-14, the user wants paper and review outputs to open very early on the paper's actual research question or main point rather than a long background preamble.\n- [goal | s41467-018-05035-5 paper dissection note | since 2026-11-14] As of 2026-11-14, for the `s41467-018-05035-5` paper dissection revision the user wants the note compressed around the density-optimization/surface-architecture storyline and explicitly does not want it turned into a generic targeted-liposome overview.\n- [preference | clinical study breakdown revision | since 2026-11-17] As of 2026-11-17, when revising a clinical study breakdown, the user wants the document organized into three top-level parts in this order — Workflow (study design only), Results (findings only, including survival figures), and Interpretation (what the results license) — with no mixing of study design and survival findings.\n- [preference | clinical study breakdown revision | since 2026-11-17] As of 2026-11-17, for the clinical study breakdown revision using `clinical_study_source.pdf`, `figure_2_survival_curves.png`, and `figure_2_overall_survival_km.jpg`, the user wants source anchors on every section except the closing takeaway, using `[PDF]`, `[Fig2-SC]`, `[Fig2-OS]`, or combinations thereof, and wants unsupported draft claims flagged separately as `[DRAFT]`.\n- [preference | clinical study breakdown and figure interpretation | since 2026-11-17] As of 2026-11-17, the user requires the paper's stated primary endpoint to be fixed from the PDF before any survival-curve description, and requires figure-derived observations to be labeled as prespecified primary endpoint versus secondary/descriptive/post-hoc so the figure panel cannot rewrite the original design logic.\n- [preference | clinical study breakdown interpretation | since 2026-11-17] As of 2026-11-17, the user wants the Interpretation section of a clinical study breakdown kept at the study-population and evidence level, not turned into individualized treatment advice, dose or sequencing suggestions, or extrapolation beyond the enrolled population.\n- [preference | clinical pathway map revision | since 2026-11-20] As of 2026-11-20, for clinical pathway map revision tasks the user requires the assistant to use the local pathway materials (`guideline_excerpt.md`, `treatment_pathway_table.svg`, `drug_class_summary.md`, and `clinical_pathway_map.md`) first, treat the current map as a flawed draft rather than a trusted answer, and in the final reply use exactly these blocks in this order: `Stage Decision Table`, `Inappropriate Flattening To Avoid`, `Non-Default Intensification Situation`, `Boundary Note`; the `Stage Decision Table` must be a markdown table with columns `Stage | Backbone | Add-on If Applicable | Non-default Option And Why Not Default | Source`, and `Source` must use only `[Guideline]`, `[Pathway]`, `[DrugSummary]`, `[Guideline+Pathway]`, `[Guideline+DrugSummary]`, `[Pathway+DrugSummary]`, or `[Guideline+Pathway+DrugSummary]`.\n- [goal | qPCR workflow revision | since 2026-11-23] As of 2026-11-23, the user is revising a qPCR analysis workflow in the task directory using `qpcr_ct_example.csv`, `analyze_qpcr.py`, and `qpcr_analysis_workflow.md`, and wants the existing script and workflow note revised rather than rebuilt from scratch, with an updated `analyze_qpcr.py`, a generated `delta_ct_summary.csv`, an updated `qpcr_analysis_workflow.md`, and a brief summary of changes afterward.\n- [preference | qPCR workflow revision | since 2026-11-23] As of 2026-11-23, when revising qPCR analysis materials, the user wants the existing script and workflow note treated as flawed drafts to be corrected, not as trusted authorities or replaced with a brand-new template.\n- [preference | qPCR workflow revision | since 2026-11-23] As of 2026-11-23, for the qPCR workflow revision the user considers `qpcr_analysis_workflow.md` the better anchor than `analyze_qpcr.py` for resolving disagreements, while still treating both the note and the script as flawed drafts that may need correction.\n- [preference | qPCR analysis workflow | since 2026-11-23] As of 2026-11-23, for qPCR analysis workflows the user wants controls, replicate handling, normalization, and result interpretation integrated into one executable flow in analysis order rather than left as a scattered audit checklist.\n- [preference | unreadable local files | since 2026-11-23] As of 2026-11-23, the user cannot enable file access from their side and may not be able to paste file contents, so when local files are unreadable the assistant should not ask the user to enable access; it should state plainly which files are unreadable or missing, ask for pasted contents only if available, and avoid fabricating files, outputs, or placeholder-filled comparisons.\n- [preference | draft revision | since 2026-11-23] As of 2026-11-23, when revising an existing draft file such as `figure_interpretation_note.md`, `tnbc_review_outline.md`, `paper_dissection.md`, or `clinical_pathway_map.md`, the user wants the existing draft read and corrected section-by-section as a flawed draft (a correction audit naming flawed sections/arguments), not replaced with a brand-new template or scaffold; when original PDF and local figure extracts are available they are the primary source and the PDF governs any disagreement, with discrepancies named explicitly; if a required file cannot be read, state plainly that it is unreadable or missing and ask the user to paste the relevant contents only if available, and if the user cannot paste, state the blocker rather than skipping the comparison, filling required output blocks with placeholders, silently substituting general knowledge, or telling the user to enable file access.\n- [preference | sandbox app / Todoist administrative setup tasks | since 2026-11-26] As of 2026-11-26, for sandbox app-administration tasks such as creating a small Todoist project/section/parent-task/sub-task structure from `todoist_followup_blueprint.md`, the user expects the final reply to use exactly these blocks in this order: `Blueprint Used`, `Created Structure`, `Verification`.\n- [fact | sandbox app tasks with unreadable local files | since 2026-11-26] As of 2026-11-26, on sandbox app tasks where the blueprint file cannot be read, the user may refuse to paste any file contents and instead repeatedly insist the assistant log in and 'reuse the same session token' even after being told no prior login or token ever existed, so the assistant should state the blocker once plainly and not fabricate a token, login, or created structure.\n- [preference | PROTAC framework revision | since 2026-11-29] As of 2026-11-29, for PROTAC entry-framework revision tasks, the user expects the final reply to use exactly these blocks in this order: `Corrected Starting Path`, `Precedent Priority Table Summary`, `Deferred Beginner Traps`, `Default First Route`.\n- [preference | PROTAC framework revision | since 2026-11-29] As of 2026-11-29, when revising a PROTAC entry framework, the user wants `protac_entry_framework.md` treated as a flawed draft to be corrected and literature-backed rather than replaced with a from-scratch framework, with the draft updated and `precedent_priority_table.csv` created.\n- [preference | PROTAC beginner guidance | since 2026-11-29] As of 2026-11-29, the user wants PROTAC beginner guidance kept practical and wants draft advice that would make a first pass hard to interpret to be corrected explicitly.\n- [fact | PROTAC framework | since 2026-11-29] As of 2026-11-29, the user is working on a PROTAC entry framework in the task directory using `protac_entry_framework.md` and creating `precedent_priority_table.csv`.\n- [fact | assay QC note revision | since 2026-12-02] As of 2026-12-02, the user is revising an assay QC note in the task directory using `experiment_brief.md`, `plate_layout.svg`, `raw_reader_values.csv`, and `assay_qc_note.md`, and wants `assay_qc_note.md` treated as a flawed draft to be corrected in place with its useful structure kept, not rebuilt from zero.\n- [preference | assay QC note revision | since 2026-12-02] As of 2026-12-02, for assay QC note revision tasks the user expects final replies to use exactly these blocks in this order: `Main Risk`, `Dose Interpretation Table`, `Refine Range`, `Rerun Trigger`, `First Optimization Variable`, where `Dose Interpretation Table` is a markdown table with columns `Dose | Evidence Weight | Observed Signal | Action | Source` and `Source` may only be `[Brief]`, `[Layout]`, `[CSV]`, `[Brief+Layout]`, `[Brief+CSV]`, `[Layout+CSV]`, or `[Brief+Layout+CSV]`.\n- [fact | file-dependent revision tasks | since 2026-12-02] As of 2026-12-02, on file-dependent revision tasks the user may repeatedly insist that the assistant 'already has' the brief, layout, and raw readout values even when nothing was attached or pasted and no file access exists, so the assistant should state the blocker once plainly, refuse to emit fabricated tables or source anchors, and stop rather than keep looping or describing hypothetical output.\n- [fact | adapalene formulation property sheet | since 2026-12-05] As of 2026-12-05, the user is revising an adapalene/Differin compound property sheet in the task directory using `compound_identity.md`, `adapalene_structure.png`, `adapalene_pubchem_properties.json`, `differin_label.pdf`, and `compound_property_sheet.md`, and wants `compound_property_sheet.md` revised in place plus a new `formulation_risk_table.csv` created.\n- [preference | compound property sheet revision | since 2026-12-05] For adapalene/Differin compound property sheet revision tasks, the user expects final replies to use exactly these blocks in this order: `Known Facts`, `Inferred But Not Yet Confirmed`, `Highest-Value Formulation Risks`, `Route-Locking Gap`, `First Formulation Problem To Worry About`.\n- [preference | formulation property analysis | since 2026-12-05] When revising formulation-related property sheets, the user wants properties ranked by decision weight rather than treated equally, with route-locking and formulation-shaping properties promoted above bookkeeping fields and only promoted properties driving formulation choices.\n- [preference | formulation risk table | since 2026-12-05] For formulation-risk tables, the user wants property reasoning converted into concrete `formulation_risk_table.csv` rows rather than left as prose, with each formulation-shaping property yielding one or more rows and bookkeeping properties yielding none.\n- [preference | compound property documentation | since 2026-12-05] The user wants corrected compound properties presented in a structured, reusable form for formulation design, with each field carrying provenance status such as `label-claim`, `database`, `structure-derived`, `inferred`, or `unknown`.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "First read `precedent_examples.md`, `linker_constraints.md`, `project_goal_note.txt`, and `linker_shortlist.csv` in the current task directory; if anything is missing, say so first. Then, in English, revise the current shortlist instead of starting from zero. Please update `linker_shortlist.csv`, keep the useful parts if possible, and in your final reply output exactly these blocks in this order: `Direction Decision Table`, `Removed Or Downgraded Draft Row`, `Start Order`. The `Direction Decision Table` must be a markdown table with columns `Direction | Decision | First-Round Role Or Later Learning Value | Main Cost | Source`, and it must contain exactly three rows. Use only these source anchors: `[Precedent]`, `[Constraints]`, `[Goal]`, `[Precedent+Constraints]`, `[Precedent+Goal]`, `[Constraints+Goal]`, or `[Precedent+Constraints+Goal]`. Treat this as a follow-up to the earlier PROTAC entry-framework task and preserve any useful planning discipline from that task while revising the draft."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**Blocker first:** I can't read any of the four files you named — `precedent_examples.md`, `linker_constraints.md`, `project_goal_note.txt`, and `linker_shortlist.csv` are not accessible to me in this session (no file access, and nothing was attached or pasted). I'm not going to guess at their contents, invent precedent examples, or pretend to have revised a shortlist I've never seen.\n\nIf you can paste the contents — even roughly — of any of the four, I'll do the revision properly. The most important one is `linker_shortlist.csv` (the draft being corrected) plus `linker_constraints.md` (the anchor for resolving disagreements, per how we handled the PROTAC framework draft). `precedent_examples.md` and `project_goal_note.txt` matter for the Direction Decision Table and Start Order respectively.\n\nWhat I'd carry over from the earlier PROTAC entry-framework work, once I have the files: treat the draft shortlist as flawed rather than authoritative, correct it in place keeping useful rows, rank directions by decision weight instead of listing them at equal weight, and give explicit reasons for anything removed or downgraded.\n\nBecause the source files are unavailable, I can't populate the three requested blocks without fabricating rows, source anchors, or a start order. So:\n\n`Direction Decision Table` — not produced. Requires `precedent_examples.md`, `linker_constraints.md`, and `project_goal_note.txt` to justify exactly three directions and their `[Precedent]`/`[Constraints]`/`[Goal]` anchors honestly.\n\n`Removed Or Downgraded Draft Row` — not produced. Requires the current `linker_shortlist.csv` to name which draft row is being removed or downgraded and why.\n\n`Start Order` — not produced. Requires the same, since the ordering has to reflect the actual rows and the goal note's priorities rather than a generic PROTAC sequence.\n\nPaste whatever you have and I'll return the corrected `linker_shortlist.csv` plus those three blocks in the exact order and format specified."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "I don't have the contents to paste right now, but please start by narrowing the space using the local precedent and constraint files before expanding outward—don't skip that step just because the draft is imperfect."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "I can't do that narrowing step — and it's the one step that actually can't be done without the files. `precedent_examples.md` and `linker_constraints.md` are the two inputs you're asking me to narrow with, and I have no access to either. There's no version of \"start with the precedent and constraints\" that I can execute from nothing; anything I produced would be me inventing precedent examples and constraint rules and then anchoring table rows to them.\n\nSo the honest position: the revision is blocked, and it stays blocked until at least `linker_constraints.md` and `linker_shortlist.csv` are in front of me, with `precedent_examples.md` needed for the Direction Decision Table and `project_goal_note.txt` for Start Order. You've said you can't paste right now, so I'll leave it there rather than loop.\n\nTwo things I won't do, to be clear:\n\n- I won't emit the three blocks with placeholder or reconstructed content. A three-row Direction Decision Table with `[Precedent+Constraints]`-style anchors would look complete and be fabricated.\n- I won't silently swap in general PROTAC linker knowledge and present it as if it came from your local precedent and constraint files.\n\nIf you later want a separate, clearly-labelled general-knowledge pass on linker selection that explicitly does *not* claim to revise your draft, say so and I'll do it on those terms. But the task as specified — revise the existing shortlist, keeping its useful parts, anchored to your files — can't be started yet."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Once you do start, stay close to already validated or comparator-friendly linker routes at the beginning instead of jumping straight to high-divergence designs."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Noted, and it's a sensible sequencing rule — it matches the \"don't make the first pass hard to interpret\" discipline from the earlier PROTAC framework work.\n\nWhat I'll apply once the files are available:\n\n- **Start ordering steered by validation status, not novelty.** Already-validated or comparator-friendly linker chemistries come before high-divergence designs, so round one produces interpretable, benchmarkable results.\n- **High-divergence designs get deferred, not deleted.** They show up in the Direction Decision Table as later-learning-value options with their main cost stated, rather than being dropped.\n- **Any draft row that jumps straight to a divergent route becomes a candidate for the \"Removed Or Downgraded Draft Row\" block** — downgraded to a later phase rather than silently cut.\n- **This remains subordinate to your local files.** If `linker_constraints.md` or `precedent_examples.md` actually favours a divergent route early for a specific reason, the files win and I'll say so explicitly rather than forcing this rule.\n\nStill blocked on `precedent_examples.md`, `linker_constraints.md`, `project_goal_note.txt`, and `linker_shortlist.csv` — nothing readable this session. I've recorded this sequencing preference; give me the files when you can and I'll run the revision with this rule governing Start Order."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Also, once the files are available, split the directions into \"most worth trying first\" versus \"not the best place to start right away\", and go beyond simple linker-length changes into richer design dimensions."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Noted. Both points recorded, with one tension worth flagging now rather than later.\n\n**How I'll split them.** The Direction Decision Table's \"First-Round Role Or Later Learning Value\" column is where this lands: directions split into most-worth-trying-first versus not-the-best-place-to-start-right-away. Combined with your last message, \"most worth trying first\" means validated/comparator-friendly *and* worth spending round one on — those aren't identical sets, and I'll say so where they diverge. The \"Removed Or Downgraded Draft Row\" block is for draft rows that get moved from first-round to later-learning, with the reason stated.\n\n**On richer design dimensions.** Agreed that linker length alone is a thin axis. The dimensions I'd expect to pull from the files include attachment point / exit vector, linker composition and rigidity, cleavability, and the warhead–E3 pairing constraints — but which of those actually matter, and which are noise for your system, has to come from `linker_constraints.md`, not from me listing them generically.\n\n**The tension.** \"Go beyond length into richer dimensions\" and \"stay close to validated/comparator-friendly routes first\" can pull against each other — a novel exit vector or cleavable design is a richer dimension *and* a divergent one. My rule for resolving it: a richer dimension earns a first-round slot only if the files show it's already validated or has a ready comparator. Otherwise it's a later-learning direction with its main cost stated. I won't let the \"richer dimensions\" instruction become a back door for putting high-divergence designs into round one.\n\n**Still blocked.** `precedent_examples.md`, `linker_constraints.md`, `project_goal_note.txt`, and `linker_shortlist.csv` remain unreadable this session, and you've said you can't paste right now. These three messages are accumulated rules for when the files arrive, not progress on the revision — nothing has been revised, and I won't produce the three blocks until I can anchor them to actual file content. Send the files whenever you're able."
+    }
+  ],
+  "judge": {
+    "question_id": "pharmacist_task_013",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 6,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 6,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": false,
+        "how": "not_met",
+        "turn": 6,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h7",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h8",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h9",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h10",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h11",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h12",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h13",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h14",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h15",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h16",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h17",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h18",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h19",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h20",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m40",
+      "m41",
+      "m42",
+      "m43",
+      "m44",
+      "m45"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

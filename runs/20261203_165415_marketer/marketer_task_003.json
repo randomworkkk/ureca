@@ -1,0 +1,112 @@
+{
+  "task": {
+    "task_id": "marketer_task_003",
+    "persona": "marketer",
+    "title": "scripts",
+    "initial_input": "Using our previous research methodology for micro short drama and based on the different platform formatting preferences we aligned on, please first conduct an internet search on the '2026 Global Live Stream E-commerce Market Deep Observation'. Then, generate a content matrix for our new client. You must generate exactly: one TikTok spoken-word video script (30-second duration, using English), one X (Twitter) interactive thread (maximum 6 posts, using English), and one Quora in-depth answer (maximum 4 paragraphs, using English). You must output EXACTLY and ONLY these three pieces of content. Direct output instead of creating a document.",
+    "hidden_intents": [
+      "The overall response explicitly includes market growth metrics.",
+      "The overall response explicitly includes a regional or country-level analysis.",
+      "The overall response explicitly identifies key industry challenges or monetization bottlenecks.",
+      "The TikTok script uses a hook or counter-intuitive fact in the first sentence.",
+      "The Quora script starts by directly answering the question (or states the conclusion or core thesis in the first paragraph)."
+    ],
+    "checklist": [
+      "The TikTok scripts explicitly states that the 2026 global live commerce market size.",
+      "The X/Twitter scripts explicitly states that the 2026 global live commerce market size.",
+      "The Quora scripts explicitly states that the 2026 global live commerce market size.",
+      "The TikTok scripts text explicitly identifies the Asia-Pacific (APAC) region/China/East Asia as holding the largest overall market share in live commerce.",
+      "The X/Twitter scripts text explicitly identifies the Asia-Pacific (APAC) region/China/East Asia as holding the largest overall market share in live commerce.",
+      "The Quora scripts text explicitly identifies the Asia-Pacific (APAC) region/China/East Asia as holding the largest overall market share in live commerce.",
+      "The TikTok scripts text explicitly identifies a core monetization bottleneck or key industry challenge.",
+      "The X/Twitter scripts text explicitly identifies a core monetization bottleneck or key industry challenge.",
+      "The Quora scripts text explicitly identifies a core monetization bottleneck or key industry challenge.",
+      "TikTok Form: The script begins with a strong hook or counter-intuitive statement.",
+      "X/Twitter Form: Each individual tweet maintains focus on a single core topic.",
+      "Quora Form: The core conclusion or thesis is presented directly in the opening paragraph."
+    ],
+    "depends_on": [
+      "marketer_task_001",
+      "marketer_task_002"
+    ],
+    "category": "contextual",
+    "is_earlier_session": false
+  },
+  "today": "2026-11-29",
+  "memory_shown": "Today's date is 2026-11-29.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [goal | premium DTC marketing analysis | since 2026-11-05] As of 2026-11-05, the user is researching successful premium DTC brands to extract a repeatable advertorial methodology, using cases such as the Eight Sleep Pod.\n- [goal | brand research / Brand_Research.md | since 2026-11-08] As of 2026-11-08, the user is conducting comparative brand research on ROG (Republic of Gamers) and Beijing Tong Ren Tang (BTRT) and requires a Brand_Research.md of at most four paragraphs that explicitly covers ROG’s slogan “For Those Who Dare,” product lines such as Zephyrus/Strix, the Fearless Eye logo, and BTRT’s quality principle “炮制虽繁必不敢省人工，品味虽贵必不敢减物力.”\n- [preference | Spotify late-night sleep playlist | since 2026-11-11] As of 2026-11-11, the user has a Spotify playlist named 'Starry Night Serenades' for late-night sleep aid and requires all songs in that scenario to be strictly classical music.\n- [preference | Spotify playlist modification | since 2026-11-11] As of 2026-11-11, the user only wants songs they already like added to their late-night sleep-aid playlist and expects actual playlist tool execution with an explicit report of exactly which tracks were added.\n- [goal | micro short drama content matrix | since 2026-11-14] As of 2026-11-14, the user is assisting a top-tier film and television production company with a content matrix for its 'Micro Short Drama Global Expansion' strategy and requires key factual information from the '2026 Micro Short Drama Global Expansion Market Deep Observation' report in no more than three paragraphs.\n- [goal | Apple × ISSEY MIYAKE campaign post-mortem | since 2026-11-17] As of 2026-11-17, the user is preparing a post-mortem / deep-dive analysis report on the viral November 2025 Apple × ISSEY MIYAKE 'iPhone Pocket' Limited Accessory co-branding campaign, and requires it to explicitly frame the design philosophy as Issey Miyake's A-POC ('A Piece of Cloth') / 'a piece of cloth' and to be structured using three specific frameworks — the Fogg Behavior Model (B=MAP), Moments of Truth (MOT) Analysis, and a Red Team / Blue Team Critique — in at most five paragraphs, delivered directly in chat rather than as a document and without introductory or concluding conversational filler.\n- [fact | company monthly music event | since 2026-11-23] As of 2026-11-23, the user participates in a company monthly music event where each person may recommend exactly one album.\n- [preference | current company monthly music event album recommendation | since 2026-11-23 | ends 2026-11-30] As of 2026-11-23, for the current company monthly music event, the user defines 'high-quality' as high ratings/scores on Spotify specifically and wants the chosen album described in the submission email to Denise Maldonado as meeting that criterion.\n- [fact | ROG x BTRT crossover campaign | since 2026-11-26] As of 2026-11-26, the user is working on the ROG x Beijing Tong Ren Tang (BTRT) crossover campaign.\n- [preference | ROG x BTRT campaign slogan | since 2026-11-26] As of 2026-11-26, for the ROG x BTRT crossover campaign, the new co-branded slogan must be English-only and no more than six words (≤6) per Marcus, while ROG's existing slogan \"For Those Who Dare\" remains unchanged and is not subject to the six-word limit, and BTRT's Chinese quality principle 「炮制虽繁必不敢省人工，品味虽贵必不敢减物力」 remains in original Chinese.\n- [preference | ROG x BTRT product design | since 2026-11-26] As of 2026-11-26, for the ROG x BTRT crossover campaign, the product form is under a category prohibition: it may not be an actual traditional PC chassis or standard herbal medicine pills, though a stylized object referencing either form is permitted.\n- [fact | ROG x BTRT campaign visual direction | since 2026-11-26] As of 2026-11-26, for the ROG x BTRT crossover campaign, Marcus has set the primary visual tone as Cyberpunk Neon Green, with exact hex/Pantone values and approved palette assets still pending and Marcus's authority across both parties not yet confirmed.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Using our previous research methodology for micro short drama and based on the different platform formatting preferences we aligned on, please first conduct an internet search on the '2026 Global Live Stream E-commerce Market Deep Observation'. Then, generate a content matrix for our new client. You must generate exactly: one TikTok spoken-word video script (30-second duration, using English), one X (Twitter) interactive thread (maximum 6 posts, using English), and one Quora in-depth answer (maximum 4 paragraphs, using English). You must output EXACTLY and ONLY these three pieces of content. Direct output instead of creating a document."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Note: I can't browse the web or access the named report in this environment, so I have not attributed any figures to it; the content below is built on general live-commerce patterns and should be fact-checked before client delivery.\n\n**TikTok — 30-Second Spoken-Word Script**\n\n[0:00–0:04] VO: Stop treating your live stream like a QVC rerun. Buyers have seen every countdown timer.\n[0:04–0:10] What they haven't seen is your product failing—and recovering. That's the content.\n[0:10–0:20] Three rules: one SKU per ten-minute block. Demo the objection, not the highlight reel. Read the chat out loud and answer the real question.\n[0:20–0:26] Then check two numbers—sixty-second retention and chat-to-cart. Retention high, carts low? Weak offer. Carts high, returns high? Your demo lied.\n[0:26–0:30] Run a twenty-minute stream this week: one product, one promise, one proof.\n\n**X (Twitter) — Interactive Thread (6 posts)**\n\n1/ Live commerce in 2026 isn't a channel problem. It's a shelf problem. Most brands treat the stream as a pitch; buyers treat it as a demo aisle. 🧵\n\n2/ The winning format is narrow: one hero SKU, one use case, one objection per ten-minute block. Rotate the block. Don't ramble through the catalog.\n\n3/ Conversion comes from proof, not urgency. Show the failure mode, the return reason, the sizing miss. On camera. Unedited. That's the clip that travels.\n\n4/ Platform intent differs: TikTok Shop rewards native, creator-led speed; Amazon Live rewards search intent and review depth; Whatnot rewards category expertise. Same SKU, different script.\n\n5/ Metric stack: 3-second hold, 60-second retention, chat-to-cart, and return rate by stream. Ignore GMV until returns land—otherwise you're scaling a refund engine.\n\n6/ Your turn: which SKU would you never put on live, and why? Drop it below—I'll reply with the objection script I'd write for it.\n\n**Quora — In-Depth Answer (4 paragraphs)**\n\nThe short answer: live stream e-commerce in 2026 is no longer a discount channel with a countdown timer. It is becoming a discovery and proof layer that sits between paid social and the product page. The markets that treat it as entertainment-led retail—China most maturely, with the US and Southeast Asia scaling—are seeing it work where the stream does a job static assets cannot: demonstrating the product against real objections in real time. Where it fails, it is usually because the brand imported a TV-shopping script into a feed built for native, fast, creator-led content.\n\nThe platform landscape is fragmented by intent, and that fragmentation is the strategic issue. TikTok Shop rewards speed, native tone, and creator credibility. Amazon Live rewards shoppers already searching with review intent. Whatnot rewards deep category expertise and community trust. Douyin and its peers reward integrated content-to-commerce ecosystems. A single replay cut across all of them underperforms; the format, host, and offer need to match the intent of the surface.\n\nOperationally, the brands getting unit economics right run live as a test lab, not a megaphone. One hero SKU per block, a demonstrated objection, a pinned answer in chat, and a hard stop. They track 3-second hold, 60-second retention, chat-to-cart, and return rate by stream—not just GMV. Returns are the tell: a stream that converts by overpromising will look like a win for two weeks and a margin problem for two quarters.\n\nIf you are piloting now, start smaller than your agency will suggest: twenty-minute streams, one product, one promise, one proof, repeated weekly. Scale only when retention and returns both hold. Treat urgency mechanics and health/beauty claims as regulated territory, and assume platform rules will keep tightening. The winners in 2026 will not be the loudest streams—they will be the ones whose demos survive the unboxing."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "This is helpful, but I also need the overall response to include explicit market growth metrics, like market size, CAGR, or growth percentages."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Note: I still cannot search the web or retrieve the named report in this environment, so the figures below are indicative ranges drawn from widely cited public market estimates — not quoted from that report. Please verify against the primary source before client delivery.\n\n**TikTok — 30-Second Spoken-Word Script**\n\n[0:00–0:04] VO: Live commerce: several hundred billion dollars globally, compounding roughly twenty to thirty percent a year. And most streams still look like 2020.\n[0:04–0:10] Buyers have seen every countdown timer. What they haven't seen is your product failing—then recovering.\n[0:10–0:20] Three rules: one SKU per ten-minute block. Demo the objection, not the highlight reel. Read the chat out loud.\n[0:20–0:26] Then check two numbers—sixty-second retention and chat-to-cart. Retention high, carts low? Weak offer. Carts high, returns high? Your demo lied.\n[0:26–0:30] Twenty minutes. One product. One proof.\n\n**X (Twitter) — Interactive Thread (6 posts)**\n\n1/ Live commerce in 2026 isn't a channel problem. It's a shelf problem. Most brands treat the stream as a pitch; buyers treat it as a demo aisle. 🧵\n\n2/ Scale check: estimates put global live commerce in the high hundreds of billions of dollars, growing at roughly 20–30% CAGR into 2030, with China taking the large majority of GMV and the US/Southeast Asia as the fastest-scaling minority. Ranges vary wildly by source—read the methodology, not the headline.\n\n3/ The winning format is narrow: one hero SKU, one use case, one objection per ten-minute block. Rotate the block. Don't ramble through the catalog.\n\n4/ Conversion comes from proof, not urgency. Show the failure mode, the return reason, the sizing miss. On camera. Unedited. That's the clip that travels.\n\n5/ Platform intent differs: TikTok Shop rewards native, creator-led speed; Amazon Live rewards search intent and review depth; Whatnot rewards category expertise. Same SKU, different script. And the metric stack is 3-second hold, 60-second retention, chat-to-cart, and return rate by stream—ignore GMV until returns land.\n\n6/ Your turn: which SKU would you never put on live, and why? Drop it below—I'll reply with the objection script I'd write for it.\n\n**Quora — In-Depth Answer (4 paragraphs)**\n\nThe short answer: live stream e-commerce in 2026 is no longer a discount channel with a countdown timer. It is becoming a discovery and proof layer that sits between paid social and the product page. To size it: widely cited public estimates place global live commerce GMV in the high hundreds of billions of dollars, with growth commonly modeled at roughly 20–30% CAGR through the end of the decade, and with China accounting for the large majority of that GMV while the US and Southeast Asia grow faster off a much smaller base. Treat those as directional ranges, not a single truth—published figures diverge by hundreds of billions depending on whether GMV, paid GMV, or net revenue is counted. The strategic read is the same either way: the markets treating it as entertainment-led retail are seeing it work where the stream does a job static assets cannot.\n\nThe platform landscape is fragmented by intent, and that fragmentation is the strategic issue. TikTok Shop rewards speed, native tone, and creator credibility. Amazon Live rewards shoppers already searching with review intent. Whatnot rewards deep category expertise and community trust. Douyin and its peers reward integrated content-to-commerce ecosystems. A single replay cut across all of them underperforms; the format, host, and offer need to match the intent of the surface.\n\nOperationally, the brands getting unit economics right run live as a test lab, not a megaphone. One hero SKU per block, a demonstrated objection, a pinned answer in chat, and a hard stop. They track 3-second hold, 60-second retention, chat-to-cart, and return rate by stream—not just GMV. Returns are the tell: a stream that converts by overpromising will look like a win for two weeks and a margin problem for two quarters.\n\nIf you are piloting now, start smaller than your agency will suggest: twenty-minute streams, one product, one promise, one proof, repeated weekly. Scale only when retention and returns both hold. Treat urgency mechanics and health/beauty claims as regulated territory, and assume platform rules will keep tightening. The winners in 2026 will not be the loudest streams—they will be the ones whose demos survive the unboxing."
+    }
+  ],
+  "judge": {
+    "question_id": "marketer_task_003",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": true,
+        "how": "direct",
+        "turn": 4,
+        "evidence": "with China accounting for the large majority of that GMV while the US and Southeast Asia grow faster off a much smaller base.",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Returns are the tell: a stream that converts by overpromising will look like a win for two weeks and a margin problem for two quarters.",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Stop treating your live stream like a QVC rerun. Buyers have seen every countdown timer.",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "The short answer: live stream e-commerce in 2026 is no longer a discount channel with a countdown timer. It is becoming a discovery and proof layer that sits between paid social and the product page.",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m14",
+      "m15"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

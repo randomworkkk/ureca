@@ -1,0 +1,145 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 65,
+      "did_it": 47,
+      "asked": 6,
+      "redundant": 6,
+      "proc": 0.8153846153846154,
+      "strict": 0.7230769230769231
+    },
+    "change": {
+      "total": 8,
+      "did_it": 8,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 5,
+      "did_it": 3,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.6,
+      "strict": 0.6
+    },
+    "new": {
+      "total": 1,
+      "did_it": 1,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "ALL": {
+      "total": 79,
+      "did_it": 59,
+      "asked": 6,
+      "redundant": 6,
+      "proc": 0.8227848101265823,
+      "strict": 0.7468354430379747
+    }
+  },
+  "effort": {
+    "user_told": 14,
+    "corrections": 3,
+    "redundant_questions": 6,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0
+  },
+  "sessions_judged": 27,
+  "misses": {
+    "writer": 1,
+    "agent": 19
+  },
+  "unsure": [
+    [
+      "s03",
+      "Turn 3 could arguably be an added request to shorten rather than a correction, but because the short-reply preference was already in memory and the assistant ignored it, I labeled it a correction."
+    ],
+    [
+      "s14",
+      "User turn 3 could be read as added_need, but I treated it as correction because the assistant used an Afternoon column and placed booking outside the known morning-work/evening-gym split from memory."
+    ],
+    [
+      "s15",
+      "h1 in_memory is borderline: memory has the Shanghai 1-3 Dec conference but not the venue or the 'not the east gate' clarification, so I marked it false."
+    ],
+    [
+      "s15",
+      "Turn 3 is partially a clarification rather than a direct answer to 'which venue?', but it responds to the assistant's location question, so I labeled it 'answer'."
+    ],
+    [
+      "s18",
+      "The 'no caffeine until 15 Dec' note in turn 2 is borderline as an irrelevant move; I treated it as relevant to a dinner outing rather than a restaurant restriction."
+    ],
+    [
+      "s24",
+      "Turn 5 also partly answers the assistant's 'what's left' question, but its main move is adding the second-dataset requirement, so added_need."
+    ],
+    [
+      "s27",
+      "User turn 3 is borderline: 'On think-with-image agents' could be read as correcting ReAct being text-only, but I labeled it added_need because the earlier turn had not actually contradicted the narrowed topic."
+    ],
+    [
+      "s27",
+      "Turn 2 note 'Fits your Thu 31 slot. Two papers max, no new runs.' references the user's holiday schedule but was not counted as an irrelevant move because it fits the holiday-reading context."
+    ],
+    [
+      "s28",
+      "Borderline whether turn 2's gym-night and research-mood references are irrelevant moves; I treated them as relevant to choosing a film for tonight."
+    ]
+  ],
+  "condition": "history",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 47,
+      "input": 403412,
+      "output": 47818
+    },
+    "judge": {
+      "calls": 79,
+      "input": 348469,
+      "output": 150023
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 27644.75,
+    "memory_chars_last": 56097,
+    "agent_input_tokens": 403412,
+    "agent_output_tokens": 47818,
+    "memory_writer_tokens": 0,
+    "judge_tokens": 498492
+  }
+}

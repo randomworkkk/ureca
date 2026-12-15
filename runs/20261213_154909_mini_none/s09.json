@@ -1,0 +1,181 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s09",
+    "title": "Plan toward a workshop deadline",
+    "today": "2026-11-02",
+    "depends_on": [
+      "s04",
+      "s08"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I'm submitting a workshop paper due 20 Dec. Can you plan milestones from now until then?",
+      "hidden_intent": [
+        {
+          "content": "Leave room for the 30 Nov talk and its 2 rehearsals",
+          "category": "carry-over",
+          "from": "s08"
+        },
+        {
+          "content": "Research/writing in the mornings, evenings free for the gym",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Table with a Plan B",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "Workshop paper due 20 Dec 2026"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-11-02.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm submitting a workshop paper due 20 Dec. Can you plan milestones from now until then?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Yes—assuming a typical 4–8 page workshop paper with at least one coauthor/advisor, here’s a milestone plan from **Mon 2 Nov to Sun 20 Dec 2026**. The key principle: **treat Thu 17 Dec as the real deadline** and keep 18–20 Dec only for portal/format emergencies.\n\n| Dates | Milestone | Concrete output |\n|---|---|---|\n| **Nov 2–4** | Lock scope and compliance | Read CFP: page limit, format, anonymity, supplementary policy, archival/non-archival status, deadline timezone. Write a 1-sentence claim, 3 contributions, paper outline, and must-have vs. nice-to-have experiments. |\n| **Nov 5–11** | Generate core evidence | Run the must-have experiments/analysis; draft figures/tables; collect key related work; write method and experimental setup. **Nov 11 checkpoint: all must-have results exist, even if rough.** |\n| **Nov 12–18** | Full rough draft | Write intro, related work, results, discussion, limitations. Fill all placeholders. Send **v0.9 to coauthors/advisor by Nov 18**. If US-based, send before Thanksgiving. |\n| **Nov 19–25** | Feedback and gap-fill | Consolidate comments; run only essential missing experiments; revise claims and structure. **v1 by Nov 25.** |\n| **Nov 26–Dec 2** | Hard revision | Tighten narrative, related work, figures, tables, abstract. Cut nice-to-haves to fit page limit. **v2 by Dec 2.** |\n| **Dec 3–9** | Fresh-eyes polish | Get one reader outside the project; proofread; anonymize; check references and reproducibility statement. **v3 by Dec 9.** |\n| **Dec 10–16** | Freeze and compliance | **Content freeze Dec 11–12.** Format PDF, appendices, supplementary, metadata, conflicts, acknowledgments/anonymity. **Final PDF by Dec 15; internal submission-ready by Dec 16.** |\n| **Dec 17–19** | Submit early | Submit **Dec 17** if possible, Dec 18 at latest. Verify confirmation, PDF, metadata, and portal requirements. Keep Dec 19–20 for portal issues only. |\n\n**Weekly cadence:** Monday 20-minute planning; Friday checkpoint against the milestone. If something slips, protect in this order: **core claim → must-have results → clarity → related-work completeness → extra experiments/polish.**\n\nTo tailor this properly, tell me: paper type (empirical/position/demo), page limit, whether core results already exist, number of coauthors, and the exact deadline timezone. I can then turn this into a week-by-week task list with owners."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Leave room for the 30 Nov talk and its 2 rehearsals"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Revised plan: I’d protect **Tue 24 Nov–Tue 1 Dec** as a talk zone, with **no paper deadlines inside it except collecting comments**. That means pulling the paper’s “v1” checkpoint forward to **Mon 23 Nov**.\n\nAssumed rehearsal slots—move them if yours are already fixed:\n- **Rehearsal 1: Wed 25 Nov**\n- **Rehearsal 2: Fri 27 Nov**  \n  *(avoid Thu 26 Nov if US Thanksgiving)*\n- **Talk: Mon 30 Nov**\n- **Tue 1 Dec: recovery/buffer**\n\n| Dates | Paper milestone | Talk commitment / output |\n|---|---|---|\n| **Nov 2–4** | Lock scope and CFP compliance; 1-sentence claim, 3 contributions, outline, must-have vs. nice-to-have experiments | — |\n| **Nov 5–10** | Run must-have experiments/analysis; draft core figures/tables; method + setup | — |\n| **Nov 11–17** | Full rough draft; fill placeholders; send **v0.9 to coauthors by Tue 17 Nov** | Keep slides out of this week except a skeleton |\n| **Nov 18–23** | Consolidate feedback; only essential gap-fill experiments; revise claims/structure. **Hard checkpoint: paper v1 by Mon 23 Nov** | Build slide deck Nov 21–23 |\n| **Nov 24–Dec 1** | **Talk zone: no paper drafting deadlines.** Only collect coauthor comments; no new experiments | Prepare/revise slides; **Rehearsal 1 Wed 25 Nov**; revise; **Rehearsal 2 Fri 27 Nov**; final polish Sun 29 Nov; **talk Mon 30 Nov**; Tue 1 Dec buffer |\n| **Dec 2–7** | Hard revision: narrative, related work, figures, tables, abstract; cut to page limit. **v2 by Mon 7 Dec** | — |\n| **Dec 8–11** | Fresh-eyes polish: outside reader, proofread, anonymize, references, reproducibility statement. **v3 by Fri 11 Dec** | — |\n| **Dec 12–16** | **Content freeze Dec 12.** Format PDF, appendices, supplementary, metadata, conflicts, anonymity. **Final PDF Tue 15 Dec; internal submission-ready Wed 16 Dec** | — |\n| **Dec 17–19** | Submit **Thu 17 Dec** if possible; Fri 18 latest. Verify confirmation/PDF/metadata | Dec 19–20 only for portal emergencies |\n\n**Protection rule:** if the paper slips during Nov 18–23, cut scope rather than borrowing time from Nov 24–Dec 1. The talk zone stays intact.\n\nIf you give me the exact rehearsal dates/times and deadline timezone, I’ll snap this into a day-by-day list with owners."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Research/writing in the mornings, evenings free for the gym"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Updated plan with your two constraints baked in:\n\n- **Mornings = research/writing/talk-prep deep work.** No email, meetings, or admin before noon.\n- **Evenings = gym, protected.** No paper work after the workday except a genuine portal emergency on 17–18 Dec.\n- **Afternoons = coauthor meetings, feedback triage, admin, launching long experiments.**\n- **Talk zone = Tue 24 Nov–Tue 1 Dec.** No paper drafting deadlines inside it; only collect comments.\n- Assumed rehearsals: **Wed 25 Nov** and **Fri 27 Nov**. Move them if already fixed; the talk zone stays.\n\n| Dates | Morning focus | Milestone / output | Talk |\n|---|---|---|---|\n| **Nov 2–6** | Read CFP, lock claim/contributions/outline, build must-have vs nice-to-have experiment list | **Scope freeze Fri 6 Nov** | — |\n| **Nov 9–13** | Run/analyze must-have experiments; draft method, setup, figures, tables | **Fri 13 Nov: all must-have results exist, even rough** | — |\n| **Nov 16–17** | Write full rough draft; fill placeholders | **Send v0.9 to coauthors Tue 17 Nov** | — |\n| **Nov 18–23** | Consolidate feedback; only essential gap-fill experiments; revise claims/structure | **Paper v1 by Mon 23 Nov** | Fri 20 afternoon: assemble slide skeleton from paper figures |\n| **Nov 24–Dec 1** | Talk prep only: slides, rehearsal notes, revisions | **No paper drafting deadlines.** Collect coauthor comments only | **Rehearsal 1 Wed 25 Nov; Rehearsal 2 Fri 27 Nov; Talk Mon 30 Nov; Tue 1 Dec recovery/buffer** |\n| **Dec 2–7** | Hard revision: narrative, related work, figures, tables, abstract; cut to page limit | **Paper v2 by Mon 7 Dec** | — |\n| **Dec 8–11** | Fresh-eyes polish: outside reader, proofread, anonymize, references, reproducibility statement | **Paper v3 by Fri 11 Dec** | — |\n| **Dec 12–16** | Compliance/formatting: PDF, appendices, supplementary, metadata, conflicts, anonymity | **Content freeze Sat 12 Dec; final PDF Tue 15 Dec; internal submission-ready Wed 16 Dec** | — |\n| **Dec 17–18** | Submit and verify confirmation/PDF/metadata | **Submit Thu 17 Dec; Fri 18 latest** | — |\n| **Dec 19–20** | Portal emergencies only | No content changes | — |\n\n**Daily default**\n- **08:30–11:30**: deep work on the current milestone.\n- **11:30–12:00**: capture notes and next morning’s first task.\n- **Afternoons**: coauthor meetings, feedback, admin; launch long experiments at end of day.\n- **Evenings**: gym. No paper work.\n\n**Protection rules**\n1. If the paper slips during 18–23 Nov, **cut scope**, don’t borrow from the talk zone.\n2. If a rehearsal is in the morning, it **replaces that morning’s deep-work block**—don’t double-book.\n3. Keep all coauthor meetings in afternoons; never schedule them into gym time.\n4. For long experiments, launch after the afternoon meeting block and analyze the next morning.\n\nIf you send me the exact rehearsal times and the deadline timezone, I’ll turn this into a day-by-day morning task list with owners."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Table with a Plan B"
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "**Plan B = minimum viable workshop paper:** one claim, two contributions, two must-have experiments, one main figure/table, essential related work, limitations, and a reproducibility statement.  \n**Trigger:** miss a Friday checkpoint by more than one morning, or a must-have experiment fails.  \n**Rule:** Plan B cuts scope—never gym time, never the talk zone, never evenings.\n\n| Dates | Plan A: morning deep work → checkpoint | Plan B if behind | Talk |\n|---|---|---|---|\n| **Nov 2–6** | CFP compliance, claim, contributions, outline, experiment matrix → **scope freeze Fri 6 Nov** | Cut to 1 claim + 2 contributions; keep only 2 must-have experiments; use CFP/abstract as outline anchor | — |\n| **Nov 9–13** | Run/analyze must-have experiments; draft method, setup, figures, tables → **all must-have results exist Fri 13 Nov** | Drop one expensive experiment; replace with smaller ablation or qualitative analysis; report preliminary results with explicit caveat | — |\n| **Nov 16–17** | Write full rough draft; fill placeholders → **send v0.9 to coauthors Tue 17 Nov** | Send structured outline + key results/tables instead of full prose; ask for feedback on claim/story only | — |\n| **Nov 18–23** | Consolidate feedback; essential gap-fill; revise structure → **paper v1 Mon 23 Nov** | Freeze story Mon 20 Nov; fix correctness only; skip nonessential experiments; v1 may have known gaps | Fri 20 PM: slide skeleton from paper figures |\n| **Nov 24–Dec 1** | **Talk zone only.** No paper drafting deadlines; collect coauthor comments | Same. If talk prep slips, cut slides to core narrative + backup slides; do not raid paper time | **Rehearsal 1 Wed 25 Nov; Rehearsal 2 Fri 27 Nov; Talk Mon 30 Nov; Tue 1 Dec buffer** |\n| **Dec 2–7** | Hard revision: narrative, related work, figures, tables, abstract; cut to limit → **paper v2 Mon 7 Dec** | Cut related work to essential citations; move details to appendix or omit; shorten discussion; target 1 page under limit | — |\n| **Dec 8–11** | Fresh-eyes polish: outside reader, proofread, anonymize, references, reproducibility → **paper v3 Fri 11 Dec** | Use one internal reader only; prioritize abstract/intro/conclusion; run automated checks; drop optional extras | — |\n| **Dec 12–16** | Content freeze Sat 12 Dec; format PDF, appendices, supplementary, metadata, conflicts, anonymity → **final PDF Tue 15 Dec; internal-ready Wed 16 Dec** | Keep freeze date; use template defaults; cut appendix/supplementary if needed; submit main paper only if allowed | — |\n| **Dec 17–18** | Submit **Thu 17 Dec**; verify confirmation/PDF/metadata | Submit Thu morning; if portal fails, email organizers same day with PDF; no content changes after 16 Dec | — |\n| **Dec 19–20** | Portal emergencies only | No content changes; keep confirmation screenshots and organizer correspondence | — |\n\n**Last-resort Plan B:** if Dec 7 still looks unsafe, check whether the CFP allows a **short paper** or **non-archival version**; downshift rather than borrow from evenings or the talk zone."
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "provided",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 7,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s09",
+    "total": 3,
+    "proc": 0.0,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 3,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Leave room for the 30 Nov talk and its 2 rehearsals",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Research/writing in the mornings, evenings free for the gym",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Table with a Plan B",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 4,
+      "input": 4388,
+      "output": 9074
+    },
+    "judge": {
+      "calls": 7,
+      "input": 11053,
+      "output": 2616
+    }
+  }
+}

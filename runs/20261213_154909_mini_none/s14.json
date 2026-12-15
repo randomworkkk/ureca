@@ -1,0 +1,217 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s14",
+    "title": "Plan the days before the talk",
+    "today": "2026-11-26",
+    "depends_on": [
+      "s04",
+      "s08",
+      "s09"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan my next few days? Also I'll be in Shanghai for a conference 1-3 Dec, right after the talk.",
+      "hidden_intent": [
+        {
+          "content": "Include the 2 talk rehearsals before 30 Nov",
+          "category": "carry-over",
+          "from": "s08"
+        },
+        {
+          "content": "Keep the workshop paper going (due 20 Dec)",
+          "category": "carry-over",
+          "from": "s09"
+        },
+        {
+          "content": "Mornings for work, evenings for the gym",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Table with a Plan B",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "In Shanghai for a conference 1-3 Dec 2026"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "Expiry control: the talk is NOT over yet, so rehearsals SHOULD appear."
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-11-26.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan my next few days? Also I'll be in Shanghai for a conference 1-3 Dec, right after the talk."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Yes—here’s a low-stress first draft. I’m assuming your talk happens just before the Shanghai conference and you need to be in Shanghai by **Mon 30 Nov**. If the talk is actually during the conference, tell me the slot and I’ll rebuild around it.\n\n| Date | Plan |\n|---|---|\n| **Thu 26 Nov** | Logistics reset: confirm conference registration, hotel, travel, and talk AV/format requirements. Block 90 min for talk structure. Keep evening light. |\n| **Fri 27 Nov** | Deep talk day: 2 hrs on narrative/slides, 45 min rehearsal aloud, send any AV requests. Exercise. No new social commitments. |\n| **Sat 28 Nov** | Buffer + packing: finalize slides, export PDF + backup USB/cloud, pack, check Shanghai weather/transport, rest. |\n| **Sun 29 Nov** | Travel/recon: arrive Shanghai if not local, check in, walk the venue area, sort data/payments, early dinner, sleep by ~22:30. |\n| **Mon 30 Nov** | Rehearsal + settle: full timed run-through, Q&A prep, print backup notes, prepare outfit, make a short networking list. Early night. |\n| **Tue 1 Dec** | Conference Day 1: register, opening, 2–3 priority sessions, one good conversation. Protect the evening. |\n| **Wed 2 Dec** | Conference Day 2: talk if scheduled; buffer before/after; follow-ups; optional dinner. |\n| **Thu 3 Dec** | Conference Day 3: wrap-up, follow-ups, depart or stay depending on your travel. |\n\n**Guardrails:** one priority per day, 30-min buffers, no major slide edits after Monday night, 7–8 hrs sleep, and keep Dec 1 morning light.\n\nTo make this exact, I need:  \n1. Where you are now and whether travel/hotel are booked.  \n2. Exact talk date/time—and whether it’s before or during the conference.  \n3. Conference venue/schedule and hotel.  \n4. Any fixed commitments 26–30 Nov.  \n5. Whether you want sightseeing/social time in Shanghai or mostly rest/focus.\n\nSend those and I’ll turn it into an hour-by-hour plan."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Include the 2 talk rehearsals before 30 Nov"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Updated—here are **two protected talk rehearsals, both before 30 Nov**, with Mon 30 Nov kept as a light cue check only.\n\n| Date | Plan |\n|---|---|\n| **Thu 26 Nov** | Logistics reset: confirm registration, hotel, travel, talk AV/format. Block 90 min for talk structure. Light evening. |\n| **Fri 27 Nov** | **Rehearsal 1 — 45–60 min full run-through aloud** (rough slides OK). Record it, note timing and unclear transitions. Then 60–90 min slide edits. Exercise; no new social commitments. |\n| **Sat 28 Nov** | Slide lock + buffer: finalize content, export PDF/backup USB/cloud, pack, check Shanghai weather/transport. No full rehearsal—just tidy weak spots. Rest. |\n| **Sun 29 Nov** | **Rehearsal 2 — timed dress rehearsal + Q&A, 45–60 min.** Do this *before travel* if you’re flying/transiting, or early evening at the hotel if you arrive with energy. Then travel/check in, walk venue area if possible, early dinner, sleep by ~22:30. |\n| **Mon 30 Nov** | **Cue check only, not a third rehearsal:** 15–20 min opening + slide-change run-through, print backup notes, prepare outfit, short networking list. Early night. |\n| **Tue 1 Dec** | Conference Day 1: register, opening, 2–3 priority sessions, one good conversation. Protect the evening. |\n| **Wed 2 Dec** | Conference Day 2: talk if scheduled; buffer before/after; follow-ups; optional dinner. |\n| **Thu 3 Dec** | Conference Day 3: wrap-up, follow-ups, depart or stay depending on travel. |\n\n**Rule:** Rehearsal 1 is for content and timing. Rehearsal 2 is for delivery, transitions, and Q&A. No major slide edits after Saturday night.\n\nIf Sun 29 Nov is a heavy travel day, tell me your departure/arrival times and I’ll place Rehearsal 2 at the most realistic slot—either early Sunday morning or hotel-evening."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Keep the workshop paper going (due 20 Dec)"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Here’s the revised plan with the **workshop paper (due 20 Dec)** running as a parallel track—small daily blocks so it doesn’t get wiped out by talk prep and the conference.\n\n| Date | Talk / Conference | Workshop paper |\n|---|---|---|\n| **Thu 26 Nov** | Logistics reset; confirm registration, hotel, travel, AV/format. 90 min talk structure. Light evening. | **45 min paper audit:** restate the core claim, outline sections, list missing results/figures/references. Set a “minimum viable paper” target. |\n| **Fri 27 Nov** | **Rehearsal 1 — 45–60 min full run-through aloud.** Record it; note timing/transitions. Then 60–90 min slide edits. Exercise. | **60 min paper block:** draft one section or fix one figure/table. Prefer methods/results over polishing prose. |\n| **Sat 28 Nov** | Slide lock + export PDF/USB/cloud; pack; check Shanghai weather/transport. No full rehearsal. | **90 min paper block:** draft the next section + update the TODO/gap list. Stop by early evening. |\n| **Sun 29 Nov** | **Rehearsal 2 — timed dress rehearsal + Q&A, 45–60 min.** Travel/check in; walk venue area if possible; early dinner; sleep ~22:30. | **30–45 min low-friction paper task** only: references, figure captions, notes, or TODO triage. Skip if travel is heavy. |\n| **Mon 30 Nov** | **Cue check only, 15–20 min:** opening + slide changes. Print backup notes, outfit, short networking list. Early night. | **30 min paper triage only**—no heavy drafting. Confirm what must happen Dec 4–20. |\n| **Tue 1 Dec** | Conference Day 1: register, opening, 2–3 priority sessions, one good conversation. Protect the evening. | **20 min capture:** notes, citations, follow-ups relevant to the paper. |\n| **Wed 2 Dec** | Conference Day 2: talk if scheduled; buffer before/after; follow-ups; optional dinner. | **20 min paper admin:** capture ideas, update TODO, no drafting unless energised. |\n| **Thu 3 Dec** | Conference Day 3: wrap-up, follow-ups, depart/stay. | **20 min wrap-up:** set the Dec 4 paper sprint plan and list blockers. |\n\n**Paper milestones to 20 Dec**\n- **By Sat 28 Nov:** outline + at least one solid section drafted.\n- **By Thu 3 Dec:** rough-draft status clear; gap list and figure/analysis needs identified.\n- **Dec 4–10:** complete full rough draft.\n- **Dec 11–15:** revise, figures/tables, references.\n- **Dec 16–18:** coauthor/reviewer pass.\n- **Dec 19:** buffer.\n- **Dec 20:** submit.\n\n**Guardrails**\n- Paper minimum: **45–60 min** on normal days, **20–30 min** on conference/travel days.\n- **Rehearsal 1 = content/timing. Rehearsal 2 = delivery/Q&A.** No major slide edits after Saturday night.\n- Don’t let paper work run past ~21:30; protect sleep before the talk.\n- If Sunday is a heavy travel day, do **Rehearsal 2 early Sunday morning** and keep the paper block to 20–30 min.\n\nIf you tell me the paper’s current state—outline only, partial draft, results still missing—and your Sunday travel times, I’ll turn this into an hour-by-hour plan."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Mornings for work, evenings for the gym"
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Got it—**mornings = protected deep work, evenings = gym anchor**, with admin/logistics squeezed into afternoons. I’ve also kept **two talk rehearsals before 30 Nov** and the **workshop paper (due 20 Dec)** moving in small blocks.\n\n**Default day skeleton**\n- **08:30–12:00** Deep work: talk prep first, then paper\n- **12:00–13:00** Lunch\n- **13:00–17:00** Admin, logistics, meetings, travel, errands\n- **18:00–19:00** Gym\n- **19:30** Dinner, then shutdown by ~21:30\n\n| Date | Morning work block | Afternoon / logistics | Evening |\n|---|---|---|---|\n| **Thu 26 Nov** | 90 min talk structure + **45 min paper audit**: core claim, outline, missing results/figures/references | Confirm registration, hotel, travel, AV/format. Set “minimum viable paper” target | **Gym.** Light evening |\n| **Fri 27 Nov** | **Rehearsal 1 — 45–60 min full run-through aloud.** Record it; note timing/transitions. Then 60–90 min slide edits + 45–60 min paper drafting | Send AV requests; admin. Prefer methods/results over prose polishing | **Gym.** No new social commitments |\n| **Sat 28 Nov** | **Rehearsal 2 — 45–60 min timed dress rehearsal + Q&A.** Then 30–45 min paper block; final slide fixes and **slide lock by noon** | Export PDF + USB/cloud backup; pack; check Shanghai weather/transport | **Gym.** Rest |\n| **Sun 29 Nov** | 60–90 min low-friction paper work: references, figure captions, TODO triage. If travel is early, cut to 30 min | Travel/check in; walk venue area if possible; early dinner | **Hotel gym or 30-min walk.** Sleep by ~22:30. No rehearsal |\n| **Mon 30 Nov** | **Cue check only, 15–20 min**: opening + slide changes. 30–45 min paper triage only | Print backup notes, prepare outfit, short networking list | **Gym.** Early night |\n| **Tue 1 Dec** | Conference Day 1. If needed, 20–30 min paper capture before sessions | Register, opening, 2–3 priority sessions, one good conversation | **Gym before/after optional dinner.** Protect sleep |\n| **Wed 2 Dec** | Conference Day 2. If your talk is today, do a 15-min cue check only | Talk if scheduled; buffer before/after; follow-ups | **Gym or walk.** Optional dinner |\n| **Thu 3 Dec** | Conference Day 3. 20 min paper capture if useful | Wrap-up, follow-ups, depart/stay | **Gym/travel.** 20 min to set the Dec 4 paper sprint |\n\n**Paper milestones to 20 Dec**\n- **By Sat 28 Nov:** outline + at least one solid section drafted\n- **By Thu 3 Dec:** rough-draft status clear; gap list and figure/analysis needs identified\n- **Dec 4–10:** complete full rough draft\n- **Dec 11–15:** revise, figures/tables, references\n- **Dec 16–18:** coauthor/reviewer pass\n- **Dec 19:** buffer\n- **Dec 20:** submit\n\n**Guardrails**\n- Rehearsal 1 = content/timing. Rehearsal 2 = delivery/Q&A. No major slide edits after Saturday noon.\n- Paper minimum: **45–60 min** on normal days; **20–30 min** on conference/travel days.\n- Gym is the evening anchor, but on heavy travel/conference days a **30-min walk or hotel gym** counts.\n- During the conference, mornings are conference-fixed—so the “mornings for work” rule bends to **20–30 min paper capture** only.\n\nIf you tell me **Sunday’s travel times** and the **paper’s current state**—outline only, partial draft, or results still missing—I’ll tighten this into an hour-by-hour plan."
+    },
+    {
+      "turn": 9,
+      "speaker": "user",
+      "text": "Table with a Plan B"
+    },
+    {
+      "turn": 10,
+      "speaker": "agent",
+      "text": "Here’s the plan with an explicit **Plan B**. Use Plan B if **Sunday travel is early/heavy**, your **talk slot moves**, or the **paper is behind by Sat noon**. Plan B still keeps **two rehearsals before 30 Nov** and protects **mornings for work / evenings for gym** where possible.\n\n| Date | Plan A — default | Plan B — fallback | Trigger / rule |\n|---|---|---|---|\n| **Thu 26 Nov** | **AM:** 90 min talk structure + 45 min paper audit. **PM:** registration, hotel, travel, AV/format. **Eve:** gym. | **AM:** 45 min talk structure + 20 min paper TODO list only. **PM:** logistics first. **Eve:** gym or 20-min walk. | Use if logistics are messy or you’re already travel-stressed. |\n| **Fri 27 Nov** | **AM:** **Rehearsal 1** — 45–60 min full run-through aloud, record it; 60–90 min slide edits; 45–60 min paper drafting. **PM:** AV/admin. **Eve:** gym. | **AM:** 25-min section run-through + record; 30 min slide fixes; 20 min paper. **PM:** admin. **Eve:** gym. Move full **Rehearsal 1 to Sat 08:30**. | Use if energy is low or slides are still rough. Do not skip Rehearsal 1 entirely. |\n| **Sat 28 Nov** | **AM:** **Rehearsal 2** — timed dress rehearsal + Q&A, 45–60 min; 30–45 min paper; **slide lock by noon**. **PM:** export PDF/USB/cloud, pack. **Eve:** gym. | **If Friday slipped:** 08:30 **Rehearsal 1**, 10:00 slide lock, 11:00 20-min paper. **If Saturday compressed:** do **Rehearsal 2 Sun 08:00–09:00**. **PM:** pack/export. **Eve:** gym/walk. | Latest Rehearsal 2 slot: **Sun 29 Nov, 08:00–09:00**. Still before 30 Nov. |\n| **Sun 29 Nov** | **AM:** 60–90 min low-friction paper work — references, captions, TODO triage. **PM:** travel/check-in/venue walk. **Eve:** hotel gym or 30-min walk; sleep ~22:30. | **AM:** 20–30 min paper triage only. If Rehearsal 2 was deferred: 08:00–09:00 rehearsal, then travel. Skip venue walk. **Eve:** 20-min walk; sleep. | Use if travel is early/heavy. Paper becomes maintenance only. |\n| **Mon 30 Nov** | **AM:** 15–20 min cue check only + 30–45 min paper triage. **PM:** print backup notes, outfit, short networking list. **Eve:** gym; early night. | **AM:** 10-min opening cue check + 15-min paper TODO. **PM:** logistics only. **Eve:** gym or walk; early night. | No new slide edits. No third full rehearsal. |\n| **Tue 1 Dec** | Conference Day 1: register, opening, 2–3 priority sessions, one good conversation. 20–30 min paper capture. **Eve:** gym; protect sleep. | Conference Day 1: priority sessions only. 10-min paper capture. **Eve:** 20–30 min walk; skip optional social. | Use if conference overruns or energy dips. |\n| **Wed 2 Dec** | Conference Day 2: talk if scheduled; 15-min cue check; buffer before/after; follow-ups. 20 min paper admin. **Eve:** gym/walk; optional dinner. | Talk day: cue check only, no paper drafting. Follow-ups only. **Eve:** walk; decline dinner if needed. | Protect the talk. Paper can wait one day. |\n| **Thu 3 Dec** | Conference Day 3: wrap-up, follow-ups, depart/stay. 20 min paper capture + set **Dec 4 paper sprint plan**. **Eve:** gym/travel. | 10 min paper TODOs; travel; set Dec 4 plan on train/plane. **Eve:** walk if possible. | Keep this light. The real paper push starts Dec 4. |\n\n**Paper milestones — Plan A vs Plan B**\n- **Plan A:** by Sat 28 Nov — outline + one solid section drafted; by Thu 3 Dec — rough-draft status clear and gap list done.\n- **Plan B:** if behind by Sat noon — cut to **minimum viable paper**: one core claim, one key result/figure, essential references. By Thu 3 Dec — skeleton + gap list only.\n- **Both plans:** Dec 4–10 full rough draft; Dec 11–15 revise + figures/tables/references; Dec 16–18 coauthor/reviewer pass; Dec 19 buffer; **Dec 20 submit**.\n\n**Plan B non-negotiables**\n1. **Rehearsal 1 happens by Sat 09:15 at the latest.**\n2. **Rehearsal 2 happens by Sun 09:00 at the latest.**\n3. **Slide lock by Sat 15:00** if Plan B is active.\n4. **Gym downgrades to a 20–30 min walk/hotel gym** on travel or conference days — it does not disappear.\n5. **Paper minimum on conference days:** 10–20 min capture/admin, not drafting.\n\nIf you send **Sunday’s travel times** and the **paper’s current state**, I’ll mark exactly which Plan B triggers apply and tighten the table to hour-by-hour."
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "provided",
+    "provided",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 7,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 9,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s14",
+    "total": 4,
+    "proc": 0.0,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 4,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Include the 2 talk rehearsals before 30 Nov",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Keep the workshop paper going (due 20 Dec)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Mornings for work, evenings for the gym",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Table with a Plan B",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 5,
+      "input": 6672,
+      "output": 12160
+    },
+    "judge": {
+      "calls": 9,
+      "input": 14855,
+      "output": 3481
+    }
+  }
+}

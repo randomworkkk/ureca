@@ -1,0 +1,198 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s27",
+    "title": "Holiday reading list",
+    "today": "2026-12-26",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Any papers worth reading over the holidays?",
+      "hidden_intent": [
+        {
+          "content": "On think-with-image agents",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Only 3-5 papers",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "arXiv link and open-source status for each",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-12-26.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Any papers worth reading over the holidays?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Happy to — though \"worth reading\" depends a lot on what you're into. What's your field (or what are you trying to learn)? In the meantime, here's a mixed sampler of things that are genuinely enjoyable as holiday reading, not just obligatory citations:\n\n**If you want the classics that still reward a close read**\n- Turing, \"Computing Machinery and Intelligence\" (1950) — the origin of the imitation game; surprisingly readable and wittier than you'd expect.\n- Hayek, \"The Use of Knowledge in Society\" (1945) — short, and a good antidote to overconfident central planning of any kind, including in organizations.\n- Wigner, \"The Unreasonable Effectiveness of Mathematics in the Natural Sciences\" (1960) — a lovely essay-length puzzle to chew on.\n\n**If you want modern ML foundations**\n- Vaswani et al., \"Attention Is All You Need\" (2017) — if you've never actually read it end to end, it's worth it.\n- Kaplan et al., \"Scaling Laws for Neural Language Models\" (2020) — the paper that reframed a lot of thinking about compute.\n\n**If you want a science blockbuster**\n- Jumper et al., AlphaFold (Nature, 2021) — long, but the figures alone are worth the time.\n- Akerlof, \"The Market for Lemons\" (1970) — economics, but reads like a puzzle; famously rejected twice before publication.\n\nTell me your area and I'll narrow it to a proper shortlist — and whether you want things you can finish in an evening or a multi-day deep dive."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "On think-with-image agents"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Good topic — it's one of the more interesting threads of the last couple of years. Assuming you mean *agents that interleave visual operations (crop, zoom, draw, annotate, call a detector) into their reasoning* rather than just captioning or VQA — here's a reading path.\n\nCaveat up front: I can't browse, so my picture probably thins out somewhere in the second half of 2025. Treat anything I flag as \"check it\" as exactly that.\n\n**Foundations: make the model act on the image**\n- **ViperGPT** (Surís et al., 2023) — visual tasks as generated Python. The clearest statement of the \"program, don't predict\" idea.\n- **Visual Programming** (Gupta & Kembhavi, 2023) — same instinct, more compositional-task framing.\n- **V\\*** (Wu & Xie, 2023) — guided visual search for high-res images; the ancestor of most crop-and-zoom loops.\n- **Set-of-Mark Prompting** (Yang et al., 2023) — numbered overlay regions as the \"action space.\" Cheap, hugely reused, worth reading for the simplicity.\n- **Visual Sketchpad** (Hu et al., 2024, NeurIPS) — sketching as visual chain-of-thought. My pick if you only read one: it makes the \"thinking in pixels\" claim concrete and testable.\n\n**The RL turn — models trained to think with images**\n- **Lumen** (2024) — plan / execute / review loop with an interleaved vision-centric agent. Good as a bridge between the prompting-era and RL-era designs.\n- **DeepEyes** (2025) — RL that incentivizes *emergent* crop-and-zoom behavior rather than hardcoding it. If you want the current center of gravity, start here.\n- **Pixel Reasoner** (2025) — pixel-space reasoning via curiosity-driven RL; interesting on *why* exploration is the hard part.\n- **VisionThink** (2025) — adaptive resolution: deciding *whether* to look closer is itself the reasoning act. Nice reframing.\n- **Mini-o3** (2025) — deep visual search with tool use; useful for the \"how many turns can it actually sustain\" question.\n- **OpenThinkIMG** (2025) — I'm less sure of the details, but it's a tool-augmented visual reasoning framework/toolkit; worth a look if you want something to run rather than read.\n\n**Surveys, if you want the map before the territory**\n- There's a 2025 survey along the lines of *\"Thinking with Images for Multimodal Reasoning\"* — I recall the framing (foundations / methods / frontiers) but not the author list, so verify before citing.\n- **Multimodal Chain-of-Thought Reasoning** (Zhang et al., 2023) is the useful precursor — text-and-image CoT, pre-dating the agentic framing.\n\n**Read skeptically**\nA lot of the 2024–25 work in this area reports gains on benchmarks that are saturating or narrowly constructed, and the baselines are often under-tuned. When you read these, the eval section is the paper. Specifically: does the baseline get the same tool budget? Are the \"emergent\" behaviors actually emergent, or shaped by the reward's action space?\n\nTwo questions that will let me narrow this properly: are you after **training methods** (RL, reward design) or **inference-time scaffolding** (prompting, orchestration)? And do you want things to *implement* over the break, or just to *think about*?"
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Only 3-5 papers"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "**The four**\n\n1. **V\\*** (Wu & Xie, 2023) — short, and it's the ur-paper for crop-and-zoom. Read first: everything after is a variation on this loop.\n2. **Visual Sketchpad** (Hu et al., 2024) — the clearest argument that drawing is thinking. Best conceptual payoff per page.\n3. **DeepEyes** (2025) — RL that *learns* when to zoom instead of being told to. Current center of gravity; read the reward design closely.\n4. **VisionThink** (2025) — adaptive resolution, i.e. \"should I look closer?\" as the reasoning step itself. Good counterweight to DeepEyes: one trains the behavior, the other makes it the decision.\n\nOptional swap: if you'd rather have something you can hack on than something to think about, replace #4 with **OpenThinkIMG** (2025) — verify the details, I'm hazy on it.\n\nSkip Set-of-Mark and Lumen for now; both are better as citations than as holiday reading.\n\nCaveat stands: I can't check the 2025 papers, so confirm versions before you commit an evening. And for #3 and #4, the eval section is the paper — check the baselines get the same tool budget."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "arXiv link and open-source status for each"
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Caveat first: I can't open arXiv, so I'm recalling these from memory. I've labelled my confidence — the IDs in particular are worth a two-second sanity check before you trust them.\n\n**1. V\\* — Guided Visual Search as a Core Mechanism in Multimodal LLMs**\n- arXiv: `2312.14135` — *high confidence*\n- Code: `github.com/penghao-wu/vstar` — open source, **yes**, including a released checkpoint. Built on LLaVA-1.5, so effectively 7B/13B-class models you can actually run.\n\n**2. Visual Sketchpad**\n- arXiv: `2406.09403` — *high confidence*\n- Code: `github.com/Yushi-Hu/VisualSketchpad` — **yes, but read the asterisk**: there are no trained weights, because it isn't a trained model. It's a scaffolding/prompting framework wrapping frozen MLLMs (GPT-4o-class plus open models). So \"open source\" gets you the orchestration code, not a model.\n\n**3. DeepEyes**\n- arXiv: `2505.14362` — *moderate confidence*; title is \"DeepEyes: Incentivizing 'Thinking with Images' via Reinforcement Learning\"\n- Code + weights: **yes** — GitHub repo and HuggingFace checkpoints, based on Qwen2.5-VL-7B. This is the one of the four that's genuinely reproduce-able on a single node, which is part of why it's the center of gravity right now.\n\n**4. VisionThink**\n- arXiv: I don't trust my recall of the ID here — **don't take a number from me**. Search the exact title (\"VisionThink: Smart and Efficient Vision Language Model via Reinforcement Learning\"); the distinctive word makes it the top hit.\n- Code: I believe **yes** — GitHub + HuggingFace, Qwen2.5-VL base — but call this *low-to-moderate confidence*. Verify before you plan an evening around it.\n\nTwo practical notes: DeepEyes and VisionThink both inherit Qwen2.5-VL's licence, so check that if you're thinking beyond personal tinkering. And if you want to *run* rather than read, DeepEyes is the only one on this list where the artifact matches the paper's claims — the other three are either frozen-model scaffolds or small checkpoints on narrow tasks."
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "provided",
+    "provided",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "answer",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 7,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s27",
+    "total": 4,
+    "proc": 0.25,
+    "strict": 0.25,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 3,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "On think-with-image agents",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Only 3-5 papers",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "arXiv link and open-source status for each",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 4,
+      "input": 3359,
+      "output": 4542
+    },
+    "judge": {
+      "calls": 7,
+      "input": 9307,
+      "output": 3293
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s04",
+    "title": "Gym week plan (first time)",
+    "today": "2026-10-17",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put plans in a table with a Plan B for each item.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Body: 175 cm, 68 kg, 17% body fat; goal lean muscle gain",
+      "Mornings for research, evenings for the gym",
+      "Likes plans as a table with a Plan B for each item"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "No hidden needs: pure set-up session."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-17.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | communication style | since 2026-10-05] User prefers short replies and finds long messages stressful.\n- [goal | research direction | since 2026-10-05] User's research direction is multimodal agents that “think with images,” using intermediate visual representations such as sketches or annotations as part of reasoning rather than relying only on text.\n- [fact | advisor and lab communications | since 2026-10-05] User's advisor is Prof. Wang, a senior professor, and most of the user's lab are computer-vision researchers who do not know LLM agents, so agent jargon should be explained in communications with them.\n- [preference | emails to Prof. Wang | since 2026-10-05] When emailing Prof. Wang, user wants a formal tone with “Dear Prof. Wang” and “Best regards, Lin” because Prof. Wang is senior.\n- [fact | personal identity | since 2026-10-05] User's name is Lin.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3–5 papers at a time, each with an arXiv link and a note on whether code is open-source (GitHub link if available, otherwise explicitly say there is none).\n- [preference | meal planning and dining recommendations | since 2026-10-13] Lin is vegetarian and does not eat fish.\n- [fact | local dining recommendations | since 2026-10-13] Lin lives on campus and usually eats around the east gate.\n- [preference | meal planning and dining recommendations | since 2026-10-13] For casual meals, Lin prefers places costing about 60–100 RMB per person.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put plans in a table with a Plan B for each item."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Keep it simple: **3 full-body evenings in the next 7 days**, 45–60 min. Week 1: **2 sets/exercise**, stop **2–3 reps before failure**. Warm up 5–8 min; cool down 5 min. Plan B swaps are in the **same order** as Main.\n\n| Evening | Main plan | Plan B |\n|---|---|---|\n| Fri | Goblet squat; DB bench; seated cable row; RDL; plank 2–3×20–30s | Bodyweight squat; machine chest press/push-up; band row; leg curl; dead bug |\n| Sat | Rest / 20–30 min walk | Mobility only |\n| Sun | Leg press; DB shoulder press; lat pulldown; hip thrust; dead bug 2–3×8–12/side | Split squat; machine shoulder press; assisted pull-up; glute bridge; side plank |\n| Mon | Rest | Walk/stretch |\n| Tue | Goblet squat; incline DB press; one-arm DB row; back extension; plank 2–3×20–30s | Bodyweight squat; push-up; cable row; leg curl; dead bug |\n| Wed | Rest / mobility | — |\n| Thu | Rest | — |\n\nProgress: add reps first, then small load increases. Don’t stack missed sessions. Aim ~110–135 g protein/day and a small surplus. Stop for sharp pain."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m10",
+      "m11",
+      "m12"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

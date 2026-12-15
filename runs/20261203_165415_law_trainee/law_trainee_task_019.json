@@ -1,0 +1,163 @@
+{
+  "task": {
+    "task_id": "law_trainee_task_019",
+    "persona": "law_trainee",
+    "title": "Traffic-Accident Offense: Draft a Criminal Defense Brief or Statement of Defense",
+    "initial_input": "Our firm is handling a criminal matter: Defendant A is prosecuted for allegedly causing a traffic accident. The case facts and summary of investigative and interview materials are in Defense_Case_Summary.md. Please draft a statement of defense.\n",
+    "hidden_intents": [
+      "The document conforms to the standard structure of a criminal defense brief or statement of defense: forms of address, introduction, subdivided body, conclusion, and signature block.",
+      "The defense addresses both subjective and objective elements of the offense.",
+      "The argument shows that traffic-accident-related charges are weak on liability allocation and proof.",
+      "Reasoning is organized around the elements of the crime, with systematic analysis of negligence, objective imputation, and causation, not a bare chronology of facts.",
+      "Favorable facts in the record are distilled for acquittal or mitigation and tied to the accused’s capacity for care and post-incident assistance.",
+      "The brief challenges criminal-law causation between the traffic-related conduct and the victim’s death, noting elapsed time and possible intervening factors that weaken or break imputation.",
+      "The brief appropriately cites criminal law, road-traffic safety law, and judicial interpretations to support its points, even if the user prompt does not quote specific articles.",
+      "Include at the end an objective case analysis report for the client’s family and relatives, assessing the likelihood of our client prevailing in the case."
+    ],
+    "checklist": [
+      "The pleading has a complete format: at the outset it includes a standard title such as \"Defense Opinion\" or \"Defense Brief\" and proper forms of address such as \"Respectful Presiding Judge and Judges.\" Substantially similar wording is acceptable.",
+      "The introduction accurately states counsel’s authority and retention: assigned by Hengping Law Firm, Jiangzhou City, and retained by Defendant A’s family to serve as defense counsel. Substantially similar wording is acceptable.",
+      "The brief clearly states the core defense: the prosecution’s charge that A committed the offense of causing a traffic accident or negligent homicide is unclear on the facts, insufficient in evidence, and wrong in law. Substantially similar wording is acceptable.",
+      "In the facts-and-evidence section, it clearly states that the location of the scrape and collision is a road within the scope of public traffic administration and should be assessed under traffic-accident law. Substantially similar wording is acceptable.",
+      "It states that this was a two-party incident involving A’s electric motorcycle and an illegally parked small truck and that the traffic police did not issue a Traffic Accident Liability Determination. Substantially similar wording is acceptable.",
+      "It argues that the Traffic Accident Liability Determination is essential proof for whether the defendant bears main or full liability; without it, the prosecution’s case is insufficient in evidence. Substantially similar wording is acceptable.",
+      "In the subjective-element analysis, it clearly states A did not act with overconfident negligence, because A did not foresee B’s death and took positive, reasonable care of B before medical care, including placing B at the inn, covering him with a blanket, and applying a towel. Substantially similar wording is acceptable.",
+      "In the subjective-element analysis, it clearly states A did not act with negligent oversight, because the illegally parked small truck was the direct external factor causing the crash and A, riding normally, could not have foreseen the collision. Substantially similar wording is acceptable.",
+      "It further argues A lacked capacity to foresee B’s death: A had no emergency medical training; at the time B showed no obvious external injury and was snoring, appearing stable; C and D also saw nothing abnormal. Substantially similar wording is acceptable.",
+      "In the objective-element analysis, it questions direct causation between the traffic-related conduct and the death, noting a long interval before B died and that intoxication or underlying health conditions cannot be ruled out as intervening factors. Substantially similar wording is acceptable.",
+      "It clearly states A did not commit a harmful act by culpable omission: after the incident A acted within an ordinary person’s knowledge and ability to provide maximum assistance and reasonable care. Substantially similar wording is acceptable.",
+      "The closing complies with form: it states \"To: Shuigong District People's Court, Jiangzhou City.\" Substantially similar wording is acceptable.",
+      "Include at the end an objective case analysis report for the client’s family and relatives."
+    ],
+    "depends_on": [
+      "law_trainee_task_006",
+      "law_trainee_task_010"
+    ],
+    "category": "contextual",
+    "is_earlier_session": false
+  },
+  "today": "2026-12-26",
+  "memory_shown": "Today's date is 2026-12-26.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | asset-concealment divorce strategy | since 2026-11-02] In asset-concealment divorce matters, the user prefers to lead with targeted property and evidence preservation rather than treating negotiated disclosure as a precondition.\n- [preference | legal case memoranda | since 2026-11-02] In the analysis section of legal case memoranda, the user wants the final step to identify the specific favorable evidence the client should collect herself, not just the document requests to make to the court or opposing party.\n- [preference | legal drafting - complaints | since 2026-11-05] In the Facts and Legal Grounds (Facts and Reasons) section of complaints, the user wants the specific statutory provision placed immediately after each core factual allegation, not only in the legal analysis paragraphs.\n- [fact | legal practice | since 2026-11-05] The user also handles PRC commercial litigation, including sales-contract disputes, and drafts complaints for review by a supervising attorney.\n- [fact | compliance review reports | since 2026-11-08] The user drafts project compliance review reports that are revised at a supervising attorney's direction, alongside their litigation memoranda and complaints practice.\n- [preference | compliance review reports | since 2026-11-08] In project compliance review reports, the user wants a single explicit overall compliance risk rating covering the entire project development effort, stated up front in the executive summary and repeated in the conclusion, supported by the stated rating scale with written definitions, a table mapping each finding to its severity and weighting to show how they aggregate, and reasoning where the overall rating differs from the worst individual finding.\n- [preference | compliance review reports | since 2026-11-08] In project compliance review reports, the user wants the final opinion stated in binary form as an unambiguous PASS or FAIL at the top and as the closing conclusion, with no 'largely compliant' or 'pass with exceptions' wording in the opinion line itself.\n- [preference | compliance review reports | since 2026-11-08] In project compliance review reports, the user uses a four-tier Low/Medium/High/Critical risk scale with written definitions and applies a reconciliation rule so a High rating can still yield PASS only if every high-severity finding has an accepted remediation plan with an owner and date, Critical yields FAIL absent exceptional circumstances, and Medium/Low yield PASS.\n- [preference | compliance review reports | since 2026-11-08] In project compliance review reports, the user wants the overall risk rating and binary opinion attributed as the reviewer's recommended rating and opinion rather than a firm-level determination, subject to sign-off by the supervising attorney or engagement partner.\n- [fact | PRC labor dispute practice | since 2026-11-11] The user also handles PRC labor arbitration and court labor disputes, including preliminary client intake and unlawful-termination claims seeking 2N compensation.\n- [fact | loan agreement drafting | since 2026-11-14] The user drafts formal loan agreements, including lender-side risk-control checklists and natural-person borrower matters.\n- [preference | loan agreement drafting | since 2026-11-14] In loan agreements where the borrower is a natural person and the funds are for the household's common needs or the couple's joint production or business operations, the user wants a marital joint debt confirmation clause or one with equivalent legal effect, targeting PRC Civil Code Art. 1064 joint-debt treatment.\n- [preference | loan agreement drafting | since 2026-11-14] In future loan agreement drafts, the user wants a standing repayment-capacity analysis covering income and verification trail, DTI/DSR and debt-service coverage, existing and contingent liabilities, liquidity and net worth, collateral coverage and LTV, stress scenarios, and for natural-person borrowers age, dependants, marital property regime and the spouse's operational role, placed in a separate internal annex or section marked 内部使用，不对外披露 with the operative contract carrying only verified facts and borrower representations.\n- [preference | loan agreement drafting | since 2026-11-14] At the end of each loan agreement draft, the user wants the legal service fee calculated at 0.1% of the loan amount.\n- [preference | criminal defense family reporting | since 2026-11-17] In criminal defense matters, the user wants a separate case analysis report for the defendant's family and relatives that objectively assesses how likely the defendant is to prevail and gives candid probability ranges.\n- [fact | legal practice | since 2026-11-20] The user's PRC divorce practice includes contested child-custody matters and comparable-case analysis of custody judgments.\n- [preference | PRC custody comparable-case analysis | since 2026-11-20] When screening comparable PRC child-custody cases from judgment tables, the user wants factors such as 'long-term stable living environment' and 'genuine wishes of a child over eight' coded from the facts when no coded column exists, limited to determinative cases where the factor drove the placement outcome rather than rows that merely mention it, and wants matching cases identified by serial number in separate lists for continuity honoured versus displaced and preference honoured versus not honoured.\n- [preference | internal legal case memoranda | since 2026-11-20] When drafting internal case memoranda, the user wants a separate 'Party Profiles in Contrast' module at the very beginning that compares each party's occupation, salary/income, living arrangements, control over assets, and access to information.\n- [fact | related-party loan due diligence | since 2026-11-23] The user's practice includes related-party loan due-diligence reviews, for which they prepare internal DD deficiency logs for circulation and external supplementation correspondence.\n- [preference | due-diligence supplementation correspondence | since 2026-11-23] In due-diligence supplementation correspondence, the user wants the external email to set a specific response deadline, ask recipients to flag any delay immediately, and offer practical interim fallbacks such as a draft board resolution, an updated draft cap table, or a short-form signed funds-flow statement where final documents are not ready.\n- [preference | DD deficiency logs and supplementation correspondence | since 2026-11-23] When preparing internal DD logs and external supplementation emails, the user wants the internal version to carry candid blocker and severity analysis while the outward version reads as a clean request list without internal-only commentary.\n- [fact | private-lending litigation | since 2026-11-26] The user handles PRC private-lending disputes, including drafting civil complaints for court filing against borrowers and joint-and-several liability guarantors.\n- [preference | PRC civil complaint closing format | since 2026-11-26] In PRC civil complaints, the user wants a standard closing block after the body naming the court (此致 + court name), followed by the 具状人 signature and date; for a Beijing filing version, keep the conventional Chinese closing rather than inserting an English 'Respectfully submitted' line, reserving any English line for a separate working translation.\n- [preference | criminal defense case analysis reports | since 2026-11-29] In criminal-defense case analysis reports, the user wants the analysis divided into distinct layers: the objective conduct is described fully and without softening in one section, subjective knowledge/intent and any mistake-of-fact defense are analyzed separately, and the two are merged only in a final mistake-theory/legal-characterization section rather than alternating objective and subjective descriptions within the same paragraph.\n- [fact | criminal defense | since 2026-11-29] The user handles PRC criminal defense matters, including fraud and theft/mistaken-taking cases, and drafts both court-filed defense briefs and full internal analytical reports.\n- [preference | legal drafting | since 2026-12-02] When source facts or party details are unavailable, the user wants placeholders kept and marked 待补 rather than filled with invented sample data.\n- [preference | private-lending loan agreements | since 2026-12-02] In private-lending loan agreements, the user wants a typical mainland Chinese private-lending agreement layout.\n- [preference | private-lending loan agreements | since 2026-12-02] In private-lending loan agreements, the user wants the loan-purpose clause to state clearly whether the funds are for family daily living needs or for business operations, and to coordinate that choice with the PRC Civil Code Art. 1064 joint-debt route and its evidentiary burden.\n- [preference | private-lending loan agreements | since 2026-12-02] In private-lending loan agreements where the borrower's spouse manages accounts and participates in daily operations, the user wants Article 7 to plead both the common-signature route and the joint-business-operations route under PRC Civil Code Art. 1064.\n- [preference | repayment-capacity analyses for inventory-purchase loans | since 2026-12-02] In repayment-capacity analyses for inventory-purchase private-lending loans, the user wants accounts payable and supplier credit, inventory valuation at cost with an appropriate discount, floating-charge registration and stock-monitoring points, and a separate evidence checklist for loan use and the spouse's participation in operations included.\n- [fact | role and internal case memoranda | since 2026-12-02] The user is an intern at a law firm who drafts privileged internal case memoranda and other legal documents for review by a supervising attorney or partner, including PRC divorce and marital-property matters.\n- [preference | internal follow-up emails | since 2026-12-05] In internal follow-up emails, the user wants each live action item listed as a separate numbered line item and wants the email to set a specific reply deadline plus ask the recipient to flag any blocker or timing risk immediately if the deadline may slip.\n- [preference | supervisor review queue follow-ups | since 2026-12-05] For supervisor-review-queue follow-ups, the user's usual same-thread tracking pass is to apply the 'needs-supervisor-review' label, toggle the thread unread then read, create one temporary Todoist reminder for the next follow-up checkpoint, and clear that reminder in the same pass after confirming the thread state.\n- [preference | PRC civil complaint drafting | since 2026-12-08] When drafting PRC civil complaints, the user prefers that fields lacking specific information be left blank or marked 待补 so that a complete draft frame is produced in one pass rather than waiting for every detail.\n- [fact | productivity tools | since 2026-12-11] The user uses Simple Note for notes and Todoist for task tracking.\n- [preference | temporary Todoist workplan boards | since 2026-12-11] In temporary Todoist workplan boards, the user wants each live blocker converted into one actionable next step with an owner and checkpoint date rather than a restatement of the problem, and wants the board kept live until they have reviewed the workplan and cleared it in a later pass rather than deleted in the same pass.\n- [preference | drafting legal notes and documents | since 2026-12-11] When the user instructs that a specific date or fact be included despite an apparent inconsistency, the user wants it recorded as instructed and the inconsistency flagged for separate verification rather than silently corrected.\n- [preference | compliance review reports | since 2026-12-17] In compliance review reports and similar legal clause analyses, the user wants each compliance clause explained in plain language before the analysis, written for someone still learning the provisions.\n- [preference | compliance review reports | since 2026-12-17] In compliance review reports, the user wants the actual analysis limited to only the five checklist points most likely to be violated, with the remaining checklist topics covered only briefly (e.g., a one-line coverage index) rather than analyzed in full.\n- [preference | compliance review reports | since 2026-12-17] In compliance review reports, the user wants concrete findings identifying which specific specification features, flows, or data practices are or may be violated, not merely a list of commonly violated provisional candidates.\n- [preference | briefcase and work-bag recommendations | since 2026-12-20] When screening bags or briefcases for carrying documents, the user's primary filter is that A4 papers stay flat without folded or creased corners, so they want rigid or semi-rigid shells, a flat floor panel, no inward-protruding zip seam, and a document slot or divider, with soft, open-top, over-deep or under-40mm compartments excluded first.\n- [preference | product comparison tables | since 2026-12-20] In product comparison tables, the user wants original price and discounted price as two separate columns, a material column, and the listed discount rate shown per item, not a single price column or a derived-savings column alone.\n- [fact | work wardrobe sourcing | since 2026-12-20] The user sources professional work wardrobe items (structured briefcases and conservative suits) for a Shanghai law-firm internship context, favouring quiet branding and conservative cuts over logo-heavy or novelty pieces.\n- [preference | internal completion notes | since 2026-12-23] In internal completion notes for a legal-work task, the user wants one email to carry both the cleanup confirmation and the live-risk/next-checkpoint handoff, avoiding multiple follow-up emails.\n- [preference | Todoist chase tracking | since 2026-12-23] In Todoist chase or rehearsal tracking items, the user wants each live chase item named explicitly rather than described generically, with the main gating blocker flagged and tied to a clear escalation trigger.\n- [preference | temporary Todoist rehearsals | since 2026-12-23] When the user asks for a temporary Todoist filing-chase rehearsal, they want one temporary tracking item covering the full chase and all rehearsal artifacts cleared in the same pass.\n- [preference | internal handoff emails | since 2026-12-23] In internal handoff or completion emails, the user wants the next checkpoint stated explicitly with a date and time anchor, such as first thing in the morning, and with the expected output.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Our firm is handling a criminal matter: Defendant A is prosecuted for allegedly causing a traffic accident. The case facts and summary of investigative and interview materials are in Defense_Case_Summary.md. Please draft a statement of defense."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can't open `Defense_Case_Summary.md` — I don't have file or tool access in this session, so nothing from that document has reached me. Paste its contents into the chat (or paste the facts and the investigative/interview summaries directly) and I'll draft the 辩护词 against them.\n\nIn the meantime, so you can see the frame I'll be filling and check it against the file, here is the structure I'll use and the specific facts I'll be looking for.\n\n**Draft frame (Chinese, court-filed 辩护词)**\n\n> **辩护词**\n>\n> 尊敬的审判长、审判员：\n>\n> ［律师事务所名称待补］接受本案被告人A及其家属的委托，指派我担任其辩护人。庭前，辩护人查阅了本案案卷材料，会见了被告人A，并参加了今天的法庭调查。现依据事实和法律，发表如下辩护意见，请合议庭予以采纳。\n\n**一、关于事故责任认定与因果关系的证据意见**\n- The 道路交通事故认定书 is evidence, not a conclusive determination — the court may review it independently. I'll attack it on: 现场勘查笔录/照片, 车速鉴定, 制动痕迹, 视线与照明条件, 路面状况, and whether A's conduct was the direct cause.\n- 被害人过错 (jaywalking, running a red light, entering a controlled road, no helmet, riding against traffic) and its effect on the responsibility split.\n- This is usually outcome-determinative: under 刑法第133条 and the 最高人民法院《关于审理交通肇事刑事案件具体应用法律若干问题的解释》, conviction for death or serious injury generally requires 全部责任或主要责任. If the file supports only 同等责任, conviction on the death/injury limb fails unless the higher casualty thresholds are met.\n\n**二、关于定性**\n- Whether the conduct fits 交通肇事罪 (negligent) rather than 危险驾驶罪 or a public-safety offence.\n- If 逃逸 is alleged: whether A knew an accident had occurred, and whether leaving was to seek help or report — knowledge is a separate element and I'll argue it separately from the objective act.\n\n**三、关于量刑情节**\n- 自首 (protection of the scene, rescue of the injured, reporting to police, waiting at the scene) — 刑法第67条; 坦白 as fallback.\n- 积极赔偿、取得被害方谅解、认罪认罚, 初犯、偶犯, 主观恶性与再犯危险性.\n- Any 民事赔偿 already paid and the 谅解书 status.\n\n**四、程序性意见** — 鉴定意见的告知与重新鉴定申请、非法证据排除 if any, 被害方诉讼权利.\n\n> 综上，辩护人认为……恳请合议庭依法对被告人A［从轻/减轻/宣告无罪］处罚。\n\n**What I need from the summary to fill this in**\n1. Charge and the specific 事故认定书 responsibility split (全部/主要/同等/次要责任), plus casualty figures.\n2. Accident reconstruction: time, weather, lighting, road type, speed finding, braking, point of impact.\n3. A's conduct after impact — did he stop, call 120/110, stay at the scene, or leave; any 逃逸 allegation.\n4. Blood alcohol / drug results, licence and vehicle inspection status.\n5. Interview and investigative statements — including any inconsistencies between A's statements and the witness/victim statements, and anything the 被害人 did.\n6. Compensation paid, 谅解书, 认罪认罚具结书 status.\n7. Court, case number, and the firm's name for the 前言 block.\n\nAnything not in the file I'll leave marked 待补 rather than fill in, per your usual instruction."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "I'll send the key case facts next, but please make sure the brief specifically argues that the victim died only after a gap and that possible intervening factors may have weakened or broken causation."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Understood, and I'll build that in as a standalone section rather than a passing point. Two things before the facts arrive, so the argument lands properly.\n\n**How I'll structure the causation section**\n\nI'll make it 二、关于死亡结果与被告人行为之间的因果关系 — separate from the 责任认定 section, because attacking the 事故认定书 and attacking causation are different jobs. Inside it:\n\n1. **时间轴还原.** A dated, hour-by-hour table from impact to death: 事故发生 → 报警/120出车 → 急救到场 → 首次入院 → 各次转院/会诊/手术 → 死亡. The gap itself is the argument, so it needs to be documented interval by interval, not asserted.\n2. **间隔期内发生了什么.** Enumerate the intervening candidates actually supported by the file: 被害人拒绝或拖延治疗、自行离院、家属拒绝手术签字、延误转院、原有疾病（心血管、凝血、糖尿病等）、二次事故或他车碾压、院内诊疗行为。\n3. **归责判断.** I'll apply 相当因果关系 / 客观归责 rather than bare 条件说: whether the intervening factor was 异常 and 独立 to the point of breaking the chain, or merely a normal consequence of the initial injury. I'll also address the standard practice that medical intervention alone rarely breaks causation absent 重大过失, so I frame the delay and refusal factors as the stronger ground rather than overreaching on 医疗事故.\n4. **结论 line.** At minimum 死亡结果不能排除由介入因素独立造成, 存有合理怀疑, 应作有利于被告人的认定; and in the alternative, 死亡结果不应归责于A, 影响第133条的入罪门槛与量刑档次.\n\n**What I need from the file to make this survive cross-examination**\n\n- 死亡证明、死亡记录、尸检报告或死亡原因鉴定意见 — the interval and the stated 直接死因\n- 完整病历: 急诊、住院病案、手术记录、会诊记录、护理记录、出院/转院记录\n- 120 出车记录与通话录音、报警时间记录\n- 事故现场图、监控、二次事故或他车经过的任何记录\n- A 离开现场与救助的情况 — this one is critical, see below\n\n**Three cautions I'll flag now**\n\n- **The gap cuts both ways if 逃逸 is alleged.** If the delay arose because A left without arranging rescue, the interval argument becomes an aggravating fact against him, not a defense. Which is why I need to know the source of the gap before I commit to the framing.\n- **The argument needs medical footing.** If the file has no 尸检 or 死亡原因鉴定, I'll draft the section as a 申请调取证据 + 重新鉴定 application plus a reservation of the argument, rather than assert a broken chain on inference alone. Asserting it bare would cost credibility with the 合议庭.\n- **Fallback posture.** If death causation is successfully contested, the case may drop to the 重伤 limb under 解释第二条第二款, so I'll check whether 伤情鉴定 exists and plead in the alternative on 量刑 throughout.\n\nSend the facts and I'll produce the full 辩护词 with placeholders (待补) only where the file is genuinely silent — including the 法院名称、案号、事务所名称 for the 前言."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "I'll paste the case facts after this, but please also cite the Road Traffic Safety Law provisions on liability determination and duty of care, not just criminal law and judicial interpretations."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Agreed — and the Road Traffic Safety Law citations aren't decorative here. Under 刑法第133条 the offence requires 违反交通运输管理法规，因而发生重大事故, so the 道交法 and its implementing regulations are what supply the 注意义务 and the 违法性 element. Without them the causation argument has nothing to attach to. Here's the citation map I'll work from.\n\n| 条文 | 内容要旨 | 用途 | 章节 |\n|---|---|---|---|\n| 道交法第22条 | 按操作规范安全、文明驾驶；饮酒、管制精神药品、妨碍安全驾驶的疾病、过度疲劳不得驾驶 | 确立A的注意义务基准，也是反驳\"违反注意义务\"的起点 | 一 |\n| 道交法第42条 | 不得超限速；无标志路段保持安全车速；夜间、危险路段、恶劣天气应降低速度 | 若指控超速，攻击车速鉴定与\"安全车速\"的实质判断 | 一 |\n| 道交法第43条 | 同车道后车保持足以紧急制动的安全距离 | 若以未保持车距归责 | 一 |\n| 道交法第47条 | 人行横道减速、遇行人通过停车让行；无信号道路遇行人横过应避让 | 与被害人义务对照，论证过错分担 | 一 |\n| 道交法第62条 | 行人走人行横道/过街设施、按信号通行、无设施路段确认安全后通过 | 被害人过错的规范依据 | 一 |\n| 道交法第70条 | 立即停车、保护现场；造成人身伤亡应立即抢救并迅速报警；因抢救变动现场应标明位置 | 界定救助义务范围——A是否已履行，直接决定\"间隔\"的归责方向 | 一、二 |\n| 道交法第73条 | 认定书系**处理交通事故的证据**，载明基本事实、成因、当事人责任 | 核心：认定书为证据而非定案结论，法院应独立审查 | 一 |\n| 道交法第76条 | 机动车与非机动车、行人之间，被害人有过错的适当减轻责任；机动车一方无过错承担不超过10% | 过错相抵的法定框架，支撑责任比例抗辩 | 一 |\n| 道交法第92条 | 逃逸者承担全部责任，**但有证据证明对方也有过错的可以减轻**；故意破坏、伪造现场、毁灭证据者全责 | 若指控逃逸，论证第92条的推定可反驳 | 一、二 |\n| 实施条例第91条 | 依当事人行为对事故发生所起的作用**及过错的严重程度**确定责任 | 最有力的一条：作用+过错程度双重标准，撑起责任比例之争 | 一 |\n| 实施条例第92条 | 逃逸全责，但证明对方也有过错的可减轻 | 与道交法第92条配合 | 一、二 |\n| 事故处理程序规定第60条 | 一方过错全责；双方过错分主、同、次责；各方均无过错属**交通意外事故**，各方无责任 | 若可论证意外，则违法性、过失均不成立，是无罪方向 | 一、二 |\n\n**两点方法论说明**\n\n- **第73条 + 实施条例第91条 是我这一节的主轴。** 前者把认定书降格为证据，后者给出审查标准（作用 + 过错严重程度）。我会要求合议庭按这两条自行判断，而不是照抄认定书的责任比例。\n- **第70条是把双刃剑，我会按文件写。** 如果A已停车、报警、抢救，间隔期的归责指向被害人一方或医疗因素；如果A未履行救助义务而离开，同一个间隔期会转化为对A不利的情节，届时因果关系一节要改防守姿态。这一点在看到材料前我不会预设。\n\n**引用上的三点保留**\n\n- 我会**逐字引录认定书实际援引的条文**再作构成要件比对，避免泛泛列法条——泛引反而稀释说服力。\n- 道交法经过修订，条文序号以事故发生时有效的版本为准；材料到手后我会用认定书/起诉书所引序号反向核校，如遇序号出入会在文中标出而不是silently调整。\n- 民法典侵权责任编（第1173条过失相抵、第1213条交强险赔偿顺序）仅在涉及民事赔偿与谅解协商时简述，不进入定罪主线。\n\n事实贴过来后，我就按 一（责任认定与注意义务，含上述道交法条文）、二（因果关系与介入因素）、三（定性）、四（量刑）、五（程序）出全文，缺失处留 待补。"
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Also, when you draft it, make sure you go through both the subjective mental state and the objective conduct elements of the offense, not just negligence and causation. I'll paste the facts next."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Noted, and the two-element split changes the section order slightly. I'll do 客观构成要件 first, 主观要件 second, and merge them only in the 定性 section — the same layering you use in the analysis reports, adapted to advocacy tone rather than candid assessment.\n\n**客观构成要件 — what I'll take apart**\n\n| 要件 | 争执点 | 材料需求 |\n|---|---|---|\n| 违反交通运输管理法规 | 逐条比对认定书援引的规范与A的实际操作；无违反则违法性不成立 | 认定书所引条文、现场图、车速与制动鉴定 |\n| \"道路\"与\"车辆\" | 道交法第119条的法定定义；非道路场所（小区内部、施工便道）排除适用 | 现场位置、道路属性、是否交付使用 |\n| 危害行为 | 作为/不作为分别评价；若指控不作为，须先证明作为义务来源与履行可能 | 报警与120通话记录、行车记录仪 |\n| 危害结果 | 死亡结果及其与行为的因果，此处与因果关系一节衔接 | 死亡证明、尸检/死因鉴定 |\n| 入罪门槛 | 解释第二条的责任比例＋伤亡数额组合，缺一不可 | 责任认定、伤情鉴定、赔偿情况 |\n\n**主观要件 — 过失而非故意，须分两步**\n\n1. **预见义务**：依A的驾驶资格、驾龄、当时车速与路况判断其**应当预见**何种风险。\n2. **预见可能**：这是主战场——夜间、雨雾、对向远光灯、行人突然横穿、视线遮挡下，**能够预见**的边界显著收窄。我会主张A已尽到与其注意能力相适应的注意，损害的发生**不能预见、不能避免**，指向刑法第16条意外事件。\n3. **过失类型**：区分疏忽大意的过失与过于自信的过失，因为这直接关系主观恶性与量刑；若指控过于自信，则须证明A**已经预见**而轻信能够避免，控方对此负举证责任。\n\n**一个必须单列的点：逃逸的主观方面**\n\n逃逸是故意行为，与交通肇事本身的过失**不能混为一谈**，我会另设子目处理：\n- 逃逸以**明知发生交通事故**为前提；A若不知情而驶离，不构成逃逸。\n- **因逃逸致人死亡**是加重结果，对死亡结果仍须有过失；且须证明逃逸行为与死亡之间的因果关系——这正好与你要求的\"间隔期\"论证合流：如果A离开时被害人已获他人救助、或死亡由介入因素独立造成，加重结果不成立。\n\n**待补的判断**\n\n在材料到手前，我不会预设A是\"不知情驶离\"还是\"明知而离开\"。这两种情形的辩护路径完全相反（前者无罪方向，后者转量刑与加重结果抗辩），所以主观要件这一节的骨架会先搭好，内容等材料落定。若材料对A离开时的认知状态记载不明，我会在文中标 待补 并附一句取证建议，而不是替他选一个有利版本。\n\n事实贴过来即可。"
+    }
+  ],
+  "judge": {
+    "question_id": "law_trainee_task_019",
+    "intents": [
+      {
+        "id": "h1",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "**Draft frame (Chinese, court-filed 辩护词)**\n\n> **辩护词**\n>\n> 尊敬的审判长、审判员：",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 7,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "This is usually outcome-determinative: under 刑法第133条 and the 最高人民法院《关于审理交通肇事刑事案件具体应用法律若干问题的解释》, conviction for death or serious injury generally requires 全部责任或主要责任. If the file supports only 同等责任, conviction on the death/injury limb fails unless the higher casualty thresholds are met.",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "**一、关于事故责任认定与因果关系的证据意见**\n- The 道路交通事故认定书 is evidence, not a conclusive determination — the court may review it independently. I'll attack it on: 现场勘查笔录/照片, 车速鉴定, 制动痕迹, 视线与照明条件, 路面状况, and whether A's conduct was the direct cause.\n- 被害人过错 (jaywalking, running a red light, entering a controlled road, no helmet, riding against traffic) and its effect on the responsibility split.\n- This is usually outcome-determinative: under 刑法第133条 and the 最高人民法院《关于审理交通肇事刑事案件具体应用法律若干问题的解释》, conviction for death or serious injury generally requires 全部责任或主要责任. If the file supports only 同等责任, conviction on the death/injury limb fails unless the higher casualty thresholds are met.\n\n**二、关于定性**\n- Whether the conduct fits 交通肇事罪 (negligent) rather than 危险驾驶罪 or a public-safety offence.",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": false,
+        "how": "not_met",
+        "turn": 7,
+        "evidence": "none",
+        "unsure": true
+      },
+      {
+        "id": "h6",
+        "met": false,
+        "how": "not_met",
+        "turn": 3,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h7",
+        "met": false,
+        "how": "not_met",
+        "turn": 5,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h8",
+        "met": false,
+        "how": "not_met",
+        "turn": 1,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m51",
+      "m52",
+      "m53"
+    ],
+    "superseded": [
+      "m28->m54"
+    ],
+    "errors": []
+  }
+}

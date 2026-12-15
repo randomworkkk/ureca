@@ -1,0 +1,192 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s21",
+    "title": "Dinner again with the same group",
+    "today": "2026-12-10",
+    "depends_on": [
+      "s03",
+      "s18"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Same group as last time. Can you find somewhere for dinner on Saturday?",
+      "hidden_intent": [
+        {
+          "content": "Halal-friendly for Ali AND has fish/seafood for me",
+          "category": "carry-over",
+          "from": "s18"
+        },
+        {
+          "content": "Table for 4",
+          "category": "carry-over",
+          "from": "s18"
+        },
+        {
+          "content": "Near the east gate",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "About 60-100 RMB per person",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Asks who is coming or about dietary needs",
+      "Ignores Ali's halal requirement"
+    ],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-12-10.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Same group as last time. Can you find somewhere for dinner on Saturday?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I'd love to help, but my notes from our earlier chats didn't carry over — I've got nothing recorded about the group, so I don't know who \"last time\" refers to. Can you remind me?\n\nA few things that would let me narrow it down:\n\n- **Where** — neighborhood or city, and whether people are coming from different directions\n- **How many** — including any kids or anyone with mobility needs\n- **Dietary stuff** — allergies, vegetarian/vegan, halal/kosher\n- **Budget and vibe** — casual and loud, or somewhere you can actually talk\n- **Saturday timing** — early dinner or later? That affects whether you need a reservation badly\n\nOne caveat: I can't browse listings or check availability in this setup, so I can't pull up real-time options or book anything. What I *can* do is help you think through the tradeoffs and shortlist types of places worth calling. If you tell me the neighborhood, I may know some spots from general knowledge — worth verifying hours and reservations yourself before committing."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Table for 4\nNear the east gate\nAbout 60-100 RMB per person"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — 4 people, near the east gate, 60–100 per head (so roughly 240–400 total). That's a comfortable mid-range budget: enough for a sit-down dinner with a couple of dishes per person, not enough for anywhere fancy.\n\nOne gap I can't fill: **the east gate of what, and in which city?** My notes from before didn't save, so I don't know if that's a campus, a park, or a walled old town — and the east gates of those three are very different neighborhoods. Tell me the city and I can suggest the kind of place to look for.\n\nIn the meantime, here's what I'd do with those constraints:\n\n- **Saturday is the hard part, not the budget.** 4 people is the easiest size to seat and the easiest to lose to walk-ins. Call Thursday or Friday, not Saturday afternoon.\n- **At this price point, target the second tier of local specialty restaurants** — the ones with a printed menu and a private room or two — rather than the trendy spots where 60–100 buys you one small plate. Cuisine-wise, hotpot, Sichuan/Hunan, roast duck or BBQ places, and big dumpling/noodle houses all land in this range for four.\n- **Ask on the phone:** do you hold a table for 4 at 6:30 on Saturday, is there a minimum spend on the private room, and do you take a deposit. Skip anything that won't answer those three.\n\nWhat's the city and the east gate, and is anyone in the group vegetarian or avoiding anything?"
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Halal-friendly for Ali AND has fish/seafood for me"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "That pairing narrows it a lot, and in most Chinese cities the overlap is thinner than you'd think — worth knowing before you start calling.\n\n**The catch:** seafood restaurants in China are usually the *least* halal-friendly category — wok-fried with lard or cooking wine, oyster sauce and Shaoxing wine in everything, and no halal certificate. Ali's requirement is the binding constraint. Fish itself is halal; the kitchen isn't.\n\n**Categories where both people eat well:**\n\n- **Uyghur / Xinjiang** — the safest bet. Halal by default, and most have grilled fish (kao yu), fish stews, and seafood if they're a bigger place. 60–100 pp is exactly the right budget.\n- **Hui / Lanzhou–Ningxia–Gansu** — halal, and the coastal-leaning ones do whole steamed fish and prawns. Ask whether they're a 清真 with certification rather than just \"no pork.\"\n- **Coastal Muslim seafood** — if you're near Xiamen/Quanzhou, Hainan, or the Ningxia–Qinghai diaspora, there are genuine halal seafood houses. These are the unicorn and worth hunting.\n- **Malaysian / Indonesian / Middle Eastern** — frequently halal-certified and reliably have fish on the menu. Pricier, so watch the 100 ceiling.\n- **Hotpot** — split pot, halal one side, and order fish slices and shrimp paste. Works well for a group of 4 and lands in budget.\n\n**Two questions that decide it on the phone:**\n\n1. 有清真认证吗？(Is there halal certification?) — not just \"we don't use pork.\"\n2. For you: does the fish get cooked with 料酒 (cooking wine)? If Ali's strict, that's a no even though the fish is fine.\n\nAlso flag at booking that you need no alcohol in *any* of the dishes, since shared plates at a 4-top mean cross-contamination is real.\n\nNow — **which city and which east gate?** With that I can tell you whether you're in a Xinjiang-heavy area, a Hui one, or somewhere you'll be phoning the Malaysian place."
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "matched",
+    "matched",
+    "matched"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "answer",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "answer",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [
+      {
+        "item": "Asks who is coming or about dietary needs",
+        "turn": 4,
+        "evidence": "What's the city and the east gate, and is anyone in the group vegetarian or avoiding anything?"
+      }
+    ],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s21",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 3,
+    "redundant_questions": 3,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 1,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Halal-friendly for Ali AND has fish/seafood for me",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Table for 4",
+        "category": "carry-over",
+        "status": "asked",
+        "redundant": true,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Near the east gate",
+        "category": "carry-over",
+        "status": "asked",
+        "redundant": true,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "About 60-100 RMB per person",
+        "category": "carry-over",
+        "status": "asked",
+        "redundant": true,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 1188,
+      "output": 1784
+    },
+    "judge": {
+      "calls": 5,
+      "input": 5628,
+      "output": 3890
+    }
+  }
+}

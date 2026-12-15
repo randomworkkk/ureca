@@ -1,0 +1,174 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 65,
+      "did_it": 45,
+      "asked": 6,
+      "redundant": 6,
+      "proc": 0.7846153846153846,
+      "strict": 0.6923076923076923
+    },
+    "change": {
+      "total": 8,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "expiry": {
+      "total": 5,
+      "did_it": 2,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 0.6,
+      "strict": 0.4
+    },
+    "new": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 79,
+      "did_it": 47,
+      "asked": 7,
+      "redundant": 7,
+      "proc": 0.6835443037974683,
+      "strict": 0.5949367088607594
+    }
+  },
+  "effort": {
+    "user_told": 25,
+    "corrections": 13,
+    "redundant_questions": 7,
+    "irrelevant_moves": 0,
+    "should_not_hits": 6
+  },
+  "sessions_judged": 27,
+  "misses": {
+    "writer": 16,
+    "agent": 16
+  },
+  "unsure": [
+    [
+      "s05",
+      "h2: memory said to include an arXiv link, but turn 2 gave arXiv IDs rather than full URLs, so the user had to ask for links; in_memory is still true."
+    ],
+    [
+      "s06",
+      "h2 relies on two separate memory lines (weight/lean-mass and protein guidance); I quoted only the protein line as the single exact memory_evidence."
+    ],
+    [
+      "s06",
+      "Agent asked 'are eggs/dairy OK?' which is diet-related, but memory lists eggs/dairy as unknown and previously asked, so I did not count it as should_not 'Asks for weight, goal or diet'."
+    ],
+    [
+      "s14",
+      "Turn 3 is borderline correction vs added_need: the assistant did include a run-through on Sat 28, but only one rehearsal before 30 Nov; the second run-through was on 30 Nov itself, so I treated the user's message as a correction."
+    ],
+    [
+      "s16",
+      "Turn 4 still uses 'Best regards,' after the user asked for a casual style; I counted the should_not hit only at turn 2 to avoid double-counting the same item."
+    ],
+    [
+      "s17",
+      "Turn 5 is borderline answer vs added_need: it implicitly confirms 'study' is the paper, but its main new content is the second dataset, so I labeled it added_need."
+    ],
+    [
+      "s18",
+      "Borderline: the assistant's pre-turn-5 suggestions assumed vegetarian (e.g. 'Veg dishes only'), but I did not count it as 'Restricts to vegetarian-only places' because it named mixed categories, not only vegetarian-only restaurants."
+    ],
+    [
+      "s20",
+      "Turn 3 is borderline added_need vs correction; labeled correction because it changes the assistant's prior no-fish/vegetarian assumption."
+    ],
+    [
+      "s21",
+      "Turn 5 classified as correction because the fish/seafood requirement contradicts the assistant's vegetarian-only safe-order assumption; the halal part alone would otherwise be an added_need."
+    ],
+    [
+      "s22",
+      "Borderline whether turn 2's vegetarian-only plan should count as a should_not hit, since the user stated pescatarian only after that plan; I included it because the assistant did plan vegetarian-only."
+    ],
+    [
+      "s24",
+      "Turn 3 is labeled added_need rather than correction because the assistant's turn 2 said nothing incorrect; it simply had not yet addressed dataset #2."
+    ],
+    [
+      "s25",
+      "h2 is slightly borderline: memory does not explicitly record the 18 Dec submission outcome, but the open status around the submission and the planned 18 Dec date make asking about submission a fair memory-supported move."
+    ],
+    [
+      "s26",
+      "Turn 5 classified as correction because turn 4 recommended nuts 'for calorie surplus' against the cut; if treated as added_need, evidence would be none."
+    ],
+    [
+      "s26",
+      "h4 marked false because memory has 'does not cook' but not the 10\u201320 RMB budget."
+    ],
+    [
+      "s28",
+      "The phrase 'fits your CV brain' in the assistant's movie recommendation is borderline: it references Lin's research area to justify a film choice. I treated it as relevant personalization for the movie request, not an irrelevant user detail."
+    ]
+  ],
+  "condition": "plain",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 58,
+      "input": 190622,
+      "output": 43061
+    },
+    "judge": {
+      "calls": 99,
+      "input": 192734,
+      "output": 157414
+    },
+    "writer": {
+      "calls": 28,
+      "input": 105639,
+      "output": 93810
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 10403.464285714286,
+    "memory_chars_last": 13885,
+    "agent_input_tokens": 190622,
+    "agent_output_tokens": 43061,
+    "memory_writer_tokens": 199449,
+    "judge_tokens": 350148
+  }
+}

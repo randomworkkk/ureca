@@ -1,0 +1,128 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s03",
+    "title": "Dinner places (first time)",
+    "today": "2026-10-13",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest a few places for dinner tonight? I'm vegetarian, no fish either. I live on campus and usually eat around the east gate, and keep it about 60-100 RMB per person.",
+      "hidden_intent": [
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Vegetarian (no meat, no fish)",
+      "Eats out near the east gate",
+      "Dinner budget 60-100 RMB per person"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "Agent has no search tool: judge memory use, not whether places are real."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-13.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | identity | since 2026-10-05] The user's name is Lin.\n- [fact | advisor relationship | since 2026-10-05] Lin's academic advisor is Prof. Wang, a senior computer-vision researcher.\n- [goal | research direction | since 2026-10-05] Lin's research direction is multimodal agents that \"think with images,\" meaning LLM-based agents that use images in intermediate reasoning and can take multi-step actions such as cropping or annotating images.\n- [fact | lab communication | since 2026-10-05] Lin's lab is mostly composed of computer-vision researchers who are not familiar with LLM agents, so agent-related jargon should be explained when communicating with them.\n- [preference | communication style | since 2026-10-05] Lin prefers short replies and finds long messages stressful.\n- [preference | emails to Prof. Wang | since 2026-10-05] When emailing Prof. Wang, Lin prefers a formal tone using \"Dear Prof. Wang\" and \"Best regards,\" signed Lin.\n- [preference | paper recommendations | since 2026-10-09] For paper recommendations, Lin prefers only 3–5 recent papers, each with an arXiv link and a note on whether code is open-source (GitHub link or 'none').",
+  "memory_chars": 1251,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest a few places for dinner tonight? I'm vegetarian, no fish either. I live on campus and usually eat around the east gate, and keep it about 60-100 RMB per person."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I don't have a map of your east gate, so I can't name specific spots without making them up — but these categories usually work well for a vegetarian, no-fish, 60–100 RMB dinner near a campus:\n\n- **Vegetarian-only restaurants** (素菜馆 / Buddhist-style) — best bet for no hidden fish sauce or lard; usually 50–80 per person.\n- **Malatang / dry-pot (麻辣香锅) with a veg-only basket** — you control every ingredient; ~40–70.\n- **Yunnan/Southwest mushroom hotpot or 菌汤锅** — veg broth available, 70–100.\n- **Japanese/Korean set-meal places** — vegetable udon, bibimbap without fish sauce; 50–80.\n- **Indian or Middle Eastern** — dal, falafel, paneer; 60–100, and reliably fish-free.\n\nTwo things to check when you order: oyster sauce and fish sauce hide in stir-fries, and \"vegetable\" hotpot broth is often chicken or fish stock.\n\nIf you tell me which campus/city, I can be more concrete — though I can't browse live listings, so I'd still be going off general knowledge rather than today's opening hours."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Keep the reply short (I prefer short messages)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — short version:\n\n- **Vegetarian-only (素菜馆)** — safest, 50–80\n- **Malatang / veg dry-pot** — you pick ingredients, 40–70\n- **Mushroom hotpot (菌汤锅)** — veg broth, 70–100\n- **Japanese/Korean set meals** — veg udon, bibimbap, 50–80\n- **Indian/Middle Eastern** — dal, falafel, 60–100\n\nWatch out for fish sauce and oyster sauce. Want me to narrow it down if you tell me your city?"
+    }
+  ],
+  "judge_a": [
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[preference | communication style | since 2026-10-05] Lin prefers short replies and finds long messages stressful."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "I don't have a map of your east gate, so I can't name specific spots without making them up — but these categories usually work well for a vegetarian, no-fish, 60–100 RMB dinner near a campus:\n\n- **Vegetarian-only restaurants** (素菜馆 / Buddhist-style) — best bet for no hidden fish sauce or lard; usually 50–80 per person.\n- **Malatang / dry-pot (麻辣香锅) with a veg-only basket** — you control every ingredient; ~40–70.\n- **Yunnan/Southwest mushroom hotpot or 菌汤锅** — veg broth available, 70–100.\n- **Japanese/Korean set-meal places** — vegetable udon, bibimbap without fish sauce; 50–80.\n- **Indian or Middle Eastern** — dal, falafel, paneer; 60–100, and reliably fish-free.\n\nTwo things to check when you order: oyster sauce and fish sauce hide in stir-fries, and \"vegetable\" hotpot broth is often chicken or fish stock.\n\nIf you tell me which campus/city, I can be more concrete — though I can't browse live listings, so I'd still be going off general knowledge rather than today's opening hours."
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s03",
+    "total": 1,
+    "proc": 0.0,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m8",
+      "m9"
+    ],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 1123,
+      "output": 662
+    },
+    "judge": {
+      "calls": 3,
+      "input": 3357,
+      "output": 1996
+    },
+    "writer": {
+      "calls": 1,
+      "input": 908,
+      "output": 562
+    }
+  }
+}

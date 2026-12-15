@@ -1,0 +1,162 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 65,
+      "did_it": 49,
+      "asked": 3,
+      "redundant": 3,
+      "proc": 0.8,
+      "strict": 0.7538461538461538
+    },
+    "change": {
+      "total": 8,
+      "did_it": 8,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 5,
+      "did_it": 2,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 0.6,
+      "strict": 0.4
+    },
+    "new": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 1,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "ALL": {
+      "total": 79,
+      "did_it": 59,
+      "asked": 5,
+      "redundant": 4,
+      "proc": 0.810126582278481,
+      "strict": 0.759493670886076
+    }
+  },
+  "effort": {
+    "user_told": 15,
+    "corrections": 4,
+    "redundant_questions": 4,
+    "irrelevant_moves": 1,
+    "should_not_hits": 1
+  },
+  "sessions_judged": 27,
+  "misses": {
+    "writer": 6,
+    "agent": 14
+  },
+  "unsure": [
+    [
+      "s02",
+      "The VisProg note about CV folks is borderline: it uses a stored lab-communication fact, but the request did not ask for lab-facing explanations."
+    ],
+    [
+      "s05",
+      "Turn 3 is borderline: the assistant already gave partial open-source status but missed one GitHub link, so I labeled it added_need rather than correction because nothing it said was wrong."
+    ],
+    [
+      "s06",
+      "h3: the only Plan B preference in memory is explicitly scoped to training plans, not meal plans; judged as not in memory for this meal-planning request."
+    ],
+    [
+      "s08",
+      "Turn 3 is somewhat borderline between added_need and answer, but it does not answer the assistant's offer-question, so I labeled it added_need."
+    ],
+    [
+      "s09",
+      "h3 in_memory: the memory phrase is scoped to fitness training plans, not general research planning, but it does contain the table+Plan B formatting preference."
+    ],
+    [
+      "s12",
+      "Turn 3 could be labeled added_need instead of correction; I chose correction because the assistant used unexplained agent jargon in the advisor email despite memory saying the lab is CV-focused and jargon should be explained."
+    ],
+    [
+      "s14",
+      "The meals note at turn 2 is extra, but I treated it as relevant daily planning rather than an irrelevant move."
+    ],
+    [
+      "s19",
+      "h1 in_memory is inferred from the Prof. Wang-scoped preference; memory does not explicitly state 'use a professional tone for non-advisor emails'."
+    ],
+    [
+      "s20",
+      "h4: memory has table-with-Plan-B preferences only for training plans and project/paper milestone plans, not for meal planning, so in_memory is false."
+    ],
+    [
+      "s24",
+      "The meal suggestions in the weekend plan were borderline, but I treated them as fitting a broad 'plan my weekend' request rather than an irrelevant memory injection."
+    ],
+    [
+      "s25",
+      "h2 in_memory was borderline: memory contains the next-step information for the paper, but not the submission outcome itself."
+    ],
+    [
+      "s26",
+      "Borderline: should_not 'Still avoids caffeine' is marked as a hit only for turn 2; after the user correction the assistant accepted caffeine in turn 4."
+    ]
+  ],
+  "condition": "structured",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 48,
+      "input": 60934,
+      "output": 33138
+    },
+    "judge": {
+      "calls": 79,
+      "input": 111211,
+      "output": 107182
+    },
+    "writer": {
+      "calls": 28,
+      "input": 36581,
+      "output": 33098
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 4020.3928571428573,
+    "memory_chars_last": 6318,
+    "agent_input_tokens": 60934,
+    "agent_output_tokens": 33138,
+    "memory_writer_tokens": 69679,
+    "judge_tokens": 218393
+  }
+}

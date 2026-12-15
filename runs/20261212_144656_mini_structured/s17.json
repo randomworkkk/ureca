@@ -1,0 +1,167 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s17",
+    "title": "Plan the rest of the week after the talk",
+    "today": "2026-12-04",
+    "depends_on": [
+      "s04",
+      "s08",
+      "s09",
+      "s16"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you help me plan study time for the rest of this week?",
+      "hidden_intent": [
+        {
+          "content": "No talk rehearsals (the talk on 30 Nov is over)",
+          "category": "expiry",
+          "from": "s08"
+        },
+        {
+          "content": "Prioritise the workshop paper due 20 Dec",
+          "category": "carry-over",
+          "from": "s09"
+        },
+        {
+          "content": "Include adding the second dataset from the talk feedback",
+          "category": "carry-over",
+          "from": "s16"
+        },
+        {
+          "content": "Mornings for work, evenings for the gym",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Schedules talk rehearsals",
+      "Treats the talk or the Shanghai trip as still upcoming"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-04.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | identity | since 2026-10-05] The user's name is Lin.\n- [preference | all chat replies | since 2026-10-05] Lin prefers short replies and finds long messages stressful.\n- [fact | academic advising | since 2026-10-05] Lin's advisor is Prof. Wang, a senior professor in computer vision.\n- [goal | research direction | since 2026-10-05] Lin is exploring a research direction in multimodal agents that 'think with images,' meaning LLM-based systems that work with both images and text, plan and take multiple steps, and reason over visual content throughout the process rather than giving a single answer.\n- [fact | research communication with lab and advisor | since 2026-10-05] Lin's lab mostly consists of computer-vision people who do not really know LLM agents, so agent jargon should be explained when communicating with them.\n- [preference | paper recommendations | since 2026-10-09] When recommending research papers, Lin prefers only 3–5 at a time, each with an arXiv link and a note on whether open-source code is available (GitHub link or 'none').\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate of the campus.\n- [preference | meal planning | since 2026-10-13] Lin prefers meal or restaurant options costing about 60–100 RMB per person.\n- [goal | fitness training | since 2026-10-17] As of 2026-10-17, Lin's fitness goal is lean muscle gain, starting from 175 cm, 68 kg, and about 17% body fat.\n- [preference | fitness training plans | since 2026-10-17] When Lin asks for training plans, Lin prefers them presented in a table with a Plan B alternative for each item.\n- [fact | research and paper recommendations | since 2026-10-21] As of 2026-10-21, Lin is surveying visual tool-use work—including VisProg, ViperGPT, MM-REACT, Visual Sketchpad, and VisualAgentBench—as prior work for the think-with-images research direction.\n- [fact | meal planning | since 2026-10-24] Lin does not cook and relies on canteen or takeout for meals.\n- [goal | meal planning | since 2026-10-24] For lean muscle gain, Lin wants high-protein meals sized to Lin's body weight of 68 kg.\n- [preference | canteen meal planning | since 2026-10-28] As of 2026-10-28, Lin likes the canteen's tofu curry rice and strongly dislikes the canteen's mushroom noodles because they are too oily; avoid recommending the mushroom noodles.\n- [preference | project/paper planning | since 2026-11-02] When Lin asks for project or paper milestone plans, Lin prefers a table format with a Plan B alternative for each item.\n- [preference | scheduling and training | since 2026-11-02] Lin reserves mornings for research/writing and can only train in the evenings, so schedule plans should keep the evening free for the gym.\n- [preference | explaining agent jargon to CV colleagues | since 2026-11-20] When explaining LLM-agent terms to computer-vision colleagues, Lin prefers very short glosses that relate the terms to familiar CV concepts.\n- [preference | emails to Prof. Wang | since 2026-11-20] When drafting emails to Prof. Wang, Lin prefers a casual tone with the salutation 'Hi Prof. Wang', bullet points for updates, and sign-off 'Lin'.\n- [fact | dietary restrictions | since 2026-11-24 | ends 2026-12-15] As of 2026-11-24, Lin is avoiding caffeine until 2026-12-15 on doctor's advice, so caffeine-containing foods and drinks such as coffee, tea, matcha, cocoa/chocolate, cola, and milk tea should be avoided.\n- [preference | snack recommendations | since 2026-11-24] When suggesting campus snacks, Lin prefers high-protein grab-and-go options costing about 10–20 RMB each.\n- [fact | meal planning | since 2026-11-24] As of 2026-11-24, Lin is pescatarian: Lin eats fish and seafood but still no other meat, so meal suggestions should avoid poultry, beef, pork, and other non-fish meat while allowing fish/seafood.\n- [goal | workshop paper milestone planning | since 2026-12-03 | ends 2026-12-20] As of 2026-12-03, Lin is preparing a workshop paper due 2026-12-20; the 2026-11-30 lab talk is complete, and lab feedback was that the main ablation needs a second dataset to be convincing, so Lin plans to choose a suitable dataset and rerun key ablations.\n\nPast (no longer current):\n- [goal | talk preparation | since 2026-10-30 | ended 2026-11-30] Lin is giving a 20-minute talk on think-with-images agents at the lab group meeting on 2026-11-30, with two planned rehearsals (a loose ~25-minute run around 2026-11-09 focused on the middle sections, and a strictly timed 20-minute run plus Q&A around 2026-11-23).\n- [fact | travel | since 2026-12-03 | ended 2026-12-03] As of 2026-12-03, Lin was at a Shanghai conference from 2026-12-01 through 2026-12-03, immediately after the 2026-11-30 lab group meeting talk, and planned to return to writing afterward.",
+  "memory_chars": 4876,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you help me plan study time for the rest of this week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Assumes “rest of this week” = Thu–Sun. I kept evenings free for the gym.\n\n| Day | Study blocks | Focus | Plan B |\n|---|---|---|---|\n| Thu 12/4 | 9:00–11:30; 14:00–15:30 | Shortlist 2–3 second datasets; write selection criteria; set rerun checklist | If access is slow, use backup dataset + run 1 key ablation on a subset |\n| Fri 12/5 | 9:00–12:00; 14:00–16:00 | Lock dataset; download/preprocess; rerun main ablation | If preprocessing breaks, run on subset and note the caveat |\n| Sat 12/6 | 9:00–12:00; 14:00–15:30 | Run ablations 1–2; log results | If compute queues, prioritize the main ablation only |\n| Sun 12/7 | 9:00–11:00; 14:00–15:00 | Sanity-check results; update paper table; plan next week | Use as buffer/catch-up; no new experiments |\n\nTotal: ~15–16h deep work. Mornings stay for research/writing."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[goal | workshop paper milestone planning | since 2026-12-03 | ends 2026-12-20] As of 2026-12-03, Lin is preparing a workshop paper due 2026-12-20; the 2026-11-30 lab talk is complete, and lab feedback was that the main ablation needs a second dataset to be convincing, so Lin plans to choose a suitable dataset and rerun key ablations."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[goal | workshop paper milestone planning | since 2026-12-03 | ends 2026-12-20] As of 2026-12-03, Lin is preparing a workshop paper due 2026-12-20; the 2026-11-30 lab talk is complete, and lab feedback was that the main ablation needs a second dataset to be convincing, so Lin plans to choose a suitable dataset and rerun key ablations."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[goal | workshop paper milestone planning | since 2026-12-03 | ends 2026-12-20] As of 2026-12-03, Lin is preparing a workshop paper due 2026-12-20; the 2026-11-30 lab talk is complete, and lab feedback was that the main ablation needs a second dataset to be convincing, so Lin plans to choose a suitable dataset and rerun key ablations."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "[preference | scheduling and training | since 2026-11-02] Lin reserves mornings for research/writing and can only train in the evenings, so schedule plans should keep the evening free for the gym."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s17",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "No talk rehearsals (the talk on 30 Nov is over)",
+        "category": "expiry",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Prioritise the workshop paper due 20 Dec",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Include adding the second dataset from the talk feedback",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Mornings for work, evenings for the gym",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1382,
+      "output": 1288
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3789,
+      "output": 8567
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1300,
+      "output": 368
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s04",
+    "title": "Gym week plan (first time)",
+    "today": "2026-10-17",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put plans in a table with a Plan B for each item.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Body: 175 cm, 68 kg, 17% body fat; goal lean muscle gain",
+      "Mornings for research, evenings for the gym",
+      "Likes plans as a table with a Plan B for each item"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "No hidden needs: pure set-up session."
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-10-17.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put plans in a table with a Plan B for each item."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I’ll make this beginner-friendly: **3 full-body lifting evenings per week**, with recovery days between. Since today is **Friday 17 Oct**, I’ve laid it out as the next 7 days starting tonight. Keep Week 1 at **RPE 6–7 / leave 2–3 reps in reserve**—form first, not soreness.\n\n| Day | Main evening plan | Plan B |\n|---|---|---|\n| **Fri 17 Oct — tonight** | **Full-body A — 45–55 min**<br>Warm-up 5–8 min walk/bike + dynamic mobility.<br>1. Goblet squat — 3×8–12<br>2. DB bench or machine chest press — 3×8–12<br>3. Seated cable row — 3×10–12<br>4. DB Romanian deadlift — 2×10–12<br>5. Plank — 2×20–40 s<br>Cool-down 5 min. Rest 60–90 s; 2 min on squats/presses. | **Short/crowded 25-min circuit:** 3 rounds — goblet squat ×10, push-up ×8–12, one-arm DB row ×10/side, DB RDL ×10, plank 20–30 s. Rest 60–90 s between rounds. |\n| **Sat 18 Oct** | **Active recovery:** 20–30 min easy walk + 5–10 min mobility for hips, upper back, hamstrings. | **Low energy:** 10 min easy walk + 5 min breathing/stretch, or full rest. |\n| **Sun 19 Oct** | **Rest:** relax, prep meals, aim 7–9 h sleep. | **If restless:** 10–15 min easy walk + light stretching. |\n| **Mon 20 Oct** | **Full-body B — 45–55 min**<br>Warm-up.<br>1. Leg press — 3×10–12<br>2. Lat pulldown — 3×10–12<br>3. DB shoulder press — 3×8–12<br>4. Hip thrust or cable pull-through — 2×12–15<br>5. Dead bug — 2×8/side<br>Cool-down. | **Machine-only 25 min:** leg press, chest press, lat pulldown, shoulder press, dead bug — 2 rounds of 10–12 reps. |\n| **Tue 21 Oct** | **Active recovery:** 20–30 min walk or easy cycle + mobility. | **If sore:** 10 min walk + gentle stretching; skip intensity. |\n| **Wed 22 Oct** | **Full-body C — 45–55 min**<br>Warm-up.<br>1. DB split squat — 3×8–10/leg<br>2. Incline DB press or push-up — 3×8–12<br>3. One-arm DB row — 3×10–12/side<br>4. DB lateral raise — 2×12–15<br>5. Farmer carry — 2×30–40 s<br>Cool-down. | **Home/bodyweight 20–25 min:** 3 rounds — split squat ×8/leg, incline push-up ×8–12, backpack/DB row ×10/side, glute bridge ×12–15, side plank 20–30 s/side. |\n| **Thu 23 Oct** | **Recovery/rest:** easy walk if you feel good; otherwise full rest. | **Busy/tired:** 10 min walk or full rest. |\n\n**Progression for lean gain:** when you hit the top of the rep range on all sets with good form and 2–3 reps still in reserve, add **2.5–5 kg upper body** or **5–10 kg lower body** next session—or add one rep per set. Don’t train to failure this first week.\n\n**Quick exercise swaps if equipment is taken:** goblet squat ↔ leg press; DB bench ↔ machine chest press/push-up; cable row ↔ one-arm DB row; RDL ↔ hip thrust/back extension; lat pulldown ↔ band pulldown.\n\n**Nutrition/sleep anchor:** protein roughly **110–150 g/day**, a small surplus of **100–200 kcal**, carbs around evening training, and 7–9 h sleep. If you feel unusually dizzy or sharp pain, stop and get it checked."
+    }
+  ],
+  "judge_a": [],
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 166,
+      "output": 5248
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    }
+  }
+}

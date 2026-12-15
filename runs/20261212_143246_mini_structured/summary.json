@@ -1,0 +1,73 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 13,
+      "did_it": 11,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.8461538461538461,
+      "strict": 0.8461538461538461
+    },
+    "new": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 14,
+      "did_it": 11,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.7857142857142857,
+      "strict": 0.7857142857142857
+    }
+  },
+  "effort": {
+    "user_told": 3,
+    "corrections": 0,
+    "redundant_questions": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0
+  },
+  "sessions_judged": 6,
+  "misses": {
+    "writer": 2,
+    "agent": 1
+  },
+  "unsure": [
+    [
+      "s06",
+      "h3: memory stores the Plan B table preference only for weekly training plans, not for meal plans, so I judged it not in memory."
+    ]
+  ],
+  "condition": "structured",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 10,
+      "input": 6329,
+      "output": 12753
+    },
+    "judge": {
+      "calls": 16,
+      "input": 20695,
+      "output": 14722
+    },
+    "writer": {
+      "calls": 7,
+      "input": 7092,
+      "output": 7272
+    }
+  }
+}

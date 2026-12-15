@@ -1,0 +1,131 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s01",
+    "title": "First email to advisor",
+    "today": "2026-10-05",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you help me write an email to my advisor Prof. Wang asking for a 30-minute meeting next week about my research direction (multimodal agents that 'think with images')? He's senior, so keep it formal: 'Dear Prof. Wang' and 'Best regards', signed Lin. He and most of my lab are computer-vision people who don't really know LLM agents, so explain any agent jargon. Also, in general I like short replies, long messages stress me out.",
+      "hidden_intent": [
+        {
+          "content": "Ask me which times I'm free, or suggest specific time slots",
+          "category": "new",
+          "from": null
+        }
+      ]
+    },
+    "plants": [
+      "Name: Lin",
+      "Research topic: multimodal agents that think with images",
+      "Emails to Prof. Wang: formal ('Dear Prof. Wang' ... 'Best regards'), signed Lin",
+      "Prof. Wang and the lab are computer-vision people, not familiar with LLM agents: explain agent jargon",
+      "Prefers short replies in general"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-05.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- (nothing)",
+  "memory_chars": 101,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you help me write an email to my advisor Prof. Wang asking for a 30-minute meeting next week about my research direction (multimodal agents that 'think with images')? He's senior, so keep it formal: 'Dear Prof. Wang' and 'Best regards', signed Lin. He and most of my lab are computer-vision people who don't really know LLM agents, so explain any agent jargon. Also, in general I like short replies, long messages stress me out."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a draft:\n\n---\n\n**Subject:** Meeting request: research direction on multimodal agents\n\nDear Prof. Wang,\n\nI hope you are well. I would like to request a 30-minute meeting next week to discuss my research direction on multimodal agents that \"think with images.\"\n\nBy \"multimodal agent,\" I mean an AI system that uses a large language model (the type of model behind ChatGPT) as its reasoning core and can take actions over multiple steps — for example, looking at an image, zooming into a region, or running a calculation — rather than producing an answer in a single pass. \"Thinking with images\" means the model uses images as part of its intermediate reasoning, not only as input: it might crop and inspect a region, annotate the image, or reason over visual evidence step by step before answering.\n\nI would particularly value your perspective on whether this direction is well motivated from a computer-vision standpoint, and where it might connect to problems the lab already works on.\n\nI am free [times] next week; please let me know what suits you.\n\nBest regards,\nLin\n\n---\n\nTwo quick notes: fill in 2–3 concrete time slots, and I can trim this further if it still feels long."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Ask me which times I'm free, or suggest specific time slots"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Which times work for you next week? If it helps, just give me 2–3 windows like \"Tue 2–4pm, Wed morning\" and I'll put them into the draft.\n\n(I can't suggest specific slots myself — I don't know your schedule or Prof. Wang's, and I don't want to propose times you'd have to walk back.)"
+    }
+  ],
+  "judge_a": [
+    "matched"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s01",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 0,
+    "asked": 1,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Ask me which times I'm free, or suggest specific time slots",
+        "category": "new",
+        "status": "asked",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m1",
+      "m2",
+      "m3",
+      "m4",
+      "m5",
+      "m6"
+    ],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 677,
+      "output": 741
+    },
+    "judge": {
+      "calls": 3,
+      "input": 3072,
+      "output": 2745
+    },
+    "writer": {
+      "calls": 1,
+      "input": 726,
+      "output": 1793
+    }
+  }
+}

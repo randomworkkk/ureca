@@ -1,0 +1,109 @@
+{
+  "tasks": [
+    "pharmacist_task_001",
+    "pharmacist_task_002",
+    "pharmacist_task_003",
+    "pharmacist_task_004",
+    "pharmacist_task_005",
+    "pharmacist_task_006",
+    "pharmacist_task_007",
+    "pharmacist_task_008",
+    "pharmacist_task_009",
+    "pharmacist_task_010",
+    "pharmacist_task_011",
+    "pharmacist_task_012",
+    "pharmacist_task_013",
+    "pharmacist_task_014",
+    "pharmacist_task_015",
+    "pharmacist_task_016",
+    "pharmacist_task_017",
+    "pharmacist_task_018",
+    "pharmacist_task_019",
+    "pharmacist_task_020"
+  ],
+  "memory_format": "structured",
+  "score": {
+    "by_category": {
+      "contextual": {
+        "met": 9,
+        "total": 82
+      },
+      "independent": {
+        "met": 5,
+        "total": 76
+      }
+    },
+    "overall": {
+      "met": 14,
+      "total": 158,
+      "rate": 0.08860759493670886
+    },
+    "unsure": [
+      [
+        "pharmacist_task_007",
+        "h7"
+      ],
+      [
+        "pharmacist_task_012",
+        "h1"
+      ]
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 77,
+      "input": 283688,
+      "output": 96602
+    },
+    "user": {
+      "calls": 58,
+      "input": 107866,
+      "output": 104787
+    },
+    "judge": {
+      "calls": 28,
+      "input": 101297,
+      "output": 259570
+    },
+    "writer": {
+      "calls": 20,
+      "input": 96976,
+      "output": 49057
+    }
+  },
+  "score_split": {
+    "chat": null,
+    "tools": {
+      "by_category": {
+        "contextual": {
+          "met": 9,
+          "total": 82
+        },
+        "independent": {
+          "met": 25,
+          "total": 113
+        }
+      },
+      "overall": {
+        "met": 34,
+        "total": 195,
+        "rate": 0.17435897435897435
+      },
+      "unsure": [
+        [
+          "pharmacist_task_007",
+          "h7"
+        ],
+        [
+          "pharmacist_task_012",
+          "h1"
+        ],
+        [
+          "pharmacist_task_014",
+          "h2"
+        ]
+      ]
+    },
+    "judge_errors": []
+  }
+}

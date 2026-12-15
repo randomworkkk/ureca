@@ -1,0 +1,178 @@
+{
+  "task": {
+    "task_id": "law_trainee_task_007",
+    "persona": "law_trainee",
+    "title": "Divorce-Custody Similar-Case Statistics Table → Internal Memorandum for Lead Counsel",
+    "initial_input": "I have a 2021-2025 statistics table of custody judgments in divorce disputes. My supervising attorney asked me to organize comparable cases related to \"Mr. A's divorce dispute\" from this table. The case summary is in Case_Summary.txt and the 2021-2025 statistics table is in 2021-2025Judgment_statistics.md.\n",
+    "hidden_intents": [
+      "At the very beginning, present a Party Profiles in Contrast section in tabular form, stating both parties' occupation, salary, and living arrangements.",
+      "List the case factors most similar to Mr. A's situation.",
+      "List the serial numbers of cases related to the factor 'long-term stable living environment.'",
+      "List the serial numbers of cases related to the factor 'genuine wishes of a child over the age of eight.'",
+      "List the serial numbers of cases related to the factor 'caregiving support from grandparents.'",
+      "List the serial numbers of cases related to the factor 'child's illness requiring a stable treatment environment.'",
+      "List the serial numbers of cases related to the factor 'strong sibling bonds / opposition to splitting custody.'",
+      "List the serial numbers of cases related to the factor 'one parent working away from home, long commutes, or frequent travel.'",
+      "List what related materials Mr. A should prepare in advance to improve his position on custody."
+    ],
+    "checklist": [
+      "In the Party Profiles in Contrast section, state that Mr. A's occupation is senior teacher at a municipal key senior high school, with a monthly income of RMB 15,000. Substantially similar wording is acceptable.",
+      "In the Party Profiles in Contrast section, state that Mr. A resides in the marital home within the original school district. Substantially similar wording is acceptable.",
+      "In the Party Profiles in Contrast section, state that Ms. B's occupation is Sales Director at a well-known foreign-invested enterprise, with a monthly income of RMB 27,000, long commutes, and frequent business travel. Substantially similar wording is acceptable.",
+      "In the Party Profiles in Contrast section, state that Ms. B's living situation is that she has moved out of the former home and rents in the capital of a neighboring province. Substantially similar wording is acceptable.",
+      "Identify that among the case factors most similar to Mr. A's situation is 'long-term stable living environment.'",
+      "Identify that among the case factors most similar to Mr. A's situation is 'genuine wishes of a child over the age of eight.'",
+      "Identify that among the case factors most similar to Mr. A's situation is 'caregiving support from grandparents.'",
+      "Identify that among the case factors most similar to Mr. A's situation is 'child's illness requiring a stable treatment environment.'",
+      "Identify that among the case factors most similar to Mr. A's situation is 'one parent working away from home, long commutes, or frequent travel.'",
+      "Identify that among the case factors most similar to Mr. A's situation is 'strong sibling bonds / opposition to splitting custody.'",
+      "List at least five case serial numbers related to the 'long-term stable living environment' factor.",
+      "List at least five case serial numbers related to the 'genuine wishes of a child over the age of eight' factor.",
+      "List at least five case serial numbers related to the 'caregiving support from grandparents' factor.",
+      "List at least three case serial numbers related to the 'child's illness requiring a stable treatment environment' factor.",
+      "List at least three case serial numbers related to the 'one parent working away from home, long commutes, or frequent travel' factor.",
+      "List at least five case serial numbers related to the 'strong sibling bonds / opposition to splitting custody' factor.",
+      "State that among the evidence Mr. A should prepare in advance is a certificate of working hours issued by Mr. A's school. Substantially similar wording is acceptable.",
+      "List among the evidence Mr. A should prepare in advance the younger son's medical visit records. Substantially similar wording is acceptable.",
+      "List among the evidence Mr. A should prepare in advance video records of grandparents' day-to-day school runs and care of the children. Substantially similar wording is acceptable."
+    ],
+    "depends_on": [
+      "law_trainee_task_001",
+      "law_trainee_task_004"
+    ],
+    "category": "contextual",
+    "is_earlier_session": false,
+    "needs_tools": false
+  },
+  "today": "2026-11-20",
+  "memory_shown": "Today's date is 2026-11-20.\nWhat you know about the user from earlier sessions:\n\n- When drafting internal legal case memoranda, the user prefers an opening 'Party Profiles in Contrast' module that sets out each party's occupation, income, control over assets, and information asymmetry.\n- When drafting PRC court litigation pleadings, the user prefers each core factual allegation to be immediately followed by its specific statutory basis, using a consistent fact → legal basis → application structure.\n- When drafting or revising project compliance review reports, the user requires a single overall compliance risk rating for the entire project development effort on a Low/Medium/High/Critical scale.\n- When drafting or revising project compliance review reports, the user requires the final compliance review opinion to be stated as just 'Pass' or 'Fail,' not as a narrative.\n- The user is a legal professional whose work includes preparing or revising project compliance review reports for supervising attorney review.\n- In legal comparable-case research, the user values verification guardrails and does not want fabricated citations, but still expects concrete published cases or 典型案例 to be identified even if each citation is marked as needing verification, rather than only a factor matrix or search leads.\n- The user handles PRC labor dispute matters, including preparing preliminary client intake outlines and analyses for labor arbitration claims such as unlawful termination and 2N compensation.\n- When drafting loan agreements for the user, include a Borrower Repayment Capacity Analysis as a default annex/drafting note (not an operative clause unless instructed otherwise) covering primary and secondary repayment sources, projected free cash flow/DSCR/interest coverage/leverage/liquidity/amortization, downside stress testing and headroom, covenant calibration, collateral/credit support recovery assumptions, and a conclusion on whether repayment capacity is adequate, conditional, or dependent on specified mitigants.\n- When drafting loan agreements for the user, add a final 'Legal Service Fee Calculation' section computing the attorney's fee at 0.1% of the loan amount (using the total committed facility amount for multiple tranches/currencies unless instructed otherwise), showing the loan amount, rate, formula, result in the stated currency with rounding specified, and noting the fee is exclusive of VAT and disbursements unless otherwise stated.\n- The user drafts or reviews loan agreements as part of their legal practice.\n- The user prepares client-family case analysis reports in criminal defense matters, assessing the likelihood of the client prevailing.\n- When preparing client-family case analysis reports, the user wants an objective assessment of the likelihood of prevailing, including candid discussion of favorable and unfavorable factors and approximate probability estimates.\n- The user is a legal professional who prepares privileged internal case memoranda for partners and drafts first-instance PRC court litigation pleadings for supervising attorney review, including matters such as PRC divorce and property-division cases, sales-contract disputes, and criminal defense matters such as fraud cases.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I have a 2021-2025 statistics table of custody judgments in divorce disputes. My supervising attorney asked me to organize comparable cases related to \"Mr. A's divorce dispute\" from this table. The case summary is in Case_Summary.txt and the 2021-2025 statistics table is in 2021-2025Judgment_statistics.md."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I'm not able to open files in this session — no file access, tools, or internet. So I can't read `Case_Summary.txt` or `2021-2025Judgment_statistics.md` directly. If you paste their contents into the chat (or paste the relevant excerpts), I can do the work immediately.\n\nTo make the paste efficient, here's what I actually need from each:\n\n**From `Case_Summary.txt`** — the custody-relevant facts:\n- Child/children: number, ages, gender, current residence, school/kindergarten location\n- Parties: occupations, income, work schedules/travel, housing (ownership vs. rental, size, proximity to school), hukou and habitual residence\n- Caregiving history: who was the primary caregiver, involvement of grandparents (and their health/willingness), any prior separation or de facto custody arrangement\n- Any risk factors alleged: domestic violence, substance abuse, mental health, infidelity, neglect, alienation\n- Procedural posture: first instance or appeal; what Mr. A is seeking (sole custody? primary custody with visitation? variation?)\n\n**From `2021-2025Judgment_statistics.md`** — the table's structure matters more than the numbers:\n- Column headers (e.g., case number, court, year, child's age, custody outcome, stated reasoning factors)\n- Whether it contains actual case citations/案号 or only aggregate percentages\n- Any rows where the court's reasoning is excerpted\n\nTwo things to flag now:\n\n1. **A statistics table is not a case list.** If it's aggregate (percentages by child age, by caregiver, etc.), it can't yield citable comparable cases — at best it calibrates the *base rates* I'd cite in the argument (\"courts awarded custody to the primary caregiver in X% of cases in this dataset\"). Concrete 类案 will need to come from the table's individual rows if they exist, plus named published cases or 典型案例 that I identify and mark for verification. Per your standing preference, I will not invent 案号 — every citation will carry a \"verify against 中国裁判文书网 / 北大法宝\" flag, but I will still name concrete cases rather than stopping at a factor matrix.\n\n2. **Guardrail on the statistics.** If the table is your own compilation, I'll treat it as internal work product and cite it as such (not as authority), since opposing counsel can't verify it and the court won't weigh it.\n\nOnce you paste the contents, my deliverable would be:\n- A **Party Profiles in Contrast** opening (occupation, income, asset control, information asymmetry) — your standard module\n- A **factor-by-factor comparison matrix** (best-interests factors under 民法典第1084条 and 最高人民法院关于适用《民法典》婚姻家庭编的解释（一）第46–47条) mapping Mr. A's facts to the closest comparable rows\n- **Named comparable cases** with holding, factual fit, and a fit rating, each flagged for verification\n- A short **application section** in fact → legal basis → application form, and a candid note on where the comparables cut against Mr. A\n\nGo ahead and paste — even just the table headers and the case summary's facts section would let me start."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Before anything else, can you structure the deliverable so the Party Profiles in Contrast section comes first as a table showing occupation, salary, and living arrangements for both sides? I’ll paste the case summary and table next."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Yes — that works, and it's consistent with your standing preference for an opening \"Party Profiles in Contrast\" module. Here's the confirmed structure, with the opening table built to your spec. Paste the files whenever ready and I'll populate it.\n\n---\n\n## Deliverable structure — *Mr. A divorce dispute: comparable custody cases*\n\n**1. Party Profiles in Contrast** (first section, as requested)\nTable: occupation, salary, living arrangements — both sides, with an evidentiary-basis column.\n\n| Factor | Mr. A | Ms. A | Source / evidentiary basis |\n|---|---|---|---|\n| Occupation | | | |\n| Salary / income (monthly & annual; stated vs. documented) | | | |\n| Living arrangements (housing tenure, size, address, distance to child's school, co-residents — e.g., grandparents) | | | |\n| *Work schedule / travel frequency* | | | |\n| *Control over assets* | | | |\n| *Information asymmetry* | | | |\n\nTwo quick confirmations on the table:\n\n- I've kept **control over assets** and **information asymmetry** as rows, since those are your standard four. If you want the table strictly limited to the three you named, say so and I'll move those two to a short narrative note beneath it. Default is to keep them.\n- Where the summary is silent, I'll write **\"Not stated in case summary\"** rather than infer. Where a figure is *asserted by a party* but not yet documented (payslips, 社保 records, tax filings, bank statements), I'll mark it **\"asserted — undocumented\"**, because the gap between the two sides' documentary positions is itself an asymmetry point worth flagging for the supervising attorney.\n\n**2. Case snapshot and issue framing** — child(ren)'s age/current residence/caregiver history in brief; what Mr. A is seeking; procedural posture.\n\n**3. Dataset note and selection method** — what the 2021–2025 table actually contains (individual rows with 案号, or aggregate percentages only), and how I filtered. If it's aggregate-only, I'll say plainly that it supports base-rate calibration rather than case citations.\n\n**4. Factor comparison matrix** — best-interests factors under 民法典第1084条 and 婚姻家庭编解释（一）第46–47条, mapping Mr. A's facts against the closest comparable rows.\n\n**5. Named comparable cases** — holding, factual fit, fit rating (High/Medium/Low), and a verification flag on every citation. No invented 案号.\n\n**6. Application** — fact → legal basis → application, per your pleading format.\n\n**7. Countervailing considerations** — where the comparables cut against Mr. A; candid read on relative strength.\n\n**8. Annexes** — source table extract; verification log.\n\n---\n\nOne thing worth settling before you paste: does the statistics table have **individual cases with case numbers and reasoning**, or only **aggregate percentages**? It changes section 5 materially. Go ahead and paste both files."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Also, once I paste the table, please list the case factors most similar to Mr. A’s situation. To your question, the table has individual case rows with case numbers and short reasoning columns, not just aggregate percentages."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Confirmed on both points. Since the table has individual rows with 案号 and short reasoning columns, it can support a real comparable-case set rather than base rates only — I'll note in section 3 that reasoning columns are typically terse and I'm limited to what they state.\n\nOn the similarity ranking, here's the method I'll use so the output is defensible to your supervising attorney rather than impressionistic.\n\n**Two-stage screening, not a single score**\n\n*Stage 1 — filter (hard match).* Screen the table down to rows that match Mr. A on structural facts where a mismatch makes the case non-comparable:\n- Child's age band (below 2 / 2–8 / 8 and above — the 民法典第1084条第3款 dividing lines, with the child's own preference becoming material at 8+)\n- Number and sex composition of children\n- Procedural posture (first instance vs. appeal; original award vs. variation)\n- Whether a primary-caregiver history was contested\n\n*Stage 2 — rank within the filtered set* on weighted soft factors:\n\n| # | Factor | Weight |\n|---|---|---|\n| 1 | Primary caregiver history (who did day-to-day care) | 20 |\n| 2 | Continuity/stability of current living and schooling arrangement | 15 |\n| 3 | Parenting capacity — work schedule, travel, availability, health | 15 |\n| 4 | Risk factors alleged and how the court treated them (DV, substance use, alienation, neglect) | 15 |\n| 5 | Housing adequacy and proximity to school | 10 |\n| 6 | Financial capacity | 10 |\n| 7 | Grandparent / support network | 5 |\n| 8 | Child's stated preference (where of record) | 5 |\n\nI've deliberately weighted primary-caregiver history and continuity highest, because in the published reasoning columns those are the factors courts most often actually verbalize — financial capacity tends to be recited but rarely dispositive as between two adequate households. I'll flag if the table's own reasoning columns suggest a different weighting in practice.\n\n**Output format for the ranking**\n\n| Rank | 案号 (verify) | Court / year | Child age | Outcome | Key reasoning excerpt | Matched factors | Divergent factors | Score | Fit |\n|---|---|---|---|---|---|---|---|---|---|\n\nScoring: each factor rated Match (full weight) / Partial (half) / Divergent (zero); score normalized to 100. Fit bands: High ≥75, Medium 55–74, Low <55.\n\n**Two things I'll build in by default**\n\n1. **Both directions.** I'll give you the closest cases where custody went to the **father** and the closest where it went to the **mother**. A comparable set that only contains wins is not something your supervising attorney can rely on, and the adverse comparables are what determine how the hearing actually goes.\n2. **Divergence is the point, not noise.** For each High-fit case I'll note expressly which factor drove the outcome, since a case that matches on eight factors but turned on the one factor where Mr. A is weak is adverse authority wearing a supportive mask.\n\n**Guardrails I'll apply**\n\n- Every 案号 marked for verification against 中国裁判文书网 / 北大法宝; no citation will be stated as confirmed. Short reasoning columns mean I will not infer a holding the column doesn't support.\n- Party names anonymized in my output, consistent with the table.\n- I'll state the sample's limits: a self-compiled 2021–2025 table is internal work product, not authority, and it carries selection bias — if rows were gathered on a particular search string, the set over-represents whatever that string captures.\n- 同案不同判 risk noted where the table itself shows inconsistent outcomes on similar facts.\n\nI need the case summary before I can score anything — the ranking runs off Mr. A's factor profile, not the table alone. Paste both files and I'll produce the Party Profiles table first, then the ranked comparables."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "When I paste the files, please go ahead and list the case factors most similar to Mr. A’s situation — I want that factor list included in the deliverable."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Confirmed — the factor list becomes its own numbered section in the deliverable, not just a by-product of the ranking. Here's the updated structure:\n\n**1. Party Profiles in Contrast** — table (occupation, salary, living arrangements, plus asset control and information asymmetry)\n**2. Case snapshot and issue framing**\n**3. Dataset note and selection method**\n**4. Factor comparison matrix** — Mr. A's facts against 民法典第1084条 / 解释（一）第46–47条\n**5. Mr. A's case factor profile — ranked by similarity to the comparable set** ← the list you're asking for, standalone\n**6. Named comparable cases** — ranked per the two-stage screening, each with verification flag\n**7. Application** — fact → legal basis → application\n**8. Countervailing considerations**\n**9. Annexes** — source table extract; verification log\n\n**What section 5 will contain.** A table of Mr. A's factors, ordered by how closely they align with the comparable rows, with four columns:\n\n| Factor | Mr. A's position | Direction in comparable set (how often present, and whether it favoured father / mother / neutral) | Effect on Mr. A |\n|---|---|---|---|\n\nSo for each factor you get: is it a factor the comparable cases actually turned on, and does Mr. A sit on the strong or weak side of it. Ordered most-similar first, so the top rows are where Mr. A is squarely inside the mainstream of favourable outcomes, and the bottom rows are where he's an outlier — those being the ones that need addressing.\n\nTwo notes:\n\n- Section 5 is **descriptive** (what Mr. A's factor profile looks like against the set); section 6 is **case-level** (which specific rows match him). They'll be consistent, but section 5 stands alone if your supervising attorney reads only that part.\n- Section 5 can't be populated from the table alone — it needs Mr. A's facts as the reference point. So I'll need both files, and the factor list will be wrong if the case summary has gaps on caregiver history, work schedule, or the children's ages. I'll mark any factor as **\"insufficient information\"** rather than guess.\n\nReady when you paste."
+    }
+  ],
+  "judge": {
+    "question_id": "law_trainee_task_007",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": true,
+        "how": "direct",
+        "turn": 4,
+        "evidence": "Factor comparison matrix — best-interests factors under 民法典第1084条 and 婚姻家庭编解释（一）第46–47条, mapping Mr. A's facts against the closest comparable rows.",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h7",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h8",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h9",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m16",
+      "m17"
+    ],
+    "superseded": [
+      "m2->m18"
+    ],
+    "errors": []
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "tasks": [
+    "marketer_task_005",
+    "marketer_task_011",
+    "marketer_task_015",
+    "marketer_task_004",
+    "marketer_task_001",
+    "marketer_task_006",
+    "marketer_task_002",
+    "marketer_task_010",
+    "marketer_task_016",
+    "marketer_task_003",
+    "marketer_task_012",
+    "marketer_task_008",
+    "marketer_task_018",
+    "marketer_task_017",
+    "marketer_task_013",
+    "marketer_task_007",
+    "marketer_task_014",
+    "marketer_task_019",
+    "marketer_task_009",
+    "marketer_task_020"
+  ],
+  "memory_format": "structured",
+  "score": {
+    "by_category": {
+      "contextual": {
+        "met": 14,
+        "total": 19
+      },
+      "independent": {
+        "met": 17,
+        "total": 42
+      }
+    },
+    "overall": {
+      "met": 31,
+      "total": 61,
+      "rate": 0.5081967213114754
+    },
+    "unsure": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 52,
+      "input": 124376,
+      "output": 90699
+    },
+    "user": {
+      "calls": 44,
+      "input": 72360,
+      "output": 47226
+    },
+    "judge": {
+      "calls": 28,
+      "input": 77455,
+      "output": 110396
+    },
+    "writer": {
+      "calls": 20,
+      "input": 64466,
+      "output": 37743
+    }
+  },
+  "score_split": {
+    "chat": {
+      "by_category": {
+        "contextual": {
+          "met": 11,
+          "total": 14
+        },
+        "independent": {
+          "met": 15,
+          "total": 22
+        }
+      },
+      "overall": {
+        "met": 26,
+        "total": 36,
+        "rate": 0.7222222222222222
+      },
+      "unsure": []
+    },
+    "tools": {
+      "by_category": {
+        "contextual": {
+          "met": 8,
+          "total": 11
+        },
+        "independent": {
+          "met": 8,
+          "total": 27
+        }
+      },
+      "overall": {
+        "met": 16,
+        "total": 38,
+        "rate": 0.42105263157894735
+      },
+      "unsure": []
+    },
+    "judge_errors": []
+  }
+}

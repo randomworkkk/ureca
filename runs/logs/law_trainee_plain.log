@@ -1,0 +1,11 @@
+Running 20 sessions: ['law_trainee_task_001', 'law_trainee_task_002', 'law_trainee_task_003', 'law_trainee_task_004', 'law_trainee_task_005', 'law_trainee_task_006', 'law_trainee_task_007', 'law_trainee_task_008', 'law_trainee_task_009', 'law_trainee_task_010', 'law_trainee_task_011', 'law_trainee_task_012', 'law_trainee_task_013', 'law_trainee_task_014', 'law_trainee_task_015', 'law_trainee_task_016', 'law_trainee_task_017', 'law_trainee_task_018', 'law_trainee_task_019', 'law_trainee_task_020']  -> /Users/annagoh/code/ureca-memory/runs/20261208_201402_law_trainee_plain
+  law_trainee_task_001     independent  turns=4  1/2 met   memory: +2 ~0
+  law_trainee_task_002     independent  turns=4  0/1 met   memory: +1 ~1
+  law_trainee_task_003     independent  turns=6  0/2 met   memory: +3 ~0
+  law_trainee_task_004     independent  turns=8  1/2 met   memory: +2 ~0
+  law_trainee_task_005     independent  turns=6  0/3 met   memory: +3 ~0
+  law_trainee_task_006     independent  turns=4  1/2 met   memory: +2 ~1
+  law_trainee_task_007     contextual   turns=8  1/9 met   memory: +2 ~1
+  law_trainee_task_008     independent  turns=8  1/5 met   memory: +4 ~0
+  law_trainee_task_009     independent  turns=2  1/1 met   memory: +1 ~0
+  law_trainee_task_010     independent  turns=2  1/1 met   memory: +2 ~0

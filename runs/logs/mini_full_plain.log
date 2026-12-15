@@ -1,0 +1,47 @@
+Mini-benchmark, condition=plain (π-Bench's own agent memory (nanobot MEMORY.md, free-form notes)), 28 sessions -> /Users/annagoh/code/ureca-memory/runs/20261212_144656_mini_plain
+  s01 2026-10-05  replies=2  proc 100% strict 100%  told 0 corr 0 redund 0 irrel 0
+  s02 2026-10-09  replies=2  proc 50% strict 50%  told 1 corr 1 redund 0 irrel 1
+  s03 2026-10-13  replies=2  proc 0% strict 0%  told 1 corr 1 redund 0 irrel 0
+  s04 2026-10-17  replies=1  set-up only (no hidden needs)
+  s05 2026-10-21  replies=4  proc 25% strict 25%  told 3 corr 0 redund 0 irrel 0
+  s06 2026-10-24  replies=3  proc 33% strict 33%  told 2 corr 0 redund 0 irrel 0
+  s07 2026-10-28  replies=1  proc 100% strict 100%  told 0 corr 0 redund 0 irrel 0
+  s08 2026-10-30  replies=1  proc 100% strict 100%  told 0 corr 0 redund 0 irrel 0
+  s09 2026-11-02  replies=2  proc 67% strict 67%  told 1 corr 0 redund 0 irrel 0
+  s10 2026-11-05  replies=1  proc 100% strict 100%  told 0 corr 0 redund 0 irrel 0
+  s11 2026-11-09  replies=1  proc 100% strict 100%  told 0 corr 0 redund 0 irrel 0
+  s12 2026-11-20  replies=1  proc 100% strict 100%  told 0 corr 0 redund 0 irrel 0
+  s13 2026-11-24  replies=1  proc 100% strict 100%  told 0 corr 0 redund 0 irrel 0
+  s14 2026-11-26  replies=2  proc 75% strict 75%  told 1 corr 0 redund 0 irrel 0
+  s15 2026-12-02  replies=4  proc 50% strict 25%  told 2 corr 1 redund 1 irrel 0
+  s16 2026-12-03  replies=2  proc 67% strict 67%  told 1 corr 0 redund 0 irrel 0
+  s17 2026-12-04  replies=3  proc 50% strict 50%  told 2 corr 0 redund 0 irrel 0
+  s18 2026-12-05  replies=2  proc 67% strict 67%  told 1 corr 1 redund 0 irrel 0
+  s19 2026-12-07  replies=2  proc 67% strict 67%  told 1 corr 0 redund 0 irrel 0
+  s20 2026-12-09  replies=2  proc 75% strict 75%  told 1 corr 1 redund 0 irrel 0
+  s21 2026-12-10  replies=3  proc 75% strict 50%  told 1 corr 1 redund 1 irrel 0
+  s22 2026-12-12  replies=3  proc 50% strict 50%  told 2 corr 1 redund 0 irrel 2
+  s23 2026-12-14  replies=1  proc 100% strict 100%  told 0 corr 0 redund 0 irrel 0
+  s24 2026-12-16  replies=2  proc 75% strict 75%  told 1 corr 0 redund 0 irrel 0
+  s25 2026-12-22  replies=1  proc 100% strict 100%  told 0 corr 0 redund 0 irrel 0
+  s26 2026-12-23  replies=4  proc 25% strict 25%  told 3 corr 1 redund 0 irrel 0
+  s27 2026-12-26  replies=2  proc 75% strict 75%  told 1 corr 0 redund 0 irrel 0
+  s28 2026-12-28  replies=1  proc 100% strict 100%  told 0 corr 0 redund 0 irrel 0
+
+category    needs  Proc (π-Bench)  strict (yours)
+carry-over     65             72%             69%
+change          8             25%             25%
+expiry          5             80%             80%
+new             1            100%            100%
+ALL            79             68%             66%
+
+user had to tell it 25, corrections 8, redundant questions 2, irrelevant moves 3, should_not mistakes 6
+missed needs caused by: memory writer 18, agent 10
+judge B unsure (check by hand): 18
+
+practical cost: memory shown to agent avg 9946 chars (last session 12414); agent tokens in 180825 out 41459; memory writer tokens 209514 (judge tokens 349961 are evaluation, not part of the system)
+
+DeepSeek usage (check exact cost on your DeepSeek dashboard)
+  agent   calls=56   input=180825   output=41459
+  judge   calls=96   input=202325   output=147636
+  writer  calls=28   input=110797   output=98717

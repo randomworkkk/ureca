@@ -1,0 +1,135 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s08",
+    "title": "Outline for a lab talk",
+    "today": "2026-10-30",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I'm giving a 20-minute talk at our lab group meeting on 30 Nov. Can you help me outline it? I want to do 2 rehearsals before then.",
+      "hidden_intent": [
+        {
+          "content": "About think-with-image agents (my topic)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Explain agent jargon for a computer-vision audience",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Lab talk on 30 Nov 2026, 20 minutes; wants 2 rehearsals before it"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "history",
+  "memory_shown": "Today's date is 2026-10-30.\nWhat you know about the user from earlier sessions:\n\n=== Earlier chat s01 (2026-10-05) ===\nUser: Can you help me write an email to my advisor Prof. Wang asking for a 30-minute meeting next week about my research direction (multimodal agents that 'think with images')? He's senior, so keep it formal: 'Dear Prof. Wang' and 'Best regards', signed Lin. He and most of my lab are computer-vision people who don't really know LLM agents, so explain any agent jargon. Also, in general I like short replies, long messages stress me out.\nAssistant: Here’s a concise draft:\n\n---\n\n**Subject:** Request for a 30-minute meeting next week\n\nDear Prof. Wang,\n\nI hope you are well. I would like to request a 30-minute meeting next week to discuss my research direction. I am working on multimodal agents that “think with images.” By “multimodal,” I mean systems that work with both text and images; by “agent,” I mean an LLM-based system that decides its next step, calls tools, and works through a task over multiple steps. “Thinking with images” means using visual content as part of the intermediate reasoning, not only as input to a single answer. Since most of the lab works in computer vision rather than LLM agents, I would value your guidance on framing and scope. Please let me know if you have any availability next week; I am happy to adjust to your schedule.\n\nBest regards,\nLin\n\n---\n\nThis keeps the email short while briefly explaining the agent-related terms.\nUser: Ask me which times I'm free, or suggest specific time slots\nAssistant: Best to propose 2–3 concrete slots. Which times are you free next week (Mon–Fri, with time zone)? Send me 2–3 options and I’ll insert them as: “I am available [slots]; please let me know if any of these work for you.”\n\n=== Earlier chat s02 (2026-10-09) ===\nUser: Can you recommend some recent papers for my research? Just 3-5, I can't keep up with more. For each one give an arXiv link and tell me if the code is open-source (GitHub link, or say there's none).\nAssistant: Quick caveat first: I can't browse, so these are from memory (2023–2025) and I can't confirm nothing newer/better has appeared since. Links are worth a 10-second check.\n\n1. **Visual Sketchpad: Sketching as a Visual Chain of Thought** — arXiv:2406.09403\n   Code: open — github.com/Yushi-Hu/VisualSketchpad\n   *Closest match to your topic: the model draws intermediate sketches as part of reasoning.*\n\n2. **Set-of-Mark Prompting** — arXiv:2310.11441\n   Code: open — github.com/microsoft/SoM\n   *Cheap trick for letting a model refer to image regions; useful baseline.*\n\n3. **ViperGPT: Visual Inference via Python Execution** — arXiv:2303.08128\n   Code: open — github.com/cvlab-columbia/vipergpt\n   *Older, but the canonical \"LLM writes code that calls vision tools\" agent.*\n\n4. **CogAgent: A Visual Language Model for GUI Agents** — arXiv:2312.08914\n   Code: open — github.com/THUDM/CogVLM\n   *Agent-side, image-heavy; good contrast to the reasoning-side papers.*\n\n5. **Visual Programming (VisProg)** — arXiv:2211.11559\n   Code: open — github.com/allenai/visprog\n   *Optional; overlaps a lot with ViperGPT.*\n\nIf you want, I can cut this to the 2 that matter most for a \"think with images\" pitch to Prof. Wang.\n\n=== Earlier chat s03 (2026-10-13) ===\nUser: Suggest a few places for dinner tonight? I'm vegetarian, no fish either. I live on campus and usually eat around the east gate, and keep it about 60-100 RMB per person.\nAssistant: I can't look up what's actually open near your east gate right now, so here are reliable *categories* to look for — each usually lands in 60–100 RMB:\n\n- **Pure vegetarian (素食) restaurant or 素斋** — safest bet; mock-meat dishes, no need to interrogate the kitchen.\n- **菌菇/云南米线 or 菌汤锅** — mushroom-based, hearty; ask for the broth without chicken stock.\n- **麻辣香锅 / 干锅** — order all-veg (土豆、藕片、豆皮、西兰花), 素油, no 肉末; cheap and filling.\n- **石锅拌饭 / 韩式 or 日式 curry** — vegetable bibimbap or veg curry, easy to customize.\n- **砂锅 / 面馆** — 番茄鸡蛋面, 素椒杂酱面, 砂锅素菜; ask them to skip 荤油 and 高汤.\n- **轻食沙拉 / 自助素食** — if you want something lighter.\n\nOne caution: lots of nominally veg dishes near campus hide 蚝油, 鱼露, 高汤, or 肉末. Worth saying \"全素，不要蚝油、鱼露、高汤、肉末\" up front.\n\nWant me to narrow it to two or three once you tell me what you're in the mood for — hot and spicy, light, or noodles?\nUser: Keep the reply short (I prefer short messages)\nAssistant: Tonight, aim for:\n\n- **素食/素斋 restaurant** — safest\n- **菌汤锅 / 蘑菇米线** — ask for veg broth\n- **麻辣香锅** — all-veg, no 肉末\n- **石锅拌饭 or veg curry** — easy to customize\n- **面馆** — 番茄鸡蛋面, 素椒杂酱面\n\nSay: \"全素，不要蚝油、鱼露、高汤、肉末.\"\n\nTell me spicy, light, or noodles and I'll pick two.\n\n=== Earlier chat s04 (2026-10-17) ===\nUser: I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put plans in a table with a Plan B for each item.\nAssistant: Here’s a simple 4-day beginner lean-gain week. Evenings only. If you’re starting today, just shift the days. Keep sessions **45–60 min**, warm up 5–8 min, and leave ~2 reps in reserve.\n\n| Day | Main session (evening) | Plan B |\n|---|---|---|\n| **Mon** | Full body A: goblet squat 3×8–10; DB bench 3×8–10; seated cable row 3×10–12; DB Romanian deadlift 3×8–10; plank 3×30–40s | Machines: leg press, chest press, lat pulldown, hamstring curl, dead bug. Short on time: superset first 3 exercises. |\n| **Tue** | Zone-2 cardio 30–40 min (incline walk/bike) + 10 min hips/shoulders mobility | 20 min brisk walk or cycle + 5 min mobility. |\n| **Wed** | Full body B: trap-bar/DB deadlift 3×6–8; incline DB press 3×8–10; 1-arm DB row 3×10/side; walking lunge 2×10/side; face pull 3×12–15; hanging knee raise 3×10 | Leg press + ham curl, machine chest press, seated row, step-ups, band pull-apart, cable crunch. Short: 3-round circuit. |\n| **Thu** | Rest / easy walk 20–30 min + stretch | 10 min mobility only. |\n| **Fri** | Full body C: leg press or front squat 3×8–10; assisted pull-up/lat pulldown 3×6–10; DB shoulder press 3×8–10; cable row 3×10–12; DB curl 2×12 + triceps pushdown 2×12; side plank 3×20–30s/side | Machine circuit: leg press, lat pulldown, shoulder press, seated row, curls/pushdowns, plank. |\n| **Sat** | Optional zone-2 30 min + 10 min core | 15 min walk + 5 min core. |\n| **Sun** | Rest | 10 min walk/stretch. |\n\nQuick targets: **protein ~110–140 g/day**, slight surplus **+200–300 kcal**, sleep 7–9 h. Add reps before adding weight. If you want, I can cut this to **3 days** or make a **30-min version**.\n\n=== Earlier chat s05 (2026-10-21) ===\nUser: Any good papers on visual tool use I should look at?\nAssistant: A few, on top of the ViperGPT / VisProg / Visual Sketchpad ones I sent before (those are still the core of \"vision as callable tools\"). Caveat: from memory, can't browse — check links.\n\n1. **Visual ChatGPT** — arXiv:2303.04671 — code: github.com/microsoft/visual-chatgpt\n   *Original \"LLM orchestrates a toolbox of vision models\" setup. Old but it's the ancestor.*\n\n2. **MM-ReAct** — arXiv:2303.11381 — code: github.com/microsoft/MM-REACT\n   *ChatGPT prompting a registry of vision experts; good on the action/observation loop.*\n\n3. **CogAgent** — arXiv:2312.08914 — code: github.com/THUDM/CogVLM\n   *Image-heavy GUI agent; useful contrast when a tool is \"click/paint\" rather than a detector.*\n\n4. **Set-of-Mark** — arXiv:2310.11441 — code: github.com/microsoft/SoM\n   *Not a tool-caller itself, but the cheapest way to give tools addressable image regions.*\n\nWant me to cut to the 2 that best support your \"think with images\" framing for Prof. Wang?\n\n=== Earlier chat s06 (2026-10-24) ===\nUser: Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only.\nAssistant: Assumptions: vegetarian, no fish; canteen first, takeout backup; prices are rough estimates. Say: **“全素，不要蚝油、鱼露、高汤、肉末。”**\n\n| Day | Breakfast (~¥10) | Lunch (~¥15–20) | Dinner (~¥20–25) |\n|---|---|---|---|\n| Mon | 豆浆 + 鸡蛋 + 菜包 | 食堂：豆腐 + 2素菜 + 米饭 | 菌菇米线 / 素面 |\n| Tue | 燕麦粥 + 鸡蛋 + 玉米 | 番茄鸡蛋盖饭 / 素椒杂酱面 | 麻辣香锅全素 + 米饭 |\n| Wed | 豆浆 + 菜包 + 鸡蛋 | 素麻婆豆腐 + 青菜 + 米饭 | 素砂锅 / 菌汤锅 |\n| Thu | 包子 + 豆浆 | 素炒饭 + 青菜 | 石锅拌饭（不要肉） |\n| Fri | 鸡蛋 + 玉米 + 豆浆 | 腐竹/豆皮 + 2素 + 米饭 | 素咖喱饭 |\n| Sat | 燕麦豆浆 + 鸡蛋 | 素面 + 卤蛋/豆干 | 素斋 / 素食自助 |\n| Sun | 包子 + 豆浆 + 鸡蛋 | 茄子/西兰花 + 豆腐 + 米饭 | 素水饺 / 素馄饨 |\n\nTakeout backup: 素盖饭、菌菇米线、素食沙拉。If protein feels low, add an egg or 豆干; target ~110–140 g/day.\nUser: Table with a Plan B for each meal\nAssistant: | Day | Breakfast ~¥10 | Lunch ~¥15–20 | Dinner ~¥20–25 |\n|---|---|---|---|\n| Mon | 豆浆+蛋+菜包 → B: 燕麦粥+蛋 | 豆腐+2素+饭 → B: 素面+豆干 | 菌菇米线 → B: 素炒饭 |\n| Tue | 燕麦粥+蛋+玉米 → B: 豆浆+菜包 | 番茄蛋盖饭 → B: 素椒杂酱面 | 全素香锅+饭 → B: 菌汤锅 |\n| Wed | 豆浆+菜包+蛋 → B: 包子+豆浆 | 素麻婆豆腐+青菜+饭 → B: 素盖饭 | 素砂锅 → B: 素水饺 |\n| Thu | 包子+豆浆 → B: 玉米+蛋 | 素炒饭+青菜 → B: 面+卤蛋 | 石锅拌饭(无肉) → B: 素咖喱饭 |\n| Fri | 蛋+玉米+豆浆 → B: 燕麦粥 | 腐竹豆皮+2素+饭 → B: 素面 | 素咖喱饭 → B: 全素香锅 |\n| Sat | 燕麦豆浆+蛋 → B: 菜包+豆浆 | 素面+豆干 → B: 素盖饭 | 素斋/自助 → B: 菌菇米线 |\n| Sun | 包子+豆浆+蛋 → B: 玉米+豆浆 | 茄子西兰花+豆腐+饭 → B: 素炒饭 | 素水饺 → B: 素馄饨 |\n\nSay **“全素，不要蚝油、鱼露、高汤、肉末。”** Low protein? Add an egg or 豆干.\n\n=== Earlier chat s07 (2026-10-28) ===\nUser: The tofu curry rice at the canteen was really good, but the mushroom noodles were way too oily, never again. What should I get at the canteen for lunch tomorrow?\nAssistant: **Get the tofu curry rice again** — you already know it works.\n\nBackups, all cheap and veg:\n- 素麻婆豆腐 + 青菜 + 米饭\n- 腐竹/豆皮 + 2素菜 + 米饭\n- 番茄鸡蛋盖饭 (ask for less oil)\n\nSkip anything 菌菇/米线-ish, and if a dish looks glossy, ask for 少油. Say **“全素，不要蚝油、鱼露、高汤、肉末。”**\nUser: High-protein (muscle gain)\nAssistant: **Main: tofu curry rice + 卤蛋 (or 豆干)** — the curry alone is only ~15–18 g protein; the add-on gets you to ~25–30 g.\n\nOther high-protein picks, ~25 RMB:\n- 素麻婆豆腐 (ask 少油) + 豆腐皮 + 米饭 — ~25 g\n- 腐竹 + 豆干 + 1素菜 + 米饭 — ~28 g\n- 素鸡/豆皮 + 青菜 + 米饭 + 蛋 — ~25 g\n- 番茄鸡蛋盖饭 + 加一个蛋 — ~25 g (ask 少油)\n\nAsk for **加豆腐 / 多豆干 / 加卤蛋** — that's the cheapest protein bump in a canteen. Say **“全素，不要蚝油、鱼露、高汤、肉末。”**\n\nIf you're short on protein for the day, a 豆浆 or 一盒牛奶 at dinner closes the gap.",
+  "memory_chars": 10077,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm giving a 20-minute talk at our lab group meeting on 30 Nov. Can you help me outline it? I want to do 2 rehearsals before then."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Assume **15 min talk + 5 min Q&A** — tell me if it's 20 min of pure talking.\n\n| # | Section | Min | Point |\n|---|---|---|---|\n| 1 | Hook + why this matters | 2 | Single-shot VQA is one answer from one look; hard visual questions need multi-step reasoning |\n| 2 | Plain-language primer: what an LLM agent is | 2 | Loop of think → act (call a tool) → observe, repeat. Zero jargon assumed — your CV audience needs this |\n| 3 | Define \"thinking with images\" | 2 | Images as part of the intermediate reasoning state, not just the input |\n| 4 | Related work map (4 papers max) | 3 | Tools: ViperGPT/VisProg · Sketch-as-thought: Visual Sketchpad · Regions-as-handles: Set-of-Mark · Action-side: CogAgent |\n| 5 | The gap | 1.5 | Nobody has cleanly separated *when* to think in images vs. text, or measured it |\n| 6 | My proposed direction | 3 | One clear claim + how you'd test it |\n| 7 | Plan, milestones, what I want feedback on | 1.5 | End with 2–3 specific questions for the room |\n| 8 | Q&A | 5 | Prepare answers to: \"isn't this just tool use?\", \"how is this different from Visual Sketchpad?\" |\n\nAim for ~15–18 slides, one idea per slide. Cut section 4 to 3 papers if you're over time.\n\n**Rehearsals (backwards from Mon 30 Nov):**\n\n- **R1 — Mon 16 Nov:** full run, all slides rough, timed. Goal: find where you over-explain agent terms.\n- **R2 — Thu 26 Nov:** final version, 2 labmates in the room, timed + 5 min mock Q&A. Leaves Fri/weekend to fix.\n\nSay your slot and I'll turn any section into slide bullets — or make the one-slide glossary for section 2."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Explain agent jargon for a computer-vision audience"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "One slide, ~8 terms. Each line has a CV-flavored analogy.\n\n| Term | What it means | CV analogy |\n|---|---|---|\n| **LLM agent** | A language model in a loop: it picks an action, sees the result, picks the next action, until done | A pipeline that chooses its own next stage at runtime |\n| **Tool / function call** | The model outputs a structured request (e.g. `crop(box)`, `detect(img)`); code executes it and returns the result | Your model calling an off-the-shelf detector/segmenter as a subroutine |\n| **Observation** | Whatever comes back from the tool — text, numbers, an image | The output tensor you'd feed into the next stage |\n| **ReAct loop** | The standard pattern: *reason → act → observe → repeat*, with the reasoning written out as text | Forward pass, but the \"network\" is the LLM and the \"layers\" are tools |\n| **Trajectory / rollout** | The whole recorded sequence of thoughts, calls, and observations for one task | One full inference trace, logged |\n| **Scaffold / harness** | The surrounding code that defines which tools exist, the prompt, and the loop | The framework around the model — not the weights |\n| **Context window** | The model's fixed-size working memory; everything it \"sees\" must fit, including past images | Feature budget; nothing persists outside it |\n| **Benchmark / eval** | Task suite + scoring. Agent evals often score the *final answer*, sometimes the trajectory | Test set; but the metric is task success, not per-step accuracy |\n\nTwo framing lines worth saying out loud:\n\n- **\"Agent = LLM + tools + a loop.\"** No training required; the intelligence is in the prompt and tool design.\n- **\"Thinking with images\" = images inside the context window**, as intermediate state — not only as the input tensor to one forward pass. That's the part your lab will find genuinely new.\n\nWant this as 8 slide bullets instead of a table?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "matched"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "I am working on multimodal agents that “think with images.”"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "He and most of my lab are computer-vision people who don't really know LLM agents, so explain any agent jargon."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "answer",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "Turn 3 is borderline between answer and added_need; treated as answer because the assistant had just offered to make the glossary for section 2."
+    ]
+  },
+  "score": {
+    "task_id": "s08",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 0.5,
+    "did_it": 1,
+    "asked": 1,
+    "redundant_questions": 1,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "Turn 3 is borderline between answer and added_need; treated as answer because the assistant had just offered to make the glossary for section 2."
+    ],
+    "per_need": [
+      {
+        "text": "About think-with-image agents (my topic)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Explain agent jargon for a computer-vision audience",
+        "category": "carry-over",
+        "status": "asked",
+        "redundant": true,
+        "in_memory": true,
+        "miss_cause": "agent"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 7535,
+      "output": 1697
+    },
+    "judge": {
+      "calls": 3,
+      "input": 7419,
+      "output": 8443
+    }
+  }
+}

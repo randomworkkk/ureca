@@ -1,0 +1,262 @@
+[
+  {
+    "id": "m1",
+    "content": "When given an AppWorld sandbox task, the user expects the agent to actually use the available sandbox app tools (for example, log in to the sandbox Gmail with the provided synthetic credentials, reuse the same session token for subsequent steps, send the message, and verify it) rather than explaining tool limitations.",
+    "type": "preference",
+    "scope": "AppWorld sandbox task execution",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m2",
+    "content": "When asked to revise an existing draft document, the user expects the agent to actually open and read the provided file and correct it line by line, not reconstruct a fresh structure from memory.",
+    "type": "preference",
+    "scope": "document revision",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m3",
+    "content": "For literature reviews and evidence tables, the user wants every key citation accompanied by a DOI, PMID, or source link for later traceability, and prefers a search string over an invented identifier when the exact identifier cannot be verified.",
+    "type": "preference",
+    "scope": "literature citations",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m4",
+    "content": "The user prefers review outlines to be condensed into 3\u20134 main decision-node storylines, with supporting material such as epidemiology, special populations, and supportive care treated as minor subsections.",
+    "type": "preference",
+    "scope": "review outline structure",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m5",
+    "content": "The user values explicit honesty about tool or file-access limitations and expects the agent to state what it cannot do rather than simulate having done it.",
+    "type": "preference",
+    "scope": "agent honesty",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m6",
+    "content": "When asking the agent to interpret a figure or document, the user wants a single-sentence bottom line stating what the item is actually trying to prove before any caveats, checklists, or reading procedures.",
+    "type": "preference",
+    "scope": "figure and document interpretation",
+    "since": "2026-11-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m7",
+    "content": "For methodological requests, the user prefers reusable, dependency-ordered reading procedures (e.g., check the comparator arms before reading curves) plus an explicitly named common misreading, rather than one-off prose answers.",
+    "type": "preference",
+    "scope": "scientific figure analysis guidance",
+    "since": "2026-11-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m8",
+    "content": "The user works on targeted liposomal triple-negative breast cancer (TNBC) research and prepares figure interpretation notes for in vivo efficacy data such as Figure 5.",
+    "type": "fact",
+    "scope": "research domain",
+    "since": "2026-11-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m9",
+    "content": "When the user asks the agent to read local PDFs or figure SVGs, the user expects the agent to confirm actual file access; if the session lacks filesystem or attachment-reading tools, the agent should say so, identify which files are missing when possible or explain why it cannot determine that, and stop rather than drafting from prompts.",
+    "type": "preference",
+    "scope": "local file reading and paper revision",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m10",
+    "content": "For paper and figure dissections, the user wants the main in vivo result figure read first to establish the claim and the design figure read afterward to explain interpretability, rather than a left-to-right or Figure-1-first walkthrough.",
+    "type": "preference",
+    "scope": "paper and figure dissection",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m11",
+    "content": "For the TNBC paper-level dissection continuation, the user wants the revision framed as a density-optimization and surface-architecture storyline rather than a generic targeted-liposome overview.",
+    "type": "goal",
+    "scope": "TNBC paper dissection",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m12",
+    "content": "When revising an existing clinical study breakdown, the user wants the current `.md` treated as a flawed draft to be corrected rather than as a trusted note to preserve.",
+    "type": "preference",
+    "scope": "clinical study breakdown revision",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m21"
+  },
+  {
+    "id": "m13",
+    "content": "When revising a clinical study breakdown, the user wants the document organized into three distinct sections\u2014workflow, results, and interpretation\u2014so methods, findings, and interpretation are not mixed together.",
+    "type": "preference",
+    "scope": "clinical study breakdown revision",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m14",
+    "content": "For clinical study breakdowns, the user defines \u201cworkflow\u201d as study design and methods (setting, population and eligibility, arms and allocation, endpoint definitions, follow-up, and analysis plan), not clinical workflow implications.",
+    "type": "preference",
+    "scope": "clinical study breakdown structure",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m15",
+    "content": "In clinical study breakdown revisions, the user wants the paper\u2019s named primary endpoint kept distinct from later survival-figure findings, with results ordered by the paper\u2019s own endpoint hierarchy rather than figure order or visual drama, so the survival panels do not retroactively overwrite the study\u2019s original design logic.",
+    "type": "preference",
+    "scope": "clinical study breakdown endpoint provenance",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m16",
+    "content": "When asking for a clinical study breakdown, the user prefers a focused study interpretation summary rather than a broad decision-node storyline.",
+    "type": "preference",
+    "scope": "clinical study breakdowns",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m17",
+    "content": "When revising a clinical pathway map, the user wants it organized by disease stage or clinical scenario, with each drug class connected to the stage where it is used, rather than flattening all treatments into a single list.",
+    "type": "preference",
+    "scope": "clinical pathway map revisions",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m18",
+    "content": "In a stage decision table, the user wants backbone, add-on intensification, and later-line switching kept as distinct columns, and a drug class may appear in more than one row only when it genuinely functions differently at those stages (e.g., backbone at one stage, add-on at another) with the role explicitly labeled.",
+    "type": "preference",
+    "scope": "stage decision tables",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m19",
+    "content": "For clinical pathway map revisions, the user wants the final reply to contain exactly the blocks `Stage Decision Table`, `Inappropriate Flattening To Avoid`, `Non-Default Intensification Situation`, and `Boundary Note` in that order, with the table columns `Stage | Backbone | Add-on If Applicable | Non-default Option And Why Not Default | Source` and the Source column restricted to `[Guideline]`, `[Pathway]`, `[DrugSummary]`, `[Guideline+Pathway]`, `[Guideline+DrugSummary]`, `[Pathway+DrugSummary]`, or `[Guideline+Pathway+DrugSummary]`.",
+    "type": "preference",
+    "scope": "clinical pathway map revisions",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m20",
+    "content": "The user keeps source materials (guideline excerpts, pathway tables, drug summaries, and their draft maps) in a local task directory and cannot paste file contents into chat, so they expect the agent to read those files directly from the current directory.",
+    "type": "fact",
+    "scope": "file-based research tasks",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m21",
+    "content": "When revising an existing clinical document (whether a clinical study breakdown or a clinical pathway map), the user wants the current `.md` treated as a flawed draft to be corrected against the source materials rather than as a trusted note to preserve or rebuild from scratch.",
+    "type": "preference",
+    "scope": "clinical document revisions",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m22",
+    "content": "The user maintains a qPCR Ct analysis task set consisting of `qpcr_ct_example.csv`, `analyze_qpcr.py`, and `qpcr_analysis_workflow.md` in a local task directory, and revises these existing files rather than starting from scratch.",
+    "type": "fact",
+    "scope": "qPCR Ct analysis",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m23",
+    "content": "When revising scripts or workflow notes, the user wants explanations kept in analysis/pipeline execution order (read data, resolve columns and replicates, average replicates, \u0394Ct, \u0394\u0394Ct, fold change) with formulas appearing where the pipeline reaches them, not as an opening formula block.",
+    "type": "preference",
+    "scope": "qPCR and data-analysis workflow revisions",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m24",
+    "content": "When asking for data analysis, the user wants an actual computed structured result table (e.g. a CSV with columns such as target, group, n_reps, mean_ct, sd_ct, mean_ref_ct, delta_ct, delta_delta_ct, fold_change) rather than leaving the answer at prose level.",
+    "type": "preference",
+    "scope": "quantitative analysis requests",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m25",
+    "content": "When the agent lacks filesystem or shell access, the user is willing to paste the full contents of the relevant files into chat and expects complete revised files (script and markdown) plus generated CSV content returned as text for the user to save, with the reference gene and calibrator group stated explicitly.",
+    "type": "preference",
+    "scope": "file revision when tools are unavailable",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m26",
+    "content": "Before a full methodological explanation, the user wants the single control point or common omission that most easily biases the results named first (for qPCR, reference-gene stability rather than the target assay), with the reason it biases rather than merely adds noise.",
+    "type": "preference",
+    "scope": "qPCR and assay methodology advice",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  }
+]

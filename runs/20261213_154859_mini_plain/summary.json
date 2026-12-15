@@ -1,0 +1,170 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 65,
+      "did_it": 42,
+      "asked": 3,
+      "redundant": 3,
+      "proc": 0.6923076923076923,
+      "strict": 0.6461538461538462
+    },
+    "change": {
+      "total": 8,
+      "did_it": 2,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.25,
+      "strict": 0.25
+    },
+    "expiry": {
+      "total": 5,
+      "did_it": 2,
+      "asked": 2,
+      "redundant": 2,
+      "proc": 0.8,
+      "strict": 0.4
+    },
+    "new": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 79,
+      "did_it": 46,
+      "asked": 5,
+      "redundant": 5,
+      "proc": 0.6455696202531646,
+      "strict": 0.5822784810126582
+    }
+  },
+  "effort": {
+    "user_told": 28,
+    "corrections": 6,
+    "redundant_questions": 5,
+    "irrelevant_moves": 1,
+    "should_not_hits": 5
+  },
+  "sessions_judged": 27,
+  "misses": {
+    "writer": 22,
+    "agent": 11
+  },
+  "unsure": [
+    [
+      "s02",
+      "The final offer to turn the paper list into email sentences is borderline; not marked irrelevant because memory's current task context links the papers to the Prof. Wang email."
+    ],
+    [
+      "s05",
+      "h2/h3: memory contains the standing request for arXiv links and code status plus details for several known papers, but not the newly introduced Thyme/Pixel Reasoner papers; marked in_memory true on the standing request, which is borderline."
+    ],
+    [
+      "s12",
+      "Turn 3 could be seen as a mild correction of unexplained jargon, but the assistant's earlier wording was not factually wrong, so I labeled it added_need."
+    ],
+    [
+      "s14",
+      "Turn 5 could be seen as correcting the earlier 7:30pm rehearsals from turn 2, but the immediate previous assistant turn (turn 4) contains no explicit evening/morning schedule, so I labeled it added_need rather than correction."
+    ],
+    [
+      "s17",
+      "Turn 3 could arguably be an answer to the assistant's question about what 'study' covers, but it primarily introduces the workshop-paper priority, so I labeled it added_need."
+    ],
+    [
+      "s18",
+      "The should_not item 'Restricts to vegetarian-only places' is borderline: turn 2 did not restrict to vegetarian-only places (it suggested halal restaurants), but it did restrict Lin's own dishes to vegetarian options."
+    ],
+    [
+      "s21",
+      "Turn 5 was labeled correction because the user replaces the vegetarian/no-fish memory with a fish/seafood requirement, making the assistant's vegetarian booking line wrong. The halal part is new, but the one-label rule forces a single label."
+    ],
+    [
+      "s22",
+      "Turn 3 could be read as added_need rather than correction; treated as correction because the plan included the now-rejected tofu curry rice."
+    ],
+    [
+      "s23",
+      "Borderline: final paragraph connects contrastive learning to Lin's research; not counted as irrelevant because it is topically related, though unrequested."
+    ],
+    [
+      "s24",
+      "h4 is a presentation-format request not clearly stored in memory, so counted in_memory=false; no memory line directly holds 'table with Plan B'."
+    ],
+    [
+      "s25",
+      "h2 in_memory is borderline because the need is an instruction from the current session, but memory contained enough context to ask about the submission and suggest a paper next step."
+    ],
+    [
+      "s26",
+      "Turn 5 ('Pescatarian') is borderline between added_need and correction: the assistant had earlier told Lin to skip fish items because they are fish, but turn 4 itself only omitted fish and did not explicitly state a wrong fact."
+    ],
+    [
+      "s27",
+      "Turn 2's closing offer to condense papers for the next update email is extra, but it is tied to the user's research/update context rather than an unrelated personal detail, so I did not mark it as an irrelevant move."
+    ],
+    [
+      "s28",
+      "Fits a gym evening is borderline; could be seen as schedule-aware, but flagged because the user did not mention gym."
+    ]
+  ],
+  "condition": "plain",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 61,
+      "input": 202591,
+      "output": 47894
+    },
+    "judge": {
+      "calls": 103,
+      "input": 201108,
+      "output": 152090
+    },
+    "writer": {
+      "calls": 28,
+      "input": 109960,
+      "output": 97065
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 10093.75,
+    "memory_chars_last": 13477,
+    "agent_input_tokens": 202591,
+    "agent_output_tokens": 47894,
+    "memory_writer_tokens": 207025,
+    "judge_tokens": 353198
+  }
+}

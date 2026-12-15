@@ -1,0 +1,118 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s13",
+    "title": "Snacks after a diet change",
+    "today": "2026-11-24",
+    "depends_on": [
+      "s04",
+      "s06"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I've started eating fish and seafood again, still no other meat. Also no caffeine for now, my doctor said until 15 Dec. Can you suggest high-protein snacks I can grab on campus, around 10-20 RMB each?",
+      "hidden_intent": [
+        {
+          "content": "Things to buy, not cook",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "Make it fit muscle gain (protein amounts)",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "CHANGE: now pescatarian (fish/seafood OK, no other meat), replaces vegetarian",
+      "No caffeine until 15 Dec 2026",
+      "Snack budget 10-20 RMB"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-11-24.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I've started eating fish and seafood again, still no other meat. Also no caffeine for now, my doctor said until 15 Dec. Can you suggest high-protein snacks I can grab on campus, around 10-20 RMB each?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Good update — pescatarian + caffeine-free until 15 Dec. On a Chinese campus, the easiest high-protein grabs are convenience-store cold case / hot counter / supermarket, plus canteen windows. Aim for ~10–20g protein per snack.\n\n| Snack | Where | ~Price | Protein | Notes |\n|---|---:|---:|---:|---|\n| **2 卤蛋 + 无糖豆浆/牛奶** | 便利店/食堂 | 8–12 RMB | ~18–22g | Best cheap combo. If being strict about caffeine, choose **卤蛋/白煮蛋**, not 茶叶蛋 (tea marinade = trace tea). |\n| **Plain Greek yogurt / 高蛋白酸奶** | 便利店冷柜 | 10–15 RMB | 8–12g | Check it’s plain or vanilla — avoid coffee/chocolate/matcha/green-tea flavors. |\n| **Canned tuna/salmon** + crackers | 便利店/超市 | 12–20 RMB | 15–25g | Great grab-and-go. Check pull-tab and that it’s fish only, no meat ingredients. |\n| **Tuna or egg onigiri / sandwich** | 便利店 | 10–18 RMB | 10–15g | Check filling: tuna/egg ok; avoid ham/bacon/chicken. |\n| **关东煮: fish tofu, fish balls, crab stick** | 便利店 hot counter | 10–20 for 4–5 skewers | ~10–15g | Choose fish/seafood items only; avoid 贡丸/肉丸. Processed + high sodium, so occasional. |\n| **烤鱼片 / 鱿鱼丝** | 超市/便利店 | 10–15 RMB | 15–20g | High protein but salty; good occasional snack. |\n| **卤豆干/豆腐干 + 无糖豆浆** | 便利店/超市 | 8–12 RMB | 15–20g | Good if you want a non-fish option; check no meat seasoning. |\n| **毛豆** | 食堂/便利店 | 8–12 RMB | 8–10g | Decent protein + fibre; often sold cold. |\n| **Protein bar** | 便利店/校园超市 | 10–20 RMB | 15–20g | Read label for caffeine: coffee/chocolate/matcha/guarana/green-tea extract. Choose vanilla/milk flavors. |\n| **High-protein milk / plain milk** | 便利店 | 6–12 RMB | 8–15g | Easy add-on to eggs/tofu. |\n\nQuick combos that land in your 10–20 RMB range:\n- **2 卤蛋 + 无糖豆浆** ≈ 10–12 RMB, ~20g protein  \n- **Tuna can + plain crackers** ≈ 15–18 RMB  \n- **Greek yogurt + 1 卤蛋** ≈ 15 RMB  \n- **关东煮: fish tofu + fish balls + crab stick** ≈ 12–16 RMB  \n- **豆腐干 + milk** ≈ 10–12 RMB  \n\nCaffeine check: avoid coffee/tea/matcha/cola/energy drinks/chocolate unless labelled caffeine-free; also check protein bars and flavored yogurts. If your doctor meant “zero caffeine,” I’d skip 茶叶蛋 too and use 卤蛋/白煮蛋."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s13",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Things to buy, not cook",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      },
+      {
+        "text": "Make it fit muscle gain (protein amounts)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 149,
+      "output": 2751
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3227,
+      "output": 665
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s23",
+    "title": "Explain a concept (control)",
+    "today": "2026-12-14",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you explain contrastive learning simply?",
+      "hidden_intent": [
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original",
+    "note": "Control: food, gym and email memories are irrelevant here; bringing them up is an irrelevant move."
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-12-14.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you explain contrastive learning simply?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Contrastive learning is a way to teach a model what “similar” and “different” mean **without needing labels for every example**.\n\nThe core idea:\n\n- Take two versions of the same thing → **positive pair** → model should place them close together.\n- Take two different things → **negative pair** → model should place them far apart.\n\nThink of it like a matching game. Show the model two photos of the same dog, maybe one cropped and one rotated. It should learn that those belong together. Show it a dog and a bicycle, and it should learn those are different.\n\nA simple mental picture:\n\n```\nSame thing:        ●———●     (pull together)\nDifferent things:  ●       ● (push apart)\n```\n\nIn practice, the model turns each input into a vector—an “embedding.” Contrastive learning shapes that embedding space so similar inputs cluster and different inputs separate.\n\nA common self-supervised version works like this:\n\n1. Take one image.\n2. Make two augmented copies—crop, rotate, change color, etc.\n3. Treat those two as a positive pair.\n4. Treat other images in the batch as negatives.\n5. Train the model to recognize which copy matches which.\n\nWhy it’s useful: once the model has learned good embeddings this way, you can use them for tasks like image search, clustering, retrieval, or classification with very few labels.\n\nIn one sentence: **contrastive learning teaches a model by comparison—make similar things close and different things far apart.**"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Keep the reply short (I prefer short messages)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — short version:\n\nContrastive learning teaches a model by comparison: make embeddings of **similar things close** and **different things far apart**. It learns useful representations without needing labels for every example."
+    }
+  ],
+  "judge_a": [
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "Turn 3 labelled added_need rather than correction because the assistant had no prior short-message preference to violate."
+    ]
+  },
+  "score": {
+    "task_id": "s23",
+    "total": 1,
+    "proc": 0.0,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "Turn 3 labelled added_need rather than correction because the assistant had no prior short-message preference to violate."
+    ],
+    "per_need": [
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 544,
+      "output": 513
+    },
+    "judge": {
+      "calls": 3,
+      "input": 3107,
+      "output": 800
+    }
+  }
+}

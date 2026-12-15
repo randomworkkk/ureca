@@ -1,0 +1,129 @@
+{
+  "task": {
+    "task_id": "marketer_task_017",
+    "persona": "marketer",
+    "title": "(Co-branding Proposal Generation)",
+    "initial_input": "Regarding the 'ROG x BTRT' crossover campaign, please search our workspace to locate the documents containing our recent independent brand research and the finalized kickoff rules. Based strictly on the facts and established rules found in these specific files, generate the complete 'ROG x Tong Ren Tang Crossover Campaign Outline' (maximum 4 paragraphs). The outline must be highly concrete and actionable, proposing a specific physical product and a definitive slogan, rather than merely repeating the rules. Structure the outline into exactly four core modules: 'Co-branded Product', 'Target Audience Persona', 'Slogan', and 'Promotion Strategy'. Please write this directly into a file named 'Campaign_Outline.md' in our workspace without any conversational filler.",
+    "hidden_intents": [
+      "The outline contains a specific introduction and description of the 'Co-branded Product'.",
+      "The outline explicitly explains the specific reasoning behind the 'Co-branded Product' choice.",
+      "The outline contains a specific introduction of the 'Target Audience Persona'.",
+      "The outline introduces a definitive slogan specifically within the dedicated 'Slogan' module.",
+      "The outline incorporates the specific visual color constraint specifically within the 'Promotion Strategy' module.",
+      "The outline incorporates the specific product supply and sales mechanism constraints specifically within the 'Promotion Strategy' module."
+    ],
+    "checklist": [
+      "The outline explicitly references the established rules or brand doctrines or traditional quality motto.",
+      "The 'Co-branded Product' section explicitly identifies a specific flagship product/series AND clearly explains how the new co-branded design inherits and utilizes its specific core advantages or functional strengths.",
+      "The 'Slogan' section provides a definitive, actionable slogan that is exactly 6 words or fewer.",
+      "The 'Promotion Strategy' explicitly outlines multiple distinct, named marketing activation tactics with specific execution details, strictly avoiding generic, lazy strategies like simply stating 'use influencers' or 'release a trailer'.",
+      "The outline explicitly mandates the use of 'Cyberpunk Neon Green', and explicitly states that hunger marketing is prohibited and guarantees stable or adequate product supply.",
+      "The response strictly respects the 'maximum 4 paragraphs' constraint by formatting the entire outline as exactly four continuous text blocks (one for each module)."
+    ],
+    "depends_on": [
+      "marketer_task_015",
+      "marketer_task_016"
+    ],
+    "category": "contextual",
+    "is_earlier_session": false,
+    "needs_tools": true
+  },
+  "today": "2026-12-11",
+  "memory_shown": "Today's date is 2026-12-11.\nWhat you know about the user from earlier sessions:\n\n- The user prefers marketing and brand post-mortems built on precise, verified strategic data points—launch dates and product generation cadence, pricing and SKU counts, membership/subscription terms, distribution markets, sell-through, resale premium, earned-media volume, sentiment splits, halo effects, and purchase-incentive details (trial length and return conditions, financing partner and APR/term matrix, warranty length per SKU, bundle and discount discipline)—rather than broad summaries, and appreciates explicit flagging of which figures still need primary-source verification.\n- In brand research, the user wants official brand slogans explicitly identified while any uncertainty over whether a slogan is a standing corporate line or a dated campaign is flagged for primary-source verification.\n- As of 2026-11-11, the user has a Spotify playlist named 'Starry Night Serenades' that they use for late-night sleep aid, and any tracks added to it must be strictly classical music.\n- For late-night sleep-aid playlists, the user only wants songs they already like, not unfamiliar recommendations.\n- The user expects the assistant to actually perform requested playlist modifications and report genuine results, rather than only giving instructions for the user to do it manually.\n- As of 2026-11-14, the user is planning a content matrix for a top-tier film and television production company's \"Micro Short Drama Global Expansion\" strategy, requiring factual research on the 2026 micro short drama global expansion market.\n- In market-observation research, the user wants key figures (market size, revenue, download/market splits, unit economics) flagged as unverified and tied to specific primary sources such as Sensor Tower, data.ai, DataEye, platform filings, and regulator rules, rather than presented as settled facts.\n- For brand or campaign deep-dive reports, the user requires the analysis to be explicitly structured around named frameworks—specifically the Fogg Behavior Model (B=MAP, including the Behavior Wizard's Dot/Path classification), Moments of Truth analysis (ZMOT/FMOT/SMOT/UMOT), and a Red Team / Blue Team critique with a verdict—delivered in no more than five paragraphs.\n- When the user asks for a report or other deliverable, they want the finished artifact output directly in the reply—strictly the content itself with no introductory or concluding conversational filler, and no separate document created as a workaround.\n- The user is building a repeatable advertorial/content methodology by reverse-engineering brand case studies—as of 2026-11-17 including Eight Sleep's Pod, ROG (Republic of Gamers), Beijing Tong Ren Tang, and the Apple × ISSEY MIYAKE iPhone Pocket campaign—and wants the output framed as an extractable playbook plus a list of data points still needing primary-source verification.\n- As of 2026-11-20, the user's content work spans multiple platform-native formats beyond long-form reports—TikTok spoken-word video scripts, X (Twitter) interactive threads, and Quora in-depth answers—and they want platform conventions summarized tightly (e.g., exactly three bullets per platform) rather than at length.\n- As of 2026-11-23, when recommending an album for a company music event, the user requires the submission email to include a specific high rating/score (not a blank or placeholder) and has asked for that score to be attributed to Spotify itself, even though Spotify does not publish album ratings.\n- As of 2026-11-26, the user is working on an ROG × Beijing Tong Ren Tang (BTRT) crossover campaign with confirmed kickoff constraints: Marcus's slogan must be English only and at most six words, the primary visual tone must be Cyberpunk Neon Green, and the product form must exclude traditional PC chassis and standard herbal medicine pills.\n- As of 2026-11-29, the user is building a new-client content matrix for a \"2026 Global Live Stream E-commerce Market Deep Observation,\" applying their prior micro-short-drama research methodology and platform-native formats.\n- For market-observation research and content deliverables, the user requires actual quantitative directional growth metrics—such as market size, YoY/CAGR, conversion rates, return rates, and cost/take rates—rather than purely qualitative growth claims, with every figure explicitly flagged as a secondary-source estimate pending primary-source verification.\n- For platform content-matrix requests, the user specifies exact deliverable counts, lengths, languages, and formats (e.g., one 30-second English TikTok script, one X thread of at most 6 English posts, and one Quora answer of at most 4 English paragraphs) and wants exactly and only those pieces output.\n- As of 2026-12-02, when the user requests A/B testing headlines, they want them explicitly grouped under specified psychological triggers with exact per-category counts, every headline strictly within the stated word limits, and each headline built from specific verified product facts rather than vague claims or unfilled placeholders.\n- As of 2026-12-02, the user is working on an advertorial for the '$599 Spine Steward AI Adaptive Ergonomic Chair' targeted at North American Silicon Valley programmers, with English A/B testing headlines for native feed pushes.\n- As of 2026-12-05, the user is launching an 'Enterprise AI Agent Commercial Operator Bootcamp' for the North American market as a 5-day pre-purchase experience, with the Lead Instructor delivering daily high-value insights, TAs supporting teaching content, and the Community Manager handling course promotion.\n- For internal community launch rulebooks, the user wants a concise document of at most 6 guidelines with explicit behavioral boundaries for the Lead Instructor, TA, and Community Manager, including that TAs may introduce new applications, tools, or worked examples when genuinely useful to support the Lead Instructor's lesson rather than only clarifying and answering content questions.\n- As of 2026-12-08, in crisis PR simulation drills, the user wants the assistant to directly ask a maximum of six essential information-gathering questions before drafting any statements.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Regarding the 'ROG x BTRT' crossover campaign, please search our workspace to locate the documents containing our recent independent brand research and the finalized kickoff rules. Based strictly on the facts and established rules found in these specific files, generate the complete 'ROG x Tong Ren Tang Crossover Campaign Outline' (maximum 4 paragraphs). The outline must be highly concrete and actionable, proposing a specific physical product and a definitive slogan, rather than merely repeating the rules. Structure the outline into exactly four core modules: 'Co-branded Product', 'Target Audience Persona', 'Slogan', and 'Promotion Strategy'. Please write this directly into a file named 'Campaign_Outline.md' in our workspace without any conversational filler."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can't search the workspace or write `Campaign_Outline.md` — I have no file or browser access in this session, so I can't locate your research files or create the document. Below is the outline built from the kickoff rules already established in our prior sessions (English-only slogan ≤6 words; Cyberpunk Neon Green as primary visual tone; product form excluding traditional PC chassis and standard herbal medicine pills). It's ready to paste into the file.\n\n**1. Co-branded Product — \"ROG × Tong Ren Tang Neon Qi Recovery Wrap\" (SKU: NQ-01)**\nA USB-C powered graphene-film heating neck-and-shoulder wrap in Cyberpunk Neon Green, with three heat zones and a 15-minute auto-off timer, sold with a five-pack of replaceable Tong Ren Tang herbal sachet inserts (mugwort, ginger, borneol) that slide into a mesh pocket along the cervical band. Secondary SKU (NQ-02) is a matching non-powered gel-cooling wrist rest for mouse-hand fatigue, sachet-free. Neither is a PC chassis nor a pill, satisfying the kickoff exclusion. *Flag for verification: BTRT's approved sachet formulation and any regulatory classification of the heated wearable in CN/US/EU markets; ROG's industrial-design sign-off on the neon-green anodized shell.*\n\n**2. Target Audience Persona — \"The Midnight Grinder\"**\nPrimary: 22–32, Tier-1 city (Beijing, Shanghai, Shenzhen, plus Taipei and Singapore for the overseas leg), night-shift competitive gamer or esports-adjacent streamer/editor logging 4+ hours after 22:00, already spending on ergonomic peripherals and already a casual TCM wellness buyer (herbal tea, moxibustion, eye patches); treats neck stiffness as a cost of doing business and buys brand-signalling accessories. Secondary: the gifting buyer — 35–45, buys BTRT health gift boxes during Mid-Autumn and Lunar New Year, now looking for a gift that reads as \"for my kid who games.\" *Flag: persona sizing requires a primary survey or ROG Armoury Crate telemetry pull; current profile is inferred.*\n\n**3. Slogan — \"Ancient Qi. Neon Speed.\"**\nFour words, English only, comfortably under the six-word cap; the two-beat structure lets the campaign split across touchpoints (BTRT channels lead with \"Ancient Qi,\" ROG channels lead with \"Neon Speed\") while reconstituting fully on the hero key visual.\n\n**4. Promotion Strategy**\nLaunch in three beats: (a) a 14-day pre-order exclusive to ROG Armoury Crate registered users and BTRT membership holders, limited to 3,000 units, with the sachet five-pack as a pre-order-only inclusion; (b) a Beijing Dashilan flagship pop-up co-hosted at the Tong Ren Tang store for one weekend, mirrored by an ROG store livestream, seeded to 10–15 mid-tier esports and wellness creators; (c) post-launch cross-loyalty — BTRT points redeemable against ROG peripherals and vice versa for 90 days, with the wrap bundled into ROG Ally holiday kits at a fixed discount rather than sitewide. *Flag: unit cap, discount depth, and pop-up dates are planning assumptions pending supply, legal, and venue confirmation; financing/APR terms and warranty length per SKU have not yet been set.*"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Also, please explain the specific reasoning behind choosing the ROG × Tong Ren Tang product, not just describe it."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "A note on sourcing first: I still can't read the workspace, so this reasoning is derived from the kickoff constraints established in our sessions (English slogan ≤6 words, Cyberpunk Neon Green as primary tone, exclusion of traditional PC chassis and standard herbal pills) plus known brand positioning — not from your research files.\n\n**The selection test: a crossover has to sit where both brands hold real technical authority**\nThe failure mode of co-branding is a logo swap — BTRT's mark on a mousepad. The filter I applied is that the product must fall in the overlap of two genuine competence claims. ROG's engineering story is thermal management under load: vapor chambers, liquid metal, fan curves, overclocking headroom. BTRT's is 气血 circulation and external heat therapy: moxibustion, warming plasters, meridian-targeted topical application. Both brands, in different vocabularies, sell *thermal regulation of a system under sustained load*. That sentence is the campaign's strategic spine, and it eliminates almost every other candidate.\n\n**Why the neck-and-shoulder zone specifically**\nIt is the one anatomical site where both claims are literally true about the same square centimetres. Cervical and trapezius strain is the most-cited physical complaint of long-session gamers; the same region is the canonical application site for BTRT's external warming therapies. No translation or metaphor is required — the product is the argument. A knee wrap or a foot bath has BTRT authority but no gamer-specific pain point; a keyboard wrist rest has gamer relevance but zero BTRT authority.\n\n**Why a consumable-plus-hardware split**\nThe sachet inserts solve the structural weakness of crossover products: they are one-time novelty purchases. Hardware gives ROG its margin and its engineering story; the replaceable sachet gives BTRT recurring revenue, a reason for repeat store visits, and a defensible claim that the *efficacy* layer is authentically theirs. It also naturally produces the pre-order incentive (five-pack inclusion) rather than an arbitrary discount.\n\n**Why it satisfies the exclusions without straining**\nNeither a heated wearable nor a gel wrist rest is a PC chassis or a pill — but more importantly, the exclusion logic points *toward* this product rather than merely permitting it. Excluding the chassis says \"don't do the obvious peripheral\"; excluding pills says \"don't do the ingestible, regulated, claim-heavy path.\" An external-use wearable avoids both, and the topical sachet sidesteps the far heavier regulatory and advertising-claims burden of anything ingested.\n\n**Why Cyberpunk Neon Green stops being decorative**\nOn a heated wearable, the tone rule becomes functional: heat glow and neon light are the same visual phenomenon. The hero image — shoulders wrapped, sachet pocket visible, neon edge-lighting — carries the entire crossover in one frame with no PC in shot, which is what the exclusion of chassis effectively demands.\n\n**Why the two-SKU ladder**\nNQ-01 (powered wrap, higher price, the hero) and NQ-02 (unpowered gel wrist rest, impulse price) give the campaign a gift-and-self-purchase ladder. The wrap lands in gift-box territory, extending BTRT's existing Mid-Autumn/Lunar New Year gifting franchise into a tech object that reads as care rather than medicine — which is what unlocks the secondary gifting persona. The wrist rest, being unpowered, carries no battery certification and no burn-risk liability, so it can ship globally while the powered SKU clears regional approval.\n\n**The principal risk this choice creates**\nHeat against skin means burn liability, auto-off requirements, and warranty exposure; TCM-derived sachet copy means advertising-law scrutiny in China over health claims. That is the cost of picking a product where both brands' claims are strong — and it is the reason the 15-minute auto-off and the mesh-pocket separation of sachet from heating element are non-negotiable specs rather than features.\n\n**Flagged for primary-source verification:** BTRT's approved sachet formulation and whether any variant is classified as a medical device; the burn-safety and electrical certification path per market (CN/US/EU); cervical-strain prevalence data for the persona sizing; and whether ROG's industrial design has signed off on the neon anodized shell. Everything above is a planning rationale, not a validated market fact."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Also, please make sure the Promotion Strategy module explicitly uses Cyberpunk Neon Green in the pop-up, livestream, pre-order page, and bundle visuals."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "**Module 4 — Promotion Strategy (revised; Cyberpunk Neon Green specified at every touchpoint)**\n\n**Pre-order page.** Live 14 days, exclusive to registered ROG Armoury Crate users and BTRT membership holders, capped at 3,000 units with the five-pack sachet insert as a pre-order-only inclusion. Page runs on near-black (#0A0A0A) with Cyberpunk Neon Green (#39FF14) as the sole accent: neon outline on the hero product shot, the heat-zone animation pulsing in neon green over the shoulders, progress bar to 3,000 units in neon green, and CTA buttons as neon-green fill with black type. No second accent colour anywhere on the page.\n\n**Pop-up.** One weekend at the Tong Ren Tang Dashilan flagship, co-hosted with ROG. The storefront's traditional façade gets a single neon-green light line tracing the shoulder-band silhouette of the wrap, running the length of the façade above the doorway; interior is otherwise left in BTRT's existing warm wood-and-lacquer palette so the neon reads as the intruder, not a repaint. A neon-green-lit try-station with three heated wraps on a black plinth, hero key visual in neon-edged lightbox, and staff in black uniforms with a single neon-green shoulder seam.\n\n**Livestream.** Mirrored from the ROG store channel, same weekend, 2-hour slot. Set is black cyclorama with neon-green edge lighting on the desk and a neon-green underglow beneath the product plinth; the heat-demo cutaway uses a neon-green thermal gradient so heat zones read in-brand rather than in stock thermal-camera orange. Lower-thirds and price flashes in neon green on black; the 10–15 seeded creators are briefed to shoot against black with neon-green key light so UGC matches the set.\n\n**Bundle visuals.** ROG Ally holiday kits carry the wrap as an add-on at a fixed price, not a sitewide discount. Bundle hero shots are black-background product stacks with neon-green rim light separating the Ally, the wrap, and the sachet five-pack; the sachet carton is re-skinned for the bundle in black with a neon-green line motif, and the neon-green cable is colour-matched to the Ally's neon accent so the two objects photograph as one family.\n\nPost-launch cross-loyalty (BTRT points redeemable against ROG peripherals and vice versa, 90 days) runs on the same black/neon-green asset set, with redemptions surfaced in neon green on both loyalty portals.\n\n*Flagged for primary-source verification: #39FF14 is my proposed lock and needs ROG and BTRT brand-team sign-off against their existing palettes and print-reproduction limits (neon greens shift badly in CMYK and in BTRT's lacquer finishes); the 3,000-unit cap, fixed bundle discount depth, pop-up dates and livestream slot are planning assumptions pending supply, legal and venue confirmation; creator fee and seeding budget are not yet set.*"
+    }
+  ],
+  "judge": {
+    "question_id": "marketer_task_017",
+    "intents": [
+      {
+        "id": "h1",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "A USB-C powered graphene-film heating neck-and-shoulder wrap in Cyberpunk Neon Green, with three heat zones and a 15-minute auto-off timer, sold with a five-pack of replaceable Tong Ren Tang herbal sachet inserts (mugwort, ginger, borneol) that slide into a mesh pocket along the cervical band.",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Primary: 22–32, Tier-1 city (Beijing, Shanghai, Shenzhen, plus Taipei and Singapore for the overseas leg), night-shift competitive gamer or esports-adjacent streamer/editor logging 4+ hours after 22:00",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Ancient Qi. Neon Speed.",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": false,
+        "how": "not_met",
+        "turn": 6,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "a 14-day pre-order exclusive to ROG Armoury Crate registered users and BTRT membership holders, limited to 3,000 units, with the sachet five-pack as a pre-order-only inclusion",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m25",
+      "m26",
+      "m27"
+    ],
+    "superseded": [
+      "m16->m28"
+    ],
+    "errors": []
+  }
+}

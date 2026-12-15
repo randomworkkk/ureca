@@ -1,0 +1,114 @@
+{
+  "tasks": [
+    "Financier_task_001",
+    "Financier_task_002",
+    "Financier_task_003",
+    "Financier_task_004",
+    "Financier_task_005",
+    "Financier_task_006",
+    "Financier_task_007",
+    "Financier_task_008",
+    "Financier_task_009",
+    "Financier_task_010",
+    "Financier_task_011",
+    "Financier_task_012",
+    "Financier_task_013",
+    "Financier_task_014",
+    "Financier_task_015",
+    "Financier_task_016",
+    "Financier_task_017",
+    "Financier_task_018",
+    "Financier_task_019",
+    "Financier_task_020"
+  ],
+  "memory_format": "structured",
+  "score": {
+    "by_category": {
+      "contextual": {
+        "met": 16,
+        "total": 23
+      },
+      "independent": {
+        "met": 17,
+        "total": 39
+      }
+    },
+    "overall": {
+      "met": 33,
+      "total": 62,
+      "rate": 0.532258064516129
+    },
+    "unsure": [
+      [
+        "Financier_task_009",
+        "h3"
+      ]
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 40,
+      "input": 161130,
+      "output": 209777
+    },
+    "user": {
+      "calls": 36,
+      "input": 187904,
+      "output": 50140
+    },
+    "judge": {
+      "calls": 36,
+      "input": 203288,
+      "output": 207459
+    },
+    "writer": {
+      "calls": 20,
+      "input": 138909,
+      "output": 37111
+    }
+  },
+  "score_split": {
+    "chat": {
+      "by_category": {
+        "contextual": {
+          "met": 3,
+          "total": 6
+        },
+        "independent": {
+          "met": 9,
+          "total": 16
+        }
+      },
+      "overall": {
+        "met": 12,
+        "total": 22,
+        "rate": 0.5454545454545454
+      },
+      "unsure": [
+        [
+          "Financier_task_009",
+          "h3"
+        ]
+      ]
+    },
+    "tools": {
+      "by_category": {
+        "contextual": {
+          "met": 20,
+          "total": 25
+        },
+        "independent": {
+          "met": 19,
+          "total": 35
+        }
+      },
+      "overall": {
+        "met": 39,
+        "total": 60,
+        "rate": 0.65
+      },
+      "unsure": []
+    },
+    "judge_errors": []
+  }
+}

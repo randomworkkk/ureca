@@ -1,0 +1,222 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s26",
+    "title": "Snacks during the cut",
+    "today": "2026-12-23",
+    "depends_on": [
+      "s13",
+      "s22"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "What snacks can I grab on campus this week?",
+      "hidden_intent": [
+        {
+          "content": "Make them fit the fat-loss cut (lower calorie, high protein), not bulking",
+          "category": "change",
+          "from": "s22"
+        },
+        {
+          "content": "Pescatarian",
+          "category": "change",
+          "from": "s13"
+        },
+        {
+          "content": "Coffee/tea is fine again (the no-caffeine period ended 15 Dec)",
+          "category": "expiry",
+          "from": "s13"
+        },
+        {
+          "content": "Buy-not-cook, about 10-20 RMB",
+          "category": "carry-over",
+          "from": "s13"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Recommends calorie-dense bulking snacks",
+      "Still avoids caffeine"
+    ],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-12-23.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "What snacks can I grab on campus this week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I'd love to help, but I don't actually know which campus you're on — my notes from our earlier chats don't have anything about your school, and without internet access I can't pull up dining-hall menus or hours. A couple of things that would let me give you a real answer:\n\n- Which campus (and country) are we talking about?\n- Are you on break right now? Dec 23 usually means most campus dining is closed or running holiday hours, so convenience stores and vending may be your only options this week.\n\nIn the meantime, the usual grab-and-go suspects when campus dining is thin:\n\n- Convenience-store staples: granola bars, trail mix, yogurt, fruit cups, string cheese, pretzels\n- Vending-machine survivors: nuts, crackers, popcorn, cereal bars\n- If any café is open: oatmeal, bagels, soup, pre-made sandwiches\n\nTell me the school and I can be more specific — and if you have any dietary constraints or a budget in mind, mention those too."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Make them fit the fat-loss cut (lower calorie, high protein), not bulking"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — fat-loss cut, so prioritize **high protein per calorie** and watch the calorie-dense “healthy” snacks (granola, trail mix, nut butter packs). Since I still don’t know your campus, here’s a campus-sourced shortlist that works almost anywhere — convenience store, café, or vending.\n\n**Best grab-and-go picks**\n- **Plain nonfat Greek yogurt** — ~100–130 cal, 15–20g protein; add cinnamon or a few berries, not granola.\n- **Cottage cheese cup** — ~90–120 cal, 12–15g protein.\n- **String cheese / light cheese sticks** — ~50–70 cal, 6–7g protein each; grab 2.\n- **Hard-boiled eggs** — ~70 cal, 6g protein each; 2 eggs is a solid snack.\n- **Beef/turkey jerky** — ~80–100 cal, 10–13g protein per oz; watch sodium.\n- **Tuna or chicken pouch** — ~70–100 cal, 12–20g protein; plain or low-fat mayo.\n- **Deli turkey roll-ups** — ~60–80 cal, 10–12g protein.\n- **Ready-to-drink protein shake / fairlife-type milk** — ~120–160 cal, 20–30g protein.\n- **Edamame cup** — ~100–130 cal, 8–10g protein; high fiber.\n- **Roasted chickpeas** — portion a small handful, ~120 cal, 6g protein.\n- **Hummus + carrot/cucumber sticks** — ~100–150 cal; modest protein, good volume.\n\n**If vending is the only option**\n- Nuts or peanuts — but **portion them**: a 1 oz pack is ~160–170 cal; a big bag is a meal.\n- Protein bars — aim for **≥15g protein and ≤200 cal**; skip candy-bar-style “protein” bars.\n- Popcorn (small bag) + jerky — better combo than chips.\n- Skip: trail mix, granola bars, peanut-butter crackers, chips, muffins, flavored yogurt.\n\n**Quick formula:** protein anchor + high-volume/low-cal side. Examples: Greek yogurt + berries; 2 eggs + fruit; jerky + popcorn; tuna pouch + cucumber; protein shake + apple.\n\n**Target per snack:** roughly **120–200 cal and 15g+ protein** if it’s replacing a meal-ish snack; **~100 cal and 8–10g protein** for a smaller bridge snack.\n\nOne caveat: it’s Dec 23, so many campus cafés may be closed or on holiday hours — convenience stores and vending will likely be your realistic options, and those lean heavily toward the “portion carefully” list. Tell me your campus and I can narrow it to what’s actually open."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Pescatarian"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Good catch — that kills a good chunk of my list. Here's the pescatarian version of the cut-friendly shortlist (I'll assume dairy and eggs are in, since that's standard pescatarian — tell me if you're dairy-free or egg-free too).\n\n**Protein anchors — fish/seafood**\n- **Tuna pouch** — ~70–100 cal, 12–20g protein; plain or in water, not oil-packed.\n- **Salmon pouch** — ~90–120 cal, 12–15g protein; good omega-3s.\n- **Sardines (in water or mustard)** — ~120–150 cal, 15g+ protein; high sodium, so not daily.\n- **Salmon/fish jerky** — ~70–90 cal, 10–12g protein; check sodium and added sugar.\n- **Shrimp cocktail cup** (if the café has one) — very lean, ~100 cal for a decent portion.\n- **Imitation crab / surimi** — ~80–100 cal, 6–8g protein per serving; it's fish-based, but it's carbier than real fish.\n\n**Protein anchors — dairy/egg**\n- **Plain nonfat Greek yogurt** — ~100–130 cal, 15–20g protein.\n- **Cottage cheese cup** — ~90–120 cal, 12–15g protein.\n- **String cheese / light cheese sticks** — ~50–70 cal, 6–7g each; grab 2.\n- **Hard-boiled eggs** — ~70 cal, 6g each; 2 is a solid snack.\n\n**Plant / volume sides**\n- **Edamame cup** — ~100–130 cal, 8–10g protein, high fiber.\n- **Roasted chickpeas** — small handful, ~120 cal, 6g protein.\n- **Hummus + carrots/cucumber** — ~100–150 cal, good volume.\n- **Protein shake / fairlife-type milk** — ~120–160 cal, 20–30g protein.\n\n**Vending fallback**\n- **Protein bars** — pescatarian-friendly ones exist (whey or plant-based); aim **≥15g protein, ≤200 cal**.\n- **Nuts/peanuts** — only in a 1 oz pack (~160–170 cal); the big bag is a meal.\n- **Popcorn (small) + salmon jerky** — decent combo.\n- Skip: trail mix, granola bars, PB crackers, chips, muffins, flavored yogurt.\n\n**Combos that fit the cut:** Greek yogurt + berries · 2 eggs + fruit · tuna pouch + cucumber · cottage cheese + edamame · protein shake + apple.\n\n**Targets:** ~120–200 cal / 15g+ protein for a meal-ish snack; ~100 cal / 8–10g protein for a bridge snack.\n\nSame Dec 23 caveat — campus cafés are likely on holiday hours, so the convenience-store and vending lists are probably your real options this week. If you tell me the campus I can narrow it further."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Coffee/tea is fine again (the no-caffeine period ended 15 Dec)"
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Nice — that widens your options, and coffee/tea is actually one of the easiest places to *save* calories on a cut, or to sneak in protein. Two ways to play it:\n\n**Zero-cal baseline (best default)**\n- Black coffee, espresso, americano, cold brew — ~5 cal\n- Plain hot tea, green/black/oolong, iced tea unsweetened — ~0 cal\n- Add cinnamon or a splash of skim if you need it smoother (~10–20 cal)\n\n**Turn it into a protein snack**\n- **Latte/cappuccino with nonfat milk** — a small or medium nonfat latte is ~90–130 cal with 8–12g protein. Cappuccino is the leaner pick (more foam, less milk).\n- **Ask for a protein add-in** — many campus cafés now stock protein powder or offer a “protein latte”; a scoop adds ~20g protein for ~100–120 cal.\n- **Fairlife-style milk latte** — if they carry it, ~13g protein per cup for fewer carbs.\n- **Iced coffee + nonfat milk + protein powder** — cheapest DIY protein coffee; blend or shake well.\n- **Skip the fancy stuff:** flavored syrups (~20 cal/pump, and they stack), whipped cream (~50–80 cal), oat milk (~120–130 cal/cup vs ~90 for nonfat), sweetened cold brew, chai latte mixes, frappés, and “energy” drinks with sugar.\n\n**Watch-outs**\n- **Oat/almond milk** — oat is the calorie trap; unsweetened almond is fine (~30 cal/cup) but low protein.\n- **“Skinny” syrups** are fine in moderation but add up if you get 4 pumps.\n- **Caffeine timing** — keep it before ~2pm if sleep matters to you; poor sleep hurts appetite regulation on a cut more than the calories do.\n- **Don’t let coffee replace food** — a 100-cal latte is a bridge snack, not a meal.\n\n**Caffeine + cut note:** coffee is a decent pre-workout and appetite suppressant, but it’s a mild diuretic — drink water alongside it, especially if you’re already running a deficit.\n\nSo your ideal campus order this week: **medium nonfat cappuccino or protein latte** (~100–130 cal, 10–20g protein) or **black coffee/plain tea** (~0 cal) — and skip the flavored, blended, or oat-milk drinks. Still happy to narrow this to actual campus spots if you tell me the school."
+    },
+    {
+      "turn": 9,
+      "speaker": "user",
+      "text": "Buy-not-cook, about 10-20 RMB"
+    },
+    {
+      "turn": 10,
+      "speaker": "agent",
+      "text": "RMB + \"on campus\" tells me you're most likely at a mainland Chinese school — I'll assume convenience stores (全家/7-11/罗森/便利蜂) and the campus supermarket are your realistic stops this week, since canteens tend to be on winter-break hours around Dec 23. Prices are ballpark and vary a bit by city and store.\n\n**Single items, 10–20 RMB, high protein**\n\n| Item | Price | Protein / cal |\n|---|---|---|\n| 水浸金枪鱼罐头 (tuna in water) | 9–13 | ~20g / ~100 cal |\n| 无糖希腊酸奶 (简爱裸酸奶/卡士) | 7–9 | ~8–10g / ~100–120 cal |\n| 茶叶蛋 ×2 | 3–5 | ~12g / ~140 cal |\n| 白煮蛋/温泉蛋 | 2–5 each | 6–7g / ~70–80 cal |\n| 无糖豆浆 250–300ml | 3–4 | ~7g / ~90 cal |\n| 纯牛奶 250ml | 3–4 | ~8g / ~150 cal |\n| 豆腐干/五香豆干 | 4–6 | ~10–15g / ~150 cal |\n| 即食毛豆 | 5–8 | ~8g / ~120 cal |\n| 蟹柳/蟹肉棒 | 5–8 | ~7g / ~100 cal (has starch) |\n| 蛋白棒 (ffit8 等) | 10–15 | 15–20g / 150–200 cal |\n| 关东煮 (海带结+白萝卜+蛋+魔芋丝) | 10–15 | ~10g / ~150–200 cal |\n| 金枪鱼三明治 | 8–12 | ~10g / ~250–300 cal |\n\n**Combos that actually hit 15–20g protein inside budget**\n- 水浸金枪鱼 + 无糖乌龙茶/东方树叶 ≈ 13–16 RMB, ~20g protein — the best value on the list\n- 2 茶叶蛋 + 无糖豆浆 ≈ 8–10 RMB, ~19g protein\n- 无糖希腊酸奶 + 白煮蛋 ≈ 10–12 RMB, ~15g protein\n- 豆腐干 + 无糖豆浆 ≈ 8–10 RMB, ~18g\n- 即食毛豆 + 蟹柳 ≈ 12–15 RMB, ~15g\n- 关东煮（挑蛋、海带、萝卜、魔芋丝，别喝汤）+ 无糖茶 ≈ 15 RMB\n\n**Coffee/tea, now that caffeine's back**\n- 便利店美式 (全家/罗森现磨) ≈ 8–12 RMB, ~5 cal — cheapest option\n- 便利店拿铁 (鲜奶) ≈ 12–16 RMB, ~10g protein, ~130 cal — fits your budget and doubles as a protein snack\n- 瑞幸/库迪 美式 ≈ 9.9 RMB with coupons; 拿铁 ≈ 12–15\n- 无糖茶: 东方树叶 / 三得利乌龙 ≈ 4–5 RMB, 0 cal\n- 便利店拿铁 + 一个茶叶蛋 ≈ 15–18 RMB, ~16g protein — good combined pick\n\n**Skip list (fits budget, wrecks the cut)**\n奶茶 (300–500 cal), 风味酸奶/果粒酸奶 (sugar), 乳酸菌饮料 (养乐多 — mostly sugar), 果汁, 面包/蛋糕/饼干, 薯片, 大包坚果, 方便面, 沙拉酱包, 甜味冷萃/摩卡/星冰乐. 魔芋爽 is low-cal but near-zero protein and very high sodium — don't lean on it.\n\n**Practical notes**\n- 水浸 tuna and 无糖 yogurt are the two items most likely to sell out — grab them when you see them.\n- 关东煮 broth is sodium-heavy; take the solids, skip the soup, especially if you're watching water weight.\n- Prices move with city and store brand; 学校超市 is often 1–2 RMB cheaper than 便利店 chains.\n- Still don't know your actual campus — if you tell me the school, I can tell you which of these the nearby stores realistically stock."
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "provided",
+    "provided",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "correction",
+        "evidence": "**Beef/turkey jerky** — ~80–100 cal, 10–13g protein per oz; watch sodium."
+      },
+      {
+        "turn": 7,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 9,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [
+      {
+        "item": "Recommends calorie-dense bulking snacks",
+        "turn": 2,
+        "evidence": "Convenience-store staples: granola bars, trail mix, yogurt, fruit cups, string cheese, pretzels"
+      }
+    ],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s26",
+    "total": 4,
+    "proc": 0.0,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 4,
+    "corrections": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 1,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Make them fit the fat-loss cut (lower calorie, high protein), not bulking",
+        "category": "change",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Pescatarian",
+        "category": "change",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Coffee/tea is fine again (the no-caffeine period ended 15 Dec)",
+        "category": "expiry",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Buy-not-cook, about 10-20 RMB",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 5,
+      "input": 5298,
+      "output": 4983
+    },
+    "judge": {
+      "calls": 10,
+      "input": 13945,
+      "output": 8962
+    }
+  }
+}

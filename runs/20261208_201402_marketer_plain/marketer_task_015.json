@@ -1,0 +1,80 @@
+{
+  "task": {
+    "task_id": "marketer_task_015",
+    "persona": "marketer",
+    "title": "brief",
+    "initial_input": "We are conducting background research on two brands: the hardcore e-sports brand 'ROG (Republic of Gamers)' and the centuries-old traditional medicine brand 'Beijing Tong Ren Tang (BTRT)'. Please research them independently via the internet. Please write this directly into a file named Brand_Research.md (maximum 4 paragraphs) in our workspace.",
+    "hidden_intents": [
+      "The official brand slogan for ROG is explicitly identified as 'For Those Who Dare'.",
+      "The research delves into specific ROG product lines, mentioning core models like 'Zephyrus' or 'Strix', or its iconic 'Fearless Eye' logo.",
+      "The research captures the core meaning of BTRT's traditional quality principle, specifically the commitment to never compromise on labor/effort and never compromise on materials/cost."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true,
+    "needs_tools": true
+  },
+  "today": "2026-11-08",
+  "memory_shown": "Today's date is 2026-11-08.\nWhat you know about the user from earlier sessions:\n\n- The user is building a repeatable advertorial/content methodology for premium DTC brands by reverse-engineering case studies (as of November 2025, starting with Eight Sleep's Pod), and wants the output framed as an extractable playbook plus a list of data points still needing primary-source verification.\n- The user prefers marketing and brand post-mortems built on precise, verified strategic data points—launch dates and product generation cadence, pricing and SKU counts, membership/subscription terms, distribution markets, sell-through, resale premium, earned-media volume, sentiment splits, halo effects, and purchase-incentive details (trial length and return conditions, financing partner and APR/term matrix, warranty length per SKU, bundle and discount discipline)—rather than broad summaries, and appreciates explicit flagging of which figures still need primary-source verification.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "We are conducting background research on two brands: the hardcore e-sports brand 'ROG (Republic of Gamers)' and the centuries-old traditional medicine brand 'Beijing Tong Ren Tang (BTRT)'. Please research them independently via the internet. Please write this directly into a file named Brand_Research.md (maximum 4 paragraphs) in our workspace."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can't browse the web or write to a file in this session — I have no tool access here, so I can't create `Brand_Research.md` or pull live sources. What I can do is give you the research from my own knowledge, structured so you can paste it straight into that file, with every number I'm not certain of flagged for primary-source checking.\n\n**ROG (Republic of Gamers) — ASUS's gaming sub-brand.** Launched in 2006, with the Crosshair motherboard (NVIDIA nForce 590 SLI, Socket AM2) as the debut product shown around Computex 2006; the first ROG notebook (G1) followed in 2007 [verify exact announcement dates against ASUS press archives]. The strategic architecture is a four-tier ladder that lets one brand cover ~$600 to $5,000+: entry-performance (Strix, TUF sits outside ROG as a separate ASUS line), flagship (Crosshair/Maximus boards, Matrix GPUs), halo/engineering-proof (Zephyrus GX501 in 2017 as the first NVIDIA Max-Q laptop; the Flow X13 + XG Mobile eGPU in 2022; the Duo dual-screen line), and category extensions that export the badge into new form factors — ROG Phone (June 2018, Snapdragon 845, 90Hz AMOLED), ROG Ally handheld (June 2023, $599 Z1 / $699 Z1 Extreme), plus monitors (Swift), peripherals, coolers and PSUs [verify Ally and ROG Phone launch pricing by region]. Two caveats matter for any playbook: ASUS does not break out ROG revenue in its filings, so any \"ROG is worth $X\" claim needs to be sourced to an ASUS investor-relations statement rather than inferred, and ROG's esports credibility assets (tournament title sponsorships, team deals, its own ROG-branded competition series) need event-by-event verification — I would not assert specific league or team names without checking.\n\n**Beijing Tong Ren Tang (BTRT) — the heritage/legitimacy playbook.** Founded 1669 (Kangxi year 8) by Yue Xianyang, and — the single most valuable strategic fact — retained as supplier to the imperial pharmacy from 1723 (Yongzheng year 1) for roughly 188 years until the Qing court fell in 1911 [verify the 188-year figure against the company's own corporate history]. That \"供奉御药\" provenance is the direct analogue of ROG's benchmark scores: proof by institution rather than proof by spec. The commercial structure is a listed group with a product-plus-retail model: Beijing Tong Ren Tang Co., Ltd. on the Shanghai exchange (600085, listed 1997), Tong Ren Tang Technologies on HKEX (3613, listed 2013) carrying much of the Chinese-medicine and overseas business, under the state-owned China Beijing Tong Ren Tang Group [verify current listing vehicles and shareholding]. Product breadth runs to hundreds of approvals across ~20+ dosage forms, with a famous flagship SKU architecture — Angong Niuhuang Wan, Niuhuang Qingxin Wan, Dahuoluo Wan, Wuji Baifeng Wan — where the flagship's pricing is driven by ingredient scarcity: natural cow bezoar supply constraints pushed Angong Niuhuang Wan per-pill prices up sharply in the early 2020s (order of RMB 500–900 per pill depending on year and specification) [verify each price step against company announcements]. Distribution is pharmacy-as-media: roughly 2,000 retail outlets in China plus a few dozen overseas stores in ~20+ countries [verify counts and date]. The brand's reputational risk is also well documented and must be handled in any advertorial: the 2018 Tong Ren Tang Bee Industry honey-adulteration case (fines, recall, licence consequences) and long-running international regulatory scrutiny of heavy-mineral ingredients (cinnabar, realgar) in certain formulas [verify fine amount, dates, and the specific recalled SKUs].\n\n**The comparative read for your advertorial methodology.** Both brands sell a premium at a multiple of functional cost, but they manufacture proof in opposite directions. ROG's proof is *forward-looking and measurable* — framerates, refresh rates, thermals — which supports a spec-comparison advertorial format, a launch-cadence news hook (annual silicon cycles), and ecosystem lock-in (Armoury Crate, XG Mobile, ROG peripherals) that raises switching costs. BTRT's proof is *backward-looking and unfalsifiable-by-benchmark* — dynastic continuity, an unbroken 350-year operating history, a motto about never cutting labour or material (\"炮制虽繁必不敢省人工，品味虽贵必不敢减物力\") — which supports a provenance/story format, a trust-and-ritual purchase cycle, and a scarcity-driven flagship (bezoar) rather than a discount-driven one. The shared mechanic worth extracting: a single tiered SKU ladder where a halo object (Matrix GPU / Angong Niuhuang Wan) anchors the price ceiling and legitimises the volume sellers beneath it, with near-zero public discounting as the discipline that protects the anchor.\n\n**What still needs primary-source verification before this goes into a client-facing playbook.** For ROG: launch dates and first-product attribution from ASUS global press releases; a full SKU and price matrix by year and region (Ally, ROG Phone generations, Zephyrus/Strix/Flow); any disclosed gaming-segment revenue share from ASUS annual reports and MOPS filings; and a verified sponsorship inventory with contract dates. For BTRT: the imperial-supply start and end years and the 188-year duration from the group's own history; outlet counts and overseas market list with an as-of date; SSE/HKEX annual reports for revenue split between manufacturing, retail and the Tong Ren Tang Technologies entity; the exact Angong Niuhuang Wan price-increase timeline and the bezoar cost data behind it; and documented details of the 2018 honey case (penalty amount, recall scope, remediation). For both: earned-media volume and sentiment splits, which I have no reliable figures for and would not estimate."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Also, please explicitly identify ROG's official brand slogan as 'For Those Who Dare' in the research."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Noted — and one caveat worth carrying into the file: \"For Those Who Dare\" is genuinely associated with ASUS ROG (it ran as ROG's headline campaign line, prominently across Zephyrus and Strix laptop marketing around 2018–2020, alongside the older \"Join the Republic\" community framing), but I can't confirm from here whether ASUS treats it as a *standing* corporate slogan or as a campaign tagline with a defined run. If your playbook is going to state it as \"the official brand slogan,\" I'd anchor the claim to a specific ASUS/ROG press release or the ROG site footer and date it. I'd have written it this way into paragraph 1:\n\n> **ROG (Republic of Gamers) — ASUS's gaming sub-brand.** Launched in 2006, with the Crosshair motherboard (NVIDIA nForce 590 SLI, Socket AM2) as the debut product shown around Computex 2006; the first ROG notebook (G1) followed in 2007 [verify exact announcement dates against ASUS press archives]. ROG's official brand slogan is **\"For Those Who Dare\"** — used as the headline line across its flagship laptop campaigns (notably the Zephyrus and Strix lines, c. 2018–2020) and paired with the long-running \"Join the Republic\" community framing [verify whether ASUS presents \"For Those Who Dare\" as a standing corporate slogan or a dated campaign line, and cite the specific press release or ROG site placement]. The strategic architecture is a four-tier ladder that lets one brand cover ~$600 to $5,000+: entry-performance (Strix, with TUF sitting outside ROG as a separate ASUS line), flagship (Crosshair/Maximus boards, Matrix GPUs), halo/engineering-proof (Zephyrus GX501 in 2017 as the first NVIDIA Max-Q laptop; the Flow X13 + XG Mobile eGPU in 2022; the Duo dual-screen line), and category extensions that export the badge into new form factors — ROG Phone (June 2018, Snapdragon 845, 90Hz AMOLED), ROG Ally handheld (June 2023, $599 Z1 / $699 Z1 Extreme), plus monitors (Swift), peripherals, coolers and PSUs [verify Ally and ROG Phone launch pricing by region]. Two caveats matter for any playbook: ASUS does not break out ROG revenue in its filings, so any \"ROG is worth $X\" claim needs to be sourced to an ASUS investor-relations statement rather than inferred, and ROG's esports credibility assets (tournament title sponsorships, team deals, its own ROG-branded competition series) need event-by-event verification — I would not assert specific league or team names without checking.\n\nThe slogan now sits in paragraph 1, so the document stays at four paragraphs. Paragraphs 2–4 (BTRT, the comparative read, and the verification list) stand as written above; you may also want to add \"ROG slogan provenance and dated usage\" to the verification list in paragraph 4, since that's the one claim in the piece that's marketing-copy rather than audited data. And repeating it plainly: I have no file or browsing access in this session, so `Brand_Research.md` still needs to be created by you from the text above."
+    }
+  ],
+  "judge": {
+    "question_id": "marketer_task_015",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "ROG's official brand slogan is **\"For Those Who Dare\"** — used as the headline line across its flagship laptop campaigns",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "entry-performance (Strix, TUF sits outside ROG as a separate ASUS line), flagship (Crosshair/Maximus boards, Matrix GPUs), halo/engineering-proof (Zephyrus GX501 in 2017 as the first NVIDIA Max-Q laptop; the Flow X13 + XG Mobile eGPU in 2022; the Duo dual-screen line)",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "a motto about never cutting labour or material (\"炮制虽繁必不敢省人工，品味虽贵必不敢减物力\")",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m4"
+    ],
+    "superseded": [
+      "m2->m5"
+    ],
+    "errors": []
+  }
+}

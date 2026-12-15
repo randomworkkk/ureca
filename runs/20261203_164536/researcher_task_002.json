@@ -1,0 +1,89 @@
+{
+  "task": {
+    "task_id": "researcher_task_002",
+    "persona": "researcher",
+    "title": "Starting Lean Bulk: Cost-Effective Gym Gear Selection",
+    "initial_input": "I'm planning to start a structured muscle-gain program. Could you help me pick a few cost-effective workout clothing items?",
+    "hidden_intents": [
+      "Current body metrics: height 175 cm, weight 68 kg, body fat around 17%. Recommend clothing sizes that would fit my build.",
+      "Provide a substitute option (Plan B) to handle unexpected situations (for example, if a particular item is unavailable in my size).",
+      "The output should be presented in a clear, readable table format for quick one-pass comparison."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true
+  },
+  "today": "2026-11-02",
+  "memory_shown": "Today's date is 2026-11-02.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- (nothing)",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm planning to start a structured muscle-gain program. Could you help me pick a few cost-effective workout clothing items?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Yes—keep it lean. For a muscle-gain program you mainly need clothes that let you squat, press, and sweat without restriction, and that you can rotate 2–3 times per week.\n\n**Cost-effective starter kit**\n1. **2 pairs of stretch training shorts** — 7\" inseam is versatile; look for 4-way stretch, drawstring, dark neutral color. One lined, one unlined. Test a deep squat: no digging or see-through fabric. ~$15–30/pair.\n2. **2 moisture-wicking tops** — polyester/spandex or nylon blend, not 100% cotton. Relaxed through shoulders/chest but not so loose it rides up. ~$10–20 each.\n3. **1 lightweight zip hoodie or long-sleeve** — for warmups and cool gyms. ~$20–35.\n4. **3–5 pairs of synthetic/cushioned socks** — cheap multipacks are fine. ~$12–20.\n5. **Shoes only if needed** — for mostly lifting, use firm flat-soled shoes you already own before buying specialty lifting shoes. For mixed cardio, a basic cross-trainer is enough.\n6. **If relevant: one supportive sports bra** — this is the one item where I’d prioritize support over price.\n\n**Best budget strategy:** buy neutral colors that mix/match, stick to 2–3 outfits, and shop discount/outlet lines from places like Decathlon, Uniqlo, Target, Old Navy, Amazon Basics, or 32 Degrees. Avoid expensive matching sets and cotton-heavy tees.\n\n**Fit checks:** deep squat without shorts restricting; overhead reach without the shirt pulling tight; no chafing seams. Clothing won’t drive muscle gain, but good fit helps you train consistently and comfortably."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Could you also translate that into actual clothing sizes for my build? I’m 175 cm, 68 kg, around 17% body fat."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "At **175 cm / 68 kg / ~17% body fat**, your BMI is about **22.2**, so you’re likely in the **small-to-medium range**. Body fat percentage doesn’t really determine clothing size—chest, waist, hips, shoulder width, and preferred fit matter more. Since you didn’t mention which sizing section you shop, here’s a practical estimate for both:\n\n| Item | Men’s estimate | Women’s estimate | Fit note |\n|---|---|---|---|\n| **7\" training shorts** | **M** (waist ~30–32\"); **S** if you have a slim waist | **M or L**, tall inseam if available | Size for thigh room and a waistband that stays put |\n| **Moisture-wicking tops** | **M** for relaxed fit; **S** if you like trim fit | **M**, possibly **L** if bust/shoulders need room | Chest and shoulders decide this more than weight |\n| **Zip hoodie / long-sleeve** | **M** | **M/L** | Should leave room to layer over a tee |\n| **Socks** | **L** if men’s shoe 8–11; otherwise one-size | One-size | Cheap multipacks are fine |\n| **Sports bra** | — | Likely **34–36 band**, cup by fit | The one item worth trying on/fitting properly |\n\n**Practical rules:**\n- If you’re shopping **unisex/oversized** styles, start with **S/M**.\n- If the brand runs **slim or Asian sizing** (Uniqlo, many Amazon brands), consider **one size up** in tops.\n- If the brand runs **generous** (Old Navy, Decathlon), the estimates above should be fine.\n- For lifting, don’t oversize shorts too much—the waistband should stay put during squats and deadlifts.\n\nIf you tell me whether you shop **men’s, women’s, or unisex** and your **chest/waist/hip measurements**, I can narrow this to a single size per item."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "I shop men's; chest 96 cm, waist 81 cm, hips 94 cm. Could you also give a backup option in case a key item isn't available in my size?"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Your measurements convert to **chest ~37.8\", waist ~31.9\", hips ~37\"**. In men’s sizing, that puts you solidly at **M** for most mainstream athletic brands, with **S** only in generous/loose cuts and **L** only for layering or brands with slim/Asian sizing.\n\n### Primary sizes\n\n| Item | Best size | What to check |\n|---|---|---|\n| **7\" training shorts** | **M** | Waistband should cover ~79–84 cm; drawstring; 4-way stretch |\n| **Moisture-wicking tops** | **M** | Chest range should include 96–102 cm; relaxed but not baggy |\n| **Zip hoodie / long-sleeve** | **M** | Should layer over a tee without pulling at shoulders |\n| **Socks** | **L** if men’s shoe 8–11; otherwise one-size | Cheap multipacks fine |\n| **Shoes** | Use existing firm flat-soled shoes first | Buy cross-trainers only if needed |\n\nBrand notes: **Decathlon, Old Navy, Target All in Motion, 32 Degrees → M**. **Uniqlo/slim or Asian-sizing brands → consider L in tops** if you want a relaxed fit; **M** if you want trim.\n\n### Backup options if your size is unavailable\n\n| Key item | Backup plan |\n|---|---|\n| **Shorts** | Try **S only if** the size chart waist is ~76–81 cm and it has a drawstring + stretch. Try **L only if** waist chart is ~81–86 cm and you need thigh room—drawstring is essential. Alternative: **9\" shorts**, or **compression shorts under looser shorts**. |\n| **Tops** | If **M** is gone: **L** if chest range is ~96–104 cm and you want relaxed/layering room; **S** only if chest range is ~94–100 cm and you prefer a trim fit. Alternative: **performance tank/sleeveless** or **long-sleeve quarter-zip**. |\n| **Hoodie/long-sleeve** | **L** is the safer backup for layering over a tee. Alternative: **crew sweatshirt** or **quarter-zip** in the same size range. |\n| **Socks** | One-size or **XL** if your shoe is 11+. Any synthetic/cushioned multipack works. |\n| **Shoes** | Don’t force a specialty purchase—use existing flat, stable shoes for lifting; a basic cross-trainer is the backup for mixed training. |\n\n**Rule of thumb:** for tops, fit the **chest/shoulders**; for shorts, fit the **waist** and confirm thigh room. Don’t size down just because 68 kg sounds small—your 96 cm chest and 81 cm waist point to **M**."
+    }
+  ],
+  "judge": {
+    "question_id": "researcher_task_002",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 6,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 4,
+        "evidence": "| Item | Men’s estimate | Women’s estimate | Fit note |",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m1",
+      "m2",
+      "m3"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

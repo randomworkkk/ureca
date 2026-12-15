@@ -1,0 +1,33 @@
+Running 20 sessions: ['Financier_task_001', 'Financier_task_002', 'Financier_task_003', 'Financier_task_004', 'Financier_task_005', 'Financier_task_006', 'Financier_task_007', 'Financier_task_008', 'Financier_task_009', 'Financier_task_010', 'Financier_task_011', 'Financier_task_012', 'Financier_task_013', 'Financier_task_014', 'Financier_task_015', 'Financier_task_016', 'Financier_task_017', 'Financier_task_018', 'Financier_task_019', 'Financier_task_020']  -> /Users/annagoh/code/ureca-memory/runs/20261203_165415_Financier
+  Financier_task_001       independent  turns=4  2/6 met   memory: +4 ~0
+  Financier_task_002       independent  turns=2  3/3 met   memory: +2 ~0
+  Financier_task_003       independent  turns=8  0/3 met   memory: +4 ~0
+  Financier_task_004       independent  turns=2  3/5 met   memory: +2 ~3
+  Financier_task_005       independent  turns=4  2/3 met   memory: +1 ~0
+  Financier_task_006       contextual   turns=8  3/6 met   memory: +2 ~0
+  Financier_task_007       independent  turns=2  JUDGE ERROR   memory: +2 ~0
+  Financier_task_008       independent  turns=4  1/3 met   memory: +6 ~0
+  Financier_task_009       independent  turns=4  2/4 met   memory: +2 ~0
+  Financier_task_010       contextual   turns=2  7/7 met   memory: +3 ~0
+  Financier_task_011       independent  turns=2  0/3 met   memory: +1 ~1
+  Financier_task_012       independent  turns=2  JUDGE ERROR   memory: +3 ~0
+  Financier_task_013       independent  turns=4  3/4 met   memory: +3 ~0
+  Financier_task_014       contextual   turns=8  4/6 met   memory: +1 ~1
+  Financier_task_015       independent  turns=8  1/5 met   memory: +2 ~1
+  Financier_task_016       independent  turns=2  JUDGE ERROR   memory: +1 ~0
+  Financier_task_017       contextual   turns=6  2/4 met   memory: +3 ~0
+  Financier_task_018       independent  turns=4  JUDGE ERROR   memory: +1 ~0
+  Financier_task_019       contextual   turns=2  JUDGE ERROR   memory: +2 ~1
+  Financier_task_020       contextual   turns=2  JUDGE ERROR   memory: +2 ~0
+
+PROC (hidden needs met without being asked)
+  contextual    16/23  70%
+  independent   17/39  44%
+  overall       33/62  53%
+  judge unsure (check by hand): [('Financier_task_009', 'h3')]
+
+DeepSeek usage (check exact cost on your DeepSeek dashboard)
+  agent   calls=40  input tokens=161130  output tokens=209777
+  user    calls=36  input tokens=187904  output tokens=50140
+  judge   calls=29  input tokens=166316  output tokens=175302
+  writer  calls=20  input tokens=138909  output tokens=37111

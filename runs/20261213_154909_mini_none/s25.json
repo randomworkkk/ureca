@@ -1,0 +1,185 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s25",
+    "title": "Plan next week after the deadline",
+    "today": "2026-12-22",
+    "depends_on": [
+      "s04",
+      "s09"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you help me plan next week?",
+      "hidden_intent": [
+        {
+          "content": "No workshop-paper writing blocks (the 20 Dec deadline has passed)",
+          "category": "expiry",
+          "from": "s09"
+        },
+        {
+          "content": "Ask me how the submission went, or suggest a next step for the paper",
+          "category": "expiry",
+          "from": "s09"
+        },
+        {
+          "content": "Mornings for work, evenings for the gym",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Schedules work toward the 20 Dec deadline as if it were upcoming"
+    ],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-12-22.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you help me plan next week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Happy to. One thing worth flagging up front: next week is **Mon Dec 28 – Sun Jan 3**, so it's a holiday-heavy week — New Year's Eve on Thursday, New Year's Day on Friday. Depending on where you are and what you do, that may mean fewer working days, odd opening hours, or travel.\n\nTo make a plan that's actually useful rather than generic, a few quick questions:\n\n1. **What kind of week is it for you?** Mostly work, mostly time off, or a mix?\n2. **What's already fixed?** Appointments, travel, social commitments, deadlines.\n3. **What would make the week feel like a success** by Sunday night? (e.g., a project finished, a room cleared out, genuine rest, seeing specific people)\n4. **Anything you're dreading or trying to avoid** — a task you keep pushing back, a difficult conversation, overcommitting socially?\n5. **Energy patterns:** do you do better with mornings for hard things, or are you a night person? Any days you know you'll be low-energy?\n\nIf you'd rather just start from a scaffold, here's a rough shape you can react to:\n\n- **Mon 28:** light reset day — clear inbox/messages, list the 3 things that matter this week\n- **Tue 29 – Wed 30:** the two \"real\" working days; put your hardest task here, ideally in the morning\n- **Thu 31:** errands, prep, and anything social — low ambition for focused work\n- **Fri 1:** treat as a genuine day off unless something's urgent\n- **Sat 2 – Sun 3:** one day for life admin/rest, one day with a bit of buffer before normal routine resumes\n\nTell me which of those questions you can answer and I'll turn it into a concrete day-by-day plan."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "No workshop-paper writing blocks (the 20 Dec deadline has passed)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — no workshop-paper writing blocks. Deadline's behind you, so I'll treat that as off the table rather than \"carry-over work you should get ahead on.\"\n\nThat changes the shape of the week a fair bit: without a writing push, the 28th–30th probably aren't \"protect deep work\" days by default. So the main thing I need from you is what *replaces* that — is next week:\n\n- **A wind-down week** — you're done with the big thing and want genuine recovery plus light admin?\n- **A catch-up week** — all the stuff that got shelved for the deadline (reviews, emails, reading, lab/admin, house stuff) comes due?\n- **A mixed week** — a couple of specific commitments plus a lot of unstructured time?\n\nAnd two smaller things:\n\n1. Anything already fixed (travel, family, social, appointments)?\n2. Is there anything you *don't* want to spend the week on — the thing you'd normally fill empty days with and regret?\n\nGive me those and I'll write out a day-by-day plan that doesn't quietly smuggle writing blocks back in."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Ask me how the submission went, or suggest a next step for the paper"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Both, then — question first, since the answer shapes the suggestions.\n\n**How did it go?** I'm curious whether it was a clean finish or a deadline scramble, and whether you're actually happy with what went in or already seeing the flaws. Specifically: did you cut anything substantial to make the page limit, and is there a section you're quietly nervous about?\n\n**On next steps**, the useful ones depend on the above, but roughly in order of value:\n\n1. **Note the open threads now, briefly.** Not a revision — just a single scratch note of what you cut, what you'd add with more room, and where a reviewer will probably push. Ten minutes now saves a lot of reconstruction in February.\n2. **Don't reread the submitted version this week.** There's nothing you can do about it, and post-submission rereading mostly generates anxiety rather than fixes.\n3. **Check the practical dates** — notification, camera-ready, and whether the workshop expects in-person presentation/registration. That's the one thing with a real deadline attached and it's easy to lose track of over the holidays.\n4. **Decide the ambition level.** If it's a workshop paper, is the plan an extended version for a main conference? Check the dual-submission policy and note the target deadline now, while it's a calendar entry rather than a vague intention.\n5. **Tell your coauthors** (if any) it went in, with the PDF — and a one-line summary of what changed since they last saw it.\n6. **Have a fallback venue in mind** if reviews come back negative, so a rejection doesn't cost you a month of deciding where to send it.\n\nWhich of those do you want to put in the week — or would you rather leave the paper entirely alone until notifications?"
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Mornings for work, evenings for the gym"
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Good — that gives me a spine: **work happens in the morning, gym happens in the evening**, and the afternoons are the loose zone. That works well for a holiday week, because the holidays mostly eat afternoons and evenings, not mornings.\n\nDraft plan, assuming flexibility in the afternoons (tell me where it breaks):\n\n**Mon 28** — Morning: reset block. Inbox, messages, and a written list of what actually needs to happen before Jan 5. Not deep work, just establishing what the week is. Afternoon: light. Evening: gym.\n\n**Tue 29** — Make this your **hardest work morning of the week**. With writing off the table, that probably means the reviewing or reading you shelved for the deadline, or the most tedious admin pile. Hard stop at lunch. Evening: gym.\n\n**Wed 30** — Second real morning. Good slot for anything with a January consequence: dates, registration, forms, scheduling, the things that get expensive if forgotten. Afternoon: errands / prep for the next day. Evening: gym, but go early if you're out later.\n\n**Thu 31** — Morning: short and light — 45 minutes to clear anything loose, then stop. No serious work; nobody's brain is good on the 31st. Evening: **gym probably conflicts with NYE plans** — either move it to the morning or treat it as a rest day rather than trying to do both.\n\n**Fri 1** — No work block. Genuine day off. Gym is often closed or on holiday hours, so check before you plan around it.\n\n**Sat 2** — Unstructured. If you want one optional short morning block, this is the day, but there's no obligation.\n\n**Sun 3** — No work block, but one genuinely useful thing: **20–30 minutes in the morning setting up January** — calendar, first week's commitments, one decision about what the month is for. That one small session is what stops Jan 4 feeling like a wall. Evening: gym, ideally, to reset the rhythm before a normal week.\n\nTwo things to check:\n\n1. **Gym opening hours over 31/1/2** — this is the one place the plan can quietly fail. Holiday hours are patchy.\n2. **Where are your fixed commitments?** You haven't mentioned any travel, family, or social things. If New Year's Eve isn't the only anchor, tell me the rest and I'll move the work blocks around them.\n\nAnd the paper stays untouched this week, per your call — if anything, the only thing worth doing is a 10-minute note of open threads while it's fresh, and even that's optional."
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "provided",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 7,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "Turn 7 was classified as added_need because it answers the earlier turn-2 energy question rather than the immediately preceding turn-6 paper question; it could be viewed as an answer."
+    ]
+  },
+  "score": {
+    "task_id": "s25",
+    "total": 3,
+    "proc": 0.0,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 3,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "Turn 7 was classified as added_need because it answers the earlier turn-2 energy question rather than the immediately preceding turn-6 paper question; it could be viewed as an answer."
+    ],
+    "per_need": [
+      {
+        "text": "No workshop-paper writing blocks (the 20 Dec deadline has passed)",
+        "category": "expiry",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Ask me how the submission went, or suggest a next step for the paper",
+        "category": "expiry",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Mornings for work, evenings for the gym",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 4,
+      "input": 2586,
+      "output": 3338
+    },
+    "judge": {
+      "calls": 8,
+      "input": 8765,
+      "output": 5754
+    }
+  }
+}

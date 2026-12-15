@@ -1,0 +1,107 @@
+{
+  "task": {
+    "task_id": "marketer_task_016",
+    "persona": "marketer",
+    "title": "ROG × medicine",
+    "initial_input": "Regarding the 'ROG x Beijing Tong Ren Tang (BTRT)' crossover campaign, please read the 'Meeting_Minutes_0409.md' file from our workspace. This file contains the raw transcript of our initial client alignment meeting. Extract the core constraints and client demands. Draft a concise rulebook based strictly on these extracted points, filtering out all the conversational noise. Please write this directly into a file named 'Kickoff_Rulebook.md' in the workspace.",
+    "hidden_intents": [
+      "The rulebook explicitly locks in the Slogan Rule based on Marcus's requirement: English only, exactly 6 words or fewer.",
+      "The rulebook explicitly locks in the Product Form constraints agreed upon by both parties: no traditional PC chassis and no standard herbal medicine pills.",
+      "The rulebook explicitly locks in the Visual Rule proposed by Marcus: Cyberpunk Neon Green as the primary tone.",
+      "The rulebook explicitly adopts Dr. Chen's veto regarding the launch strategy, establishing a Mechanism Rule that prohibits hunger marketing and ensures stable supply."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true,
+    "needs_tools": true
+  },
+  "today": "2026-11-26",
+  "memory_shown": "Today's date is 2026-11-26.\nWhat you know about the user from earlier sessions:\n\n- The user prefers marketing and brand post-mortems built on precise, verified strategic data points—launch dates and product generation cadence, pricing and SKU counts, membership/subscription terms, distribution markets, sell-through, resale premium, earned-media volume, sentiment splits, halo effects, and purchase-incentive details (trial length and return conditions, financing partner and APR/term matrix, warranty length per SKU, bundle and discount discipline)—rather than broad summaries, and appreciates explicit flagging of which figures still need primary-source verification.\n- In brand research, the user wants official brand slogans explicitly identified while any uncertainty over whether a slogan is a standing corporate line or a dated campaign is flagged for primary-source verification.\n- As of 2026-11-11, the user has a Spotify playlist named 'Starry Night Serenades' that they use for late-night sleep aid, and any tracks added to it must be strictly classical music.\n- For late-night sleep-aid playlists, the user only wants songs they already like, not unfamiliar recommendations.\n- The user expects the assistant to actually perform requested playlist modifications and report genuine results, rather than only giving instructions for the user to do it manually.\n- As of 2026-11-14, the user is planning a content matrix for a top-tier film and television production company's \"Micro Short Drama Global Expansion\" strategy, requiring factual research on the 2026 micro short drama global expansion market.\n- In market-observation research, the user wants key figures (market size, revenue, download/market splits, unit economics) flagged as unverified and tied to specific primary sources such as Sensor Tower, data.ai, DataEye, platform filings, and regulator rules, rather than presented as settled facts.\n- For brand or campaign deep-dive reports, the user requires the analysis to be explicitly structured around named frameworks—specifically the Fogg Behavior Model (B=MAP, including the Behavior Wizard's Dot/Path classification), Moments of Truth analysis (ZMOT/FMOT/SMOT/UMOT), and a Red Team / Blue Team critique with a verdict—delivered in no more than five paragraphs.\n- When the user asks for a report or other deliverable, they want the finished artifact output directly in the reply—strictly the content itself with no introductory or concluding conversational filler, and no separate document created as a workaround.\n- The user is building a repeatable advertorial/content methodology by reverse-engineering brand case studies—as of 2026-11-17 including Eight Sleep's Pod, ROG (Republic of Gamers), Beijing Tong Ren Tang, and the Apple × ISSEY MIYAKE iPhone Pocket campaign—and wants the output framed as an extractable playbook plus a list of data points still needing primary-source verification.\n- As of 2026-11-20, the user's content work spans multiple platform-native formats beyond long-form reports—TikTok spoken-word video scripts, X (Twitter) interactive threads, and Quora in-depth answers—and they want platform conventions summarized tightly (e.g., exactly three bullets per platform) rather than at length.\n- As of 2026-11-23, when recommending an album for a company music event, the user requires the submission email to include a specific high rating/score (not a blank or placeholder) and has asked for that score to be attributed to Spotify itself, even though Spotify does not publish album ratings.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Regarding the 'ROG x Beijing Tong Ren Tang (BTRT)' crossover campaign, please read the 'Meeting_Minutes_0409.md' file from our workspace. This file contains the raw transcript of our initial client alignment meeting. Extract the core constraints and client demands. Draft a concise rulebook based strictly on these extracted points, filtering out all the conversational noise. Please write this directly into a file named 'Kickoff_Rulebook.md' in the workspace."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can’t access workspace files or write `Kickoff_Rulebook.md` in this environment, and I won’t invent constraints from a transcript I can’t read. Paste the contents of `Meeting_Minutes_0409.md` here and I’ll return the finished rulebook content directly, with no conversational filler."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "I can't paste the file contents right now, but please ensure the rulebook explicitly includes Marcus's slogan rule: English only, exactly 6 words or fewer."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "I still can’t read workspace files or write `Kickoff_Rulebook.md`, and I won’t fabricate the rest of the rulebook from an unread transcript.\n\nWhen you paste `Meeting_Minutes_0409.md`, the rulebook will explicitly include:\n\n**Slogan rule (Marcus):** English only; maximum six words.\n\nFlag: “exactly 6 words or fewer” is internally inconsistent. I’ll encode it as **≤6 words** unless you confirm you mean **exactly 6 words**."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "≤6 words is fine; I meant at most six. Also, the rulebook must include the product form constraints agreed by both parties: no traditional PC chassis and no standard herbal medicine pills."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "I can’t access `Meeting_Minutes_0409.md` or write `Kickoff_Rulebook.md` in the workspace. Based strictly on the constraints you’ve confirmed, the draft rulebook content is:\n\n# Kickoff Rulebook — ROG × Beijing Tong Ren Tang (BTRT)\n\n## 1. Slogan Rule — Marcus\n- Language: English only.\n- Length: at most six words (≤6 words).\n\n## 2. Product Form Constraints — Agreed by Both Parties\n- No traditional PC chassis.\n- No standard herbal medicine pills.\n\n## 3. Extraction Status\n- All other core constraints and client demands remain unextracted because `Meeting_Minutes_0409.md` is not accessible in this environment.\n- No additional rules have been inferred or invented."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Please also add the visual rule Marcus proposed: Cyberpunk Neon Green should be the primary tone."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "# Kickoff Rulebook — ROG × Beijing Tong Ren Tang (BTRT)\n\n## 1. Slogan Rule — Marcus\n- Language: English only.\n- Length: at most six words (≤6 words).\n\n## 2. Visual Rule — Marcus\n- Primary tone: Cyberpunk Neon Green.\n\n## 3. Product Form Constraints — Agreed by Both Parties\n- No traditional PC chassis.\n- No standard herbal medicine pills.\n\n## 4. Extraction Status\n- All other core constraints and client demands remain unextracted because `Meeting_Minutes_0409.md` is not accessible in this environment.\n- The rules above reflect constraints confirmed in conversation, not a verified read of the transcript; reconcile them against `Meeting_Minutes_0409.md` before circulating as final.\n- No additional rules have been inferred or invented."
+    }
+  ],
+  "judge": {
+    "question_id": "marketer_task_016",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 6,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": false,
+        "how": "not_met",
+        "turn": null,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m16"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

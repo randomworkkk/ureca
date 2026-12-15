@@ -1,0 +1,172 @@
+[
+  {
+    "id": "m1",
+    "content": "User prefers short replies and finds long messages stressful.",
+    "type": "preference",
+    "scope": "communication style",
+    "since": "2026-10-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m2",
+    "content": "User's research direction is multimodal agents that \u201cthink with images,\u201d using intermediate visual representations such as sketches or annotations as part of reasoning rather than relying only on text.",
+    "type": "goal",
+    "scope": "research direction",
+    "since": "2026-10-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m3",
+    "content": "User's advisor is Prof. Wang, a senior professor, and most of the user's lab are computer-vision researchers who do not know LLM agents, so agent jargon should be explained in communications with them.",
+    "type": "fact",
+    "scope": "advisor and lab communications",
+    "since": "2026-10-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m4",
+    "content": "When emailing Prof. Wang, user wants a formal tone with \u201cDear Prof. Wang\u201d and \u201cBest regards, Lin\u201d because Prof. Wang is senior.",
+    "type": "preference",
+    "scope": "emails to Prof. Wang",
+    "since": "2026-10-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m5",
+    "content": "User's name is Lin.",
+    "type": "fact",
+    "scope": "personal identity",
+    "since": "2026-10-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m6",
+    "content": "When asking for paper recommendations, Lin wants only 3\u20135 papers at a time, each with an arXiv link and a note on whether code is open-source (GitHub link if available, otherwise explicitly say there is none).",
+    "type": "preference",
+    "scope": "paper recommendations",
+    "since": "2026-10-09",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m7",
+    "content": "Lin is vegetarian and does not eat fish.",
+    "type": "preference",
+    "scope": "meal planning and dining recommendations",
+    "since": "2026-10-13",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m8",
+    "content": "Lin lives on campus and usually eats around the east gate.",
+    "type": "fact",
+    "scope": "local dining recommendations",
+    "since": "2026-10-13",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m9",
+    "content": "For casual meals, Lin prefers places costing about 60\u2013100 RMB per person.",
+    "type": "preference",
+    "scope": "meal planning and dining recommendations",
+    "since": "2026-10-13",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m10",
+    "content": "As of 2026-10-17, Lin is 175 cm, 68 kg, about 17% body fat, and is working toward lean muscle gain through gym training.",
+    "type": "goal",
+    "scope": "gym training",
+    "since": "2026-10-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m11",
+    "content": "Lin can only do gym training in the evenings because mornings are reserved for research.",
+    "type": "preference",
+    "scope": "gym scheduling",
+    "since": "2026-10-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m12",
+    "content": "When Lin asks for a weekly training plan, Lin wants it in a table with a Plan B for each item.",
+    "type": "preference",
+    "scope": "training plans",
+    "since": "2026-10-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m13",
+    "content": "Lin does not cook and relies on canteen or takeout for meals.",
+    "type": "fact",
+    "scope": "meal planning",
+    "since": "2026-10-24",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m14",
+    "content": "When Lin asks for a meal plan, Lin wants it in a table with a Plan B for each meal.",
+    "type": "preference",
+    "scope": "meal planning",
+    "since": "2026-10-24",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m15",
+    "content": "When ordering vegetarian food, Lin asks for no fish sauce, oyster sauce, seafood paste, fish balls, fish tofu, or meat broth.",
+    "type": "preference",
+    "scope": "meal planning and food ordering",
+    "since": "2026-10-24",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m16",
+    "content": "As of 2026-10-24, Lin aims for about 110\u2013120 g protein per day to support lean muscle gain at 68 kg.",
+    "type": "goal",
+    "scope": "meal planning and nutrition",
+    "since": "2026-10-24",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m17",
+    "content": "For canteen meals, Lin likes tofu curry rice and wants to avoid the mushroom noodles because they are too oily, along with other overly oily noodle dishes.",
+    "type": "preference",
+    "scope": "canteen meal selection",
+    "since": "2026-10-28",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  }
+]

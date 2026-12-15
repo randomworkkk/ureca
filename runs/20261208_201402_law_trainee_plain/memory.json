@@ -1,0 +1,252 @@
+[
+  {
+    "id": "m1",
+    "content": "The user is a legal professional who prepares privileged internal case memoranda for partners, including PRC divorce and property-division matters.",
+    "type": "fact",
+    "scope": "legal work",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m4"
+  },
+  {
+    "id": "m2",
+    "content": "When drafting internal legal case memoranda, the user prefers an opening 'Party Profiles in Contrast' module that sets out each party's occupation, income, control over assets, and information asymmetry.",
+    "type": "preference",
+    "scope": "internal legal memoranda",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m18"
+  },
+  {
+    "id": "m3",
+    "content": "When drafting PRC court litigation pleadings, the user prefers each core factual allegation to be immediately followed by its specific statutory basis, using a consistent fact \u2192 legal basis \u2192 application structure.",
+    "type": "preference",
+    "scope": "PRC court litigation pleadings",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m4",
+    "content": "The user is a legal professional who prepares privileged internal case memoranda for partners and drafts first-instance PRC court litigation pleadings for supervising attorney review, including matters such as PRC divorce and property-division cases and sales-contract disputes.",
+    "type": "fact",
+    "scope": "legal practice",
+    "since": "2026-11-05",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m15"
+  },
+  {
+    "id": "m5",
+    "content": "When drafting or revising project compliance review reports, the user requires a single overall compliance risk rating for the entire project development effort on a Low/Medium/High/Critical scale.",
+    "type": "preference",
+    "scope": "compliance review reports",
+    "since": "2026-11-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m6",
+    "content": "When drafting or revising project compliance review reports, the user requires the final compliance review opinion to be stated as just 'Pass' or 'Fail,' not as a narrative.",
+    "type": "preference",
+    "scope": "compliance review reports",
+    "since": "2026-11-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m7",
+    "content": "The user is a legal professional whose work includes preparing or revising project compliance review reports for supervising attorney review.",
+    "type": "fact",
+    "scope": "professional role",
+    "since": "2026-11-08",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m8",
+    "content": "In legal comparable-case research, the user values verification guardrails and does not want fabricated citations, but still expects concrete published cases or \u5178\u578b\u6848\u4f8b to be identified even if each citation is marked as needing verification, rather than only a factor matrix or search leads.",
+    "type": "preference",
+    "scope": "legal comparable-case research and citation practice",
+    "since": "2026-11-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m9",
+    "content": "The user handles PRC labor dispute matters, including preparing preliminary client intake outlines and analyses for labor arbitration claims such as unlawful termination and 2N compensation.",
+    "type": "fact",
+    "scope": "labor dispute practice",
+    "since": "2026-11-11",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m10",
+    "content": "When drafting loan agreements for the user, include a Borrower Repayment Capacity Analysis as a default annex/drafting note (not an operative clause unless instructed otherwise) covering primary and secondary repayment sources, projected free cash flow/DSCR/interest coverage/leverage/liquidity/amortization, downside stress testing and headroom, covenant calibration, collateral/credit support recovery assumptions, and a conclusion on whether repayment capacity is adequate, conditional, or dependent on specified mitigants.",
+    "type": "preference",
+    "scope": "loan agreement drafting",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m11",
+    "content": "When drafting loan agreements for the user, add a final 'Legal Service Fee Calculation' section computing the attorney's fee at 0.1% of the loan amount (using the total committed facility amount for multiple tranches/currencies unless instructed otherwise), showing the loan amount, rate, formula, result in the stated currency with rounding specified, and noting the fee is exclusive of VAT and disbursements unless otherwise stated.",
+    "type": "preference",
+    "scope": "loan agreement drafting",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m12",
+    "content": "The user drafts or reviews loan agreements as part of their legal practice.",
+    "type": "fact",
+    "scope": "legal practice",
+    "since": "2026-11-14",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m13",
+    "content": "The user prepares client-family case analysis reports in criminal defense matters, assessing the likelihood of the client prevailing.",
+    "type": "fact",
+    "scope": "criminal defense client-family reports",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m14",
+    "content": "When preparing client-family case analysis reports, the user wants an objective assessment of the likelihood of prevailing, including candid discussion of favorable and unfavorable factors and approximate probability estimates.",
+    "type": "preference",
+    "scope": "client-family case analysis reports",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m15",
+    "content": "The user is a legal professional who prepares privileged internal case memoranda for partners and drafts first-instance PRC court litigation pleadings for supervising attorney review, including matters such as PRC divorce and property-division cases, sales-contract disputes, and criminal defense matters such as fraud cases.",
+    "type": "fact",
+    "scope": "legal practice - internal memoranda and first-instance pleadings",
+    "since": "2026-11-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m16",
+    "content": "In comparable-case research for PRC divorce/custody disputes, the user wants a standalone numbered section listing the client's own case factors ranked by similarity to the comparable set, with columns for the factor, the client's position, how the factor cut in the comparable cases (frequency and whether it favoured father/mother/neutral), and its effect on the client \u2014 kept separate from (and consistent with) the case-level comparable ranking, and marked 'insufficient information' rather than guessed where the case summary is silent.",
+    "type": "preference",
+    "scope": "comparable-case research and custody case analysis",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m17",
+    "content": "The user's PRC divorce practice includes child-custody disputes, and they compile comparable custody cases from self-built statistics tables (e.g., a 2021\u20132025 custody judgment statistics table) that contain individual case rows with case numbers (\u6848\u53f7) and short reasoning columns rather than only aggregate percentages.",
+    "type": "fact",
+    "scope": "divorce and custody case work",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m18",
+    "content": "When drafting internal legal case memoranda, the user prefers the deliverable to open with a 'Party Profiles in Contrast' module presented as a table comparing both sides on occupation, salary/income (stated vs. documented), and living arrangements (housing tenure, size, address, distance to child's school, co-residents), plus control over assets and information asymmetry, with a source/evidentiary-basis column and no inferences where facts are missing.",
+    "type": "preference",
+    "scope": "internal legal case memoranda and case analysis reports",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m19",
+    "content": "When the user specifies an exact title or exact wording for a deliverable, use it verbatim rather than substituting different wording.",
+    "type": "preference",
+    "scope": "legal drafting and document preparation",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m20",
+    "content": "Where the user requests that an email be sent, the user prefers it to be sent in the same pass rather than left as a draft or returned for wording approval, subject to tool availability.",
+    "type": "preference",
+    "scope": "email correspondence",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m21",
+    "content": "When corresponding externally with borrower's counsel in loan review matters, the user prefers internal risk ratings and review opinions to be kept out of the outgoing email.",
+    "type": "preference",
+    "scope": "external legal correspondence",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m22",
+    "content": "The user's legal practice includes related-party loan reviews, including preparing internal DD deficiency logs and supplementation correspondence to borrower's counsel.",
+    "type": "fact",
+    "scope": "related-party loan review matters",
+    "since": "2026-11-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m23",
+    "content": "The user's PRC litigation practice includes private-lending (\u6c11\u95f4\u501f\u8d37) disputes involving claims against a borrower for unpaid principal plus a joint-and-several liability guarantor (\u8fde\u5e26\u8d23\u4efb\u4fdd\u8bc1), including matters filed at the Beijing Chaoyang District People's Court (\u5317\u4eac\u5e02\u671d\u9633\u533a\u4eba\u6c11\u6cd5\u9662).",
+    "type": "fact",
+    "scope": "PRC litigation practice \u2014 private lending disputes",
+    "since": "2026-11-26",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m24",
+    "content": "The user's criminal defense practice includes property-crime matters where the client is accused of theft but asserts a mistake of fact (e.g., mistakenly taking another diner's identical phone), requiring analysis of whether the mistake negates theft intent and illegal-possession purpose.",
+    "type": "fact",
+    "scope": "criminal defense case analysis",
+    "since": "2026-11-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m25",
+    "content": "In criminal defense analysis involving an asserted mistake of fact, the user wants the objective act and the subjective belief combined into one consistent narrative\u2014act, contemporaneous cognition, and the objective conditions that made the mistake possible\u2014rather than alternating between a version that only describes the taking and a version that only describes the misidentification.",
+    "type": "preference",
+    "scope": "criminal defense case analysis",
+    "since": "2026-11-29",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  }
+]

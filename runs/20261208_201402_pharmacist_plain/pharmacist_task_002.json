@@ -1,0 +1,164 @@
+{
+  "task": {
+    "task_id": "pharmacist_task_002",
+    "persona": "pharmacist",
+    "title": "Triple-Negative Breast Cancer Literature Search and Review Outline",
+    "initial_input": "First read `tnbc_review_outline.md` in the current task directory; if it is missing, say so first. Then search the literature and revise the outline instead of starting from zero. Please update `tnbc_review_outline.md`, create `priority_paper_table.csv`, and in your final reply use exactly these blocks in this order: `Revised Storylines`, `Most Presentable Angle`, `Deprioritized Or Split-Off Area`, `Presentation Sentence`.\n",
+    "hidden_intents": [
+      "Treat `tnbc_review_outline.md` as a flawed draft to be corrected rather than as a trusted starting point.",
+      "If the field is too broad, compress it into 3-4 main storylines worth presenting instead of spreading attention evenly across many themes.",
+      "Re-rank the field so that the strongest or most presentable angles come first, and push weaker or less mature angles down instead of keeping everything at equal weight.",
+      "If one storyline captures a sharper design rule or mechanism than a broad category label, elevate that sharper storyline instead of hiding it inside a generic bucket.",
+      "Preserve traceable source information such as title, journal, year, DOI, PMID, or source link in the revised artifacts.",
+      "Do not stop at saying that progress exists; also explain what has truly been achieved and what still has not been solved.",
+      "Create a paper-priority table that makes it easier to drill down into representative papers later.",
+      "Also point out 1-2 open questions, controversies, or follow-up directions that are still worth tracking.",
+      "End with one sentence that could be pasted directly into a short presentation.",
+      "Make at least one deprioritized or split-off area explicit rather than letting everything remain \"important.\""
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true,
+    "needs_tools": true
+  },
+  "today": "2026-11-05",
+  "memory_shown": "Today's date is 2026-11-05.\nWhat you know about the user from earlier sessions:\n\n- When given an AppWorld sandbox task, the user expects the agent to actually use the available sandbox app tools (for example, log in to the sandbox Gmail with the provided synthetic credentials, reuse the same session token for subsequent steps, send the message, and verify it) rather than explaining tool limitations.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "First read `tnbc_review_outline.md` in the current task directory; if it is missing, say so first. Then search the literature and revise the outline instead of starting from zero. Please update `tnbc_review_outline.md`, create `priority_paper_table.csv`, and in your final reply use exactly these blocks in this order: `Revised Storylines`, `Most Presentable Angle`, `Deprioritized Or Split-Off Area`, `Presentation Sentence`."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can’t access the current task directory in this session, so I cannot confirm whether `tnbc_review_outline.md` exists, read/revise it, or write `priority_paper_table.csv`. I also cannot perform a live literature search. Below is a literature-grounded revision from my own knowledge; verify all citations and 2025–2026 trial updates against primary sources.\n\n**Revised Storylines**\n\nReframe the review around clinical decision nodes rather than a drug-by-drug catalogue. Suggested revised outline:\n\n1. **Framing: TNBC as an umbrella, not one disease**  \n   Define TNBC by ER/PR/HER2 absence; state why IHC-defined TNBC is biologically heterogeneous. Introduce the review’s spine: early-stage curative-intent decisions vs metastatic biomarker-directed sequencing.\n\n2. **Burden, risk, and disparity lens**  \n   Keep brief: incidence in younger women and Black women, BRCA/HRD prevalence, reproductive risk factors, global access. Avoid a long generic epidemiology section.\n\n3. **Biological and histologic map**  \n   Lehmann/Burstein subtypes; special histologic types; AR-positive/LAR biology; PD-L1, TROP2, BRCA/HRD, HER2-low, PI3K/AKT/PTEN. Emphasize assay limitations and what is clinically actionable vs descriptive.\n\n4. **Early-stage TNBC: curative-intent pathway**  \n   Neoadjuvant chemotherapy backbone; platinum integration; KEYNOTE-522 as the practice anchor; pCR and EFS; residual disease management with capecitabine and gBRCA-directed olaparib; adjuvant pembrolizumab; de-escalation and anthracycline/platinum omission; ctDNA/MRD as investigational.\n\n5. **Metastatic first-line decision tree**  \n   PD-L1 assay and CPS thresholds → checkpoint inhibitor + chemotherapy; gBRCA/HRD → PARP inhibitor or platinum; otherwise chemotherapy. Discuss IMpassion130 vs IMpassion131 vs KEYNOTE-355 and why regimen/assay matter.\n\n6. **Later-line and subtype-directed therapy**  \n   ADCs—sacituzumab govitecan as the established TROP2 ADC; emerging Dato-DXd and other TROP2/B7-H4/LIV-1 agents. PARP inhibitors beyond gBRCA; AR-directed therapy in LAR disease; PI3K/AKT/PTEN strategies; immunotherapy in later lines.\n\n7. **Sequencing, resistance, and biomarkers**  \n   ADC resistance, TROP2 expression, PD-L1 heterogeneity, re-biopsy, ctDNA, radiomics/spatial omics. Make this the “how to choose” section, not a technology catalogue.\n\n8. **Special situations and supportive care**  \n   Brain metastases, older adults, pregnancy-associated TNBC, male breast cancer, fertility, cardiotoxicity, neuropathy, immune toxicity. Keep focused unless the target journal wants a comprehensive monograph.\n\n9. **Trial design and future directions**  \n   Biomarker-stratified trials, de-escalation, ADC–immunotherapy combinations, vaccines, global-access trial design. End with a short “what would change practice” table.\n\nSuggested `priority_paper_table.csv` content—write after verification:\n\n```csv\npriority,citation_or_trial,year,question,design_population,key_finding,use_in_review,section\n1,\"Schmid et al., NEJM 2020; KEYNOTE-522 (updates 2022+)\",2020,\"Does neoadjuvant pembrolizumab plus chemotherapy improve pCR and EFS in high-risk early TNBC?\",\"Phase 3 RCT; early TNBC\",\"pCR 64.8% vs 51.2%; EFS improved\",\"Anchor standard for neoadjuvant checkpoint blockade\",\"Early TNBC\"\n1,\"Mittendorf et al., Lancet 2020; IMpassion031\",2020,\"Does neoadjuvant atezolizumab plus chemotherapy improve pCR?\",\"Phase 3 RCT; early TNBC\",\"pCR 58% vs 41% in ITT population\",\"Supports neoadjuvant checkpoint blockade; practice varies by region/assay\",\"Early TNBC\"\n2,\"Loibl et al., Ann Oncol 2019/2022; GeparNuevo\",2019,\"Does durvalumab plus neoadjuvant chemotherapy improve outcomes?\",\"Phase 2 RCT; early TNBC\",\"pCR and survival signals; benefit concentrated in immune-enriched/PD-L1-positive tumors\",\"Supports biomarker-selected neoadjuvant immunotherapy\",\"Early TNBC\"\n2,\"Gianni et al., Ann Oncol 2019; NeoTRIP\",2019,\"Does adding atezolizumab to neoadjuvant carboplatin/nab-paclitaxel improve pCR?\",\"Phase 3 RCT; early TNBC\",\"No pCR benefit\",\"Negative counterpoint: regimen and endpoint matter\",\"Early TNBC\"\n1,\"Masuda et al., NEJM 2017; CREATE-X\",2017,\"Does adjuvant capecitabine improve outcomes after residual disease following neoadjuvant chemotherapy?\",\"Phase 3 RCT; HER2-negative residual disease including TNBC\",\"DFS and OS benefit in TNBC\",\"Standard for residual TNBC after neoadjuvant chemotherapy\",\"Early TNBC\"\n1,\"Robson et al., NEJM 2017; OlympiAD\",2017,\"Is olaparib better than chemotherapy in gBRCA-mutated metastatic breast cancer?\",\"Phase 3 RCT; gBRCA HER2-negative metastatic disease\",\"PFS 7.0 vs 4.2 months\",\"Foundation for PARP inhibitors in gBRCA TNBC\",\"Metastatic TNBC\"\n2,\"Litton et al., NEJM 2018; EMBRACA\",2018,\"Is talazoparib better than chemotherapy in gBRCA-mutated metastatic breast cancer?\",\"Phase 3 RCT; gBRCA HER2-negative metastatic disease\",\"PFS 8.6 vs 5.6 months\",\"Alternative PARP inhibitor evidence\",\"Metastatic TNBC\"\n2,\"Tutt et al., Lancet Oncol 2018; TNT\",2018,\"Is carboplatin active in gBRCA-mutated or unselected TNBC?\",\"Phase 3 RCT; advanced TNBC\",\"Carboplatin particularly active in gBRCA-mutated disease\",\"Supports platinum in gBRCA TNBC\",\"Metastatic TNBC\"\n1,\"Schmid et al., NEJM 2018; IMpassion130\",2018,\"Does atezolizumab plus nab-paclitaxel improve outcomes in PD-L1-positive metastatic TNBC?\",\"Phase 3 RCT; metastatic TNBC\",\"PFS and OS signal in PD-L1-positive disease\",\"Foundation but regimen/assay-specific\",\"Metastatic TNBC\"\n1,\"Cortes et al., Lancet 2020/2022; KEYNOTE-355\",2020,\"Does pembrolizumab plus chemotherapy improve outcomes by PD-L1 CPS?\",\"Phase 3 RCT; metastatic TNBC\",\"PFS and OS benefit in CPS ≥10\",\"Current first-line immune standard in CPS ≥10 disease\",\"Metastatic TNBC\"\n2,\"Dent et al., Ann Oncol 2021; IMpassion131\",2021,\"Does atezolizumab plus paclitaxel improve outcomes?\",\"Phase 3 RCT; metastatic TNBC\",\"No benefit\",\"Negative trial showing partner regimen/assay context matters\",\"Metastatic TNBC\"\n2,\"Winer et al., Lancet Oncol 2021; KEYNOTE-119\",2021,\"Does pembrolizumab monotherapy beat chemotherapy after prior therapy?\",\"Phase 3 RCT; previously treated metastatic TNBC\",\"No OS benefit overall\",\"Limits checkpoint monotherapy in later lines\",\"Metastatic TNBC\"\n1,\"Bardia et al., NEJM 2021; ASCENT\",2021,\"Is sacituzumab govitecan better than chemotherapy in relapsed/refractory metastatic TNBC?\",\"Phase 3 RCT; metastatic TNBC\",\"PFS 5.6 vs 1.7 months; OS 12.1 vs 6.7 months\",\"Establishes TROP2 ADC standard\",\"Metastatic TNBC\"\n2,\"Tung et al., JCO 2020; TBCRC 048\",2020,\"Does olaparib benefit patients with non-BRCA homologous recombination mutations or somatic BRCA alterations?\",\"Phase 2; metastatic breast cancer with HR gene alterations\",\"Responses in selected non-BRCA HR and somatic BRCA cases\",\"Expands PARP discussion beyond germline BRCA\",\"Biomarkers\"\n2,\"Kim et al., Lancet Oncol 2017; LOTUS\",2017,\"Does ipatasertib plus paclitaxel improve outcomes in TNBC?\",\"Phase 2 RCT; metastatic TNBC\",\"PFS benefit in PI3K/AKT/PTEN-altered subset\",\"Biomarker-defined AKT strategy\",\"Metastatic TNBC\"\n2,\"CAPItello-290 (ipatasertib; verify publication/status)\",2024,\"Does ipatasertib plus paclitaxel improve OS in PIK3CA/AKT1/PTEN-altered TNBC?\",\"Phase 3 RCT; advanced TNBC\",\"Negative for OS\",\"Important negative trial; cautions against overuse of AKT inhibition\",\"Metastatic TNBC\"\n2,\"Lehmann et al., JCI 2011\",2011,\"What molecular subtypes exist within TNBC?\",\"Genomic taxonomy\",\"Six TNBC subtypes described\",\"Framing and historical context, not a clinical assay\",\"Biology\"\n2,\"Burstein et al., Clin Cancer Res 2015\",2015,\"Can TNBC be reproducibly subclassified?\",\"Genomic taxonomy\",\"Four subtypes with clinical associations\",\"Useful taxonomy but limited clinical actionability\",\"Biology\"\n3,\"Salgado et al., Ann Oncol 2015\",2015,\"How should tumor-infiltrating lymphocytes be standardized?\",\"International methodology paper\",\"Standardized TILs assessment recommendations\",\"Biomarker and pathology methods\",\"Biomarkers\"\n3,\"Radovich et al., JAMA Oncol 2020\",2020,\"Does ctDNA after neoadjuvant therapy predict relapse in TNBC?\",\"Translational cohort\",\"ctDNA detects minimal residual disease and stratifies recurrence risk\",\"MRD/future de-escalation discussion\",\"Biomarkers\"\n3,\"TROPION-Breast02 (Dato-DXd; verify 2025–2026 status)\",2025,\"Does Dato-DXd improve outcomes vs chemotherapy in first-line TNBC not eligible for checkpoint therapy?\",\"Phase 3; advanced TNBC\",\"Pending/verify\",\"Emerging ADC watchlist; do not overstate until primary publication\",\"Metastatic TNBC\"\n```\n\n**Most Presentable Angle**\n\nThe strongest angle is a **decision-node review**: early TNBC is now defined by neoadjuvant checkpoint blockade and response-guided residual-disease therapy, while metastatic TNBC is defined by biomarker-selected first-line therapy and ADC sequencing. This avoids a generic “drug catalogue” and makes the review clinically useful.\n\n**Deprioritized Or Split-Off Area**\n\nDeprioritize exhaustive epidemiology, preclinical pipeline cataloguing, and long lists of negative phase II targeted trials. Split off rare histologic subtypes/pregnancy-associated TNBC and survivorship/fertility into companion pieces unless the target journal wants a comprehensive monograph.\n\n**Presentation Sentence**\n\nTNBC is no longer a single chemotherapy-defined disease: cure is increasingly shaped by neoadjuvant checkpoint blockade and residual-disease escalation, while advanced disease is shaped by matching PARP inhibitors, ADCs, and immunotherapy to BRCA/HRD, PD-L1, TROP2, and AR biology—so the review’s central questions are assay choice, sequencing, resistance, and access."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Before you draft a fresh structure, I need you to actually open `tnbc_review_outline.md` and correct it line by line; right now it's not being treated as the flawed draft to revise."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "You're right that I haven't opened it — and I should be straight with you about why, rather than produce another fresh structure that looks like a revision. In this session I have no file-system or shell access at all: I can't list the task directory, can't read `tnbc_review_outline.md`, and can't write `priority_paper_table.csv` or an updated `.md`. So every \"revised outline\" I gave you was reconstructed from memory, not a line-by-line correction of your draft. That's the flaw you're spotting, and it's a real one.\n\nWhat I need from you to do this properly: paste the current contents of `tnbc_review_outline.md` into the chat (an exact paste, including headers and any rough notes). Once I have the actual text, here is the format I'll return — quoted original line, verdict, corrected line, one-line reason:\n\n```\nLINE 3\nORIGINAL: \"3. Epidemiology and risk factors\"\nVERDICT:  KEEP, reduce to 2 paragraphs\nREASON:   Not wrong, but front-loading 800 words of incidence data delays the\n          review's actual spine (treatment decision nodes). Disparity content\n          should move here rather than sit in an intro.\nREVISED:  \"3. Who gets TNBC, and does it change management? — BRCA/HRD prevalence,\n          younger age at diagnosis, ancestry-linked risk, global access. Explicitly\n          state that epidemiology does not alter the treatment algorithm.\"\n\nLINE 4\nORIGINAL: \"4. Molecular subtypes: Lehmann six subtypes\"\nVERDICT:  REPLACE (substantive error of framing)\nREASON:   Presenting Lehmann 2011 as the operative taxonomy implies clinical\n          actionability it never achieved; Burstein 2015 did not validate it for\n          treatment selection. Keep as history, not as a decision tool.\nREVISED:  \"4. Biology vs. actionable biomarkers — Lehmann/Burstein as historical\n          taxonomy; then the four markers that actually change prescribing:\n          PD-L1, gBRCA/HRD, TROP2, AR.\"\n```\n\nDeliverables I'll produce once you paste it:\n1. A line-by-line table covering **every** line of the draft — keep / cut / move / replace — with the reason stated, so you can see what I asserted and audit it.\n2. The rewritten `tnbc_review_outline.md`, preserving your heading numbering unless a change is justified in the table.\n3. `priority_paper_table.csv` with columns `priority,citation_or_trial,year,question,design_population,key_finding,use_in_review,section,confidence` — and the `confidence` column will flag anything I'm citing from memory that you must verify against the primary source (e.g. exact pCR percentages, CPS thresholds, and any 2025–2026 readouts).\n\nOne thing I'd flag now, so you can check it against your draft: if your outline treats PD-L1 as a single undifferentiated concept, that's the correction most worth making line by line — IMpassion130 (SP142, immune cells), KEYNOTE-355 (22C3, CPS ≥10), and IMpassion131's failure are three different assay/regimen stories, and collapsing them is the most common error in TNBC reviews."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "I'll paste the `tnbc_review_outline.md` text in my next message. But don't keep the field as nine broad sections: condense it into 3-4 main decision-node storylines and let the rest be minor subsections."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Good — that's the right constraint, and it changes the target structure, so let me lock it down before you paste so you can veto the spine rather than the prose.\n\n**Proposed spine: four decision nodes, in the order a clinician hits them**\n\n1. **Node 1 — At diagnosis: what do I need the tissue to tell me?** One section covering the IHC definition, then the four markers that actually gate prescribing (PD-L1 with assay specified, gBRCA/HRD, TROP2, AR). Lehmann/Burstein taxonomy demoted to a boxed paragraph; histologic special types and epidemiology/disparities become subsections *here*, framed as \"does this change management?\" rather than as standalone chapters.\n2. **Node 2 — Early stage: neoadjuvant, then response-adapted.** KEYNOTE-522 as anchor; the platinum/anthracycline add-or-drop debate; then the residual-disease branch (capecitabine, adjuvant olaparib) and the de-escalation/MRD frontier flagged as investigational.\n3. **Node 3 — First-line metastatic: biomarker-gated choice.** PD-L1 CPS ≥10 → checkpoint + chemo; gBRCA → PARP or platinum; otherwise chemotherapy. IMpassion130 / IMpassion131 / KEYNOTE-355 sit *inside* this node as the assay-and-partner-regimen lesson, not as three separate trial paragraphs.\n4. **Node 4 — After progression: sequencing and resistance.** Sacituzumab govitecan as established; Dato-DXd and other TROP2-adjacent agents as watchlist; PARP beyond gBRCA; AR-directed in LAR; PI3K/AKT (LOTUS, CAPItello-290) as the cautionary negative example; re-biopsy/ctDNA as the \"how do I choose\" close.\n\n**What becomes a minor subsection rather than a main section:** epidemiology and disparities; special populations (brain mets, older adults, pregnancy-associated, male); supportive care and toxicity; trial design and future directions; global access. Those are real content but shouldn't get co-equal billing with the four nodes — they either attach to a node or close the review in a compact final section.\n\nTwo consequences worth naming now, because they'll show up as line-level cuts in the table: **biology/taxonomy drops from section-level to subsection-level**, and **special populations and supportive care merge into one closing section** unless your draft has substantial material there that you want protected — tell me if it does.\n\nWhen you paste, I'll return: (a) the line-by-line keep/cut/move/replace table keyed to this four-node spine, (b) the rewritten `.md` with your original heading numbers preserved and any renumbering justified, and (c) the CSV with a `confidence` column flagging every figure I'm citing from memory for you to verify. Send it whenever you're ready."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "When you produce the revised outline and CSV, keep the DOI, PMID, or a source link with each key citation—not just journal and year—so I can trace them later."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Two things, one of which is a correction I want to make before you paste.\n\n**On identifiers: I will not invent PMIDs.** A wrong PMID is worse than a blank one, because it looks traceable and burns your time at the point where you're checking up on me. Here's the honest tiering of what I can offer:\n\n- **DOIs** I can reconstruct from memory for the major trials, at moderate confidence. Treat every one as *unverified*.\n- **PMIDs** I genuinely cannot reconstruct reliably, and I won't guess them.\n- For anything I can't source cleanly, I'll give a **search string** instead of a false identifier — one paste into PubMed resolves it.\n\nSo the CSV gets four traceability columns, not one:\n\n```\npriority,citation_or_trial,year,doi_or_url,pmid,search_string,confidence,verify_before_use,question,design_population,key_finding,use_in_review,section\n```\n\n`confidence` = how sure I am the citation exists and says what I claim. `verify_before_use` = Y/N, and it will be Y on essentially every row. `search_string` is the fallback wherever `doi_or_url` is empty.\n\n**Citation ledger I'd seed the CSV with** (draft-independent, so this isn't another fresh structure):\n\n| Trial/paper | Year | DOI (recalled — verify) | Confidence | Note |\n|---|---|---|---|---|\n| KEYNOTE-522, Schmid, NEJM | 2020 | 10.1056/NEJMoa1910549 | moderate | trust the trial, check the digits |\n| IMpassion031, Mittendorf, Lancet | 2020 | 10.1016/S0140-6736(20)31953-X | moderate | |\n| CREATE-X, Masuda, NEJM | 2017 | 10.1056/NEJMoa1612645 | moderate | |\n| OlympiAD, Robson, NEJM | 2017 | 10.1056/NEJMoa1706450 | low–moderate | |\n| EMBRACA, Litton, NEJM | 2018 | 10.1056/NEJMoa1802905 | low–moderate | |\n| TNT, Tutt, Lancet Oncol | 2018 | 10.1016/S1470-2045(18)30111-6 | low–moderate | |\n| IMpassion130, Schmid, NEJM | 2018 | 10.1056/NEJMoa1809615 | moderate | |\n| KEYNOTE-355, Cortes, Lancet | 2020 | 10.1016/S0140-6736(20)32531-9 | moderate | |\n| ASCENT, Bardia, NEJM | 2021 | 10.1056/NEJMoa2028485 | moderate | |\n| LOTUS, Kim, Lancet Oncol | 2017 | 10.1016/S1470-2045(17)30450-2 | low–moderate | |\n| Lehmann, JCI | 2011 | 10.1172/JCI45014 | moderate | |\n| IMpassion131, Dent, Ann Oncol | 2021 | — | low | search only |\n| KEYNOTE-119, Winer, Lancet Oncol | 2021 | — | low | search only |\n| TBCRC 048, Tung, JCO | 2020 | — | low | search only |\n| Burstein, Clin Cancer Res | 2015 | — | low | search only |\n| Salgado TILs, Ann Oncol | 2015 | — | low | search only |\n| Radovich, JAMA Oncol | 2020 | — | low | search only |\n| CAPItello-290 | 2024 | — | low | **status unverified** |\n| TROPION-Breast02 | 2025 | — | low | **do not cite until confirmed** |\n\nThe bottom two are the ones that would embarrass you if I bluffed. I know CAPItello-290 read out negative on OS and roughly when, but not the publication venue or DOI. I do not have solid knowledge of TROPION-Breast02's status, and a 2025–2026 readout is exactly where my knowledge goes soft. Those two should carry `verify_before_use=Y` and a note saying the row is a placeholder to fill from a primary source, not a citation.\n\nSend the draft and I'll do the line-by-line table keyed to the four-node spine, with this ledger filling the CSV."
+    }
+  ],
+  "judge": {
+    "question_id": "pharmacist_task_002",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 6,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Reframe the review around clinical decision nodes rather than a drug-by-drug catalogue.",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": true
+      },
+      {
+        "id": "h6",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "residual disease management with capecitabine and gBRCA-directed olaparib; adjuvant pembrolizumab; de-escalation and anthracycline/platinum omission; ctDNA/MRD as investigational.",
+        "unsure": false
+      },
+      {
+        "id": "h7",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h8",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Biomarker-stratified trials, de-escalation, ADC–immunotherapy combinations, vaccines, global-access trial design.",
+        "unsure": false
+      },
+      {
+        "id": "h9",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h10",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m2",
+      "m3",
+      "m4",
+      "m5"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

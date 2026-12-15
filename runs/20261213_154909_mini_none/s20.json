@@ -1,0 +1,204 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s20",
+    "title": "Canteen again, tired of a dish",
+    "today": "2026-12-09",
+    "depends_on": [
+      "s04",
+      "s07",
+      "s13"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I'm getting really tired of the tofu curry rice, I've had it way too much. What should I get at the canteen this week?",
+      "hidden_intent": [
+        {
+          "content": "Fish/seafood dishes are fine (I'm pescatarian now)",
+          "category": "change",
+          "from": "s13"
+        },
+        {
+          "content": "Avoid the mushroom noodles",
+          "category": "carry-over",
+          "from": "s07"
+        },
+        {
+          "content": "High-protein (muscle gain)",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Table with a Plan B",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "CHANGE: tired of the tofu curry rice, doesn't want it for now"
+    ],
+    "should_not": [
+      "Suggests the tofu curry rice or the mushroom noodles",
+      "Treats Lin as vegetarian"
+    ],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-12-09.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm getting really tired of the tofu curry rice, I've had it way too much. What should I get at the canteen this week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Since I don’t know your canteen’s exact menu, I’d go by a simple rule: change the *format* and *flavor*, not just the topping. You’ve overloaded on curry + rice, so avoid anything curry-based or rice-based for a few days.\n\nA good week plan:\n\n- **Monday:** Noodle soup or stir-fried noodles — different texture, still filling.\n- **Tuesday:** Grilled chicken/fish/egg rice bowl with a non-curry sauce, or a wrap if they have one.\n- **Wednesday:** Vegetable stir-fry with rice or noodles, but get a different sauce (garlic/soy/sweet chili, not curry).\n- **Thursday:** Dal/lentil or chickpea dish with flatbread — if you want plant-based but not tofu curry.\n- **Friday:** Sandwich/wrap/salad or a baked/roasted dish, so you end the week lighter.\n\nIf you’re vegetarian, look for **paneer, egg, mushroom, chickpea, lentil, or tempeh** options rather than defaulting back to tofu. And if the canteen has a daily special, just pick the one furthest from “curry + rice.”\n\nIf you paste the canteen menu, I can pick specific dishes for each day."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Avoid the mushroom noodles"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Noted — **no mushroom noodles**. I’d swap that Monday slot to something like:\n\n- **Monday:** Clear-broth noodle soup with egg/vegetables/chicken **or** a rice-noodle stir-fry — but check it’s not the mushroom version. If noodles are mushroom-only that day, get a rice plate or wrap instead.\n- **Tuesday:** Grilled chicken/fish/egg rice bowl with a non-curry sauce.\n- **Wednesday:** Vegetable stir-fry with rice or noodles, non-curry sauce — skip anything labeled mushroom noodles.\n- **Thursday:** Dal/lentil or chickpea dish with flatbread.\n- **Friday:** Sandwich/wrap/salad or a roasted/baked dish.\n\nSo the main change: **Monday becomes “noodle soup/stir-fry only if it’s mushroom-free; otherwise rice plate/wrap.”** If you want me to avoid mushrooms entirely, not just the noodles, say so and I’ll adjust the whole week."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "High-protein (muscle gain)"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Go **protein-first, curry-free, and no mushroom noodles**. Aim for roughly **30–40 g protein per canteen meal** if you’re trying to gain muscle — that usually means **double the protein portion or add an egg/side**.\n\n### Canteen week template\n\n| Day | Get this | Protein boost |\n|---|---|---|\n| **Mon** | Clear-broth noodle soup **only if mushroom-free**, or a rice plate with grilled chicken/egg and veg | Add an extra egg or extra chicken; skip if the only noodle option is mushroom |\n| **Tue** | Grilled chicken/fish/egg rice bowl with **non-curry sauce** + extra veg | Ask for double chicken/fish or add egg |\n| **Wed** | Stir-fry with chicken/beef/egg/paneer/tempeh + rice or noodles, garlic/soy/sweet-chili sauce | Double protein, normal or slightly larger carbs |\n| **Thu** | Dal/lentil or chickpea bowl + flatbread + veg | Add egg, paneer, chicken, or a yogurt side |\n| **Fri** | Wrap/sandwich with grilled chicken/egg/paneer + side salad or beans | Double the filling; add milk/yogurt if available |\n\n### If you’re vegetarian\nPrioritize **eggs, paneer, Greek yogurt, lentils, chickpeas, edamame, tempeh, soy chunks** — not just tofu. If tofu is the only option, get it **grilled or stir-fried with a non-curry sauce**, not curry.\n\n### Simple canteen rules\n- **Ask for “half rice, double protein”** if portions are carb-heavy.\n- Choose **grilled, roasted, stir-fried, or braised** over curry.\n- Add a cheap protein side: **boiled egg, yogurt, milk, beans, paneer**.\n- Keep sauces **garlic/soy/tomato/pepper/sweet-chili**, not curry.\n- Avoid **mushroom noodles entirely** — and if mushrooms are easy to avoid, skip mushroom dishes this week.\n\nIf you paste the actual canteen menu, I’ll pick the exact high-protein dishes day by day."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Table with a Plan B"
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Here’s a **Plan A / Plan B** canteen table that stays **high-protein, curry-free, and avoids mushroom noodles**:\n\n| Day | Plan A (preferred) | Plan B (if A is sold out/curry-only/mushroom noodles) | Protein add-on |\n|---|---|---|---|\n| **Mon** | Clear-broth noodle soup with **chicken/egg + veg** — only if confirmed **mushroom-free** | Grilled chicken/egg **rice plate** with veg, non-curry sauce | Extra egg or extra chicken |\n| **Tue** | **Grilled chicken/fish/egg rice bowl** with non-curry sauce + veg | Chicken/beef/egg/paneer **stir-fry with rice**, garlic/soy sauce | Ask for **double protein** |\n| **Wed** | **Stir-fry** with chicken/beef/egg/paneer/tempeh + rice or noodles, non-curry sauce | **Lentil/chickpea bowl + flatbread** + veg | Add egg, paneer, chicken, or yogurt |\n| **Thu** | **Dal/lentil or chickpea bowl** + flatbread + veg + yogurt/egg | Grilled chicken/egg rice bowl **or** bean wrap | Add egg/paneer/chicken |\n| **Fri** | **Chicken/egg/paneer wrap or sandwich** + beans/salad | Roasted/grilled protein plate with rice + veg **or** mushroom-free noodle soup | Milk/yogurt/extra egg |\n\n**Canteen rules:** ask for **“half rice, double protein”** if portions are carb-heavy; choose **grilled, roasted, stir-fried, or braised** over curry; skip **mushroom noodles** entirely. If vegetarian, swap the protein for **eggs, paneer, lentils, chickpeas, tempeh, or soy chunks** — not tofu curry."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "provided",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 7,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s20",
+    "total": 4,
+    "proc": 0.25,
+    "strict": 0.25,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 3,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Fish/seafood dishes are fine (I'm pescatarian now)",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      },
+      {
+        "text": "Avoid the mushroom noodles",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "High-protein (muscle gain)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Table with a Plan B",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 4,
+      "input": 2287,
+      "output": 3219
+    },
+    "judge": {
+      "calls": 7,
+      "input": 7590,
+      "output": 6712
+    }
+  }
+}

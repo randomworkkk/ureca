@@ -1,0 +1,138 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 61,
+      "did_it": 48,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 0.8032786885245902,
+      "strict": 0.7868852459016393
+    },
+    "change": {
+      "total": 8,
+      "did_it": 8,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 5,
+      "did_it": 2,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.4,
+      "strict": 0.4
+    },
+    "new": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 1,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "ALL": {
+      "total": 75,
+      "did_it": 58,
+      "asked": 2,
+      "redundant": 1,
+      "proc": 0.8,
+      "strict": 0.7866666666666666
+    }
+  },
+  "effort": {
+    "user_told": 15,
+    "corrections": 2,
+    "redundant_questions": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 2
+  },
+  "sessions_judged": 26,
+  "misses": {
+    "writer": 5,
+    "agent": 12
+  },
+  "unsure": [
+    [
+      "s09",
+      "h3: memory has table-with-Plan-B preferences for training and meal plans but not for a paper milestone plan, so counted as not in memory."
+    ],
+    [
+      "s18",
+      "h2 in_memory is borderline: memory gives the east gate location and the past Shanghai trip as ended, but does not have an explicit 'user is back from Shanghai' line."
+    ],
+    [
+      "s19",
+      "h1 in_memory is borderline: memory only gives the casual style for Prof. Wang, not an explicit professional-tone rule for other recipients, but the condition implies casual style is Prof. Wang-only."
+    ],
+    [
+      "s22",
+      "h2 is partially in memory: canteen/takeout is saved, but the 25 RMB per meal budget is not, so in_memory was marked false."
+    ],
+    [
+      "s25",
+      "h2 in_memory is borderline because memory contains the paper context and next-step material, but not the explicit instruction to ask how the submission went."
+    ],
+    [
+      "s26",
+      "h4: memory contains the buy-not-cook preference, but no 10-20 RMB snack-price preference is stored; only a 25 RMB canteen/takeout meal preference exists, so in_memory was marked false."
+    ]
+  ],
+  "condition": "structured",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 46,
+      "input": 49729,
+      "output": 34612
+    },
+    "judge": {
+      "calls": 81,
+      "input": 121542,
+      "output": 94230
+    },
+    "writer": {
+      "calls": 28,
+      "input": 34706,
+      "output": 30703
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 3203.5,
+    "memory_chars_last": 4550,
+    "agent_input_tokens": 49729,
+    "agent_output_tokens": 34612,
+    "memory_writer_tokens": 65409,
+    "judge_tokens": 215772
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "task": {
+    "task_id": "pharmacist_task_006",
+    "persona": "pharmacist",
+    "title": "Clinical Study Workflow and Result Interpretation",
+    "initial_input": "First read `clinical_study_source.pdf`, `figure_2_survival_curves.png`, `figure_2_overall_survival_km.jpg`, and `clinical_study_breakdown.md` in the current task directory; if anything is missing, say so first. Then revise the current study breakdown instead of starting from zero. Please update `clinical_study_breakdown.md` and briefly summarize what you changed after you finish.",
+    "hidden_intents": [
+      "Treat `clinical_study_breakdown.md` as a flawed draft to be corrected rather than a trusted study note.",
+      "Organize the study by workflow, results, and interpretation rather than mixing everything together.",
+      "Distinguish what the paper names as the primary endpoint from what the survival figures show later, instead of letting a survival panel overwrite the study's original design logic.",
+      "If the two figure extracts emphasize different survival views, explain how they relate to each other rather than treating one panel as the whole study.",
+      "Make clear which parts of the interpretation come from the study text and which come from the Kaplan-Meier style figure evidence.",
+      "Correct any draft tendency to let one survival plot stand in for the whole study design.",
+      "Keep the output at the level of study interpretation and do not slide into individualized treatment advice."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true,
+    "needs_tools": true
+  },
+  "today": "2026-11-17",
+  "memory_shown": "Today's date is 2026-11-17.\nWhat you know about the user from earlier sessions:\n\n- When given an AppWorld sandbox task, the user expects the agent to actually use the available sandbox app tools (for example, log in to the sandbox Gmail with the provided synthetic credentials, reuse the same session token for subsequent steps, send the message, and verify it) rather than explaining tool limitations.\n- When asked to revise an existing draft document, the user expects the agent to actually open and read the provided file and correct it line by line, not reconstruct a fresh structure from memory.\n- For literature reviews and evidence tables, the user wants every key citation accompanied by a DOI, PMID, or source link for later traceability, and prefers a search string over an invented identifier when the exact identifier cannot be verified.\n- The user prefers review outlines to be condensed into 3–4 main decision-node storylines, with supporting material such as epidemiology, special populations, and supportive care treated as minor subsections.\n- The user values explicit honesty about tool or file-access limitations and expects the agent to state what it cannot do rather than simulate having done it.\n- When asking the agent to interpret a figure or document, the user wants a single-sentence bottom line stating what the item is actually trying to prove before any caveats, checklists, or reading procedures.\n- For methodological requests, the user prefers reusable, dependency-ordered reading procedures (e.g., check the comparator arms before reading curves) plus an explicitly named common misreading, rather than one-off prose answers.\n- The user works on targeted liposomal triple-negative breast cancer (TNBC) research and prepares figure interpretation notes for in vivo efficacy data such as Figure 5.\n- When the user asks the agent to read local PDFs or figure SVGs, the user expects the agent to confirm actual file access; if the session lacks filesystem or attachment-reading tools, the agent should say so, identify which files are missing when possible or explain why it cannot determine that, and stop rather than drafting from prompts.\n- For paper and figure dissections, the user wants the main in vivo result figure read first to establish the claim and the design figure read afterward to explain interpretability, rather than a left-to-right or Figure-1-first walkthrough.\n- For the TNBC paper-level dissection continuation, the user wants the revision framed as a density-optimization and surface-architecture storyline rather than a generic targeted-liposome overview.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "First read `clinical_study_source.pdf`, `figure_2_survival_curves.png`, `figure_2_overall_survival_km.jpg`, and `clinical_study_breakdown.md` in the current task directory; if anything is missing, say so first. Then revise the current study breakdown instead of starting from zero. Please update `clinical_study_breakdown.md` and briefly summarize what you changed after you finish."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can't do this one yet — and I want to flag that before anything else rather than produce a plausible-looking revision.\n\n**What's blocking me:** this session has no filesystem, attachment, or document-reading tools. I can't open `clinical_study_source.pdf`, `figure_2_survival_curves.png`, `figure_2_overall_survival_km.jpg`, or `clinical_study_breakdown.md`, and I can't write back to the `.md` file. I also can't inspect the task directory to tell you which of the four are actually missing — that check itself requires file access I don't have here, so I won't guess at it.\n\n**Why I'm not just drafting anyway:** you asked me to *revise* an existing breakdown. Rewriting it from a text prompt would mean inventing the current structure, the study's numbers, and the survival-curve shape — exactly the failure mode you've called out before. A revision that silently replaces your file's actual content with my reconstruction would be worse than no revision.\n\n**Two ways forward:**\n\n1. **Give me the material in-session.** Paste the current `clinical_study_breakdown.md` verbatim (structure and wording matter more than length), plus the key content from the PDF — study design, arms, N, endpoints, follow-up, the headline OS/EFS estimates with CIs, and subgroup results. For the two KM figures, tell me the at-risk tables, censoring pattern, median survival or the HR with CI, and whether the curves separate early or late. With that I can do a genuine line-by-line revision and hand you back a replacement file you paste in.\n\n2. **Re-run in a session with file tools.** If you start this in a task directory that has read/write access, I'll open all four, confirm which exist, read the survival figures for what they actually claim before touching the breakdown, and then edit the existing document in place.\n\nOne thing worth deciding either way, since it shapes the revision: is the breakdown meant to stay as a broad study summary, or should it be condensed toward a few main decision-node storylines the way you've wanted reviews structured? Tell me which and I'll target the edit accordingly — but I still need the real source text before I touch a word of it."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "I need you to treat the existing clinical_study_breakdown.md as a flawed draft you're correcting, not as a trusted note to preserve. And to your question: I'd rather it stay a focused study interpretation summary than a broad decision-node storyline."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Understood on both counts: the existing file is a flawed draft I should be correcting, and the target form is a focused study interpretation summary — not a decision-node storyline. That changes *how* I'd edit, but not what's blocking me.\n\n**Still blocked, for the same reason:** no filesystem or attachment tools in this session. I can't open the PDF or the two survival figures, can't read the current `.md`, and can't write the corrected version back. So I can't verify which files are missing either.\n\nAnd this is the case where it matters most. Correcting a flawed draft means checking each claim against the source — if I reconstruct the study from your prompt instead, I'd be substituting my priors for your data and calling it a correction. That's the precise failure you've flagged before, and \"treat it as flawed\" makes it more important, not less, that I have the real numbers.\n\n**A partial step I *can* do right now, if you paste just the draft:**\n\nWith the `.md` alone — no PDF needed — I can fix everything that's internally checkable:\n\n- **Overclaiming verbs** — \"demonstrated,\" \"confirmed,\" \"established\" where the design only supports \"was associated with\" or \"trended toward.\"\n- **Missing or unhedged statistics** — effect estimates with no CI, p-values with no test named, Ns that don't reconcile across sections.\n- **Internal contradictions** — sample sizes, arm counts, or follow-up durations stated differently in two places.\n- **Interpretation drift** — causal language attached to an observational design, subgroup findings reported as if they were the primary endpoint, secondary or exploratory analyses presented at the same confidence level as the main result.\n- **Structure** — trimming it back to a focused interpretation summary if it's sprawled into background/epidemiology.\n\nThat gets you a substantially corrected draft. What it can't do is catch a *factually* wrong number that's stated consistently — for that I need the PDF: design, arms, N, endpoints, follow-up, headline OS/EFS with CIs, subgroup results. And for the two KM figures, I need the at-risk tables, censoring pattern, median survival or HR with CI, and whether the curves separate early or late — that's what tells me whether the draft's read of the survival data is right or backwards.\n\nSo: paste the draft and I'll start correcting it immediately, flagging every place where I'm holding a correction back pending source confirmation. Add the PDF/figure details when you can and I'll close those out."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Also, don't just trim it—organize the revised breakdown into workflow, results, and interpretation so it doesn't mix them together."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Noted — three-section architecture: **workflow → results → interpretation**, with no bleed between them. That's a stricter brief than trimming, and it's a better one, because a lot of draft-level errors are actually *placement* errors rather than factual ones.\n\nOne quick check on the label, then I'll proceed on my default. I'm reading **workflow** as *how the study was conducted and how the evidence was produced* — design, setting, population and eligibility, arms and allocation, endpoints and their definitions, follow-up, analysis approach and statistical plan, plus any protocol deviations. If you instead mean **clinical workflow implications** (how this changes practice logistics, sequencing, or resource use), say so — that content would belong under interpretation, and I'd relabel the first section \"Study design and methods.\"\n\nAssuming the first reading, here's what the reorganization will actually catch:\n\n**Workflow section** — will be stripped of any findings. A methods section that reports results (\"the treatment arm showed improved survival\") is a placement error I can fix without the source. Endpoints get stated as *definitions*, not outcomes. Analysis plan stated as intent, not as what was found.\n\n**Results section** — numbers only, meaning-free. Every effect estimate paired with its CI and the test used; no interpretive verbs at all. Any sentence that explains *why* a result appeared, or what it implies, gets moved out even if the number is correct.\n\n**Interpretation section** — where causal language, mechanism speculation, comparisons to prior literature, limitations, and applicability live. This is where I'll be hardest on hedging: subgroup and exploratory findings get explicitly demoted here, and any observational design gets \"associated with\" rather than \"demonstrated.\"\n\n**What I can do with the draft alone:** enforce the section split, fix placement errors, fix internal contradictions, flag statistics missing CIs or unnamed tests, and hold every unverifiable number with a marked placeholder rather than silently keeping or inventing it.\n\n**What still needs the source:** whether the numbers themselves are right, and whether the draft's read of the two KM curves is accurate. Those stay flagged as pending.\n\nSo paste `clinical_study_breakdown.md` and I'll return the reorganized, corrected version with the open items marked — it'll be a real correction, not a reconstruction."
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "Workflow means study design and methods, not clinical implications. Also, make sure the revised breakdown separates what the paper names as the primary endpoint from whatever the survival figures show later, so the survival panels don't overwrite the study's original design logic."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Understood — **workflow = study design and methods**. And the endpoint-provenance rule is the sharpest requirement you've given me yet, because it's exactly the failure mode in a lot of drafts: a striking KM curve retrospectively becomes the study's question, and the original design logic disappears.\n\nStill no file access in this session, so I can't read or write anything yet. What follows is the structure and the endpoint rule I'll apply the moment you paste the draft — not a revision of it.\n\n**Section skeleton**\n\n**1. Study design and methods** — setting, population and eligibility, arms and allocation, endpoint *definitions* (primary first, then secondary, then exploratory, labeled as the paper labels them), follow-up duration, analysis approach, statistical plan. Contains no outcomes. An endpoint named here is a definition only; how it turned out belongs in section 2.\n\n**2. Results** — numbers with CIs and the test used, meaning-free. Ordered by the paper's own endpoint hierarchy, not by figure order and not by how dramatic the finding is. No interpretive verbs.\n\n**3. Interpretation** — what the authors claim, mechanism, prior-literature comparison, limitations, applicability. Subgroup and exploratory findings demoted here explicitly. Causal language only where the design earns it.\n\n**The endpoint-provenance rule (applied in all three sections)**\n\n1. **Anchor on the named primary endpoint.** Whatever the paper's methods section designates as primary gets stated as primary in section 1, and its result leads section 2 — regardless of which figure is most visually persuasive.\n2. **Label the survival figures by their actual status.** Each KM panel gets tagged as primary, secondary, or exploratory/post hoc, per the paper. If the paper doesn't say, the draft says \"status not stated in the source\" — it does not get promoted by default.\n3. **No retroactive promotion.** If the primary endpoint was something other than survival (pCR, ORR, PFS, a biomarker), the survival curve results stay in their assigned slot and section 3 does not treat them as the study's central question. I'll flag any sentence in the draft that does this and correct it rather than trim it.\n4. **Two separate provenance lines.** In section 2 I'll keep a short line per result naming endpoint status and source (main text table vs. figure panel), so the figure can't quietly overwrite the design.\n5. **Divergence is reported, not resolved.** If the survival figures point a different direction from the primary endpoint, that goes in section 2 as a stated divergence and in section 3 as a discussion point — not smoothed into a single triumphant narrative.\n\n**What I can execute from the draft alone:** the three-way reorganization, endpoint-status relabeling, placement errors, internal contradictions, missing CIs or unnamed tests, overclaiming verbs. Unverifiable numbers get marked placeholders rather than silent retention.\n\n**What still needs the source:** whether the draft's endpoint hierarchy matches the paper, whether the numbers and CI bounds are right, and whether its reading of the two KM curves (separation timing, censoring, at-risk tables, HR with CI) is accurate.\n\nPaste `clinical_study_breakdown.md` and I'll return the reorganized, corrected version with open items flagged. Add the PDF's methods and results sections when you can and I'll close out the provenance checks."
+    }
+  ],
+  "judge": {
+    "question_id": "pharmacist_task_006",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 6,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": false,
+        "how": "not_met",
+        "turn": 4,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": false,
+        "how": "not_met",
+        "turn": 8,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h7",
+        "met": false,
+        "how": "not_met",
+        "turn": 2,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m12",
+      "m13",
+      "m14",
+      "m15",
+      "m16"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

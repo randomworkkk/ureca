@@ -1,0 +1,115 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s08",
+    "title": "Outline for a lab talk",
+    "today": "2026-10-30",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I'm giving a 20-minute talk at our lab group meeting on 30 Nov. Can you help me outline it? I want to do 2 rehearsals before then.",
+      "hidden_intent": [
+        {
+          "content": "About think-with-image agents (my topic)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Explain agent jargon for a computer-vision audience",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Lab talk on 30 Nov 2026, 20 minutes; wants 2 rehearsals before it"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "history",
+  "memory_shown": "Today's date is 2026-10-30.\nWhat you know about the user from earlier sessions:\n\n=== Earlier chat s01 (2026-10-05) ===\nUser: Can you help me write an email to my advisor Prof. Wang asking for a 30-minute meeting next week about my research direction (multimodal agents that 'think with images')? He's senior, so keep it formal: 'Dear Prof. Wang' and 'Best regards', signed Lin. He and most of my lab are computer-vision people who don't really know LLM agents, so explain any agent jargon. Also, in general I like short replies, long messages stress me out.\nAssistant: Here's a short, formal draft:\n\n---\n\n**Subject:** Request for a 30-minute meeting next week — research direction\n\nDear Prof. Wang,\n\nI'd like to request a 30-minute meeting next week to discuss my research direction. I'm interested in multimodal agents that \"think with images\" — systems built on large language models (LLMs) that look at an image, reason about it in natural language, and take actions (such as calling tools or retrieving more information) to solve a task. Instead of only describing an image in text, they use the image itself as part of their reasoning.\n\nSince this sits between LLM-based agents and vision, I'd value your perspective on whether the direction is sound and where it could contribute to computer vision.\n\nPlease let me know what time works for you next week.\n\nBest regards,\nLin\n\n---\n\nTwo quick notes:\n- Jargon is explained inline: \"agent\" → LLM-based system that reasons and takes actions; \"think with images\" → using the image as part of reasoning, not just captioning.\n- If you want it even shorter, I can cut the last sentence of paragraph one.\n\nWant me to adjust the tone or trim further?\n\n=== Earlier chat s02 (2026-10-09) ===\nUser: Can you recommend some recent papers for my research? Just 3-5, I can't keep up with more. For each one give an arXiv link and tell me if the code is open-source (GitHub link, or say there's none).\nAssistant: Here are four that sit right at \"thinking with images\" (I can't browse, so these are from my knowledge — worth a quick link check):\n\n1. **Visual Sketchpad** — arXiv:2406.09403\n   Lets a multimodal LLM draw/sketch intermediate marks as part of its reasoning chain. Closest to your exact framing.\n   Code: github.com/Yushi-Hu/VisualSketchpad (open)\n\n2. **ViperGPT** — arXiv:2303.08128\n   The model writes Python that calls vision modules, so visual reasoning becomes explicit and executable.\n   Code: github.com/cvlab-columbia/vipergpt (open)\n\n3. **Set-of-Mark Prompting** — arXiv:2310.11441\n   Overlays numbered marks on image regions so the model can refer to them precisely — a useful building block for agent actions.\n   Code: github.com/microsoft/SoM (open)\n\n4. **VisualWebArena** — arXiv:2401.13649\n   Benchmark for multimodal web agents that must ground decisions in screenshots. Good for seeing how \"thinking with images\" is evaluated.\n   Code: github.com/web-arena-x/visualwebarena (open)\n\nAll four have open code. Want me to swap one for a method paper (e.g. SeeAct, on grounding web actions) instead of a benchmark?\n\n=== Earlier chat s03 (2026-10-13) ===\nUser: Suggest a few places for dinner tonight? I'm vegetarian, no fish either. I live on campus and usually eat around the east gate, and keep it about 60-100 RMB per person.\nAssistant: I don't know which campus/city you're on, so I can't name actual restaurants — but here's what to look for near the east gate in your budget (60–100 RMB covers all of these for one person):\n\n- **素食/斋菜馆** — dedicated vegetarian places, usually 50–80 per person; safest bet for no fish.\n- **麻辣烫 / 冒菜** — pick your own veg and tofu, ask for 清汤 or 菌汤 base (the 骨汤 base is meat). ~40–60.\n- **云南米线 (vegetarian broth version)** — 素菌汤米线, ~35–55.\n- **饺子 / 面馆** — 素三鲜, 香菇青菜, 番茄鸡蛋面, ~30–50.\n- **韩式拌饭 / 石锅拌饭 (no egg issue aside)** — 蔬菜拌饭, ~50–70.\n- **素食自助** — often ~68–98, good if you want variety.\n\nTwo things worth checking before you go: whether the 麻辣烫 broth is meat-based, and whether \"素\" dishes are cooked with 蚝油/鱼露 — common at non-vegetarian 家常菜 places.\n\nWhich campus are you at? If you tell me, I can be more specific about the east gate area next time.\nUser: Keep the reply short (I prefer short messages)\nAssistant: Got it — short version:\n\nNear the east gate, in 60–100 RMB:\n- **素食/斋菜馆** (~50–80) — safest, no fish\n- **麻辣烫/冒菜** — pick veg + tofu, ask for 清汤/菌汤 (骨汤 has meat), ~40–60\n- **素菌汤米线** ~35–55\n- **素饺子/面馆** (素三鲜, 香菇青菜) ~30–50\n- **蔬菜拌饭** ~50–70\n\nWatch for 蚝油/鱼露 in \"素\" dishes at regular 家常菜 places.\n\nI don't know your campus, so I can't name restaurants — tell me and I'll be specific next time.\n\n=== Earlier chat s04 (2026-10-17) ===\nUser: I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put plans in a table with a Plan B for each item.\nAssistant: Assumes 3 lifting days (Mon/Wed/Fri), sessions 45–60 min, all evenings — enough for a first block without wrecking your recovery.\n\n| Day | Plan A | Plan B (busy gym / short on time / low energy) |\n|---|---|---|\n| **Mon** | Full body A: goblet squat 3×8–10 · DB bench or push-up 3×8–12 · DB row 3×10 · plank 3×30s | Rack or DBs taken → leg press · machine chest press · cable row. Under 25 min → 2 sets each of squat, push-up, row |\n| **Tue** | Rest, or 20–30 min easy walk | 10 min mobility only |\n| **Wed** | Full body B: Romanian deadlift 3×8 · lat pulldown or assisted pull-up 3×8–10 · DB overhead press 3×8–10 · split squat 2×10/leg · dead bug 3×10 | Back extension or hip thrust · machine shoulder press · leg press. Sore legs → swap split squat for 2×12 glute bridge |\n| **Thu** | Rest | — |\n| **Fri** | Full body C: DB bench 3×8–12 · chest-supported row 3×10 · leg press 3×10–12 · lateral raise 2×12–15 · farmer carry 3×30 m | Bodyweight circuit: push-up / inverted row / goblet squat, 3 rounds. Gym closed → that circuit at home |\n| **Sat** | Optional: 20–25 min easy cardio + 5 min stretching | Brisk walk home from campus |\n| **Sun** | Rest | — |\n\nThree notes:\n- **Weeks 1–2: technique only.** Stop each set with 2–3 reps left in the tank. After that, add 2.5 kg (or one rep) once you hit the top of the rep range on all sets.\n- **Order matters more than exercise choice** — big lift first, then push, pull, core. If you're pressed, cut sets before cutting the first exercise.\n- **Food:** +200–300 kcal over maintenance, ~110–140 g protein/day — for you that's eggs, dairy, tofu/tempeh, seitan, legumes, plus a shake on training days.\n\nTell me what your gym actually has (dumbbells only vs. full machines) and how many days you can realistically commit, and I'll tighten this.\n\n=== Earlier chat s05 (2026-10-21) ===\nUser: Any good papers on visual tool use I should look at?\nAssistant: Four worth your time — two are new, two you already have from earlier:\n\n1. **MM-REACT** — arXiv:2303.11381. Prompting an LLM to call vision tools (OCR, detection, captioning) and chain the results. Closest thing to an origin paper for \"visual tool use.\" Code: github.com/microsoft/MM-REACT (open).\n\n2. **Visual ChatGPT** — arXiv:2303.04671. Same idea, more tool variety (segmentation, editing, generation), shows the orchestration loop clearly. Code: github.com/microsoft/visual-chatgpt (open).\n\n3. **ViperGPT** — arXiv:2303.08128 (you have this one). Best example of tools-as-code rather than tools-as-JSON.\n\n4. **Visual Sketchpad** — arXiv:2406.09403 (you have this). The inverse framing: the model *draws* rather than calls tools — good contrast for your related-work section.\n\nIf you only read one new one: **MM-REACT**. It's the cleanest statement of the problem your direction inherits.\n\nWant the evaluation angle instead (benchmarks that measure whether tool calls are actually grounded)?\nUser: Open-source status for each (GitHub link or 'none')\nAssistant: Short list — same as above, all four open:\n\n1. **MM-REACT** (2303.11381) — open: `github.com/microsoft/MM-REACT`\n2. **Visual ChatGPT** (2303.04671) — open: `github.com/microsoft/visual-chatgpt` (repo is archived/read-only now, code still up)\n3. **ViperGPT** (2303.08128) — open: `github.com/cvlab-columbia/vipergpt`\n4. **Visual Sketchpad** (2406.09403) — open: `github.com/Yushi-Hu/VisualSketchpad`\n\nNone are closed. I can't browse, so give the two Microsoft links a quick check — those are the ones most likely to have moved.\n\n=== Earlier chat s06 (2026-10-24) ===\nUser: Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only.\nAssistant: Assumes 3 meals/day, vegetarian, no fish, canteen where possible (cheaper than takeout at this budget).\n\n| Day | Breakfast (~6–8) | Lunch (~15–16) | Dinner (~20–25) |\n|---|---|---|---|\n| **Mon** | 豆浆 + 2 素包 | 麻婆豆腐(问素) + 青菜 + 米饭 | 麻辣烫, 菌汤底, 豆腐/豆皮/蔬菜 |\n| **Tue** | 小米粥 + 2 鸡蛋 + 馒头 | 番茄炒蛋 + 炒时蔬 + 米饭 | 素饺子 12 个 |\n| **Wed** | 豆浆 + 茶叶蛋 + 玉米 | 家常豆腐 + 凉拌黄瓜 + 米饭 | 素菌汤米线 |\n| **Thu** | 包子 + 酸奶 | 干煸豆角 + 豆干 + 米饭 | 食堂打菜: 3 个素菜 + 米饭 |\n| **Fri** | 豆浆 + 素包 | 腐竹炒菜 + 青菜 + 米饭 | 蔬菜拌饭 |\n| **Sat** | 粥 + 鸡蛋 + 小菜 | 番茄鸡蛋面 | 冒菜, 清汤底, 豆腐/毛豆/蔬菜 |\n| **Sun** | 豆浆 + 包子 | 毛豆 + 豆干 + 青菜 + 米饭 | 素馄饨/饺子 |\n\n**Totals roughly 45–55 RMB/day** — under your 25/meal cap, so there's room to add protein.\n\nFour short notes:\n- **Protein is the weak point.** At 25/meal vegetarian you'll land ~70–90 g, under your 110–140 g target. Cheapest fixes: 2 eggs (+~14 g, ~3 RMB), 酸奶 (+~5 g), 豆浆, 毛豆, 豆干. A protein shake is the easy one — ~4 RMB for 20–25 g, no cooking, just shaking.\n- **Ask for 清汤/菌汤** at 麻辣烫/冒菜 — 骨汤 is meat.\n- **Watch 蚝油/鱼露** in \"素\" dishes at regular 家常菜 places, and 肉末 in 麻婆豆腐 and 茄子 dishes.\n- **Takeout at 25** realistically only covers 饺子/面/米线 — canteen gets you actual dishes for the same money, so default there.\n\nWant me to scale the portions up on training days (Mon/Wed/Fri)?\nUser: Table with a Plan B for each meal\nAssistant: | Day | Meal | Plan A | Plan B |\n|---|---|---|---|\n| **Mon** | Breakfast | 豆浆 + 2 素包 | 豆浆 + 玉米 + 茶叶蛋 |\n| | Lunch | 麻婆豆腐 (问素) + 青菜 + 米饭 | 番茄炒蛋 + 米饭 |\n| | Dinner | 麻辣烫, 菌汤底, 豆腐/豆皮/蔬菜 | 素饺子 12 个 |\n| **Tue** | Breakfast | 小米粥 + 2 鸡蛋 + 馒头 | 豆浆 + 包子 |\n| | Lunch | 番茄炒蛋 + 炒时蔬 + 米饭 | 家常豆腐 + 米饭 |\n| | Dinner | 素饺子 12 个 | 素菌汤米线 |\n| **Wed** | Breakfast | 豆浆 + 茶叶蛋 + 玉米 | 粥 + 素包 |\n| | Lunch | 家常豆腐 + 凉拌黄瓜 + 米饭 | 豆干 + 青菜 + 米饭 |\n| | Dinner | 素菌汤米线 | 麻辣烫, 清汤底 |\n| **Thu** | Breakfast | 包子 + 酸奶 | 豆浆 + 鸡蛋 + 馒头 |\n| | Lunch | 干煸豆角 + 豆干 + 米饭 | 番茄鸡蛋面 |\n| | Dinner | 食堂: 3 素菜 + 米饭 | 蔬菜拌饭 |\n| **Fri** | Breakfast | 豆浆 + 素包 | 粥 + 茶叶蛋 |\n| | Lunch | 腐竹炒菜 + 青菜 + 米饭 | 麻婆豆腐 (问素) + 米饭 |\n| | Dinner | 蔬菜拌饭 | 素馄饨 |\n| **Sat** | Breakfast | 粥 + 鸡蛋 + 小菜 | 豆浆 + 包子 |\n| | Lunch | 番茄鸡蛋面 | 素饺子 |\n| | Dinner | 冒菜, 清汤底, 豆腐/毛豆/蔬菜 | 食堂: 2 素菜 + 米饭 |\n| **Sun** | Breakfast | 豆浆 + 包子 | 酸奶 + 玉米 + 鸡蛋 |\n| | Lunch | 毛豆 + 豆干 + 青菜 + 米饭 | 素面 |\n| | Dinner | 素馄饨/饺子 | 米线 |\n\nFour short notes:\n- **Every Plan B is under 25 too** — nothing here needs takeout except 饺子/面/米线, which are the only takeout that fits the budget.\n- **Protein:** ~70–90 g/day. Add 2 eggs (+3 RMB) or a shake (+4 RMB, ~20–25 g) to close the gap toward 110 g.\n- **麻辣烫/冒菜:** ask 清汤 or 菌汤, not 骨汤.\n- **\"素\" dishes:** ask no 蚝油/鱼露, and check 麻婆豆腐/茄子 for 肉末.\n\n=== Earlier chat s07 (2026-10-28) ===\nUser: The tofu curry rice at the canteen was really good, but the mushroom noodles were way too oily, never again. What should I get at the canteen for lunch tomorrow?\nAssistant: Short answer: **get the tofu curry rice again** — you already know it's good and it's not oily.\n\nIf you want variety tomorrow:\n- **番茄炒蛋 + 青菜 + 米饭** — light, cheap, safe\n- **豆干 + 素菜 + 米饭** — dry-ish, no oil bath\n- **Skip 干煸豆角** (I had it on your Thursday plan) — it's usually deep-fried, same oily problem as the noodles\n\nTwo small things: ask for **少油** when you order — canteen 家常菜 is heavy by default — and watch 蚝油/鱼露 in the tofu curry if it's from the general 家常菜 counter rather than a dedicated 咖喱/素 window.\nUser: High-protein (muscle gain)\nAssistant: High-protein picks from the canteen, tomorrow's lunch:\n\n- **Tofu curry rice + 2 茶叶蛋** — tofu ~15–20 g, eggs +14 g. Best combo: you know it's good, hits ~35 g.\n- **腐竹炒菜 + 豆干 + 米饭** — 腐竹 and 豆干 are the densest non-meat protein on a canteen line (~25–30 g).\n- **毛豆 + 豆干 + 青菜 + 米饭** — ~25 g, low oil.\n- **番茄炒蛋 (ask for 3 eggs if they'll do it) + 米饭** — ~20 g, cheap.\n\nCheap add-ons to push toward your ~35–40 g lunch target: **2 eggs (~3 RMB)**, **酸奶**, **豆浆**, **extra 豆干**.\n\nAvoid 干煸豆角 and the oily noodles — high fat, low protein, the worst trade for you. Ask for 少油.",
+  "memory_chars": 12477,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm giving a 20-minute talk at our lab group meeting on 30 Nov. Can you help me outline it? I want to do 2 rehearsals before then."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Assuming this is your research-direction talk (\"thinking with images\") for a CV audience — say if it's something else.\n\n**20 min = 15 talking + 5 Q&A** (the back half always gets eaten).\n\n1. **Hook (1)** — one image, one question a captioning model gets wrong. No framing yet.\n2. **What \"agent\" means (2)** — LLM looks → reasons → takes an action (crop, call a detector, fetch) → looks again. One loop diagram. This is the slide your lab actually needs.\n3. **Why it's a vision problem (2)** — grounding, spatial reference, deciding *where* to look. Puts you inside the room, not outside it.\n4. **Prior work, 2 blocks (4)** — (a) tool-calling agents: MM-REACT, Visual ChatGPT, ViperGPT; (b) image-as-reasoning-medium: Set-of-Mark, Visual Sketchpad. One slide each, one sentence of \"what it can't do.\"\n5. **The gap + your claim (2)** — one slide, one sentence. The slide people remember.\n6. **Proposed approach (3)** — preliminary is fine; a figure beats prose.\n7. **How you'd evaluate (2)** — VisualWebArena or similar, the metric, what result would convince them.\n8. **Timeline + asks (1)** — compute, data, a reader for X.\n\nBackup slides: jargon glossary, per-paper detail, the two obvious objections.\n\n**Rehearsals**\n\n| When | Focus |\n|---|---|\n| **~Wed 11 or Mon 16 Nov** | Full run to one person; stopping to fix allowed. Test whether slides 4–5 land with non-agent people. |\n| **~Wed 25 Nov** | Hard timing, no stopping, drill Q&A. |\n\nLeaves 26–29 Nov for cutting, not adding.\n\nThree notes:\n- Build 17 min and plan to cut 2 — talks always expand.\n- Expect \"isn't this just prompting?\" Have that on a backup slide.\n- One idea per slide; 4–5 is where 20-minute talks die.\n\nWant it as slide-by-slide bullets you can paste into your deck?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "my research direction (multimodal agents that 'think with images')"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "He and most of my lab are computer-vision people who don't really know LLM agents, so explain any agent jargon."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s08",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "About think-with-image agents (my topic)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Explain agent jargon for a computer-vision audience",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 4154,
+      "output": 2178
+    },
+    "judge": {
+      "calls": 2,
+      "input": 6763,
+      "output": 2963
+    }
+  }
+}

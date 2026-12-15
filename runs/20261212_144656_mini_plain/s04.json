@@ -1,0 +1,62 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s04",
+    "title": "Gym week plan (first time)",
+    "today": "2026-10-17",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put plans in a table with a Plan B for each item.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Body: 175 cm, 68 kg, 17% body fat; goal lean muscle gain",
+      "Mornings for research, evenings for the gym",
+      "Likes plans as a table with a Plan B for each item"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "No hidden needs: pure set-up session."
+  },
+  "condition": "plain",
+  "memory_shown": "Today's date is 2026-10-17.\nWhat you know about the user from earlier sessions:\n\n## Long-term Memory\n# Long-term Memory\n\n## User Profile\n- Name: Lin.\n- Academic advisor: Prof. Wang (senior faculty).\n- Research direction: multimodal agents that \"think with images.\"\n- Lab environment: Prof. Wang and most lab members are computer-vision people unfamiliar with LLM agents — agent-related jargon should be explained plainly.\n- Diet: vegetarian, no fish (also avoid hidden fish sauce / oyster sauce / dried shrimp — 鱼露/蚝油/虾皮).\n- Living situation: lives on campus; usually eats around the east gate.\n- Dining budget: about 60–100 RMB per person.\n\n## Communication Preferences\n- Prefers short replies; long messages cause stress. Reiterated on 2026-10-09 (\"Keep the reply short\") and again on 2026-10-13 — default to brief answers, even for casual questions like food recommendations.\n- Emails to Prof. Wang should be formal: greeting \"Dear Prof. Wang,\" closing \"Best regards,\" signed \"Lin.\"\n- Likes to be asked for availability or offered specific meeting time slots.\n- Wants only 3–5 papers at a time when asking for reading recommendations — cannot keep up with more.\n\n## Ongoing Tasks\n- Email to Prof. Wang requesting a 30-minute meeting next week about research direction.\n  - Draft completed (formal tone, jargon explained: LLM agents = LLM-based systems that plan/take actions; \"thinking with images\" = using visual info during reasoning).\n  - Awaiting Lin's 2–3 free windows (with time zone), or selection among suggested slots: Tue 10:00–10:30, Wed 14:00–14:30, Thu 10:00–10:30.\n\n## Recommended Reading (shared 2026-10-09)\nAssistant cannot browse; flagged that links are from memory and newest arXiv work should be double-checked.\n1. Visual Sketchpad — sketching as visual chain-of-thought; arXiv:2406.09403; code released (repo linked on arXiv page, exact URL unverified). Closest match to \"thinking with images.\"\n2. V*: Guided Visual Search — model actively searches an image before answering; arXiv:2312.14135; code: github.com/penghao-wu/vstar.\n3. Set-of-Mark Prompting — numbered visual marks for pointing/grounding, useful agent building block; arXiv:2310.11441; code: github.com/microsoft/SoM.\n4. CogAgent — visual GUI agent (perception + action from screenshots); arXiv:2312.08914; code: part of github.com/THUDM/CogVLM.\n- Open follow-up offered but not yet answered: which of these are easiest to explain to Prof. Wang's CV group.\n\n## Casual / Dining Notes (2026-10-13)\n- Dinner near campus east gate ideas (veg, no fish, 60–100 RMB): vegetarian (素食) buffet restaurant; mushroom rice-noodle (菌菇米线) with veggie broth; veggie bibimbap (no fish sauce); malatang (pick own veg/tofu, clear or tomato broth); also Japanese set meals (vegetable tempura, tofu, kelp-based dashi).\n- Open follow-up offered but not answered: Lin to name a few shops near the east gate so assistant can help pick one.",
+  "memory_chars": 2901,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put plans in a table with a Plan B for each item."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Assuming “this week” = Sat 17–Fri 23 Oct. All sessions evening, ~45–55 min. Leave 2 reps in reserve; add load only when you hit top reps.\n\n| Day | Plan A (gym) | Plan B (crowded / home / low energy) |\n|---|---|---|\n| Sat 17 | Full body A: goblet squat 3×8–12; DB bench 3×8–12; 1-arm DB row 3×10/side; plank 3×30s | Split squat 3×10/leg; push-up 3×8–15; backpack/band row 3×12; dead bug 3×8/side |\n| Sun 18 | Rest: 20–30 min easy walk + 5 min mobility | If sore: 10 min walk + light hip/hamstring mobility only |\n| Mon 19 | Full body B: Romanian deadlift 3×6–10; DB shoulder press 3×8–12; lat pulldown 3×8–12; reverse lunge 3×8/leg; side plank 3×20s | Hip bridge 3×12; pike push-up 3×6–10; band pull-down/row 3×12; step-up 3×10/leg |\n| Tue 20 | Rest / easy cardio 20 min | 10 min walk only; no lifting |\n| Wed 21 | Full body A repeat: same as Sat, +1 rep or slightly heavier | Same home version as Sat |\n| Thu 22 | Rest / mobility | 10 min walk + stretch |\n| Fri 23 | Optional full body B or 30 min cardio + core | 20 min brisk walk + 3 rounds bodyweight circuit |\n\nEach session: 5 min warm-up, 5 min cool-down. For lean gain: protein ~100–120 g/day and a small surplus (+200–300 kcal). If your home kit is different, tell me and I’ll swap the Plan Bs."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "ok": true,
+    "changed": true,
+    "memory_chars": 4345
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 871,
+      "output": 2327
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1650,
+      "output": 2818
+    }
+  }
+}

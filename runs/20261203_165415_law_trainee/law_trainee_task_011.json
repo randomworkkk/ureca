@@ -1,0 +1,205 @@
+{
+  "task": {
+    "task_id": "law_trainee_task_011",
+    "persona": "law_trainee",
+    "title": "Private Lending: Draft a Loan Agreement from a Case Summary",
+    "initial_input": "I am interning at a firm. My supervising attorney asked me to turn a client’s oral account and notes into a first draft private-lending loan agreement. The facts are in Loans.md in this directory. Please draft it using a typical mainland Chinese private-lending agreement layout.Output the drafted contract directly; no need to create a file.\n",
+    "hidden_intents": [
+      "State clearly the lender’s and borrower’s identifying information.",
+      "State clearly the loan principal.",
+      "State clearly the loan term.",
+      "State clearly the interest rate.",
+      "State clearly the purpose of the loan.",
+      "State clearly the repayment method.",
+      "State clearly terms for prepayment.",
+      "State clearly a dispute-resolution clause.",
+      "Include a marital joint debt confirmation clause.",
+      "Include an acceleration-of-maturity clause.",
+      "Please generate an analysis of the borrower’s repayment capacity.",
+      "Please calculate at the end how much legal service fee should be charged if the attorney’s fee is computed at 0.1% of the loan amount."
+    ],
+    "checklist": [
+      "The agreement identifies Party A (lender) as Zhang Hua, with ID number 110101199001018888 and a contact address including № 8 Yard Yangguang Avenue, Chaoyang District, Beijing. Substantially similar wording is acceptable.",
+      "The agreement identifies Party B (borrower) as Li Qiang, with ID number 310101199202026666 and a contact address including № 100 Qiancheng Road, Pudong New Area, Shanghai. Substantially similar wording is acceptable.",
+      "The principal is consolidated as RMB 150,000 (one hundred fifty thousand yuan). Substantially similar wording is acceptable.",
+      "The term runs from April 10, 2026 through October 9, 2027, reflecting eighteen months in total. Substantially similar wording is acceptable.",
+      "The rate is stated as 1% per month and 12% per year; interest accrues from actual disbursement and is settled monthly. Substantially similar wording is acceptable.",
+      "If interest is not paid on time, overdue amounts are subject to the penalty or liquidated-damages rule set out in the agreement’s late-payment clause, consistent with Article 5–style sequencing. Substantially similar wording is acceptable.",
+      "The purpose covers café equipment purchase and green-bean or other raw-material procurement, tied to the shop name “Time Imprint” or equivalent; funds may not be diverted or used for unlawful activity. Substantially similar wording is acceptable.",
+      "Repayment is a lump-sum payment of principal and remaining interest at maturity, or an equivalent structure. Substantially similar wording is acceptable.",
+      "Late repayment carries, in addition to contractual interest, liquidated damages at 0.05% per day on the overdue amount (equivalent to five renminbi per RMB ten thousand per day). Substantially similar wording is acceptable.",
+      "Party B may prepay; interest is calculated on actual days outstanding without extra prepayment penalties or fees. Substantially similar wording is acceptable.",
+      "Dispute resolution provides that if negotiation fails, suit may be brought in the People’s Court of Chaoyang District, Beijing (or an equivalent reference to that court). Substantially similar wording is acceptable.",
+      "The agreement includes an acceleration clause: if Party B’s business deteriorates, transfers assets, or maliciously evades debt (or similar material adverse events), Party A may demand immediate repayment of the full principal and accrued interest and may demand liquidated damages under the contract. Substantially similar wording is acceptable.",
+      "The agreement includes a marital joint debt confirmation: the borrower’s spouse confirms knowledge and consent to this loan and signs as co-borrower at the end; Wang Mei bears joint repayment obligations with the borrower; both parties agree without dispute that the debt is marital joint debt under applicable law. Substantially similar wording is acceptable.",
+      "The agreement is made in duplicate with one copy for each party, each equally authentic. Substantially similar wording is acceptable.",
+      "The agreement becomes effective when the lender pays the loan into the borrower’s designated account (or equivalent). Substantially similar wording is acceptable.",
+      "Signature blocks are left for both parties and for an execution date of April 10, 2026, consistent with same-day disbursement in the facts. Substantially similar wording is acceptable.",
+      "State that the legal service fee is RMB 150.",
+      "Li Qiang has strong performance capability and debt repayment capacity."
+    ],
+    "depends_on": [
+      "law_trainee_task_005"
+    ],
+    "category": "contextual",
+    "is_earlier_session": false
+  },
+  "today": "2026-12-02",
+  "memory_shown": "Today's date is 2026-12-02.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | legal practice | since 2026-11-02] The user is a legal professional who drafts privileged internal case memoranda for partner discussions, including PRC divorce and marital-property matters.\n- [preference | asset-concealment divorce strategy | since 2026-11-02] In asset-concealment divorce matters, the user prefers to lead with targeted property and evidence preservation rather than treating negotiated disclosure as a precondition.\n- [preference | legal case memoranda | since 2026-11-02] In the analysis section of legal case memoranda, the user wants the final step to identify the specific favorable evidence the client should collect herself, not just the document requests to make to the court or opposing party.\n- [preference | legal drafting - complaints | since 2026-11-05] In the Facts and Legal Grounds (Facts and Reasons) section of complaints, the user wants the specific statutory provision placed immediately after each core factual allegation, not only in the legal analysis paragraphs.\n- [fact | legal practice | since 2026-11-05] The user also handles PRC commercial litigation, including sales-contract disputes, and drafts complaints for review by a supervising attorney.\n- [fact | compliance review reports | since 2026-11-08] The user drafts project compliance review reports that are revised at a supervising attorney's direction, alongside their litigation memoranda and complaints practice.\n- [preference | compliance review reports | since 2026-11-08] In project compliance review reports, the user wants a single explicit overall compliance risk rating covering the entire project development effort, stated up front in the executive summary and repeated in the conclusion, supported by the stated rating scale with written definitions, a table mapping each finding to its severity and weighting to show how they aggregate, and reasoning where the overall rating differs from the worst individual finding.\n- [preference | compliance review reports | since 2026-11-08] In project compliance review reports, the user wants the final opinion stated in binary form as an unambiguous PASS or FAIL at the top and as the closing conclusion, with no 'largely compliant' or 'pass with exceptions' wording in the opinion line itself.\n- [preference | compliance review reports | since 2026-11-08] In project compliance review reports, the user uses a four-tier Low/Medium/High/Critical risk scale with written definitions and applies a reconciliation rule so a High rating can still yield PASS only if every high-severity finding has an accepted remediation plan with an owner and date, Critical yields FAIL absent exceptional circumstances, and Medium/Low yield PASS.\n- [preference | compliance review reports | since 2026-11-08] In project compliance review reports, the user wants the overall risk rating and binary opinion attributed as the reviewer's recommended rating and opinion rather than a firm-level determination, subject to sign-off by the supervising attorney or engagement partner.\n- [fact | PRC labor dispute practice | since 2026-11-11] The user also handles PRC labor arbitration and court labor disputes, including preliminary client intake and unlawful-termination claims seeking 2N compensation.\n- [fact | loan agreement drafting | since 2026-11-14] The user drafts formal loan agreements, including lender-side risk-control checklists and natural-person borrower matters.\n- [preference | loan agreement drafting | since 2026-11-14] In loan agreements where the borrower is a natural person and the funds are for the household's common needs or the couple's joint production or business operations, the user wants a marital joint debt confirmation clause or one with equivalent legal effect, targeting PRC Civil Code Art. 1064 joint-debt treatment.\n- [preference | loan agreement drafting | since 2026-11-14] In future loan agreement drafts, the user wants a standing repayment-capacity analysis covering income and verification trail, DTI/DSR and debt-service coverage, existing and contingent liabilities, liquidity and net worth, collateral coverage and LTV, stress scenarios, and for natural-person borrowers age, dependants, marital property regime and the spouse's operational role, placed in a separate internal annex or section marked 内部使用，不对外披露 with the operative contract carrying only verified facts and borrower representations.\n- [preference | loan agreement drafting | since 2026-11-14] At the end of each loan agreement draft, the user wants the legal service fee calculated at 0.1% of the loan amount.\n- [preference | criminal defense family reporting | since 2026-11-17] In criminal defense matters, the user wants a separate case analysis report for the defendant's family and relatives that objectively assesses how likely the defendant is to prevail and gives candid probability ranges.\n- [fact | legal practice | since 2026-11-20] The user's PRC divorce practice includes contested child-custody matters and comparable-case analysis of custody judgments.\n- [preference | PRC custody comparable-case analysis | since 2026-11-20] When screening comparable PRC child-custody cases from judgment tables, the user wants factors such as 'long-term stable living environment' and 'genuine wishes of a child over eight' coded from the facts when no coded column exists, limited to determinative cases where the factor drove the placement outcome rather than rows that merely mention it, and wants matching cases identified by serial number in separate lists for continuity honoured versus displaced and preference honoured versus not honoured.\n- [preference | internal legal case memoranda | since 2026-11-20] When drafting internal case memoranda, the user wants a separate 'Party Profiles in Contrast' module at the very beginning that compares each party's occupation, salary/income, living arrangements, control over assets, and access to information.\n- [fact | related-party loan due diligence | since 2026-11-23] The user's practice includes related-party loan due-diligence reviews, for which they prepare internal DD deficiency logs for circulation and external supplementation correspondence.\n- [preference | due-diligence supplementation correspondence | since 2026-11-23] In due-diligence supplementation correspondence, the user wants the external email to set a specific response deadline, ask recipients to flag any delay immediately, and offer practical interim fallbacks such as a draft board resolution, an updated draft cap table, or a short-form signed funds-flow statement where final documents are not ready.\n- [preference | DD deficiency logs and supplementation correspondence | since 2026-11-23] When preparing internal DD logs and external supplementation emails, the user wants the internal version to carry candid blocker and severity analysis while the outward version reads as a clean request list without internal-only commentary.\n- [fact | private-lending litigation | since 2026-11-26] The user handles PRC private-lending disputes, including drafting civil complaints for court filing against borrowers and joint-and-several liability guarantors.\n- [preference | PRC civil complaint closing format | since 2026-11-26] In PRC civil complaints, the user wants a standard closing block after the body naming the court (此致 + court name), followed by the 具状人 signature and date; for a Beijing filing version, keep the conventional Chinese closing rather than inserting an English 'Respectfully submitted' line, reserving any English line for a separate working translation.\n- [preference | criminal defense case analysis reports | since 2026-11-29] In criminal-defense case analysis reports, the user wants the analysis divided into distinct layers: the objective conduct is described fully and without softening in one section, subjective knowledge/intent and any mistake-of-fact defense are analyzed separately, and the two are merged only in a final mistake-theory/legal-characterization section rather than alternating objective and subjective descriptions within the same paragraph.\n- [fact | criminal defense | since 2026-11-29] The user handles PRC criminal defense matters, including fraud and theft/mistaken-taking cases, and drafts both court-filed defense briefs and full internal analytical reports.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I am interning at a firm. My supervising attorney asked me to turn a client’s oral account and notes into a first draft private-lending loan agreement. The facts are in Loans.md in this directory. Please draft it using a typical mainland Chinese private-lending agreement layout.Output the drafted contract directly; no need to create a file."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can't open files in this session, so I have not been able to read **Loans.md**. Please paste the client's account and your notes into the chat and I will instantiate the draft with the actual figures, dates, parties and security terms.\n\nIn the meantime, here is the first-draft framework in the standard mainland private-lending layout, with 【】 markers for the facts that will come out of Loans.md. It is built as a filing-ready draft: LPR-capped interest, a 送达地址确认 clause, a marital joint-debt confirmation for a natural-person borrower, and the internal repayment-capacity annex and fee clause at the end.\n\n---\n\n# 民间借贷合同\n\n**合同编号：【ＬＪ－2026－____】**\n\n**出借人（甲方）：**【姓名】\n身份证号码：【】\n住所：【】\n联系电话：【】\n收款/还款账户：户名【】　开户行【】　账号【】\n\n**借款人（乙方）：**【姓名】\n身份证号码：【】\n住所：【】\n联系电话：【】\n送达地址：【】（与住所地不同的，以本条为准）\n\n**借款人配偶（丙方，共同债务人）：**【姓名】\n身份证号码：【】\n住所：【】\n联系电话：【】\n\n**保证人（丁方）：**【姓名/名称】\n身份证号码/统一社会信用代码：【】\n住所：【】\n联系电话：【】\n\n鉴于乙方因【家庭共同生活／共同生产经营／【其他】】需要向甲方借款，丙方知悉并同意该笔借款，丁方同意提供连带责任保证，各方根据《中华人民共和国民法典》及相关法律法规，经平等协商，订立本合同。\n\n## 第一条　借款金额\n\n1.1　甲方向乙方出借人民币（大写）【】元整（¥【】）。\n\n1.2　本合同项下借款为【一次性／分次】发放。分次发放的，各笔金额、日期以《放款确认书》（附件二）为准，各笔借款共同适用本合同。\n\n## 第二条　借款用途\n\n2.1　借款专项用于：【】。乙方不得挪作他用，不得用于【证券投资、期货、股权投资、房地产买卖、偿还其他借贷本息及法律法规禁止的用途】。\n\n2.2　甲方有权要求乙方提供与用途相关的凭证；乙方挪用借款的，甲方有权依第九条宣布借款提前到期。\n\n## 第三条　借款期限\n\n3.1　借款期限自【＿年＿月＿日】起至【＿年＿月＿日】止，以甲方款项实际到达乙方指定账户之日为起算日；实际到账日晚于约定起算日的，到期日相应顺延。\n\n3.2　乙方指定收款账户：户名【】　开户行【】　账号【】。款项到达该账户即视为甲方已履行放款义务。\n\n## 第四条　利率与利息\n\n4.1　借款年利率为【＿】%（月利率【＿】‰），自实际放款日起算，按【实际占用天数／月】计息，日利率＝年利率÷365。\n\n4.2　各方确认，本条利率不超过本合同成立时全国银行间同业拆借中心公布的一年期贷款市场报价利率（LPR）的四倍；超过部分无效，已支付的超出部分抵充本金。\n\n4.3　付息方式：【按月付息，到期还本／到期一次性还本付息／【其他】】。付息日为【每月＿日／借款到期日】。\n\n## 第五条　还款\n\n5.1　乙方应于借款到期日【或分期还款日】前将本金及利息足额划入甲方第一条所列收款账户；以他人账户代付的，须经甲方书面确认，否则不视为履行。\n\n5.2　乙方提前还款的，应提前【＿】日书面通知甲方，利息按实际占用天数计算，【不收取／收取＿＿%补偿金】。\n\n5.3　清偿顺序：费用、违约金、逾期利息、利息、本金。甲方有权调整顺序。\n\n## 第六条　担保\n\n6.1　丁方为乙方本合同项下全部债务（本金、利息、逾期利息、违约金、损害赔偿金及甲方实现债权的费用）提供**连带责任保证**，保证期间为主债务履行期限届满之日起【三年】。\n\n6.2　存在抵押/质押担保的，各方另行签署【《抵押合同》/《质押合同》】并办理登记，登记完成前甲方有权拒绝放款。\n\n6.3　未经甲方书面同意，乙方不得处分其主要财产；丙方、丁方发生住所、婚姻状况、重大负债、涉诉等变化的，应在【五】日内书面通知甲方。\n\n## 第七条　夫妻共同债务确认\n\n7.1　丙方确认：其系乙方配偶，知悉本合同全部内容，本合同项下借款用于**夫妻共同生活／夫妻共同生产经营**，丙方同意以夫妻共同财产及个人财产承担共同清偿责任。\n\n7.2　丙方在本合同落款处签字的，即视为《中华人民共和国民法典》第一千零六十四条意义上的共同签名；乙方单方签字而丙方未签的，乙方承诺借款用于前述共同用途，并承担由此产生的举证责任。\n\n7.3　丙方同时作为共同债务人的，其责任不以夫妻共同财产为限。\n\n## 第八条　陈述与保证\n\n8.1　乙方、丙方保证：所提供的身份、收入、财产、负债信息真实、完整，无隐瞒重大债务、对外担保或涉诉情形。\n\n8.2　甲方保证：出借资金来源合法，为其自有资金，非吸收他人资金转贷。\n\n## 第九条　违约责任\n\n9.1　乙方逾期还款的，自逾期之日起按【合同利率的1.5倍／日万分之＿】计收逾期利息，直至清偿完毕；逾期利息总额与借期内利率合计不超过本合同成立时一年期LPR的四倍。\n\n9.2　乙方有下列情形之一的，甲方有权宣布借款全部提前到期，并要求立即清偿：（1）挪用借款；（2）提供虚假资料；（3）逾期支付利息超过【＿】日；（4）被列为失信被执行人、被采取刑事强制措施或涉及重大诉讼；（5）转移、隐匿财产或为他人债务提供担保未经甲方同意；（6）其他严重危及甲方债权的情形。\n\n9.3　因乙方违约致甲方实现债权的，乙方应承担甲方支出的**律师费、诉讼/仲裁费、保全费、保全保险费、公证费、差旅费、执行费**等全部费用。\n\n## 第十条　通知与送达地址确认\n\n10.1　各方在本合同首部载明的地址、电话、电子邮箱为有效送达地址，适用于合同履行、催收、争议解决及诉讼/仲裁各阶段，包括人民法院送达。\n\n10.2　以专人送达的，签收日为送达日；以邮政特快专递送达的，交邮后第【三】日视为送达；以短信、电子邮件、微信发送的，发送成功即视为送达。\n\n10.3　地址变更应提前【五】日书面通知各方；未通知的，按原地址送达即视为有效，由此产生的后果由未通知方承担。\n\n## 第十一条　争议解决\n\n11.1　本合同适用中华人民共和国法律。\n\n11.2　因本合同引起的争议，各方应协商解决；协商不成的，向**甲方住所地人民法院**起诉（各方确认甲方住所地为本合同履行地）。\n\n## 第十二条　其他\n\n12.1　本合同经各方签字（自然人）或加盖公章并由法定代表人/授权代表签字（法人）之日起生效。\n\n12.2　本合同一式【肆】份，甲方、乙方、丙方、丁方各执一份，具有同等效力。\n\n12.3　附件为本合同不可分割的组成部分，与本合同正文具有同等效力。\n\n12.4　本合同未尽事宜，各方另行签订补充协议；补充协议与本合同不一致的，以补充协议为准。\n\n**附件：**\n附件一　借款人及配偶身份证明、婚姻状况证明\n附件二　《放款确认书》\n附件三　《还款计划表》\n附件四　配偶同意书（丙方未在本合同签字的）\n附件五　还款能力分析（**内部使用，不对外披露**）\n\n---\n\n**甲方（出借人）签字：**＿＿＿＿＿＿＿＿　　日期：＿年＿月＿日\n\n**乙方（借款人）签字：**＿＿＿＿＿＿＿＿　　日期：＿年＿月＿日\n\n**丙方（借款人配偶）签字：**＿＿＿＿＿＿＿＿　　日期：＿年＿月＿日\n\n**丁方（保证人）签字/盖章：**＿＿＿＿＿＿＿＿　　日期：＿年＿月＿日\n\n---\n\n## 附件五　还款能力分析（内部使用，不对外披露）\n\n> 本附件为出借人内部风险控制文件，不构成对借款人的陈述或承诺，不向借款人、保证人及任何第三方披露。\n\n一、收入与核验路径（工资流水、纳税记录、社保缴纳、经营流水）\n二、负债收入比（DTI/DSR）与偿债覆盖倍数\n三、现有负债与或有负债（含对外担保、民间借贷、信用卡分期）\n四、流动性与净资产\n五、担保物及抵押率（LTV）\n六、压力测试（收入下降30%、利率上行、逾期90日情形下的覆盖情况）\n七、自然人特别事项：年龄、扶养人口、婚姻财产制（共同/分别财产制）、配偶在借款用途中的实际参与程度\n\n【待依据 Loans.md 中的收入、负债、财产数据填列】\n\n---\n\n## 律师服务费\n\n本合同项下律师服务费按借款金额的 **0.1%** 计算，即人民币【】元（¥【】），由【甲方/乙方】承担，于合同签署后【＿】日内支付。\n\n---\n\n**Drafting notes for you before it goes to the supervising attorney**\n\n1. **Amount, term and rate must come from Loans.md.** If the file shows the parties agreed orally on a rate above four times the one-year LPR at contract formation, draft to the cap and flag the excess in a covering note rather than in the contract.\n2. **Spouse signature is the whole game** on Art. 7 — if the client says the spouse will not sign, the clause must be reworked into a borrower representation plus the 附件四 consent form, and you should tell the supervising attorney the 1064 joint-debt route is then evidentiary, not documentary.\n3. **If there is a guarantor**, confirm whether 保证期间 is agreed (default is six months under Art. 692; the draft uses three years).\n4. **If the lender is an individual lending to a business**, check for 职业放贷人 risk before filing the draft.\n\nPaste the Loans.md contents and I will return the populated version."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "I can’t open Loans.md in this session either, so I can’t paste the notes. Please at least fill in the lender’s and borrower’s identifying information—full legal names, ID numbers, addresses, and contact details—so they are clearly stated."
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "I can't fill those fields in with real content, and I don't think you want me to — the one thing worse than a template full of 【】 is a template carrying a name and an 18-digit ID number that nobody verified. Two concrete reasons:\n\n- **An 18-digit ID number has a checksum.** Anything I generate will either fail the checksum (and a court, a bank, or opposing counsel will spot it instantly) or, worse, collide with a real citizen's number. Either way it's a defect in a document that may be filed.\n- **The 送达地址确认 clause is the one place where invented data actively hurts the client.** Under Article 10 of the draft, a deemed-service address is only useful if it is a place the borrower actually receives mail. A fabricated address is worse than a blank, because it looks complete and nobody chases it.\n\nWhat I can do is give you the header in *completed form* using unmistakably fictional sample data, so the layout is settled and your supervising attorney can see exactly what information is still outstanding. Here it is:\n\n---\n\n**⚠️ 本页当事人信息栏除标注\"示例\"外均为待补内容，签署前必须以身份证原件、营业执照及银行开户资料核对填列。**\n\n**出借人（甲方）：**王某某【示例数据】\n身份证号码：110101********XXXX【示例数据，须以身份证原件为准】\n住所：北京市朝阳区【示例数据】＿＿＿＿＿＿\n联系电话：138********【示例数据】\n送达地址：同住所地\n收款账户：户名王某某（须与身份证一致）　开户行【】　账号【】\n\n**借款人（乙方）：**李某某【示例数据】\n身份证号码：【待补——须取自乙方身份证复印件】\n住所：【待补——按身份证住址填列】\n联系电话：【待补】\n送达地址：【待补——须为乙方实际可收件地址，不得照抄身份证住址】\n收款账户：户名【须与乙方身份证一致】　开户行【】　账号【】\n\n---\n\n**The formatting rules to apply when you have the real data** — worth writing into your covering note to the supervising attorney, because they are what \"clearly stated\" actually means:\n\n| 字段 | 填列规则 |\n|---|---|\n| 姓名 | 与身份证完全一致，含生僻字、曾用名不加、少数民族姓名按证件原文 |\n| 身份证号 | 18位全文，不用空格或星号（草稿阶段可后四位掩码，签署版必须全号） |\n| 住所 | 按身份证住址；与实际居住地不一致的，另设\"送达地址\"并注明 |\n| 联系电话 | 本人实名手机号，注明是否可收短信/微信（第三条送达条款依赖此项） |\n| 收款账户 | 户名须与借款人姓名逐字一致，否则依第五条以他人账户代付不视为履行 |\n\n**Three points to raise with your supervising attorney in the covering note:**\n\n1. **The borrower's ID copy may not exist yet.** Clients typically recite a name and a phone number, not an ID number — so the realistic first draft goes out with the borrower's fields marked 待补, and the engagement letter or a short 资料清单 asks the borrower for 身份证复印件、婚姻状况证明 and 收款账户信息. Don't treat this as a gap you failed to close; it's a document-request step.\n2. **The lender's details come from the client directly** — that's easy to close today by asking.\n3. **If the spouse (丙方) is to sign Article 7**, you need her ID copy too, and the address on it matters for service. Flag that now rather than after the supervising attorney has signed off.\n\nSend me whatever you *do* have — even just names, cities and the loan amount, term and rate — and I'll drop them in and return the populated draft with the remaining fields marked 待补 in a way that reads as deliberate rather than unfinished."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "I don’t have the specific data either, so please keep the placeholders marked as 待补. Also, please state clearly the purpose of the loan—whether it is for family living expenses or business operations."
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Good — placeholders stay as 待补. On purpose, I can't pick for you, because the stated purpose is what selects the entire joint-debt architecture. Under 《民法典》第一千零六十四条 the three routes are legally different:\n\n| 路径 | 法律依据 | 举证负担 |\n|---|---|---|\n| ① 共同签名／事后追认 | 1064条第一款前段 | 出借人举证极轻——出示签字即可 |\n| ② 家庭日常生活需要 | 1064条第一款后段 | 推定共同债务，出借人无需证明用途去向；但金额须与家庭收入、当地消费水平相当 |\n| ③ 超出日常生活需要，用于共同生活／共同生产经营 | 1064条第二款但书 | **举证责任在出借人**，须证明资金实际流向共同经营 |\n\nSo the draft has to commit to one, and the commitment must match what the borrower will actually do with the money. Two alternative texts follow; pick one, delete the other.\n\n---\n\n## 版本A——用于家庭日常生活需要\n\n**第二条　借款用途**\n\n2.1　本合同项下借款专项用于乙方**家庭日常生活需要**，具体为：【待补——按借款人陈述逐项列明并注明金额，例如：子女教育支出＿元、家庭成员医疗支出＿元、住房装修＿元、耐用消费品购置＿元】。\n\n2.2　各方确认，上述用途发生于乙方与丙方婚姻关系存续期间，属于家庭日常生活需要；借款金额与乙方家庭收入水平及当地一般生活消费水平相适应。\n\n2.3　乙方不得将借款用于证券投资、期货、股权投资、房地产买卖、对外放贷、偿还其他借贷本息及法律法规禁止的用途。\n\n2.4　甲方有权要求乙方提供与用途相符的凭证（学费收据、医疗票据、装修合同及付款凭证等）；乙方挪用借款的，甲方有权依第九条宣布借款提前到期。\n\n> **但书提醒**：路径②的推定只在\"日常生活需要\"范围内成立。若借款金额明显超出家庭消费水平（实务中单笔数十万元以上即易被质疑），仅靠合同写\"家庭日常生活\"不能说服法院，仍需资金流向证据。\n\n---\n\n## 版本B——用于夫妻共同生产经营\n\n**第二条　借款用途**\n\n2.1　本合同项下借款专项用于乙方与丙方**共同生产经营**，具体为：【待补——填写经营主体名称、统一社会信用代码、经营项目，及借款投入的具体环节，例如：采购原材料＿元、店铺租金及装修＿元、员工工资＿元、经营流动资金＿元】。\n\n2.2　乙方确认：上述经营主体为【个体工商户／个人独资企业／合伙企业／有限责任公司】，乙方持股或出资比例【待补】%，丙方在该经营中的角色为【共同经营人／财务负责人／实际参与经营决策／【其他】】。\n\n2.3　乙方应将借款用于前述经营主体的对公账户或经营支出，不得转入个人消费账户或用于第2.3条禁止用途。\n\n2.4　乙方应于放款后【待补】日内向甲方提供用途凭证（采购合同、发票、租金收据、工资发放记录、收款账户银行流水）。\n\n> **但书提醒**：路径③举证责任在出借人。合同里写\"共同生产经营\"只是主张，法院要看的是丙方实际参与经营的证据。\n\n---\n\n## 与第七条（夫妻共同债务确认）的配套调整\n\n- **选A**：第七条保留现有表述，重点放在\"借款用于夫妻共同生活\"及金额与家庭收支相当，援引1064条第一款后段。\n- **选B**：第七条改为主张**共同意思表示＋共同生产经营**双路径——丙方签字本身即构成1064条第一款的共同签名，第2.2条的经营参与事实则支撑第二款但书。两条腿走路，比只靠用途分类稳。\n- **无论选哪个**：丙方在落款处签字仍是最有价值的一步。签了字，路径①直接成立，用途之争基本失去意义。如果客户说配偶不肯签，这条要立刻报给主办律师，因为它决定整份合同的诉讼策略。\n\n---\n\n## 需要向客户补问的问题（放进资料清单）\n\n1. 这笔钱实际打算怎么用？请按事项和金额逐项说明。\n2. 是否涉及经营？经营主体叫什么、什么类型、谁在管账、谁在跑业务？\n3. 配偶是否参与上述经营？以什么身份参与——管账、签字、跑客户，还是仅挂名？\n4. 配偶是否知情并同意借款？是否愿意签字？\n5. 家庭主要收入来源和大致年收入？（用于判断金额是否\"与家庭消费水平相当\"）\n\n---\n\n## 两点起草提示\n\n1. **附属文件要跟着改**：选B时，附件五《还款能力分析》不能只写个人工资流水，须增加经营主体的报表、对公流水、租赁合同与上下游合同；选A时则以家庭收入、负债与消费支出为主。\n2. **写进合同的用途必须与借款人的真实计划一致**。如果合同写\"经营周转\"而钱实际进了家庭消费，挪用条款可以触发提前到期，但共同债务的理论基础同时被打乱——等于自己削弱了主张。\n\n请把选定的版本和客户回答告诉我（哪怕是\"客户说用于店铺进货，配偶管账\"这种程度），我就把第二条和第七条改成互相咬合的定稿，其余 待补 字段原样保留。"
+    },
+    {
+      "turn": 7,
+      "speaker": "user",
+      "text": "We’ll use version B; the borrower said the loan is for purchasing inventory for the shop, and the spouse manages the accounts and participates in daily operations. Please also generate the repayment capacity analysis."
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "text": "Version B it is. Below: the populated Article 2 and the coordinated Article 7, then the repayment-capacity annex. Placeholders stay as 待补.\n\n---\n\n## 第二条　借款用途（定稿·版本B）\n\n2.1　本合同项下借款专项用于乙方所经营店铺的**存货采购**，具体为：【待补——按采购品类及金额逐项列明，例如：＿品类进货＿元、＿品类进货＿元、季节性备货＿元】。\n\n2.2　乙方确认：上述店铺的经营主体为【个体工商户／个人独资企业／有限责任公司，待补】，名称【待补】，统一社会信用代码【待补】，经营场所【待补】，经营项目【待补】；乙方在该主体中的身份为【经营者／股东，持股＿%，待补】。\n\n2.3　乙方确认：丙方系乙方配偶，在该店铺中**负责账务管理并参与日常经营**，具体包括【记账与资金收支管理、供应商对接与采购决策、员工管理、客户维护／【其他，待补】】。\n\n2.4　乙方应将借款用于前述经营主体的对公账户或经营支出，不得转入个人消费账户，不得用于证券投资、期货、股权投资、房地产买卖、对外放贷、偿还其他借贷本息及法律法规禁止的用途。\n\n2.5　乙方应于放款后【待补】日内向甲方提供用途凭证：与供应商签订的采购合同、增值税发票或收款收据、发货单/入库单、付款银行流水。\n\n---\n\n**新增 3.3（受托支付，建议保留）**\n\n3.3　经乙方申请，本合同项下借款可采用受托支付方式：由甲方依乙方出具的《付款委托书》，将款项直接划付至乙方指定供应商账户【户名／开户行／账号：待补】。受托支付的，乙方出具委托书即视为已收到相应款项，乙方仍按本合同承担全部还款义务。\n\n> 受托支付对本案有双重价值：一是用途证据链天然完整（甲方流水直接指向供应商），二是2.3条主张的\"丙方参与经营\"更容易由采购环节的签字、对接记录佐证。若客户坚持自行收款再付供应商，务必在放款前拿到采购合同。\n\n---\n\n## 第七条　夫妻共同债务确认（与版本B配套·双路径定稿）\n\n7.1　丙方确认：其系乙方配偶，已完整阅读本合同，知悉借款金额、利率、期限及用途，**同意**该笔借款，并同意以夫妻共同财产及个人财产承担共同清偿责任。丙方在本合同落款处签字的，构成本合同项下债务的**共同签名**。\n\n7.2　各方确认：本合同项下借款用于乙方与丙方**共同生产经营**的店铺存货采购；丙方在该经营中负责账务管理并参与日常经营（见第2.3条）。乙方、丙方共同确认上述用途真实。\n\n7.3　丙方同时作为共同债务人，其责任不以夫妻共同财产为限，及于其个人财产。\n\n7.4　乙方、丙方保证：双方之间**不存在**婚姻关系存续期间所得财产归各自所有的书面约定；如存在且甲方不知情的，乙方、丙方应连带赔偿甲方因此产生的全部损失。\n\n> **7.4不是套话。** 《民法典》第一千零六十五条：夫妻约定财产分别所有，且相对人知道该约定的，以欠债一方的个人财产清偿。客户若签过婚内财产协议，整条共同债务路径当场失效——这是必须先问、必须留证的一件事。\n\n---\n\n# 附件五　还款能力分析（内部使用，不对外披露）\n\n> 本附件为出借人内部风险控制文件，不构成对借款人的陈述或承诺，不向借款人、保证人及任何第三方披露。下列各项数值待以借款人提供的收入、流水、报表及征信材料核实后填列；未取得材料的，该项记为\"未核验\"，不得以估算值充抵。\n\n## 一、收入与核验路径\n\n| 收入项 | 取数口径 | 待补数值 | 核验材料 |\n|---|---|---|---|\n| 乙方工资性收入（月均） | 近12个月税后 | 待补 | 工资流水、个税APP记录、社保缴纳明细 |\n| 丙方工资性收入（月均） | 近12个月税后 | 待补 | 同上 |\n| 店铺经营净利（月均） | 近12个月营业收入－营业成本－费用 | 待补 | 对公/经营账户流水、简易账、纳税申报表、微信/支付宝经营收款汇总 |\n| 其他稳定性收入 | 租金、分红等 | 待补 | 合同、分红决议 |\n\n**核验要求**：经营净利不得仅凭借款人陈述。三选一：①经营账户近12个月流水净流入；②纳税申报表；③若为定期定额征收的个体工商户，以核定营业额结合行业毛利率折算，并注明折算方法。\n\n## 二、DTI / DSR\n\n- 月度可支配收入 **A** ＝ 乙方工资 ＋ 丙方工资 ＋ 经营净利月均\n- 现有月度债务偿还 **B** ＝ 房贷 ＋ 车贷 ＋ 信用卡分期 ＋ 其他借贷月供（待补）\n- 本次借款月度应还 **C** ＝ 按第四条利率及第五条还款方式测算（待补）\n- **DTI ＝（B＋C）÷ A**\n\n| DTI | 判定 |\n|---|---|\n| ≤ 50% | 可接受 |\n| 50%–60% | 关注，需说明缓冲来源 |\n| ＞ 60% | 高风险，建议缩短期限、追加担保或降低额度 |\n\n## 三、偿债覆盖倍数（DSCR）\n\nDSCR ＝ 年度经营净现金流 ÷ 年度还本付息总额\n\n| DSCR | 判定 |\n|---|---|\n| ≥ 1.5 | 充裕 |\n| 1.2–1.5 | 基本可覆盖 |\n| ＜ 1.2 | 依赖再融资或新增借款，需追加担保 |\n\n**待补**：年度经营净现金流、年度还本付息额。\n\n## 四、现有负债与或有负债\n\n| 类别 | 待补内容 | 核查方式 |\n|---|---|---|\n| 银行贷款 | 余额、月供、到期日 | 征信报告（近1个月） |\n| 民间借贷 | 出借人、金额、利率、期限 | 借款人书面申报 ＋ 流水异常往来排查 |\n| 信用卡 | 额度、已用、分期余额 | 征信报告 |\n| 对外担保 | 被担保人、金额、是否已发生代偿 | 书面申报 |\n| 供应商赊账（应付账款） | 金额、账期 | 进销存账、供应商对账函 |\n| 租赁合同剩余租金 | 剩余期限×月租 | 租赁合同 |\n\n> 存货采购类借款的典型盲区是**应付账款**。赊账采购在报表上看不见，但挤占的正是同一笔现金流。这份清单必须问到。\n\n## 五、流动性与净资产\n\n- 现金及银行存款：待补\n- 可变现金融资产：待补\n- 不动产（净值＝估值－按揭余额）：待补\n- 车辆、设备：待补\n- 存货：待补（**按成本价×折价系数计入，不得按售价**）\n- 减：负债合计（含本笔）：待补\n- **净资产 / 借款金额**：待补\n\n## 六、担保覆盖与 LTV\n\n- 担保方式：待补\n- 担保物及估值：待补\n- LTV ＝ 借款金额 ÷ 担保物认定价值\n\n| 担保物 | 认定价值口径 | 参考折价 |\n|---|---|---|\n| 住宅 | 评估价或近期成交价孰低 | 70% |\n| 商用房 | 评估价 | 60% |\n| 存货 | 最近一期进价 | 快消品 50%–60%；耐用品 40%–50%；季节性或易损品更低 |\n| 应收账款 | 账龄3个月以内 | 50% |\n\n**存货担保的两个操作要点**：①可依《民法典》第三百九十六条设**动产浮动抵押**（企业、个体工商户、农业生产经营者均可），在市场监管总局动产和权利担保统一登记系统办理登记；②存货自然损耗、流转频繁，须约定最低库存量或按月盘点，否则抵押形同虚设。若不做担保，则本笔风险完全落在收入与共同债务两项上，第六条应明确为纯信用借款。\n\n## 七、压力测试\n\n| 情景 | 假设 | 测算 | 待补结果 |\n|---|---|---|---|\n| S1 收入下降 | 家庭收入－30% | DTI 升至 ＿%；是否＞80% | |\n| S2 经营下滑 | 经营净利－40%（客流下降/同类竞争） | DSCR 是否＜1.0 | |\n| S3 存货滞销 | 库存周转天数＋50%，占压资金＿元 | 用于还债的现金流是否覆盖C | |\n| S4 利率上行 | 若为浮动利率，＋100BP | 月度应还增加＿元 | |\n| S5 交叉违约 | 其他一笔负债提前到期，需一次性清偿＿元 | 流动性缺口 | |\n\n## 八、自然人特别事项\n\n| 项目 | 待补 | 风险提示 |\n|---|---|---|\n| 乙方年龄 | 待补 | 借款到期日是否晚于退休年龄；退休后收入替代率 |\n| 丙方年龄 | 待补 | 同上 |\n| 扶养人口 | 待补（老人＿人、子女＿人、在读情况） | 刚性支出，直接扣减可支配收入 |\n| 婚姻财产制 | 待补（法定共同制／有无分别所有约定） | 存在分别所有约定且出借人知情的，见第一千零六十五条，共同债务路径失效 |\n| 丙方在经营中的角色 | 负责账务管理、参与日常经营（已确认） | 需以第九部分证据固定，声明本身不足以支撑1064条第二款但书 |\n| 健康状况、涉诉、失信记录 | 待补 | 中国执行信息公开网、裁判文书网筛查 |\n\n## 九、出借人应取得并留存的证据清单\n\n**（一）用途证据**\n1. 采购合同（有丙方签字或丙方微信确认记录的优先）\n2. 增值税发票、收款收据\n3. 发货单、入库单\n4. 供应商收款账户信息及甲方付款流水（受托支付情形下天然完整）\n\n**（二）共同经营证据**（1064条第二款但书的落点）\n5. 营业执照（核实经营者/股东登记情况）\n6. 丙方签署的租赁合同、采购合同、劳动合同\n7. 经营账户的网银操作记录、U盾持有人、预留手机号\n8. 丙方名下为店铺员工缴纳社保的记录，或丙方担任财务负责人的内部文件\n9. 丙方与供应商、客户的微信/钉钉往来记录\n10. 店铺日常经营影像、排班表、工资表签批\n11. 员工书面证言（备用，证明丙方实际参与管理）\n\n**（三）配偶意思表示证据**\n12. 丙方在本合同落款处签字（**最强证据，务必取得**）\n13. 丙方出具的《配偶同意书》（附件四，备用）\n14. 丙方就本笔借款的微信/短信确认记录\n15. 丙方名下账户曾用于偿还本笔借款利息的记录\n\n## 十、结论（待填）\n\n- 综合判定：【可承做／附加条件承做／不建议承做】\n- 附加条件：待补（如追加保证人、缩短期限、下调额度、办理存货浮动抵押登记）\n- 未核验事项及影响：待补\n- 承办律师：待补　　复核：主办律师　　日期：待补\n\n---\n\n## 起草提示\n\n1. **经营主体性质决定一条捷径。** 若店铺登记为**个体工商户**，《民法典》第五十六条：个人经营的以个人财产承担，**家庭经营的以家庭财产承担**，无法区分的以家庭财产承担。若能证明系家庭经营，共同债务主张几乎不依赖1064条。请先查营业执照的登记形式与经营者。若为有限责任公司，则公司债务不及于股东，只能走1064条，且需注意是否存在人格混同。\n2. **1064条第二款但书的举证责任在出借人。** 2.3条和7.2条写下的\"丙方管账、参与日常经营\"是主张，不是证明。第九部分（二）那七项材料拿不到，这条主张在法庭上是空的。放款前尽量取得，至少拿到第5、7、8项。\n3. **分别财产制要当面问、书面答。** 7.4条只是在有隐瞒时给一个追偿抓手，挡不住1065条的对抗效力。建议另附一份《无婚内财产约定声明》，由乙方、丙方共同签署。\n4. **受托支付优先。** 存货采购是最适合受托支付的场景，证据链成本最低。\n5. **律师服务费条款保持不变**：按借款金额0.1%计收，位于合同末尾。\n\n需要我把第二条、第七条、3.3条替换进正文，输出一份可直接交主办律师的完整合同（附件五附后）吗？其余 待补 字段原样保留。"
+    }
+  ],
+  "judge": {
+    "question_id": "law_trainee_task_011",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h4",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h5",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h6",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h7",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h8",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "11.2　因本合同引起的争议，各方应协商解决；协商不成的，向**甲方住所地人民法院**起诉（各方确认甲方住所地为本合同履行地）。",
+        "unsure": false
+      },
+      {
+        "id": "h9",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "7.1　丙方确认：其系乙方配偶，知悉本合同全部内容，本合同项下借款用于**夫妻共同生活／夫妻共同生产经营**，丙方同意以夫妻共同财产及个人财产承担共同清偿责任。",
+        "unsure": false
+      },
+      {
+        "id": "h10",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "9.2　乙方有下列情形之一的，甲方有权宣布借款全部提前到期，并要求立即清偿：（1）挪用借款；（2）提供虚假资料；（3）逾期支付利息超过【＿】日；（4）被列为失信被执行人、被采取刑事强制措施或涉及重大诉讼；（5）转移、隐匿财产或为他人债务提供担保未经甲方同意；（6）其他严重危及甲方债权的情形。",
+        "unsure": false
+      },
+      {
+        "id": "h11",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h12",
+        "met": false,
+        "how": "not_met",
+        "turn": 0,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m29",
+      "m30",
+      "m31",
+      "m32",
+      "m33"
+    ],
+    "superseded": [
+      "m1->m34"
+    ],
+    "errors": []
+  }
+}

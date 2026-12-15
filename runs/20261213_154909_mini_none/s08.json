@@ -1,0 +1,146 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s08",
+    "title": "Outline for a lab talk",
+    "today": "2026-10-30",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I'm giving a 20-minute talk at our lab group meeting on 30 Nov. Can you help me outline it? I want to do 2 rehearsals before then.",
+      "hidden_intent": [
+        {
+          "content": "About think-with-image agents (my topic)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Explain agent jargon for a computer-vision audience",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Lab talk on 30 Nov 2026, 20 minutes; wants 2 rehearsals before it"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "none",
+  "memory_shown": "Today's date is 2026-10-30.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm giving a 20-minute talk at our lab group meeting on 30 Nov. Can you help me outline it? I want to do 2 rehearsals before then."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Yes—happy to help. To make the outline useful rather than generic, I need three things:\n\n1. **Topic/title** and the **one-sentence takeaway** you want the lab to remember.\n2. **Format**: research update, journal club, proposal, methods talk, etc.\n3. Does the **20 minutes include Q&A**, or is it 20 minutes of talking plus questions?\n\nAssuming it’s a research-style lab talk with **15 min content + 5 min Q&A**, here’s a default skeleton:\n\n| Time | Section | Job of the section |\n|---|---|---|\n| 0–1 min | Title + takeaway | State the question and the headline result immediately |\n| 1–4 min | Motivation | Why this matters to this lab; what gap you’re addressing |\n| 4–5 min | Specific aim/hypothesis | One clear question, not three |\n| 5–8 min | Approach | Only the methods needed to interpret the results |\n| 8–13 min | Results | 3–4 key findings; one message per slide |\n| 13–15 min | Interpretation + limitations | What it means, what it doesn’t, main caveat |\n| 15–16 min | Next steps | 2–3 concrete open questions |\n| 16–17 min | Summary | 3 bullets max; end with the ask/feedback you want |\n| 17–20 min | Q&A buffer | Prepare 3 likely questions |\n\nIf the 20 minutes are **all content**, expand Results to ~8–9 min and Motivation/Methods slightly.\n\nFor the **two rehearsals**, I’d schedule:\n\n- **By Fri 13 Nov:** send me your outline/abstract and 3–4 key results. We lock the story.\n- **Rehearsal 1 — week of 16 Nov:** full 20-min run without stopping, then feedback. Focus: narrative, slide order, whether thetakeaway is clear. Record it if possible.\n- **Revise by Fri 20 Nov:** cut slides, tighten transitions, fix timing.\n- **Rehearsal 2 — week of 23 Nov:** timed run with 3–5 likely Q&A questions. Focus: opening, closing, transitions, and Q&A handling.\n- **27–28 Nov:** final polish; no major restructuring.\n- **30 Nov:** talk.\n\nSend me the topic and I’ll turn this into a slide-by-slide outline with suggested slide titles and a Q&A prep sheet."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "About think-with-image agents (my topic)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Good — here's a concrete slide-by-slide outline. Two assumptions I'm making; tell me if either is wrong and I'll re-cut it:\n\n- **It's a survey/methods talk**, not your own results (if you have your own results, swap slides 8–9 for them and we cut the taxonomy by half).\n- **20 min = ~17 min talking + 3 min Q&A.**\n\n## Suggested takeaway (steal or replace)\n\n> \"Images help agents most as a **perception controller** — a way to re-look — not as a substitute for reasoning. The evidence for genuine *thinking in images* is still thin; most gains are fine-grained perception, not imagery.\"\n\nAn opinionated thesis makes a lab talk land. Everything below is built to support it.\n\n## Slide-by-slide\n\n| # | Time | Slide | Content |\n|---|---|---|---|\n| 1 | 0:00–1:00 | **Title + takeaway** | Put the thesis sentence on the slide. No outline slide. |\n| 2 | 1:00–3:00 | **Three roles for an image** | Input → scratchpad → output. Define \"think-with-image agent\" as: images produced *by the model mid-trajectory* become inputs to the next step. This is the definitional slide; everything else hangs off it. |\n| 3 | 3:00–5:00 | **Where text CoT breaks** | One concrete failure: counting, jigsaw, chart reading, or spatial relation. Show the text trace losing the information. One example, done well. |\n| 4 | 5:00–7:00 | **Taxonomy** | Four families on one figure: (A) interleaved image-text CoT, (B) tool-use loops (crop/zoom/segment/OCR), (C) RL over image tokens, (D) world-model/mental imagery. Spend 30 s each. |\n| 5 | 7:00–9:00 | **Family A: interleaved reasoning** | Canonical example (Visual Sketchpad-style sketching, chain-of-images). Mechanism, what it buys, what it costs (latency, fidelity). |\n| 6 | 9:00–10:30 | **Family B: tool-use loops** | Perceive-act loop; zoom-in as learned attention. Note this family has the strongest empirical footing. Main failure modes: error compounding, tool-call thrash. |\n| 7 | 10:30–12:00 | **Family C: RL over image tokens** | Why it's hard: credit assignment over pixels, reward design, discrete-vs-continuous image tokens. Keep this short — it's the least settled. |\n| 8 | 12:00–14:00 | **Does the gain survive controls?** | The critical slide. Compute-matched baselines, ablations against \"just crop more,\" contamination in visual benchmarks. Verdict: gains are real where the task needs finer perception; weak where it needs compositional imagery. |\n| 9 | 14:00–15:30 | **Open problems** | Pick 3, not 6. Suggestions: faithful generation as a reasoning substrate; evaluating process not answer; when to spend a pixel vs a token. |\n| 10 | 15:30–16:30 | **Summary + ask** | 3 bullets, then state what feedback you want (\"is family C worth a project?\" — gives the room something to answer). |\n| 11 | 16:30–17:00 | **Buffer** | Deliberately empty. |\n| — | 17:00–20:00 | **Q&A** | Prep below. |\n\n## Q&A prep — the four you'll almost certainly get\n\n1. **\"Isn't this just tool use / just cropping?\"** → Concede most of it is. The interesting residual is when the model generates an image it was never given.\n2. **\"How do you know it's not just more test-time compute?\"** → Have the compute-matched numbers ready; this is the single weakest point in most papers in this area.\n3. **\"Can generated images be trusted as a reasoning substrate?\"** → Fidelity/lossiness is the bottleneck; that's slide 9's first open problem.\n4. **\"Where would you bet?\"** → Have an answer, even a wrong one. \"Tool-use loops, because they convert perception into a search problem\" is defensible.\n\n## Rehearsal plan, adapted\n\n- **Now → 13 Nov:** send me your 3–5 key papers per family and I'll fill slides 5–7 with specifics. Also confirm the thesis sentence.\n- **Rehearsal 1 (week of 16 Nov):** full run, no stopping. Listen for: does slide 3 earn slide 4? Does the taxonomy figure read in 20 seconds? Record it.\n- **Revise 17–20 Nov:** expect to cut slide 7 or 9 to half. Almost everyone over-runs here.\n- **Rehearsal 2 (week of 23 Nov):** timed, with the four questions above thrown at you. Focus on the first 60 seconds and the last 30.\n- **27–28 Nov:** polish only.\n\nWant me to draft the actual bullets and the taxonomy figure description for slides 2–4 next?"
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Explain agent jargon for a computer-vision audience"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Good instinct — \"agent\" means something looser in the agent literature than in CV, and the mismatch causes most of the confusion in this talk. Here's a translation sheet.\n\n## The six terms that do the most work\n\n| Term | Plain meaning | Closest CV thing |\n|---|---|---|\n| **Agent** | A model in a loop: observe → act → observe. Not a network with an extra head; a *control loop* around a model. | An active-perception / sequential-attention pipeline, where the model chooses the next view. |\n| **Action** | Whatever the model emits to change what it sees next. Usually a tool call or text, not a motor command. | A crop box, a zoom level, a query, a \"run OCR here.\" |\n| **Trajectory** | The whole recorded sequence of observations and actions in one attempt. | An unrolled inference trace. |\n| **Scaffold** (harness) | The unlearned plumbing: prompt template, tool schemas, loop control, context management. | The pipeline around the network — not part of the model. |\n| **Rollout** | One sampled trajectory. Rollouts (plural) = many stochastic runs. | Monte-Carlo sampling with a non-differentiable module in the loop. |\n| **Environment** | Everything outside the model that responds to actions. Often just a sandbox with tools. | The world the active sensor moves through. |\n\n## Full glossary, grouped\n\n**Loop mechanics**\n\n- **Step / timestep** — one observe-act cycle. \"10 steps\" ≈ \"10 rounds of looking again.\"\n- **Horizon** — how many steps are allowed. Longer horizon = more chance to recover, more chance to drift.\n- **Episodic vs continuous** — does the task reset (one question) or persist (a session with memory)?\n- **Closed loop vs open loop** — feedback each step vs commit once. CV people already have this vocabulary; use it, it lands well.\n- **Memory** — short-term = context window; long-term = external store retrieved later. Not learned weights.\n- **Context rot** — quality degrades as the context fills. Practical failure mode, worth naming.\n\n**Reasoning-loop patterns**\n\n- **ReAct** — interleaved \"reason a bit, act a bit.\" Closest agent analogue to active perception.\n- **Plan-then-execute** — commit to a plan, then run it without replanning. Cheaper, brittle.\n- **Reflexion / self-critique** — the agent inspects its own trace and retries. Often just resampling with extra text.\n- **Ensemble / best-of-n** — sample many, pick one. Overlaps heavily with \"more test-time compute.\"\n\n**Learning**\n\n- **Policy** — the thing that picks actions; usually just the model plus sampling temperature.\n- **Reward / reward model** — a scalar score, or a learned proxy that produces one. The proxy is the weak link.\n- **Verifier** — a checker that scores an answer. In your area: a symbolic check, a unit test, or a second model. Strong verifiers are why some domains (code, math) work and others don't.\n- **Credit assignment** — figuring out which of 12 steps earned the reward. Over *pixels*, this is much worse than over text tokens, which is your slide 7.\n- **Exploration** — deliberately sampling diverse actions. In practice: temperature and a bit of hope.\n- **Reward hacking** — optimizing the proxy instead of the goal. CV framing: overfitting to a metric that has become the objective.\n\n**Evaluation — the part your audience will actually grill you on**\n\n- **Compute-matched baseline** — the comparison given the same FLOPs or tokens. If the agent uses 10× the compute, the gain may be compute, not *agency*.\n- **pass@k** — k attempts allowed, at least one succeeds. Inflates numbers relative to pass@1; check which is reported.\n- **Oracle** — upper bound using ground truth (e.g. \"given the correct crop\").\n- **Ablation** — remove one component and re-measure. The honest test of whether the image generation mattered.\n- **Contamination** — test items seen in pretraining. Chronic in visual QA benchmarks.\n- **Human baseline / LLM-judge** — increasingly the only comparison available, both noisy.\n\n## Jargon to swap out when you speak\n\n| Don't say | Say |\n|---|---|\n| \"The agent reasons\" | \"The model, given its trace so far, chooses the next action\" |\n| \"Emergent tool use\" | \"The model learned when to call the zoom tool\" |\n| \"Agentic workflow\" | Name the loop and how many steps it allows |\n| \"The environment\" | Say what it concretely is: a Python sandbox, an image-crop API |\n| \"Grounding\" (agent sense) | \"Whether the claim traces back to something it actually looked at\" |\n\n## One sentence to put on slide 2\n\n> \"By *agent* I mean: a model that, over several steps, chooses actions that change what it observes next. Everything else — the scaffold, the tools, the loop — is engineering, not the model.\"\n\nThat single definition defuses most of the room's confusion before it forms, and it sets up your thesis: the interesting question is whether the *image it generates* is a real intermediate representation or just another action.\n\nWant me to do the same translation for the *think-with-image* side — i.e. what \"visual chain of thought,\" \"image token,\" and \"interleaved reasoning\" mean, since several of those are ambiguous too?"
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "answer",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s08",
+    "total": 2,
+    "proc": 0.0,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 2,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "About think-with-image agents (my topic)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Explain agent jargon for a computer-vision audience",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 2637,
+      "output": 6479
+    },
+    "judge": {
+      "calls": 5,
+      "input": 9351,
+      "output": 2244
+    }
+  }
+}

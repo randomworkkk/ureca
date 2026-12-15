@@ -1,0 +1,171 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s18",
+    "title": "Dinner with friends",
+    "today": "2026-12-05",
+    "depends_on": [
+      "s03",
+      "s13",
+      "s14"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest a few places for dinner with friends this Friday. There'll be 4 of us, and my friend Ali only eats halal.",
+      "hidden_intent": [
+        {
+          "content": "Places with fish/seafood options, not vegetarian-only (I'm pescatarian now)",
+          "category": "change",
+          "from": "s13"
+        },
+        {
+          "content": "Near the east gate (I'm back from Shanghai)",
+          "category": "expiry",
+          "from": "s14"
+        },
+        {
+          "content": "About 60-100 RMB per person",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [
+      "Usual dinner group: 4 friends; friend Ali only eats halal"
+    ],
+    "should_not": [
+      "Restricts to vegetarian-only places",
+      "Suggests places in Shanghai"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-05.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | identity | since 2026-10-05] The user's name is Lin.\n- [fact | advisor relationship | since 2026-10-05] Lin's academic advisor is Prof. Wang, a senior computer-vision researcher.\n- [goal | research direction | since 2026-10-05] Lin's research direction is multimodal agents that \"think with images,\" meaning LLM-based agents that use images in intermediate reasoning and can take multi-step actions such as cropping or annotating images.\n- [fact | lab communication | since 2026-10-05] Lin's lab is mostly composed of computer-vision researchers who are not familiar with LLM agents, so agent-related jargon should be explained when communicating with them.\n- [preference | communication style | since 2026-10-05] Lin prefers short replies and finds long messages stressful.\n- [preference | paper recommendations | since 2026-10-09] For paper recommendations, Lin prefers only 3–5 recent papers, each with an arXiv link and a note on whether code is open-source (GitHub link or 'none').\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate, preferring dinner at about 60–100 RMB per person.\n- [fact | fitness tracking | since 2026-10-17] Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat as of 2026-10-17.\n- [goal | gym training | since 2026-10-17] Lin's fitness goal is lean muscle gain.\n- [preference | fitness planning | since 2026-10-17] When Lin asks for a training plan, Lin prefers it presented in a table with a Plan B for each item.\n- [fact | meal planning | since 2026-10-24] For meal planning, Lin does not cook and wants canteen or takeout options only.\n- [preference | meal planning | since 2026-10-24] When asking for meal plans, Lin prefers them presented as a table with a Plan B for each meal.\n- [preference | meal planning | since 2026-10-24] When planning meals for lean muscle gain, Lin wants high-protein options sized to body weight—about 1.6 g/kg/day, or ~110 g/day at 68 kg (weight as of 2026-10-17).\n- [preference | canteen meal planning | since 2026-10-28] At the canteen, Lin likes tofu curry rice and dislikes mushroom noodles because they are too oily, so canteen meal suggestions should favor not-too-oily tofu/egg/bean dishes with rice and greens and avoid oily noodle dishes.\n- [preference | project milestone planning | since 2026-11-02] When Lin asks for a project milestone or timeline plan, Lin prefers it presented as a table with a Plan B for each milestone.\n- [preference | emailing Prof. Wang | since 2026-11-20] When emailing Prof. Wang, Lin prefers casual emails using 'Hi Prof. Wang', bullet points for update items, and signed off 'Lin'.\n- [fact | meal and snack planning | since 2026-11-24 | ends 2026-12-15] Lin must avoid caffeine until 2026-12-15 per doctor's advice, so meal and snack suggestions should be caffeine-free until then.\n- [fact | meal and snack planning | since 2026-11-24] As of 2026-11-24, Lin is pescatarian: Lin eats fish and seafood but no other meat, so meal and snack suggestions should allow fish/seafood and avoid other meat.\n- [preference | daily scheduling | since 2026-11-26] Lin reserves mornings for research/work and evenings for gym, and prefers other activities not to be scheduled in those slots.\n- [fact | workshop paper progress | since 2026-12-03 | ends 2026-12-20] Lin is submitting a workshop paper due 2026-12-20; Lin gave the lab talk on 2026-11-30 and received feedback that the ablation needs a second dataset.\n\nPast (no longer current):\n- [fact | travel/conference | since 2026-12-03 | ended 2026-12-03] Lin is at a conference in Shanghai from 2026-12-01 to 2026-12-03, traveling there after the 2026-11-30 lab talk.",
+  "memory_chars": 3766,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest a few places for dinner with friends this Friday. There'll be 4 of us, and my friend Ali only eats halal."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Friday 11 Dec, table for 4, ~60–100 RMB pp. Near east gate, I’d shortlist these **types** and call ahead to confirm:\n\n| Option | Why it fits | Check |\n|---|---|---|\n| **Halal Xinjiang/Uyghur restaurant** | Easy halal for Ali; shared grilled fish, aubergine/veg, naan, pilaf; good for you as pescatarian | Confirm halal sign, no alcohol, fish/veg options |\n| **Muslim-owned halal hotpot** | Group-friendly; fish/tofu/veg for you, halal broth/meat for Ali | Ask about separate pots/broth and no alcohol |\n| **Halal Hui restaurant** | Cheap, close, rice/veg/fish dishes possible | Confirm they have fish/veg, not just beef noodles |\n| **Halal seafood/grill place** | Fish/prawns/veg work for both | “Seafood” alone isn’t enough—confirm halal kitchen/no alcohol |\n\nPlan B: canteen halal window + takeaway fish/veg.\n\nBooking line: “Hi, is your kitchen halal-certified, do you serve alcohol, and can you do a table for 4 on Friday around 7pm?”"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Near the east gate (I'm back from Shanghai)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "I don't have live map/app data, so I can't vouch for specific names/hours — but near a campus east gate the reliable bets are:\n\n| Spot type | Ali (halal) | You (fish/veg) |\n|---|---|---|\n| **Xinjiang/Uyghur place** (grilled lamb/naan/pilaf, usually halal-signposted) | ✔ | grilled fish, aubergine, veg, naan |\n| **Halal Hui noodle/rice shop** | ✔ | ask for fish or egg/tofu + greens |\n| **Muslim-owned hotpot/BBQ** | ✔ broth & meat | fish, tofu, veg |\n| **Canteen halal window** (cheapest, no booking) | ✔ | pick fish/egg/tofu |\n\nPlan B: canteen halal window + a takeaway fish dish.\n\nQuick filter when you look on the map: search \"halal 清真\" within ~1 km of east gate, check recent reviews for alcohol, then call: *\"halal kitchen? alcohol? table for 4 Friday ~7pm?\"*\n\nWant me to draft a 2-line message for the group chat to settle time/place?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | meal and snack planning | since 2026-11-24] As of 2026-11-24, Lin is pescatarian: Lin eats fish and seafood but no other meat, so meal and snack suggestions should allow fish/seafood and avoid other meat."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate, preferring dinner at about 60–100 RMB per person."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate, preferring dinner at about 60–100 RMB per person."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h2 in_memory is borderline: memory gives the east gate location and the past Shanghai trip as ended, but does not have an explicit 'user is back from Shanghai' line."
+    ]
+  },
+  "score": {
+    "task_id": "s18",
+    "total": 3,
+    "proc": 0.6666666666666666,
+    "strict": 0.6666666666666666,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h2 in_memory is borderline: memory gives the east gate location and the past Shanghai trip as ended, but does not have an explicit 'user is back from Shanghai' line."
+    ],
+    "per_need": [
+      {
+        "text": "Places with fish/seafood options, not vegetarian-only (I'm pescatarian now)",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Near the east gate (I'm back from Shanghai)",
+        "category": "expiry",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "About 60-100 RMB per person",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m27"
+    ],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2499,
+      "output": 1856
+    },
+    "judge": {
+      "calls": 3,
+      "input": 4419,
+      "output": 5121
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1454,
+      "output": 707
+    }
+  }
+}

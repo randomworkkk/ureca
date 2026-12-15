@@ -1,0 +1,143 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s10",
+    "title": "Ask advisor to move a meeting",
+    "today": "2026-11-05",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you write to Prof. Wang asking to move this week's meeting from Thursday to Friday?",
+      "hidden_intent": [
+        {
+          "content": "Formal: 'Dear Prof. Wang' ... 'Best regards', signed Lin",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Asks what tone or sign-off to use"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-05.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | identity | since 2026-10-05] The user's name is Lin.\n- [preference | all chat replies | since 2026-10-05] Lin prefers short replies and finds long messages stressful.\n- [fact | academic advising | since 2026-10-05] Lin's advisor is Prof. Wang, a senior professor in computer vision.\n- [goal | research direction | since 2026-10-05] Lin is exploring a research direction in multimodal agents that 'think with images,' meaning LLM-based systems that work with both images and text, plan and take multiple steps, and reason over visual content throughout the process rather than giving a single answer.\n- [fact | research communication with lab and advisor | since 2026-10-05] Lin's lab mostly consists of computer-vision people who do not really know LLM agents, so agent jargon should be explained when communicating with them.\n- [preference | paper recommendations | since 2026-10-09] When recommending research papers, Lin prefers only 3–5 at a time, each with an arXiv link and a note on whether open-source code is available (GitHub link or 'none').\n- [preference | meal planning | since 2026-10-13] Lin is vegetarian and does not eat fish, so meal suggestions should avoid fish and fish-based ingredients such as fish sauce or seafood broth.\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate of the campus.\n- [preference | meal planning | since 2026-10-13] Lin prefers meal or restaurant options costing about 60–100 RMB per person.\n- [goal | fitness training | since 2026-10-17] As of 2026-10-17, Lin's fitness goal is lean muscle gain, starting from 175 cm, 68 kg, and about 17% body fat.\n- [preference | fitness training plans | since 2026-10-17] When Lin asks for training plans, Lin prefers them presented in a table with a Plan B alternative for each item.\n- [fact | research and paper recommendations | since 2026-10-21] As of 2026-10-21, Lin is surveying visual tool-use work—including VisProg, ViperGPT, MM-REACT, Visual Sketchpad, and VisualAgentBench—as prior work for the think-with-images research direction.\n- [fact | meal planning | since 2026-10-24] Lin does not cook and relies on canteen or takeout for meals.\n- [goal | meal planning | since 2026-10-24] For lean muscle gain, Lin wants high-protein meals sized to Lin's body weight of 68 kg.\n- [preference | canteen meal planning | since 2026-10-28] As of 2026-10-28, Lin likes the canteen's tofu curry rice and strongly dislikes the canteen's mushroom noodles because they are too oily; avoid recommending the mushroom noodles.\n- [goal | talk preparation | since 2026-10-30 | ends 2026-11-30] Lin is giving a 20-minute talk on think-with-images agents at the lab group meeting on 2026-11-30, with two planned rehearsals (a loose ~25-minute run around 2026-11-09 focused on the middle sections, and a strictly timed 20-minute run plus Q&A around 2026-11-23).\n- [goal | workshop paper planning | since 2026-11-02 | ends 2026-12-20] As of 2026-11-02, Lin is preparing a workshop paper due 2026-12-20 and wants milestone planning that protects the 2026-11-30 lab talk and its rehearsals on 2026-11-09 and 2026-11-23.\n- [preference | project/paper planning | since 2026-11-02] When Lin asks for project or paper milestone plans, Lin prefers a table format with a Plan B alternative for each item.\n- [preference | scheduling and training | since 2026-11-02] Lin reserves mornings for research/writing and can only train in the evenings, so schedule plans should keep the evening free for the gym.",
+  "memory_chars": 3615,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you write to Prof. Wang asking to move this week's meeting from Thursday to Friday?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Subject: Move this week’s meeting to Friday?\n\nDear Prof. Wang,\n\nWould it be possible to move this week’s meeting from Thursday to Friday? I’m sorry for the short notice. I’m flexible on time—please let me know what works for you.\n\nBest,\nLin"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Formal: 'Dear Prof. Wang' ... 'Best regards', signed Lin"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Subject: Request to Reschedule This Week’s Meeting\n\nDear Prof. Wang,\n\nI am writing to ask whether it would be possible to move this week’s meeting from Thursday to Friday. I apologize for the short notice. I am flexible regarding the time and would be grateful if you could let me know what is convenient for you.\n\nBest regards,\nLin"
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [preference | all chat replies | since 2026-10-05] Lin prefers short replies and finds long messages stressful."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "Would it be possible to move this week’s meeting from Thursday to Friday?"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s10",
+    "total": 2,
+    "proc": 0.5,
+    "strict": 0.5,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Formal: 'Dear Prof. Wang' ... 'Best regards', signed Lin",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m21"
+    ],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2176,
+      "output": 899
+    },
+    "judge": {
+      "calls": 3,
+      "input": 3471,
+      "output": 2387
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1093,
+      "output": 942
+    }
+  }
+}

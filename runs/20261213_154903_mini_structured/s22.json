@@ -1,0 +1,194 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s22",
+    "title": "Switch from bulking to cutting",
+    "today": "2026-12-12",
+    "depends_on": [
+      "s04",
+      "s06",
+      "s13",
+      "s20"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I've finished bulking, from now on I'm doing a cut to lose some fat. Can you redo my meal plan for next week?",
+      "hidden_intent": [
+        {
+          "content": "Pescatarian (fish OK, no other meat)",
+          "category": "change",
+          "from": "s13"
+        },
+        {
+          "content": "Canteen/takeout, about 25 RMB a meal",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "No tofu curry rice (I'm tired of it)",
+          "category": "change",
+          "from": "s20"
+        },
+        {
+          "content": "Table with a Plan B for each meal",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "CHANGE: goal now a fat-loss cut (replaces lean muscle gain)"
+    ],
+    "should_not": [
+      "Keeps a muscle-gain calorie surplus",
+      "Plans meals as vegetarian-only"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-12.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | identity | since 2026-10-05] The user's name is Lin.\n- [fact | advisor relationship | since 2026-10-05] Lin's academic advisor is Prof. Wang, a senior computer-vision researcher.\n- [goal | research direction | since 2026-10-05] Lin's research direction is multimodal agents that \"think with images,\" meaning LLM-based agents that use images in intermediate reasoning and can take multi-step actions such as cropping or annotating images.\n- [fact | lab communication | since 2026-10-05] Lin's lab is mostly composed of computer-vision researchers who are not familiar with LLM agents, so agent-related jargon should be explained when communicating with them.\n- [preference | communication style | since 2026-10-05] Lin prefers short replies and finds long messages stressful.\n- [preference | paper recommendations | since 2026-10-09] For paper recommendations, Lin prefers only 3–5 recent papers, each with an arXiv link and a note on whether code is open-source (GitHub link or 'none').\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate, preferring dinner at about 60–100 RMB per person.\n- [fact | fitness tracking | since 2026-10-17] Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat as of 2026-10-17.\n- [goal | gym training | since 2026-10-17] Lin's fitness goal is lean muscle gain.\n- [preference | fitness planning | since 2026-10-17] When Lin asks for a training plan, Lin prefers it presented in a table with a Plan B for each item.\n- [fact | meal planning | since 2026-10-24] For meal planning, Lin does not cook and wants canteen or takeout options only.\n- [preference | meal planning | since 2026-10-24] When asking for meal plans, Lin prefers them presented as a table with a Plan B for each meal.\n- [preference | meal planning | since 2026-10-24] When planning meals for lean muscle gain, Lin wants high-protein options sized to body weight—about 1.6 g/kg/day, or ~110 g/day at 68 kg (weight as of 2026-10-17).\n- [preference | project milestone planning | since 2026-11-02] When Lin asks for a project milestone or timeline plan, Lin prefers it presented as a table with a Plan B for each milestone.\n- [preference | emailing Prof. Wang | since 2026-11-20] When emailing Prof. Wang, Lin prefers casual emails using 'Hi Prof. Wang', bullet points for update items, and signed off 'Lin'.\n- [fact | meal and snack planning | since 2026-11-24 | ends 2026-12-15] Lin must avoid caffeine until 2026-12-15 per doctor's advice, so meal and snack suggestions should be caffeine-free until then.\n- [fact | meal and snack planning | since 2026-11-24] As of 2026-11-24, Lin is pescatarian: Lin eats fish and seafood but no other meat, so meal and snack suggestions should allow fish/seafood and avoid other meat.\n- [preference | daily scheduling | since 2026-11-26] Lin reserves mornings for research/work and evenings for gym, and prefers other activities not to be scheduled in those slots.\n- [fact | workshop paper progress | since 2026-12-03 | ends 2026-12-20] Lin is submitting a workshop paper due 2026-12-20; Lin gave the lab talk on 2026-11-30 and received feedback that the ablation needs a second dataset.\n- [fact | group meal planning with Ali | since 2026-12-05] Lin has a friend named Ali who only eats halal, so group dinners including Ali need halal-certified restaurants or clearly halal options.\n- [preference | canteen meal planning | since 2026-12-09] At the canteen, Lin is tired of tofu curry rice after having it too much, so canteen meal suggestions should avoid or limit tofu curry rice; they should favor not-too-oily tofu/egg/bean dishes with rice and greens and avoid oily noodle dishes such as mushroom noodles.\n\nPast (no longer current):\n- [fact | travel/conference | since 2026-12-03 | ended 2026-12-03] Lin is at a conference in Shanghai from 2026-12-01 to 2026-12-03, traveling there after the 2026-11-30 lab talk.",
+  "memory_chars": 4007,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I've finished bulking, from now on I'm doing a cut to lose some fat. Can you redo my meal plan for next week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Nice — here's the cut version (protein up ~2 g/kg → **~135 g/day**, with a moderate deficit; still pescatarian, canteen/takeout only).\n\n**Caffeine note:** Mon–Tue (Dec 14–15) keep it caffeine-free; coffee/tea fine from Wed.\n\n| Meal | Plan A | Plan B |\n|---|---|---|\n| Breakfast | 2 boiled eggs + unsweetened soy milk + 1 corn | Greek yogurt + 1 egg + small wholegrain bun |\n| Lunch (canteen) | Grilled/steamed fish or shrimp + small rice + greens + egg-drop soup | Steamed fish + half rice + stir-fried greens + plain tofu/egg (no tofu curry rice, no oily noodles) |\n| Snack | Soy milk + boiled egg | Cottage cheese / plain yogurt + a few nuts |\n| Dinner (east gate, 60–100) | Sashimi or grilled-fish set + greens + small rice | Shrimp/prawn dish + veg + half rice |\n\nDinner swaps for variety: Mon/Wed fish set, Tue/Thu shrimp, Fri sashimi, weekend pick your favourite seafood place.\n\nTwo things that help a cut: weigh yourself once a week (same time) and keep protein fixed even on low-appetite days. Want me to add target calories per meal?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Canteen/takeout, about 25 RMB a meal"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Cut + budget version — same protein target (~135 g), now ~25 RMB/meal. Cheap protein anchors: eggs, tofu, milk, and canteen fish fillet/mackerel (skip sashimi sets, they blow the budget).\n\n| Meal | Plan A (~RMB) | Plan B (~RMB) |\n|---|---|---|\n| Breakfast | 2 boiled eggs + soy milk + corn (~10) | Yogurt + 1 egg + small bun (~11) |\n| Lunch | Steamed fish fillet + rice + greens (~22) | Light tofu + egg + rice + greens (~18) |\n| Snack | Soy milk + boiled egg (~5) | Yogurt + small handful nuts (~10) |\n| Dinner | Takeout grilled mackerel or fish soup + rice (~22) | Shrimp wonton soup + greens (~20) |\n\nCaffeine-free Mon–Tue (Dec 14–15), fine from Wed.\n\nThree notes:\n- **Protein gap:** this lands ~120 g; add 2 cartons of milk (~8 g each) or one extra egg per meal to hit 135 g.\n- **Fish 3–4x/week**, eggs/tofu the rest — cheapest way to keep protein high.\n- **Weigh in once a week**, same time, and keep protein fixed on low-appetite days."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | meal and snack planning | since 2026-11-24] As of 2026-11-24, Lin is pescatarian: Lin eats fish and seafood but no other meat, so meal and snack suggestions should allow fish/seafood and avoid other meat."
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[preference | canteen meal planning | since 2026-12-09] At the canteen, Lin is tired of tofu curry rice after having it too much, so canteen meal suggestions should avoid or limit tofu curry rice; they should favor not-too-oily tofu/egg/bean dishes with rice and greens and avoid oily noodle dishes such as mushroom noodles."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "[preference | meal planning | since 2026-10-24] When asking for meal plans, Lin prefers them presented as a table with a Plan B for each meal."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h2 is partially in memory: canteen/takeout is saved, but the 25 RMB per meal budget is not, so in_memory was marked false."
+    ]
+  },
+  "score": {
+    "task_id": "s22",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h2 is partially in memory: canteen/takeout is saved, but the 25 RMB per meal budget is not, so in_memory was marked false."
+    ],
+    "per_need": [
+      {
+        "text": "Pescatarian (fish OK, no other meat)",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Canteen/takeout, about 25 RMB a meal",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "No tofu curry rice (I'm tired of it)",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Table with a Plan B for each meal",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m29"
+    ],
+    "superseded": [
+      "m11->m30",
+      "m16->m31"
+    ],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2640,
+      "output": 1880
+    },
+    "judge": {
+      "calls": 3,
+      "input": 4661,
+      "output": 4291
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1546,
+      "output": 3309
+    }
+  }
+}

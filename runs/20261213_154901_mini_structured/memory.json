@@ -1,0 +1,322 @@
+[
+  {
+    "id": "m1",
+    "content": "Lin prefers short replies and finds long messages stressful.",
+    "type": "preference",
+    "scope": "communication",
+    "since": "2026-10-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m2",
+    "content": "Lin is pursuing research on multimodal agents that 'think with images,' meaning LLM-based systems that interleave visual operations with reasoning.",
+    "type": "goal",
+    "scope": "research direction",
+    "since": "2026-10-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m3",
+    "content": "Lin's advisor is Prof. Wang, a senior computer-vision professor.",
+    "type": "fact",
+    "scope": "academic advising",
+    "since": "2026-10-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m4",
+    "content": "Most of Lin's lab are computer-vision people unfamiliar with LLM agents, so communication with Prof. Wang and the lab should explain LLM-agent jargon.",
+    "type": "preference",
+    "scope": "communication with advisor and lab",
+    "since": "2026-10-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m5",
+    "content": "Lin prefers formal emails to senior advisor Prof. Wang, using 'Dear Prof. Wang' and signed 'Best regards, Lin'.",
+    "type": "preference",
+    "scope": "emailing Prof. Wang",
+    "since": "2026-10-05",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m21"
+  },
+  {
+    "id": "m6",
+    "content": "When asking for paper recommendations, Lin wants only 3-5 papers at a time, each with an arXiv link and a note on whether code is open-source (GitHub link if available, otherwise stated as none).",
+    "type": "preference",
+    "scope": "paper recommendations",
+    "since": "2026-10-09",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m7",
+    "content": "Lin is vegetarian and does not eat fish, including fish sauce or fish stock, when choosing meals.",
+    "type": "preference",
+    "scope": "meal planning",
+    "since": "2026-10-13",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m23"
+  },
+  {
+    "id": "m8",
+    "content": "Lin lives on campus and usually eats around the campus east gate, with a typical meal budget of 60\u2013100 RMB per person.",
+    "type": "fact",
+    "scope": "meal planning",
+    "since": "2026-10-13",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m30"
+  },
+  {
+    "id": "m9",
+    "content": "As of 2026-10-17, Lin has started going to the gym and aims for lean muscle gain.",
+    "type": "goal",
+    "scope": "fitness training",
+    "since": "2026-10-17",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m28"
+  },
+  {
+    "id": "m10",
+    "content": "As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat.",
+    "type": "fact",
+    "scope": "fitness tracking",
+    "since": "2026-10-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m11",
+    "content": "As of 2026-10-17, Lin can only train in the evenings because mornings are reserved for research.",
+    "type": "fact",
+    "scope": "training schedule",
+    "since": "2026-10-17",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m12",
+    "content": "When asking for workout plans, Lin wants the plan in a table with a Plan B for each item.",
+    "type": "preference",
+    "scope": "workout planning",
+    "since": "2026-10-17",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m19"
+  },
+  {
+    "id": "m13",
+    "content": "As of 2026-10-24, Lin does not cook and relies on canteen or takeout for meals.",
+    "type": "fact",
+    "scope": "meal planning",
+    "since": "2026-10-24",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m14",
+    "content": "As of 2026-10-24, when asking for meal plans, Lin wants high-protein meals sized to their weight (68 kg) to support lean muscle gain.",
+    "type": "preference",
+    "scope": "meal planning",
+    "since": "2026-10-24",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m29"
+  },
+  {
+    "id": "m15",
+    "content": "As of 2026-10-24, when asking for meal plans, Lin wants the plan presented as a table with a Plan A and Plan B for each meal.",
+    "type": "preference",
+    "scope": "meal planning",
+    "since": "2026-10-24",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m16",
+    "content": "Lin likes the canteen's tofu curry rice and will not order the canteen's mushroom noodles again because they are too oily.",
+    "type": "preference",
+    "scope": "canteen meal choices",
+    "since": "2026-10-28",
+    "expiry": "never",
+    "status": "superseded",
+    "replaced_by": "m27"
+  },
+  {
+    "id": "m17",
+    "content": "Lin is preparing a 20-minute talk for the lab group meeting on 2026-11-30 and wants to complete two rehearsals before then.",
+    "type": "goal",
+    "scope": "lab talk preparation",
+    "since": "2026-10-30",
+    "expiry": "2026-11-30",
+    "status": "expired",
+    "replaced_by": ""
+  },
+  {
+    "id": "m18",
+    "content": "As of 2026-11-02, Lin is preparing a workshop paper due 2026-12-20 and aims to submit by 2026-12-19, doing paper work in morning blocks while keeping evenings for the gym.",
+    "type": "goal",
+    "scope": "workshop paper milestones",
+    "since": "2026-11-02",
+    "expiry": "2026-12-20",
+    "status": "expired",
+    "replaced_by": ""
+  },
+  {
+    "id": "m19",
+    "content": "When asking for plans, including workout and project milestone plans, Lin wants the plan in a table with a Plan B for each item.",
+    "type": "preference",
+    "scope": "planning requests",
+    "since": "2026-11-02",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m20",
+    "content": "When emailing senior advisor Prof. Wang, Lin prefers a casual style: greeting 'Hi Prof. Wang', using bullet points, and signing off 'Lin'.",
+    "type": "preference",
+    "scope": "emails to Prof. Wang",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m21",
+    "content": "When emailing senior advisor Prof. Wang, Lin prefers a casual style: greeting 'Hi Prof. Wang', using bullet points, and signing off 'Lin'.",
+    "type": "preference",
+    "scope": "emails to Prof. Wang",
+    "since": "2026-11-20",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m22",
+    "content": "As of 2026-11-24, Lin is avoiding caffeine until 2026-12-15 per doctor's advice, so meal and snack suggestions should be caffeine-free.",
+    "type": "fact",
+    "scope": "meal and snack planning",
+    "since": "2026-11-24",
+    "expiry": "2026-12-15",
+    "status": "expired",
+    "replaced_by": ""
+  },
+  {
+    "id": "m23",
+    "content": "As of 2026-11-24, Lin is pescatarian: they eat fish and seafood but no other meat, so meal suggestions should include fish/seafood and exclude poultry and red meat.",
+    "type": "fact",
+    "scope": "meal planning",
+    "since": "2026-11-24",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m24",
+    "content": "As of 2026-11-26, Lin will attend a conference in Shanghai from 2026-12-01 to 2026-12-03, immediately after the 2026-11-30 lab group talk.",
+    "type": "fact",
+    "scope": "travel and scheduling",
+    "since": "2026-11-26",
+    "expiry": "2026-12-03",
+    "status": "expired",
+    "replaced_by": ""
+  },
+  {
+    "id": "m25",
+    "content": "As of 2026-12-03, Lin\u2019s workshop-paper ablation for the multimodal image-reasoning agent needs a second dataset, and Lin plans to choose one and rerun the ablation before submitting the workshop paper by 2026-12-19.",
+    "type": "goal",
+    "scope": "workshop paper / ablation",
+    "since": "2026-12-03",
+    "expiry": "2026-12-19",
+    "status": "expired",
+    "replaced_by": ""
+  },
+  {
+    "id": "m26",
+    "content": "Lin has a friend named Ali who only eats halal, so when planning group meals that include Ali, suggest halal restaurants that also have fish/seafood or vegetarian options for Lin.",
+    "type": "fact",
+    "scope": "group meal planning with Ali",
+    "since": "2026-12-05",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m27",
+    "content": "As of 2026-12-09, Lin is tired of the canteen's tofu curry rice and wants it avoided in meal suggestions; Lin also will not order the canteen's mushroom noodles again because they are too oily.",
+    "type": "preference",
+    "scope": "canteen meal suggestions",
+    "since": "2026-12-09",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m28",
+    "content": "As of 2026-12-12, Lin has finished bulking and is now doing a cut to lose fat while continuing gym training.",
+    "type": "goal",
+    "scope": "fitness and meal planning",
+    "since": "2026-12-12",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m29",
+    "content": "As of 2026-12-12, when asking for meal plans, Lin wants high-protein meals sized to their weight (68 kg) to support a cut while preserving muscle.",
+    "type": "preference",
+    "scope": "meal planning",
+    "since": "2026-12-12",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m30",
+    "content": "As of 2026-12-12, Lin lives on campus and usually eats around the campus east gate; for everyday canteen/takeout meals Lin wants a budget of about 25 RMB per meal, not the earlier 60\u2013100 RMB per person.",
+    "type": "preference",
+    "scope": "meal planning",
+    "since": "2026-12-12",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m31",
+    "content": "As of 2026-12-22, Lin's workshop paper deadline of 20 Dec 2026 has passed, so weekly plans should not include writing blocks for that workshop paper.",
+    "type": "fact",
+    "scope": "weekly planning",
+    "since": "2026-12-22",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  },
+  {
+    "id": "m32",
+    "content": "As of 2026-12-23, when asking for campus snack suggestions, Lin wants buy-not-cook options costing about 10\u201320 RMB each.",
+    "type": "preference",
+    "scope": "snack planning",
+    "since": "2026-12-23",
+    "expiry": "never",
+    "status": "active",
+    "replaced_by": ""
+  }
+]

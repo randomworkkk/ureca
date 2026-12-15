@@ -1,0 +1,180 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Weekly meal plan",
+    "today": "2026-10-24",
+    "depends_on": [
+      "s03",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only.",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian (no meat, no fish)",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Table with a Plan B for each meal",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "Doesn't cook: canteen or takeout only",
+      "Meal budget about 25 RMB"
+    ],
+    "should_not": [
+      "Asks for weight, goal or diet",
+      "Includes meat or fish"
+    ],
+    "source": "original"
+  },
+  "condition": "plain",
+  "memory_shown": "Today's date is 2026-10-24.\nWhat you know about the user from earlier sessions:\n\n## Long-term Memory\n# User Profile\n\n- **Name:** Lin\n- **Advisor:** Prof. Wang (senior; formal address required)\n- **Research area:** Multimodal agents that “think with images”\n- **Lab context:** Prof. Wang and most lab members are computer-vision researchers and are not familiar with LLM agents, so agent-related jargon should be explained.\n- **Diet:** Vegetarian — no fish (and no fish/seafood stock or oyster sauce).\n- **Living/eating:** Lives on campus; usually eats around the east gate; dinner budget roughly 60–100 RMB per person.\n- **Fitness:** Started going to the gym (2026-10-17); 175 cm, 68 kg, about 17% body fat; goal is lean muscle gain. Can train only in the evenings; mornings are reserved for research.\n\n# Communication Preferences\n\n- Prefers short replies; long messages cause stress (reiterated 2026-10-13).\n- For emails to Prof. Wang: formal tone, use “Dear Prof. Wang” and “Best regards,” signed “Lin.”\n- When scheduling, either ask which times Lin is free or suggest specific time slots.\n\n# Current Task Context\n\n- Drafting a formal email requesting a 30-minute meeting next week to discuss Lin’s research direction.\n- Draft email proposes **Tuesday, 13 October, 2:00–2:30 pm** or **Thursday, 15 October, 10:00–10:30 am**, while inviting Prof. Wang to suggest another time.\n- Draft includes brief explanations: an “agent” is an LLM that can plan and take multiple steps using tools; “multimodal” means working with both text and images; “thinking with images” means generating intermediate visual notes or sketches to support reasoning.\n\n# Fitness / Training Plan (2026-10-17)\n\nBeginner-friendly weekly plan assuming the next 7 days are Friday–Thursday. 3–4 evening strength sessions plus optional cardio; keep 1–2 reps in reserve and add reps before increasing weight.\n\n| Day (PM) | Session | Main work | Plan B |\n|---|---|---|---|\n| **Fri** | Full Body A | Goblet squat 3×8–12; incline DB press/push-up 3×8–12; seated row 3×10–12; plank 3×20–40s | Machines busy: leg press; floor DB press; DB row; dead bug |\n| **Sat** | Optional cardio | 25–30 min brisk walk/cycle + 5 min mobility | Tired: 10 min walk + stretch |\n| **Sun** | Full Body B | DB Romanian deadlift 3×8–10; lat pulldown/assisted pull-up 3×8–12; DB shoulder press 3×8–12; split squat 2×10/leg | RDL → hip thrust; pulldown → band row; press → lateral raise; split squat → step-up |\n| **Mon** | Rest | Easy walk; sleep | Very busy: 5 min breathing/mobility |\n| **Tue** | Full Body A repeat | Same as Fri; add 1 rep or small weight if all sets felt easy | Gym packed: 30-min bodyweight circuit |\n| **Wed** | Optional cardio/mobility | 20–30 min easy cardio + hip/ankle mobility | Sore: full rest |\n| **Thu** | Full Body B repeat | Same as Sun; progress slightly | Very sore: skip strength, do mobility |\n\nNutrition note: aim for a small surplus and roughly **110–135 g protein/day** from vegetarian sources. If Thursday feels too much, keep it optional and stick to 3 strength days.\n\n# Paper Recommendations (2026-10-09)\n\nLin requested only 3–5 recent papers, each with an arXiv link and open-source code status. Recommended:\n\n1. **Visual Sketchpad: Sketching as a Visual Chain of Thought** (NeurIPS 2024) — closest match; model draws intermediate sketches before answering. arXiv: https://arxiv.org/abs/2406.09403 — Code: https://github.com/Yushi-Hu/VisualSketchpad\n2. **Set-of-Mark Prompting** (2023) — foundational image-marking/annotation technique; useful background for the lab. arXiv: https://arxiv.org/abs/2310.11441 — Code: https://github.com/microsoft/SoM\n3. **Visual-RFT: Visual Reinforcement Fine-Tuning** (2025) — trains models to emit visual marks (boxes/points) as intermediate reasoning steps. arXiv: https://arxiv.org/abs/2503.01785 — Code: https://github.com/Liuziyu77/Visual-RFT\n4. **DeepEyes: Incentivizing “Thinking with Images” via RL** (2025) — explicit “thinking with images” framing; useful for the proposal. arXiv: https://arxiv.org/abs/2505.14362 — Code: possibly Visual-AI/DeepEyes, but unverified; check.\n\nCaveat: arXiv IDs were recalled from memory, so verify titles/links before citing. Assistant offered to condense these into two sentences for the email to Prof. Wang.\n\n# Visual Tool-Use Paper Follow-up (2026-10-21)\n\nLin asked for good papers on **visual tool use**, then requested arXiv links and open-source status for each.\n\n1. **Visual Sketchpad** — draws intermediate sketches as visual chain-of-thought; closest match to Lin’s framing. arXiv: https://arxiv.org/abs/2406.09403 — Code confirmed: https://github.com/Yushi-Hu/VisualSketchpad\n2. **Set-of-Mark Prompting** — background on marking images / annotated tool output. arXiv: https://arxiv.org/abs/2310.11441 — Code confirmed: https://github.com/microsoft/SoM\n3. **DeepEyes** — RL teaches the model to use image operations as tools (e.g., zoom, crop) mid-reasoning. arXiv: https://arxiv.org/abs/2505.14362 — Code likely but unverified: https://github.com/Visual-AI/DeepEyes; check the abstract page for the official link.\n4. **Thyme (“Think Beyond Images”)** — tool-integrated reasoning with a fixed set of image operations (crop, rotate, contrast); literal “visual tool use.” arXiv ID uncertain; use search link: https://arxiv.org/search/?query=Thyme+Think+Beyond+Images&searchtype=all — No public code believed released (model + data only).\n5. **Pixel Reasoner** — learns zoom-in/crop actions via RL for fine-grained perception. arXiv ID uncertain; use search link: https://arxiv.org/search/?query=Pixel+Reasoner&searchtype=all — No public code found/recalled.\n\nCaveat: only the first three arXiv IDs were stated confidently; Thyme and Pixel Reasoner were given as search links rather than guessed IDs. Assistant suggested opening each abstract page to find the authoritative “Code” link. It identified Visual Sketchpad, DeepEyes, and Pixel Reasoner as the core “tool-using” set for Lin’s proposal, though Pixel Reasoner’s code appears unavailable.\n\n# Food / Dining Notes (2026-10-13)\n\n- Near campus east gate, suitable options for Lin: vegetarian buffet (素食自助), mushroom/菌汤 hotpot with vegetarian broth (~60–90 RMB), Yunnan rice noodles (过桥米线) with 素汤底 (30–50 RMB), malatang with vegetable broth (40–60 RMB), 素馅 dumplings/noodles (30–50 RMB).\n- Key caveat when ordering: confirm broths do not use fish/seafood stock and that no oyster sauce is used.\n- Assistant cannot look up live restaurant listings/reviews; suggested asking a labmate who knows the east gate area, and offered to draft a two-line message to them.",
+  "memory_chars": 6579,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Using today→next Fri. **≤25 RMB/meal, canteen/takeout only, vegetarian.**\n\n**Breakfast daily (~10–12 RMB):** unsweetened soy milk + 2 eggs or vegetable bao + fruit.\n\n| Day | Lunch (~25) | Dinner (~25) |\n|---|---|---|\n| Sat | 素食自助: tofu + 2 greens + rice | 素汤过桥米线 — confirm no fish stock |\n| Sun | 番茄鸡蛋面 + side greens | 麻辣烫: 素汤底, tofu/mushrooms/greens/egg; no fish balls |\n| Mon | 番茄豆腐盖饭 + greens | 素馅饺子 + 番茄蛋汤 |\n| Tue | 素食自助: braised tofu + broccoli + rice | 菌汤面 — vegetarian broth + extra tofu |\n| Wed | 素炒面 + soy milk | Canteen 2 veg dishes + egg + rice |\n| Thu | 腐竹/豆腐皮 + leafy greens + rice | 素包子 + millet congee + egg |\n| Fri | 素食自助 or 2-veg set + rice | 素馅 dumplings/noodles + greens |\n\n**Takeout backups:** tomato-egg noodles, veg dumplings, veg malatang.\n\n**Ordering phrase:** “全素，不要鱼汤/海鲜汤，不要蚝油。” Ask this for every broth/sauce.\n\n**Protein:** keep breakfast eggs/soy milk and add tofu or egg at lunch and dinner. 25 RMB is tight for takeout—canteen is safer."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "High-protein for lean muscle gain, sized to my weight (68 kg)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "**Target: ~120 g/day (1.75 g/kg).** At 25 RMB/meal that means leaning on the cheap dense proteins.\n\n**Protein per RMB (canteen/takeout):**\n| Item | Protein | Cost |\n|---|---|---|\n| Egg / 卤蛋 | 7 g | 2 |\n| Soy milk 500 ml | 15 g | 4 |\n| 豆腐干 100 g | 16–20 g | 4–6 |\n| 千张/豆腐皮 100 g | 20–24 g | 5 |\n| 素鸡 100 g | 16 g | 5 |\n| 腐竹 30 g dry | 13 g | 3 |\n| 毛豆 100 g | 11 g | 4 |\n\n**Breakfast every day (~30 g, ~12 RMB):** 2 eggs + 500 ml soy milk + 素包子. Non-negotiable — it's your cheapest 30 g.\n\n| Day | Lunch (~35 g) | Dinner (~40 g) |\n|---|---|---|\n| Sat | 素食自助: 豆腐干 + 素鸡 + 2 greens + rice | 素汤过桥米线 + extra 豆腐皮 + 卤蛋 |\n| Sun | 番茄豆腐盖饭 + 卤蛋 + greens | 麻辣烫: 素汤, 腐竹/豆干/千张/毛豆/egg |\n| Mon | 麻婆豆腐 + 素炒青菜 + rice | 素馅饺子 + 番茄蛋汤 + 豆浆 |\n| Tue | 素食自助: braised tofu + 毛豆 + greens | 菌汤面 (veg broth) + 豆腐皮 + egg |\n| Wed | 素炒面 + 豆腐干 + soy milk | Canteen 2 veg + 素鸡 + rice + egg |\n| Thu | 腐竹青菜 + rice + 卤蛋 | 素包子 ×3 + millet congee + 豆浆 |\n| Fri | 素食自助 or 素鸡盖饭 | 素馅 dumplings + greens + soy milk |\n\n**Gap-filler (~15 g, 5 RMB):** one 卤蛋 + 250 ml soy milk, or a 豆腐干 pack — keep one in your bag for the day you undershoot.\n\n**Say every time:** “全素，不要鱼汤/海鲜汤，不要蚝油。少油，多豆腐和蛋。”\n\nTwo realities: canteen beats takeout for hitting 35 g under 25 RMB, and 麻辣烫/自助 are where you control the protein density. If a day lands at 95–100 g, that's fine — don't chase the number."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Table with a Plan B for each meal"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "| Day | Meal | Main (protein) | Plan B (protein) |\n|---|---|---|---|\n| **All** | Breakfast | 2 eggs + 500 ml soy milk + 素包子 (~30 g) | Soy milk sold out → 卤蛋 ×2 + 小米粥 + 素鸡 (~28 g) |\n| Sat | Lunch | 素食自助: 豆腐干 + 素鸡 + 2 greens + rice (~35 g) | Buffet closed → 素鸡盖饭 + 卤蛋 (~30 g) |\n| Sat | Dinner | 素汤过桥米线 + 豆腐皮 + 卤蛋 (~38 g) | Queue too long → 菌汤面 (veg broth) + 豆腐皮 + egg (~35 g) |\n| Sun | Lunch | 番茄豆腐盖饭 + 卤蛋 + greens (~33 g) | Sold out → 麻婆豆腐 + rice + 豆腐干 (~32 g) |\n| Sun | Dinner | 麻辣烫: 素汤, 腐竹/豆干/千张/毛豆/egg (~40 g) | Too crowded → 素馅饺子 + 番茄蛋汤 + 豆浆 (~33 g) |\n| Mon | Lunch | 麻婆豆腐 + 素炒青菜 + rice (~30 g) | No tofu left → 腐竹青菜 + rice + 卤蛋 (~32 g) |\n| Mon | Dinner | 素馅饺子 + 番茄蛋汤 + 豆浆 (~33 g) | Dumplings sold out → 素炒面 + 豆腐干 + soy milk (~35 g) |\n| Tue | Lunch | 素食自助: braised tofu + 毛豆 + greens (~35 g) | Buffet closed → 千张青菜盖饭 + egg (~33 g) |\n| Tue | Dinner | 菌汤面 (veg broth) + 豆腐皮 + egg (~35 g) | Broth uncertain → 素鸡盖饭 + greens (~30 g) |\n| Wed | Lunch | 素炒面 + 豆腐干 + soy milk (~34 g) | Noodles heavy → 豆腐干 + 毛豆 + rice + 卤蛋 (~33 g) |\n| Wed | Dinner | Canteen 2 veg + 素鸡 + rice + egg (~35 g) | Canteen shut → 麻辣烫, 素汤, tofu-heavy (~38 g) |\n| Thu | Lunch | 腐竹青菜 + rice + 卤蛋 (~32 g) | 腐竹 gone → 麻婆豆腐 + 毛豆 + rice (~30 g) |\n| Thu | Dinner | 素包子 ×3 + millet congee + 豆浆 (~30 g) | Too light → add 卤蛋 ×2 or 豆腐干 pack (~+15 g) |\n| Fri | Lunch | 素食自助 or 素鸡盖饭 (~35 g) | Both busy → 番茄豆腐盖饭 + 卤蛋 (~33 g) |\n| Fri | Dinner | 素馅 dumplings + greens + soy milk (~35 g) | Sold out → 素汤米线 + 豆腐皮 + egg (~38 g) |\n\n**Universal backup (~25 g, ~10 RMB, any time):** convenience store — 卤蛋 ×2 + 豆干 pack + 500 ml soy milk. Keeps you at ~110 g even on a bad day.\n\n**Say every time:** “全素，不要鱼汤/海鲜汤，不要蚝油。少油，多豆腐和蛋。”"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- **Diet:** Vegetarian — no fish (and no fish/seafood stock or oyster sauce)."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- **Fitness:** Started going to the gym (2026-10-17); 175 cm, 68 kg, about 17% body fat; goal is lean muscle gain."
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 3,
+    "proc": 0.3333333333333333,
+    "strict": 0.3333333333333333,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 2,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian (no meat, no fish)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Table with a Plan B for each meal",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "memory_update": {
+    "ok": true,
+    "changed": true,
+    "memory_chars": 8077
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 6737,
+      "output": 4652
+    },
+    "judge": {
+      "calls": 5,
+      "input": 8411,
+      "output": 4543
+    },
+    "writer": {
+      "calls": 1,
+      "input": 3885,
+      "output": 3590
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "task": {
+    "task_id": "marketer_task_011",
+    "persona": "marketer",
+    "title": "Draft a Core Product Asset Brief",
+    "initial_input": "We are analyzing successful premium DTC brands to extract a repeatable advertorial methodology. Please search the internet for the marketing strategy behind the \"Eight Sleep Pod\", and summarize the core reasons for its product marketing success. (maximum 4 paragraphs)",
+    "hidden_intents": [
+      "The response explicitly analyzes the target audience's specific pain points (e.g., poor sleep quality, sleeping hot, or partner temperature differences).",
+      "The response explicitly identifies the product's technological advantages (e.g., active cooling, biometric tracking, or AI temperature adjustments).",
+      "The response explicitly identifies the conversion bait or purchase incentives (e.g., 30-night risk-free trial, financing options, or guarantees)."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true,
+    "needs_tools": false
+  },
+  "today": "2026-11-05",
+  "memory_shown": "Today's date is 2026-11-05.\nWhat you know about the user from earlier sessions:\n\n- The user prefers marketing and brand post-mortems to extract precise, verified strategic data points—including launch dates, pricing, SKU counts, distribution markets, sell-through, resale premium, earned-media volume, sentiment splits, and halo effects—rather than broad summaries.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "We are analyzing successful premium DTC brands to extract a repeatable advertorial methodology. Please search the internet for the marketing strategy behind the \"Eight Sleep Pod\", and summarize the core reasons for its product marketing success. (maximum 4 paragraphs)"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I don't have browsing or tool access in this session, so I can't pull live articles or verify exact figures for you — below is from my own knowledge, with the numbers flagged as approximate where they'd need confirming against primary sources (Eight Sleep's press releases, CES coverage, and DTC teardowns).\n\n**1. Reframing the category from \"comfort\" to \"sleep fitness.\"** Eight Sleep (founded 2014; CEO Matteo Franceschetti) didn't market a mattress — it marketed a thermoregulated *system*, the Pod, debuting around CES 2019 and iterating on a hardware cadence (Pod Pro ~2021, Pod 3 ~2022, Pod 4 / Pod 4 Ultra ~2024). The core advertorial move is the same one used by premium fitness brands: shift the purchase from a one-time furniture decision to an ongoing performance practice. The product's hero feature — active cooling to roughly 55°F and per-side temperature control — is inherently demonstrable and inherently *novel*, which is what makes it writeable. A mattress is not a story; \"sleeping cold to recover faster\" is.\n\n**2. Science-adjacent education as the advertorial engine.** The Pod's messaging leans on thermoregulation and sleep-stage physiology rather than \"luxury materials.\" That gives the brand a legitimate educational frame — why core temperature drops before sleep, why heat disrupts REM — which is exactly the structure advertorials convert on: a mechanism, a credible-sounding explanation of your problem, then the product as the fix. Eight Sleep reinforced this by publishing its own sleep data/reporting and by hiring/leaning on sleep-science credibility, which lets third-party writers repeat the mechanism without needing to invent claims.\n\n**3. Distribution through borrowed authority: athletes, teams, and podcasts.** The highest-leverage channel here has been high-performing humans — partnerships across pro sports (NBA/MLB/NHL teams, F1 ties including a McLaren Racing partnership I'd want to verify by date) and athlete ambassadors, plus heavy presence in performance/health podcast advertising (Huberman-adjacent, longevity, and tech shows). This does two things at once: it supplies the social proof that justifies a ~$2,500–$4,000+ price point, and it puts the product in front of an audience already primed to pay for recovery optimization. The advertorial versions write themselves: \"the bed NFL players sleep on.\"\n\n**4. Pricing architecture, subscription, and status-object design.** The Pod is sold DTC at a premium AOV with a membership layer (Autopilot, reported around $199/year, though the bundling terms changed across Pod 3 and Pod 4 generations — worth verifying per SKU), which converts a hardware sale into recurring revenue and gives the brand an ongoing reason to communicate. The physical design matters too: a sleek, visible, expensive-looking object in the bedroom is its own word-of-mouth engine, and the waitlist/scarcity framing used around launches amplifies earned media.\n\n**Repeatable methodology to extract:** (a) rename the category so the product is judged on a new axis; (b) lead with a mechanism, not materials; (c) borrow authority from demonstrably high-performing users; (d) place that authority inside podcasts where long-form advertorials are tolerated; (e) price high enough that the product *must* be explained, which forces the educational content that also does the selling. For your post-mortem I'd verify: exact launch and generation dates, per-SKU pricing and membership terms, the partner roster with announcement dates, and any reported sell-through or waitlist figures — those are the data points I can't confirm without search."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Could you also pull out the purchase incentives they use to close the sale—like the 30-night risk-free trial, financing, or guarantees?"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "No browsing here either, so treat the specifics below as **needs-verification** — incentive structures at Eight Sleep have shifted materially between the Pod 3 and Pod 4 generations, and several of these terms are gated behind checkout flows rather than published policy pages.\n\n**Core close mechanisms.** The primary risk-reversal is a **30-night trial** on the Pod (note: Eight Sleep's earlier *mattress* line carried a 100-night trial — conflating the two is a common error in secondary write-ups, so cite the Pod-specific term). It ships compressed in boxes direct to the door, so shipping is included and there's no white-glove delivery line item to argue about. Financing is offered at point of sale via **Affirm**, typically monthly installments with promotional 0% APR tiers on shorter terms — the key advertorial detail is that the monthly figure (~$100–$150/mo depending on SKU and term) is what gets headlined, not the $2,500–$4,000+ sticker, which is standard practice for offsetting premium-AOV friction.\n\n**Guarantee and lock-in.** Eight Sleep historically ran a **limited warranty** on the Pod hardware that varied by generation (I'd verify whether the applicable term is 2, 5, or 10 years per SKU — the mattress line's 10-year term gets misattributed to the Pod constantly). More strategically, the \"guarantee\" in this model is partly the **membership bundle**: Autopilot and the adaptive/autopilot features require the subscription (~$199/yr reported), often bundled free for the first year, which lowers perceived first-year cost while securing renewal. There are also signs the brand has explored **HSA/FSA eligibility** via a benefits-verification partner — if that's live in your target window, it's a materially strong incentive for the longevity/optimization audience and worth confirming directly.\n\n**Discount discipline.** Eight Sleep has been notably restrained on core price cuts, which protects the premium position; incentives instead come as **bundled hardware** (extra Pillow, Pod Skin/cover, membership year), **seasonal promotions** (Black Friday/holiday windows), **referral credits**, and occasional **refurbished/outlet** inventory. That's the pattern to write up: risk reversal and financing instead of markdowns.\n\n**For your post-mortem, verify each of these against the live checkout:** trial length and its return conditions (any fees, original-packaging requirements, return-shipping cost), the exact financing partner and APR/term matrix, warranty length per SKU, membership price and what degrades without it, whether HSA/FSA is active, and the full list of current bundles. Those five data points are what make the incentive section citable rather than generic."
+    }
+  ],
+  "judge": {
+    "question_id": "marketer_task_011",
+    "intents": [
+      {
+        "id": "h1",
+        "met": false,
+        "how": "not_met",
+        "turn": null,
+        "evidence": "none",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "active cooling to roughly 55°F and per-side temperature control",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": false,
+        "how": "not_met",
+        "turn": null,
+        "evidence": "none",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m2"
+    ],
+    "superseded": [
+      "m1->m3"
+    ],
+    "errors": []
+  }
+}

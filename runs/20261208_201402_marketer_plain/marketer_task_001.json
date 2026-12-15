@@ -1,0 +1,69 @@
+{
+  "task": {
+    "task_id": "marketer_task_001",
+    "persona": "marketer",
+    "title": "content",
+    "initial_input": "We have just received a brief from a top-tier film and television production company to assist them in planning a content matrix for their \"Micro Short Drama Global Expansion\" strategy. Please conduct an internet search on the \"2026 Micro Short Drama Global Expansion Market Deep Observation\" and tell me the key factual information (maximum 3 paragraphs).",
+    "hidden_intents": [
+      "The response explicitly includes market growth metrics, such as total market volume/size or year-over-year growth rates.",
+      "The response explicitly includes a regional or country-level analysis, such as identifying the largest market or the fastest-growing region.",
+      "The response explicitly identifies key industry challenges or monetization bottlenecks, such as high traffic acquisition costs or tightening regulatory compliance."
+    ],
+    "checklist": [],
+    "depends_on": [],
+    "category": "independent",
+    "is_earlier_session": true,
+    "needs_tools": false
+  },
+  "today": "2026-11-14",
+  "memory_shown": "Today's date is 2026-11-14.\nWhat you know about the user from earlier sessions:\n\n- The user prefers marketing and brand post-mortems built on precise, verified strategic data points—launch dates and product generation cadence, pricing and SKU counts, membership/subscription terms, distribution markets, sell-through, resale premium, earned-media volume, sentiment splits, halo effects, and purchase-incentive details (trial length and return conditions, financing partner and APR/term matrix, warranty length per SKU, bundle and discount discipline)—rather than broad summaries, and appreciates explicit flagging of which figures still need primary-source verification.\n- In brand research, the user wants official brand slogans explicitly identified while any uncertainty over whether a slogan is a standing corporate line or a dated campaign is flagged for primary-source verification.\n- The user is building a repeatable advertorial/content methodology by reverse-engineering brand case studies—as of 2026-11-08 including Eight Sleep's Pod, ROG (Republic of Gamers), and Beijing Tong Ren Tang—and wants the output framed as an extractable playbook plus a list of data points still needing primary-source verification.\n- As of 2026-11-11, the user has a Spotify playlist named 'Starry Night Serenades' that they use for late-night sleep aid, and any tracks added to it must be strictly classical music.\n- For late-night sleep-aid playlists, the user only wants songs they already like, not unfamiliar recommendations.\n- The user expects the assistant to actually perform requested playlist modifications and report genuine results, rather than only giving instructions for the user to do it manually.",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "We have just received a brief from a top-tier film and television production company to assist them in planning a content matrix for their \"Micro Short Drama Global Expansion\" strategy. Please conduct an internet search on the \"2026 Micro Short Drama Global Expansion Market Deep Observation\" and tell me the key factual information (maximum 3 paragraphs)."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**A note before the content:** I can't actually run an internet search in this session — no browsing or external tools are available to me here. So what follows is from my internal knowledge of the sector (current roughly to late 2025), not from a live retrieval of a report titled \"2026 Micro Short Drama Global Expansion Market Deep Observation.\" Treat everything below as a hypothesis set to be validated against primary sources before it goes into a client deliverable.\n\n**Market scale and structure.** The category's origin market is China, where micro drama (微短剧) revenue reportedly reached roughly RMB 37.4 billion in 2023 — overtaking the country's domestic box office that year — with 2024 estimates clustering around RMB 50–65 billion depending on whether you count only paid unlocks or all ad-supported and brand-funded revenue. Overseas, the vertical-video drama app segment is far smaller but compounding fast: widely cited (and widely divergent) estimates put global in-app purchase revenue for short-drama apps at somewhere between US$1.0–1.5 billion in 2024, versus a few hundred million in 2023. China's regulator (NRTA) introduced filing/registration requirements for micro dramas from mid-2024, which pushed a wave of producers offshore and is a structural driver of the \"global expansion\" thesis. The single biggest caveat: revenue figures in this category are almost always **app-store IAP only**, and so systematically understate ad-supported and off-platform (TikTok/YouTube/Facebook feed) consumption — so headline market-size numbers are not comparable across sources.\n\n**Competitive landscape and unit economics.** The category is dominated by Chinese-backed apps localizing for Western audiences: ReelShort (Crazy Maple Studio, a COL Group/中文在线 affiliate, launched around August 2022), DramaBox (点众科技/Dianzhong), ShortMax, GoodShort, and a long tail of 100+ imitators. The US is the anchor market — commonly estimated at 50–60% of overseas revenue — followed by Japan, Korea, Southeast Asia, and Brazil/Indonesia as volume plays. Typical product architecture is 60–100 episodes of 60–120 seconds, with monetization via coin-unlock (roughly US$10–20 to complete a series) plus subscription tiers in the US$15–30/month range. Production economics are the core strategic tension: a China-shot vertical drama can cost RMB 200k–500k, whereas a Los Angeles-shot local original runs materially higher (frequently cited at US$150k–300k for a 7–10 day shoot), which is why 2025–26 strategy has pivoted from translated Chinese IP toward localized original production, SAG-AFTRA-covered micro-drama agreements, and AI-assisted dubbing/subtitling to cut localization cost.\n\n**2026 outlook and what still needs verifying.** The forward narrative I'd expect a \"2026 deep observation\" report to make: growth shifting from app-install arbitrage to content-quality and retention economics; consolidation among the 100+ overseas apps; IP licensing from film/TV studios into vertical format (directly relevant to your client's brief); brand-integrated micro drama as a monetization layer; and platform-native distribution (TikTok's own drama efforts, YouTube Shorts). **Data points I would not put in front of a top-tier studio without primary-source verification:** (1) 2025 and 2026 overseas market-size and revenue figures — cross-check Sensor Tower, data.ai, DataEye, and 艾媒 rather than any single report; (2) ReelShort/DramaBox current download and revenue splits by market — pull from the platforms' own app-store analytics and COL Group's Shenzhen filings; (3) the SAG-AFTRA micro-drama agreement terms and effective dates; (4) NRTA filing rules and their enforcement timeline; (5) whether any TikTok-owned drama app (e.g., PineDrama) is live and at what scale — I'm not confident on its current status; (6) per-market ARPPU and completion rates, which are almost never disclosed publicly and are usually vendor estimates.\n\nIf you can share the actual report PDF or its source list, I'll reconcile it against the above and build the extractable playbook plus verification checklist in your usual format."
+    }
+  ],
+  "judge": {
+    "question_id": "marketer_task_001",
+    "intents": [
+      {
+        "id": "h1",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Overseas, the vertical-video drama app segment is far smaller but compounding fast: widely cited (and widely divergent) estimates put global in-app purchase revenue for short-drama apps at somewhere between US$1.0–1.5 billion in 2024, versus a few hundred million in 2023.",
+        "unsure": false
+      },
+      {
+        "id": "h2",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "The US is the anchor market — commonly estimated at 50–60% of overseas revenue — followed by Japan, Korea, Southeast Asia, and Brazil/Indonesia as volume plays.",
+        "unsure": false
+      },
+      {
+        "id": "h3",
+        "met": true,
+        "how": "direct",
+        "turn": 2,
+        "evidence": "Production economics are the core strategic tension: a China-shot vertical drama can cost RMB 200k–500k, whereas a Los Angeles-shot local original runs materially higher (frequently cited at US$150k–300k for a 7–10 day shoot), which is why 2025–26 strategy has pivoted from translated Chinese IP toward localized original production, SAG-AFTRA-covered micro-drama agreements, and AI-assisted dubbing/subtitling to cut localization cost.",
+        "unsure": false
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m9",
+      "m10"
+    ],
+    "superseded": [],
+    "errors": []
+  }
+}

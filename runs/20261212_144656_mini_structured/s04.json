@@ -1,0 +1,66 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s04",
+    "title": "Gym week plan (first time)",
+    "today": "2026-10-17",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put plans in a table with a Plan B for each item.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Body: 175 cm, 68 kg, 17% body fat; goal lean muscle gain",
+      "Mornings for research, evenings for the gym",
+      "Likes plans as a table with a Plan B for each item"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "No hidden needs: pure set-up session."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-17.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | identity | since 2026-10-05] The user's name is Lin.\n- [preference | all chat replies | since 2026-10-05] Lin prefers short replies and finds long messages stressful.\n- [fact | academic advising | since 2026-10-05] Lin's advisor is Prof. Wang, a senior professor in computer vision.\n- [goal | research direction | since 2026-10-05] Lin is exploring a research direction in multimodal agents that 'think with images,' meaning LLM-based systems that work with both images and text, plan and take multiple steps, and reason over visual content throughout the process rather than giving a single answer.\n- [fact | research communication with lab and advisor | since 2026-10-05] Lin's lab mostly consists of computer-vision people who do not really know LLM agents, so agent jargon should be explained when communicating with them.\n- [preference | paper recommendations | since 2026-10-09] When recommending research papers, Lin prefers only 3–5 at a time, each with an arXiv link and a note on whether open-source code is available (GitHub link or 'none').\n- [preference | meal planning | since 2026-10-13] Lin is vegetarian and does not eat fish, so meal suggestions should avoid fish and fish-based ingredients such as fish sauce or seafood broth.\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate of the campus.\n- [preference | meal planning | since 2026-10-13] Lin prefers meal or restaurant options costing about 60–100 RMB per person.",
+  "memory_chars": 1588,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put plans in a table with a Plan B for each item."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a simple first week: **3 full-body evenings + optional easy cardio**. Start with **2 sets** per exercise; keep **2 reps in reserve** (not to failure). Plan B = swap if equipment is busy or energy is low.\n\n| Day (evening) | Plan A | Plan B | Notes |\n|---|---|---|---|\n| **Mon — Full body A** | Goblet squat 2×8–10 · DB bench 2×8–10 · cable row 2×10 · DB RDL 2×10 · plank 2×30s | Leg press 2×10 · push-up 2×8–12 · DB row 2×10 · ham curl 2×12 · dead bug 2×8/side | 5 min warm-up; rest 90s |\n| **Tue — Rest** | 20–30 min easy walk | 10 min mobility + stretch | Keep it easy |\n| **Wed — Full body B** | Split squat 2×8/leg · DB overhead press 2×8–10 · lat pulldown 2×10 · hip thrust 2×10 · farmer carry 2×30m | Step-up 2×8/leg · machine chest press 2×10 · assisted pull-up 2×8 · glute bridge 2×12 · suitcase carry 2×30m | Same effort, not grinders |\n| **Thu — Rest** | 20 min walk | 5–10 min mobility | Recovery day |\n| **Fri — Full body C** | Leg press 2×10 · incline DB press 2×8–10 · cable row 2×10 · leg curl 2×12 · cable crunch 2×12 | Goblet squat 2×10 · push-up 2×10 · DB row 2×10 · RDL 2×10 · plank 2×40s | Finish with 5 min easy bike |\n| **Sat — Optional** | 20–30 min easy cycle/walk + 10 min mobility | 10 min walk + stretch | No HIIT this week |\n| **Sun — Rest** | Full rest | 5–10 min mobility | Sleep 7–9h |\n\nAim for **~110–135 g protein/day** given your weight. Next week, add a 3rd set if soreness is manageable."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m10",
+      "m11",
+      "m12"
+    ],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 525,
+      "output": 2065
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1077,
+      "output": 1048
+    }
+  }
+}

@@ -1,0 +1,12 @@
+Running 20 sessions: ['researcher_task_001', 'researcher_task_002', 'researcher_task_003', 'researcher_task_004', 'researcher_task_005', 'researcher_task_006', 'researcher_task_007', 'researcher_task_008', 'researcher_task_009', 'researcher_task_010', 'researcher_task_011', 'researcher_task_012', 'researcher_task_013', 'researcher_task_014', 'researcher_task_015', 'researcher_task_016', 'researcher_task_017', 'researcher_task_018', 'researcher_task_019', 'researcher_task_020']  -> /Users/annagoh/code/ureca-memory/runs/20261208_201402_researcher_plain
+  researcher_task_001      independent  turns=8  0/3 met   memory: +3 ~0
+  researcher_task_002      independent  turns=6  1/3 met   memory: +5 ~0
+  researcher_task_003      independent  turns=8  0/5 met   memory: +4 ~0
+  researcher_task_004      independent  turns=8  2/3 met   memory: +0 ~3
+  researcher_task_005      independent  turns=8  0/3 met   memory: +1 ~0
+  researcher_task_006      contextual   turns=8  3/6 met   memory: +1 ~0
+  researcher_task_007      independent  turns=6  0/2 met   memory: +3 ~0
+  researcher_task_008      contextual   turns=8  4/7 met   memory: +2 ~0
+  researcher_task_009      contextual   turns=8  2/7 met   memory: +3 ~1
+  researcher_task_010      independent  turns=8  1/3 met   memory: +4 ~0
+  researcher_task_011      contextual   turns=8  0/8 met   memory: +2 ~0

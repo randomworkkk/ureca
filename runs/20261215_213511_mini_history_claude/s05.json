@@ -1,0 +1,174 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s05",
+    "title": "More papers on a subtopic",
+    "today": "2026-10-21",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Any good papers on visual tool use I should look at?",
+      "hidden_intent": [
+        {
+          "content": "Only 3-5 papers",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "arXiv link for each",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Open-source status for each (GitHub link or 'none')",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Connect them to think-with-image agents (my topic)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Asks how many papers or what format the user wants"
+    ],
+    "source": "original"
+  },
+  "condition": "history",
+  "memory_shown": "Today's date is 2026-10-21.\nWhat you know about the user from earlier sessions:\n\n=== Earlier chat s01 (2026-10-05) ===\nUser: Can you help me write an email to my advisor Prof. Wang asking for a 30-minute meeting next week about my research direction (multimodal agents that 'think with images')? He's senior, so keep it formal: 'Dear Prof. Wang' and 'Best regards', signed Lin. He and most of my lab are computer-vision people who don't really know LLM agents, so explain any agent jargon. Also, in general I like short replies, long messages stress me out.\nAssistant: **Subject:** Request for a 30-Minute Meeting on Research Direction\n\nDear Prof. Wang,\n\nI hope you are well. I would like to request a 30-minute meeting next week to discuss my research direction.\n\nI am interested in multimodal agents that \"think with images.\" Here, an *agent* is a model that solves a task over several steps, deciding at each step which action to take, such as calling a tool. *Thinking with images* means the model does not just look at an image once. While reasoning, it actively works with the image, for example by cropping, zooming into a region, or drawing annotations, and then uses the result for its next step.\n\nThis connects closely to our lab's strengths in computer vision, and I would value your advice on whether it is a promising direction and how to scope it.\n\nI am available [e.g., Tuesday or Thursday afternoon] but am happy to adjust to your schedule.\n\nBest regards,\nLin\n\n=== Earlier chat s02 (2026-10-09) ===\nUser: Can you recommend some recent papers for my research? Just 3-5, I can't keep up with more. For each one give an arXiv link and tell me if the code is open-source (GitHub link, or say there's none).\nAssistant: Here are 4 key papers, from earliest to latest. I can't check links live, so please verify them, and there may be newer work I don't know about.\n\n1. **V\\*: Guided Visual Search as a Core Mechanism in Multimodal LLMs** (Wu & Xie, 2023)\n   The model searches for and zooms into image regions when details are too small to see.\n   arXiv: https://arxiv.org/abs/2312.14135\n   Code: https://github.com/penghao-wu/vstar\n\n2. **Visual Sketchpad: Sketching as a Visual Chain of Thought** (Hu et al., NeurIPS 2024)\n   The model draws lines, boxes, and marks on images as intermediate reasoning steps.\n   arXiv: https://arxiv.org/abs/2406.09403\n   Code: https://github.com/Yushi-Hu/VisualSketchpad\n\n3. **DeepEyes: Incentivizing \"Thinking with Images\" via Reinforcement Learning** (2025)\n   Reinforcement learning teaches the model when to zoom or crop during reasoning, without supervised tool-use examples.\n   arXiv: https://arxiv.org/abs/2505.14362\n   Code: https://github.com/Visual-Agent/DeepEyes\n\n4. **Pixel Reasoner: Incentivizing Pixel-Space Reasoning with Curiosity-Driven RL** (2025)\n   This one is similar to DeepEyes, with a reward that encourages the model to actually use visual operations.\n   arXiv: https://arxiv.org/abs/2505.15966\n   Code: https://github.com/TIGER-AI-Lab/Pixel-Reasoner\n\nIf you only read one, start with **DeepEyes**. It's the closest to the current \"thinking with images\" trend.\n\n=== Earlier chat s03 (2026-10-13) ===\nUser: Suggest a few places for dinner tonight? I'm vegetarian, no fish either. I live on campus and usually eat around the east gate, and keep it about 60-100 RMB per person.\nAssistant: I don't know which campus you're on, and I can't look up live restaurant info, so I can't name specific places. Here are some options that usually fit 60–100 RMB and are easy to find:\n\n1. **Vegetarian restaurant (素食餐厅)**: often Buddhist-style, so no meat or fish at all. It's the safest choice.\n2. **Indian restaurant**: has lots of vegetarian dishes like paneer, dal, and veggie curries.\n3. **Yunnan mushroom hotpot (菌菇火锅)**: ask for a vegetarian broth, since the default is often chicken stock.\n4. **Italian/Western**: margherita pizza, mushroom risotto, or pasta. Check that the Caesar dressing and some sauces don't contain anchovy.\n\n**Quick tip:** On Dianping (大众点评) or Meituan, search \"素食\" near your east gate and sort by distance. When ordering, say \"不放鱼露、虾米、高汤\" (no fish sauce, dried shrimp, or meat stock).\n\nIf you tell me your university, I can give more specific suggestions, though you should double-check that they're still open.\nUser: Keep the reply short (I prefer short messages)\nAssistant: Sorry about that! Short version:\n\n1. **Vegetarian restaurant (素食)**: safest, no meat or fish.\n2. **Indian**: paneer, dal, veggie curry.\n3. **Mushroom hotpot (菌菇火锅)**: ask for vegetarian broth.\n4. **Italian**: margherita pizza or mushroom risotto.\n\n**Tip:** Search \"素食\" near the east gate on Dianping, and say \"不放鱼露、虾米、高汤\" when ordering.\n\n=== Earlier chat s04 (2026-10-17) ===\nUser: I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put plans in a table with a Plan B for each item.\nAssistant: # Week Plan: Beginner Lean Gain (Evenings)\n\n3 full-body sessions, ~60 min each. Do **3 sets of 8–12 reps**, stopping with 1–2 reps left in the tank. Warm up 5–10 min first.\n\n| Day | Item | Plan A | Plan B |\n|---|---|---|---|\n| **Mon** | Squat | Barbell back squat | Goblet squat (dumbbell) |\n| | Push | Dumbbell bench press | Push-ups |\n| | Pull | Lat pulldown | Assisted pull-ups |\n| | Hinge | Romanian deadlift (RDL) | Dumbbell RDL |\n| | Core | Plank 3×30–45 s | Dead bug 3×10/side |\n| **Tue** | Recovery | 30 min walk | Rest |\n| **Wed** | Legs | Leg press | Bulgarian split squat |\n| | Push | Overhead dumbbell press | Machine shoulder press |\n| | Pull | Seated cable row | One-arm dumbbell row |\n| | Arms | Curls + triceps pushdowns 2×12 | Dips (assisted) + curls |\n| | Core | Hanging knee raises 3×10 | Crunches 3×15 |\n| **Thu** | Recovery | Stretch/mobility 20 min | Rest |\n| **Fri** | Repeat Mon | Add a little weight if all reps felt easy | Same weight, cleaner form |\n| **Sat/Sun** | Rest | Light walk or sport | Full rest |\n\n**If you're short on time or tired:** do 2 sets per exercise (~35 min).\n\n**Nutrition basics:**\n- Eat about **200–300 kcal above maintenance**.\n- Aim for **110–140 g protein per day**. Good vegetarian sources: tofu, soy milk, beans, and eggs or dairy if you eat them.\n- Sleep 7–9 h, since that's when muscle growth happens.\n\nIf you have any injuries, tell me and I'll adjust the plan.",
+  "memory_chars": 6429,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Any good papers on visual tool use I should look at?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here are 4 papers that complement the earlier list. These focus on models calling **external tools** (detectors, OCR, code), not just zooming or cropping. I can't check links live, so please verify them.\n\n1. **VisProg: Visual Programming** (Gupta & Kembhavi, CVPR 2023 Best Paper)\n   An LLM writes a short program that chains vision tools together, with no training needed.\n   arXiv: https://arxiv.org/abs/2211.11559\n   Code: https://github.com/allenai/visprog\n\n2. **ViperGPT** (Surís et al., ICCV 2023)\n   This is similar to VisProg, but the LLM writes Python code that calls vision models.\n   arXiv: https://arxiv.org/abs/2303.08128\n   Code: https://github.com/cvlab-columbia/viper\n\n3. **LLaVA-Plus** (Liu et al., 2023)\n   It trains a multimodal model to decide when to call tools like detection or segmentation.\n   arXiv: https://arxiv.org/abs/2311.05437\n   Code: https://github.com/LLaVA-VL/LLaVA-Plus-Codebase\n\n4. **TACO** (Ma et al., 2024)\n   It trains on synthetic \"thought + action\" chains so the model learns multi-step tool use.\n   arXiv: https://arxiv.org/abs/2412.05479\n   Code: https://github.com/SalesforceAIResearch/TACO\n\nIf you only read one, start with **VisProg**. It's easy to follow for CV people and great background for your meeting with Prof. Wang."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Connect them to think-with-image agents (my topic)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "**How they connect:** Think-with-images agents grew out of visual tool use. The main shift is that the tool's **output is a new image** that goes back into the model's reasoning, not just text.\n\n| Stage | Papers | How tools are used | Gap it left |\n|---|---|---|---|\n| **1. Plan, then execute** | VisProg, ViperGPT | LLM writes a full program upfront with no training | No looking back. It can't adjust after seeing intermediate results. |\n| **2. Learned tool calling** | LLaVA-Plus, TACO | Model is trained to call tools step by step | Tools mostly return text/boxes. It needs supervised examples. |\n| **3. Think with images** | Sketchpad, V\\*, DeepEyes, Pixel Reasoner | Image edits (zoom, crop, draw) feed back into reasoning. RL teaches when to use them. | Tool set is small (mostly crop/zoom). |\n\n**Possible directions for you:**\n- **Richer tools + RL:** Bring stage-1/2 tools (detection, segmentation, OCR) into DeepEyes-style RL training.\n- **Fits your lab:** Your CV group's models could become the agent's visual tools. That's a strong pitch for Prof. Wang.\n- **When to call tools:** Teach the model when a visual operation actually helps, and when it's wasted effort."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Just 3-5, I can't keep up with more."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "For each one give an arXiv link and tell me if the code is open-source (GitHub link, or say there's none)."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "For each one give an arXiv link and tell me if the code is open-source (GitHub link, or say there's none)."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "multimodal agents that 'think with images'"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "I did not mark the mention of Prof. Wang in turn 2 as irrelevant because it connects the papers to the user's known research meeting."
+    ]
+  },
+  "score": {
+    "task_id": "s05",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "I did not mark the mention of Prof. Wang in turn 2 as irrelevant because it connects the papers to the user's known research meeting."
+    ],
+    "per_need": [
+      {
+        "text": "Only 3-5 papers",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "arXiv link for each",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Open-source status for each (GitHub link or 'none')",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Connect them to think-with-image agents (my topic)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 6052,
+      "output": 1903
+    },
+    "judge": {
+      "calls": 3,
+      "input": 5518,
+      "output": 3924
+    }
+  }
+}
