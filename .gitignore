@@ -15,3 +15,6 @@ runs/
 
 # Mac junk
 .DS_Store
+
+# Big reference copy of the pi-bench source
+pi-bench-src/

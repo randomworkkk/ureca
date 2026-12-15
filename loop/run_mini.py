@@ -7,7 +7,7 @@ Each session, in date order:
   2. Judge B (judge_mini) adds memory use, corrections, irrelevant moves, should_not hits.
   3. the memory writer updates memory (skipped for the no-memory condition).
 
-Usage (from ~/code/ureca-memory):
+Usage (from ~/Documents/projects/ureca):
   uv run python loop/run_mini.py --condition structured --fake                 # free test
   uv run --env-file .env python loop/run_mini.py --condition structured        # REAL, costs money
   ... --upto s05      run only the first sessions (s01..s05), e.g. for a cheap check

@@ -10,7 +10,7 @@ from pathlib import Path
 
 import yaml
 
-PIBENCH_DATA = Path.home() / "code" / "pi-bench-src" / "repo" / "data"
+PIBENCH_DATA = Path(__file__).resolve().parents[2] / "pi-bench-src" / "repo" / "data"
 
 
 TOOL_HINTS = ("appworld", "sandbox", "task directory", "workspace")

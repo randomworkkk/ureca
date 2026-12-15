@@ -7,7 +7,7 @@ from pathlib import Path
 import deepseek
 import judge_pibench as jp
 
-PIBENCH = Path.home() / "code/pi-bench-src/repo/src"
+PIBENCH = Path(__file__).resolve().parents[1] / "pi-bench-src/repo/src"
 
 
 def load(path: Path):

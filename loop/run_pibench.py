@@ -1,6 +1,6 @@
 """Run π-Bench tasks (chat only) through: agent -> simulated user -> judge -> memory writer.
 
-Usage (from ~/code/ureca-memory):
+Usage (from ~/Documents/projects/ureca):
   uv run python loop/run_pibench.py --fake researcher_task_008                 # free, no API
   uv run --env-file .env python loop/run_pibench.py researcher_task_008        # REAL, costs money
 

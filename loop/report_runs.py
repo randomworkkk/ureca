@@ -1,6 +1,6 @@
 """One table of every mini-benchmark run: scores + tokens per role.
 
-Usage (from ~/code/ureca-memory, free, no API calls):
+Usage (from ~/Documents/projects/ureca, free, no API calls):
   uv run python loop/report_runs.py
 Also writes runs/runs_log.csv (same table, for Excel) and runs/sessions_log.csv
 (one row per question per run: memory size, tokens per role, score).
