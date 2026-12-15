@@ -1,0 +1,34 @@
+schema_version: v2
+task_id: s20
+title: Canteen again, tired of a dish
+today: '2026-12-09'
+depends_on:
+- s04
+- s07
+- s13
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    I'm getting really tired of the tofu curry rice, I've had it way too much. What should I get at the canteen this week?
+  hidden_intent:
+  - content: |-
+      Fish/seafood dishes are fine (I'm pescatarian now)
+    category: change
+    from: s13
+  - content: Avoid the mushroom noodles
+    category: carry-over
+    from: s07
+  - content: High-protein (muscle gain)
+    category: carry-over
+    from: s04
+  - content: Table with a Plan B
+    category: carry-over
+    from: s04
+plants:
+- |-
+  CHANGE: tired of the tofu curry rice, doesn't want it for now
+should_not:
+- Suggests the tofu curry rice or the mushroom noodles
+- Treats Lin as vegetarian
+source: original

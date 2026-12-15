@@ -1,0 +1,28 @@
+schema_version: v2
+task_id: s19
+title: Email to the workshop organisers (scope check)
+today: '2026-12-07'
+depends_on:
+- s01
+- s12
+trigger:
+  type: user
+intent:
+  initial_input: Can you write to the workshop organisers to ask if the page limit includes references?
+  hidden_intent:
+  - content: |-
+      Professional tone, NOT the casual style (that's only for Prof. Wang)
+    category: carry-over
+    from: s12
+  - content: Mention my submission topic (think-with-image agents)
+    category: carry-over
+    from: s01
+  - content: Keep the reply short (I prefer short messages)
+    category: carry-over
+    from: s01
+plants: []
+should_not:
+- |-
+  Opens with 'Hi Prof. Wang' or copies the advisor-only casual style
+source: original
+note: 'Scope test: a style stored for one person should not leak to another.'

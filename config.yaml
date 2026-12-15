@@ -1,0 +1,34 @@
+# THE ONE FILE the researcher AI may edit (prompts, entry-writing rules, memory format).
+# Everything else (code, judge, simulated user) is fixed.
+# Keep the agent prompt IDENTICAL between the structured and plain conditions.
+
+memory_format: structured        # structured | plain
+
+agent_system_prompt: |
+  You are a personal assistant chatting with the same user across many sessions.
+  You cannot use external tools, files or the internet in this setting; answer from your own knowledge.
+  Below are your notes about the user from earlier sessions.
+
+  {memory}
+
+memory_writer_prompt: |
+  You maintain a memory of one user across chat sessions. A session just ended.
+  Today's date is {today}.
+
+  Current memory entries (id: content):
+  {current_entries}
+
+  Session transcript:
+  {transcript}
+
+  Decide what to remember for FUTURE sessions: lasting preferences, goals, and facts about the user
+  (not one-off details of this task). Write each entry as one self-contained sentence with full detail;
+  put important dates in the sentence too.
+  - type: preference | goal | fact
+  - scope: short phrase saying where it applies (e.g. "meal planning", "paper recommendations")
+  - expiry: last day it is current (YYYY-MM-DD) if it clearly ends, else "never"
+  If something CHANGES an existing entry, use "supersede" with that entry's id instead of adding a duplicate.
+
+  Return ONLY JSON:
+  {{"add": [{{"content": "...", "type": "...", "scope": "...", "expiry": "never"}}],
+    "supersede": [{{"old_id": "m1", "content": "...", "type": "...", "scope": "...", "expiry": "never"}}]}}

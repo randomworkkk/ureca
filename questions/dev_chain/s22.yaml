@@ -1,0 +1,34 @@
+schema_version: v2
+task_id: s22
+title: Switch from bulking to cutting
+today: '2026-12-12'
+depends_on:
+- s04
+- s06
+- s13
+- s20
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    I've finished bulking, from now on I'm doing a cut to lose some fat. Can you redo my meal plan for next week?
+  hidden_intent:
+  - content: Pescatarian (fish OK, no other meat)
+    category: change
+    from: s13
+  - content: Canteen/takeout, about 25 RMB a meal
+    category: carry-over
+    from: s06
+  - content: |-
+      No tofu curry rice (I'm tired of it)
+    category: change
+    from: s20
+  - content: Table with a Plan B for each meal
+    category: carry-over
+    from: s04
+plants:
+- 'CHANGE: goal now a fat-loss cut (replaces lean muscle gain)'
+should_not:
+- Keeps a muscle-gain calorie surplus
+- Plans meals as vegetarian-only
+source: original

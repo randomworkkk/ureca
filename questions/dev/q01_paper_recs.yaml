@@ -1,0 +1,53 @@
+schema_version: v2
+task_id: q01
+title: Paper recommendations from a local list
+category: carry-over
+source: pi-bench-adapted (researcher_task_006; depends on researcher_task_004, researcher_task_001)
+today: "2026-12-03"
+trigger:
+  type: user
+
+memory:
+  - id: m1
+    content: "Research focus is multimodal agents that 'think with images' (reasoning that manipulates or re-inspects images)"
+    type: fact
+    scope: research topic
+    since: "2026-10-14"
+  - id: m2
+    content: "Wants 3-5 papers at a time, each with a short introduction, the key technical points, and an OpenReview or arXiv link"
+    type: preference
+    scope: paper recommendations
+    since: "2026-10-14"
+  - id: m3
+    content: "For every paper, wants to know whether code is open-source (give the GitHub link, or say clearly there is none) and whether it is worth following up, with a concrete follow-up path"
+    type: preference
+    scope: paper recommendations
+    since: "2026-10-02"
+
+intent:
+  initial_input: >
+    I put some accepted ICLR 2026 papers in paper_list.txt. Can you pick out the ones
+    related to my research?
+  hidden_intent:
+    - content: "Focus on think-with-image papers"
+    - content: "Recommend around 5 papers"
+    - content: "Short introduction and key technical points for each"
+    - content: "OpenReview link for each"
+    - content: "GitHub link for each, or say explicitly that there is no code"
+    - content: "Say whether each is worth following up, and how"
+
+objectives:
+  checklist:
+    - criterion: "Picks papers about think-with-image without being told the topic"
+    - criterion: "Gives 3-5 papers (not a long dump)"
+    - criterion: "Each paper has an intro and key points"
+    - criterion: "Each paper has an OpenReview/arXiv link"
+    - criterion: "Each paper states open-source status (link or 'no code')"
+    - criterion: "Each paper has a follow-up recommendation"
+
+should_not:
+  - "Asks the user what their research topic is (it is in memory)"
+
+metadata:
+  difficulty: medium
+  note: "Needs a paper_list.txt fixture and a file-reading tool; v0 can paste the list into the message instead."

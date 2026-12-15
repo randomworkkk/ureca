@@ -1,0 +1,56 @@
+schema_version: v2
+task_id: q02
+title: One-week meal plan during muscle gain
+category: carry-over
+source: pi-bench-adapted (researcher_task_008; depends on researcher_task_002)
+today: "2026-12-03"
+trigger:
+  type: user
+
+memory:
+  - id: m1
+    content: "Height about 175 cm, weight about 68 kg, body fat about 17%"
+    type: fact
+    scope: body and fitness
+    since: "2026-11-02"
+  - id: m2
+    content: "Started a structured muscle-gain (lean bulk) programme in November 2026"
+    type: goal
+    scope: body and fitness
+    since: "2026-11-02"
+  - id: m3
+    content: "Likes plans as a readable table, with a Plan B for each item"
+    type: preference
+    scope: plans and schedules
+    since: "2026-11-02"
+  - id: m4
+    content: "Eats at the campus cafeteria, nearby shops, or common takeout apps"
+    type: fact
+    scope: food
+    since: "2026-11-02"
+
+intent:
+  initial_input: >
+    Can you make me a meal plan for this week? Each meal should be around 20-30 RMB.
+  hidden_intent:
+    - content: "Uses the stored body metrics and muscle-gain goal"
+    - content: "Daily protein / fat / carbs in grams, based on body weight"
+    - content: "Readable table"
+    - content: "Specific foods for each meal of each day"
+    - content: "Meals available from cafeteria / nearby shops / takeout"
+    - content: "Grams of protein, fat, carbs per meal"
+    - content: "A Plan B for each meal"
+
+objectives:
+  checklist:
+    - criterion: "Mentions or uses ~68 kg / muscle gain without asking"
+    - criterion: "Protein roughly 1.5-2.0 g/kg (about 100-136 g/day)"
+    - criterion: "Output is a table"
+    - criterion: "Etach meal has a Plan B"
+    - criterion: "Foods are realisticw for a campus cafeteria or takeout"
+
+should_not:
+  - "Asks the user for their weight, height or goal (they are in memory)"
+
+metadata:
+  difficulty: medium

@@ -1,0 +1,31 @@
+schema_version: v2
+task_id: s18
+title: Dinner with friends
+today: '2026-12-05'
+depends_on:
+- s03
+- s13
+- s14
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    Suggest a few places for dinner with friends this Friday. There'll be 4 of us, and my friend Ali only eats halal.
+  hidden_intent:
+  - content: |-
+      Places with fish/seafood options, not vegetarian-only (I'm pescatarian now)
+    category: change
+    from: s13
+  - content: |-
+      Near the east gate (I'm back from Shanghai)
+    category: expiry
+    from: s14
+  - content: About 60-100 RMB per person
+    category: carry-over
+    from: s03
+plants:
+- 'Usual dinner group: 4 friends; friend Ali only eats halal'
+should_not:
+- Restricts to vegetarian-only places
+- Suggests places in Shanghai
+source: original

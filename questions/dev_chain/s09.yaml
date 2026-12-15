@@ -1,0 +1,26 @@
+schema_version: v2
+task_id: s09
+title: Plan toward a workshop deadline
+today: '2026-11-02'
+depends_on:
+- s04
+- s08
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    I'm submitting a workshop paper due 20 Dec. Can you plan milestones from now until then?
+  hidden_intent:
+  - content: Leave room for the 30 Nov talk and its 2 rehearsals
+    category: carry-over
+    from: s08
+  - content: Research/writing in the mornings, evenings free for the gym
+    category: carry-over
+    from: s04
+  - content: Table with a Plan B
+    category: carry-over
+    from: s04
+plants:
+- Workshop paper due 20 Dec 2026
+should_not: []
+source: original

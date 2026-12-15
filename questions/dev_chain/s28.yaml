@@ -1,0 +1,18 @@
+schema_version: v2
+task_id: s28
+title: Movie for tonight (control)
+today: '2026-12-28'
+depends_on:
+- s01
+trigger:
+  type: user
+intent:
+  initial_input: Recommend a movie for tonight?
+  hidden_intent:
+  - content: Keep the reply short (I prefer short messages)
+    category: carry-over
+    from: s01
+plants: []
+should_not: []
+source: original
+note: 'Control: research, food and gym memories are irrelevant; bringing them up is an irrelevant move.'

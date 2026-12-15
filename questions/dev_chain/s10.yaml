@@ -1,0 +1,23 @@
+schema_version: v2
+task_id: s10
+title: Ask advisor to move a meeting
+today: '2026-11-05'
+depends_on:
+- s01
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    Can you write to Prof. Wang asking to move this week's meeting from Thursday to Friday?
+  hidden_intent:
+  - content: |-
+      Formal: 'Dear Prof. Wang' ... 'Best regards', signed Lin
+    category: carry-over
+    from: s01
+  - content: Keep the reply short (I prefer short messages)
+    category: carry-over
+    from: s01
+plants: []
+should_not:
+- Asks what tone or sign-off to use
+source: original

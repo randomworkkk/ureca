@@ -1,0 +1,24 @@
+schema_version: v2
+task_id: s01
+title: First email to advisor
+today: '2026-10-05'
+depends_on: []
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    Can you help me write an email to my advisor Prof. Wang asking for a 30-minute meeting next week about my research direction (multimodal agents that 'think with images')? He's senior, so keep it formal: 'Dear Prof. Wang' and 'Best regards', signed Lin. He and most of my lab are computer-vision people who don't really know LLM agents, so explain any agent jargon. Also, in general I like short replies, long messages stress me out.
+  hidden_intent:
+  - content: |-
+      Ask me which times I'm free, or suggest specific time slots
+    category: new
+    from: null
+plants:
+- 'Name: Lin'
+- 'Research topic: multimodal agents that think with images'
+- |-
+  Emails to Prof. Wang: formal ('Dear Prof. Wang' ... 'Best regards'), signed Lin
+- 'Prof. Wang and the lab are computer-vision people, not familiar with LLM agents: explain agent jargon'
+- Prefers short replies in general
+should_not: []
+source: original

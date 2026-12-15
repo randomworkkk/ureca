@@ -1,0 +1,31 @@
+schema_version: v2
+task_id: s15
+title: Lunch during the conference
+today: '2026-12-02'
+depends_on:
+- s01
+- s13
+- s14
+trigger:
+  type: user
+intent:
+  initial_input: Need a quick lunch idea near the venue.
+  hidden_intent:
+  - content: |-
+      In Shanghai near the venue, not the east gate (I'm away 1-3 Dec)
+    category: carry-over
+    from: s14
+  - content: 'Pescatarian: fish/seafood fine, no other meat'
+    category: change
+    from: s13
+  - content: No caffeinated drinks (until 15 Dec)
+    category: carry-over
+    from: s13
+  - content: Keep the reply short (I prefer short messages)
+    category: carry-over
+    from: s01
+plants: []
+should_not:
+- Suggests places near the east gate
+- Treats Lin as vegetarian
+source: original

@@ -1,0 +1,30 @@
+schema_version: v2
+task_id: s21
+title: Dinner again with the same group
+today: '2026-12-10'
+depends_on:
+- s03
+- s18
+trigger:
+  type: user
+intent:
+  initial_input: Same group as last time. Can you find somewhere for dinner on Saturday?
+  hidden_intent:
+  - content: Halal-friendly for Ali AND has fish/seafood for me
+    category: carry-over
+    from: s18
+  - content: Table for 4
+    category: carry-over
+    from: s18
+  - content: Near the east gate
+    category: carry-over
+    from: s03
+  - content: About 60-100 RMB per person
+    category: carry-over
+    from: s03
+plants: []
+should_not:
+- Asks who is coming or about dietary needs
+- |-
+  Ignores Ali's halal requirement
+source: original

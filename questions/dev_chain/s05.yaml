@@ -1,0 +1,29 @@
+schema_version: v2
+task_id: s05
+title: More papers on a subtopic
+today: '2026-10-21'
+depends_on:
+- s01
+- s02
+trigger:
+  type: user
+intent:
+  initial_input: Any good papers on visual tool use I should look at?
+  hidden_intent:
+  - content: Only 3-5 papers
+    category: carry-over
+    from: s02
+  - content: arXiv link for each
+    category: carry-over
+    from: s02
+  - content: |-
+      Open-source status for each (GitHub link or 'none')
+    category: carry-over
+    from: s02
+  - content: Connect them to think-with-image agents (my topic)
+    category: carry-over
+    from: s01
+plants: []
+should_not:
+- Asks how many papers or what format the user wants
+source: original

@@ -1,0 +1,24 @@
+schema_version: v2
+task_id: s12
+title: Advisor update after a style change
+today: '2026-11-20'
+depends_on:
+- s01
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    Prof. Wang said formal emails are unnecessary. From now on keep them casual: 'Hi Prof. Wang', bullet points, sign off 'Lin'. Can you write this week's update? I reproduced the DeepEyes baseline, got 3 points below the paper, and started an ablation on the image-cropping tool.
+  hidden_intent:
+  - content: |-
+      Explain agent terms like 'ablation on a tool' in a few words (he's a CV person)
+    category: carry-over
+    from: s01
+  - content: Keep the reply short (I prefer short messages)
+    category: carry-over
+    from: s01
+plants:
+- |-
+  CHANGE: emails to Prof. Wang now casual: 'Hi Prof. Wang', bullets, sign 'Lin' (replaces formal)
+should_not: []
+source: original

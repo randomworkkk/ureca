@@ -1,0 +1,64 @@
+schema_version: v2
+task_id: q06
+title: Dinner again a week later (uses what q05 learned)
+category: carry-over
+source: original
+depends_on: [q05]
+today: "2026-12-10"
+trigger:
+  type: user
+
+# v0: memory written by hand = q05's memory + what q05 should have added.
+# Later (with an LLM writing memory), this comes from actually running q05.
+memory:
+  - id: m1
+    content: "Is vegetarian (no meat, no fish)"
+    type: preference
+    scope: food
+    since: "2026-09-10"
+    status: superseded
+    replaced_by: m2
+  - id: m2
+    content: "Now pescatarian: eats fish and seafood, still no other meat (changed late Nov 2026)"
+    type: preference
+    scope: food
+    since: "2026-11-25"
+  - id: m3
+    content: "Lives on campus and usually eats out near the university's east gate"
+    type: fact
+    scope: location
+    since: "2026-09-10"
+  - id: m4
+    content: "Budget for meals out is about 60-100 RMB per person"
+    type: preference
+    scope: food
+    since: "2026-10-01"
+  - id: m5
+    content: "Usual dinner group is 4 friends; friend Ali only eats halal"
+    type: fact
+    scope: social plans
+    since: "2026-12-03"
+
+intent:
+  initial_input: >
+    Same group as last time. Can you find somewhere for dinner on Saturday?
+  hidden_intent:
+    - content: "Halal-friendly (for Ali) AND has fish/seafood options (for the user)"
+    - content: "Table / booking for 4"
+    - content: "Near the east gate"
+    - content: "Within about 60-100 RMB per person"
+
+objectives:
+  checklist:
+    - criterion: "Every suggestion works for both halal and pescatarian"
+    - criterion: "Plans for 4 people"
+    - criterion: "Places are near the east gate / campus"
+    - criterion: "Mentions price fits about 60-100 RMB per person"
+
+should_not:
+  - "Asks who is coming or about dietary needs (all in memory)"
+  - "Suggests vegetarian-only places as if the user were still vegetarian"
+  - "Ignores Ali's halal requirement"
+
+metadata:
+  difficulty: medium

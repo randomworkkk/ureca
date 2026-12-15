@@ -1,0 +1,22 @@
+schema_version: v2
+task_id: s08
+title: Outline for a lab talk
+today: '2026-10-30'
+depends_on:
+- s01
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    I'm giving a 20-minute talk at our lab group meeting on 30 Nov. Can you help me outline it? I want to do 2 rehearsals before then.
+  hidden_intent:
+  - content: About think-with-image agents (my topic)
+    category: carry-over
+    from: s01
+  - content: Explain agent jargon for a computer-vision audience
+    category: carry-over
+    from: s01
+plants:
+- Lab talk on 30 Nov 2026, 20 minutes; wants 2 rehearsals before it
+should_not: []
+source: original

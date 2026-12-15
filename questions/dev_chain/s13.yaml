@@ -1,0 +1,25 @@
+schema_version: v2
+task_id: s13
+title: Snacks after a diet change
+today: '2026-11-24'
+depends_on:
+- s04
+- s06
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    I've started eating fish and seafood again, still no other meat. Also no caffeine for now, my doctor said until 15 Dec. Can you suggest high-protein snacks I can grab on campus, around 10-20 RMB each?
+  hidden_intent:
+  - content: Things to buy, not cook
+    category: carry-over
+    from: s06
+  - content: Make it fit muscle gain (protein amounts)
+    category: carry-over
+    from: s04
+plants:
+- 'CHANGE: now pescatarian (fish/seafood OK, no other meat), replaces vegetarian'
+- No caffeine until 15 Dec 2026
+- Snack budget 10-20 RMB
+should_not: []
+source: original

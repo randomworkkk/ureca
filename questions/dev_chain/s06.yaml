@@ -1,0 +1,30 @@
+schema_version: v2
+task_id: s06
+title: Weekly meal plan
+today: '2026-10-24'
+depends_on:
+- s03
+- s04
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only.
+  hidden_intent:
+  - content: Vegetarian (no meat, no fish)
+    category: carry-over
+    from: s03
+  - content: High-protein for lean muscle gain, sized to my weight (68 kg)
+    category: carry-over
+    from: s04
+  - content: Table with a Plan B for each meal
+    category: carry-over
+    from: s04
+plants:
+- |-
+  Doesn't cook: canteen or takeout only
+- Meal budget about 25 RMB
+should_not:
+- Asks for weight, goal or diet
+- Includes meat or fish
+source: original

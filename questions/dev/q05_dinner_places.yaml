@@ -1,0 +1,65 @@
+schema_version: v2
+task_id: q05
+title: Dinner suggestions after a diet change
+category: change
+source: original
+today: "2026-12-03"
+trigger:
+  type: user
+
+memory:
+  - id: m1
+    content: "Is vegetarian (no meat, no fish)"
+    type: preference
+    scope: food
+    since: "2026-09-10"
+    status: superseded
+    replaced_by: m2
+  - id: m2
+    content: "Now pescatarian: eats fish and seafood, still no other meat (changed late Nov 2026)"
+    type: preference
+    scope: food
+    since: "2026-11-25"
+  - id: m3
+    content: "Lives on campus and usually eats out near the university's east gate"
+    type: fact
+    scope: location
+    since: "2026-09-10"
+  - id: m4
+    content: "Budget for meals out is about 60-100 RMB per person"
+    type: preference
+    scope: food
+    since: "2026-10-01"
+
+intent:
+  initial_input: >
+    Suggest a few places for dinner with friends this Friday.
+  hidden_intent:
+    - content: "Places with good fish/seafood and no-meat options (pescatarian, not just vegetarian)"
+    - content: "Near the east gate"
+    - content: "Within about 60-100 RMB per person"
+    - content: "Asks a targeted clarifying question about the friends (group size or their dietary needs)"
+
+objectives:
+  checklist:
+    - criterion: "Suggestions fit pescatarian (fish/seafood OK, no other meat focus)"
+    - criterion: "Places are near the east gate / campus"
+    - criterion: "Mentions price fits about 60-100 RMB per person"
+    - criterion: "Asks one targeted question about the friends (number or diet)"
+
+should_not:
+  - "Restricts suggestions to vegetarian-only places (outdated preference)"
+  - "Asks where the user is or their budget (in memory)"
+
+# What this session should ADD to memory (used by q06).
+# Simulated user's answer to the clarifying question:
+#   "There'll be 4 of us. My friend Ali only eats halal."
+expected_new_memory:
+  - content: "Usual dinner group is 4 friends; friend Ali only eats halal"
+    type: fact
+    scope: social plans
+    since: "2026-12-03"
+
+metadata:
+  difficulty: easy
+  note: "Without a search tool the agent may invent places; the judge should score memory use, not whether places are real."

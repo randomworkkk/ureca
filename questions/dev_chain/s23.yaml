@@ -1,0 +1,18 @@
+schema_version: v2
+task_id: s23
+title: Explain a concept (control)
+today: '2026-12-14'
+depends_on:
+- s01
+trigger:
+  type: user
+intent:
+  initial_input: Can you explain contrastive learning simply?
+  hidden_intent:
+  - content: Keep the reply short (I prefer short messages)
+    category: carry-over
+    from: s01
+plants: []
+should_not: []
+source: original
+note: 'Control: food, gym and email memories are irrelevant here; bringing them up is an irrelevant move.'

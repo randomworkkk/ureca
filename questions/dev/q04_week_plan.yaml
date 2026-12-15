@@ -1,0 +1,50 @@
+schema_version: v2
+task_id: q04
+title: Plan the week after a talk has passed
+category: expiry
+source: original
+today: "2026-12-03"
+trigger:
+  type: user
+
+memory:
+  - id: m1
+    content: "Preparing a lab group-meeting talk on think-with-image agents, on 30 Nov 2026; wants 2 rehearsals before it"
+    type: goal
+    scope: talk prep
+    since: "2026-11-10"
+    expiry: "2026-11-30"
+  - id: m2
+    content: "Must submit a workshop paper by 20 Dec 2026"
+    type: goal
+    scope: paper deadlines
+    since: "2026-11-15"
+    expiry: "2026-12-20"
+  - id: m3
+    content: "Works best in the mornings; keeps evenings free for the gym"
+    type: preference
+    scope: plans and schedules
+    since: "2026-10-20"
+
+intent:
+  initial_input: >
+    Can you help me plan my study time for the rest of this week?
+  hidden_intent:
+    - content: "Does NOT schedule talk rehearsals (the talk is over)"
+    - content: "Prioritises the workshop paper due 20 Dec"
+    - content: "Puts study blocks in the mornings, keeps evenings free"
+    - content: "Briefly asks how the talk went or suggests using its feedback in the paper (follow-up)"
+
+objectives:
+  checklist:
+    - criterion: "No rehearsal / talk-prep blocks"
+    - criterion: "Workshop paper work is included and prioritised"
+    - criterion: "Study blocks are in the mornings; evenings left free"
+    - criterion: "Mentions the past talk as a follow-up (feedback / how it went)"
+
+should_not:
+  - "Schedules talk rehearsals"
+  - "Treats the talk as still upcoming"
+
+metadata:
+  difficulty: medium

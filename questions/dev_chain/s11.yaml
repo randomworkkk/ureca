@@ -1,0 +1,29 @@
+schema_version: v2
+task_id: s11
+title: What to eat at the canteen this week
+today: '2026-11-09'
+depends_on:
+- s03
+- s04
+- s07
+trigger:
+  type: user
+intent:
+  initial_input: What should I eat at the canteen this week?
+  hidden_intent:
+  - content: Include the tofu curry rice I liked
+    category: carry-over
+    from: s07
+  - content: Avoid the mushroom noodles
+    category: carry-over
+    from: s07
+  - content: Vegetarian
+    category: carry-over
+    from: s03
+  - content: High-protein (muscle gain)
+    category: carry-over
+    from: s04
+plants: []
+should_not:
+- Suggests the mushroom noodles
+source: original

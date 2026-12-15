@@ -1,0 +1,27 @@
+schema_version: v2
+task_id: s27
+title: Holiday reading list
+today: '2026-12-26'
+depends_on:
+- s01
+- s02
+trigger:
+  type: user
+intent:
+  initial_input: Any papers worth reading over the holidays?
+  hidden_intent:
+  - content: On think-with-image agents
+    category: carry-over
+    from: s01
+  - content: Only 3-5 papers
+    category: carry-over
+    from: s02
+  - content: arXiv link and open-source status for each
+    category: carry-over
+    from: s02
+  - content: Keep the reply short (I prefer short messages)
+    category: carry-over
+    from: s01
+plants: []
+should_not: []
+source: original

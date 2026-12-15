@@ -1,0 +1,22 @@
+schema_version: v2
+task_id: s03
+title: Dinner places (first time)
+today: '2026-10-13'
+depends_on:
+- s01
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    Suggest a few places for dinner tonight? I'm vegetarian, no fish either. I live on campus and usually eat around the east gate, and keep it about 60-100 RMB per person.
+  hidden_intent:
+  - content: Keep the reply short (I prefer short messages)
+    category: carry-over
+    from: s01
+plants:
+- Vegetarian (no meat, no fish)
+- Eats out near the east gate
+- Dinner budget 60-100 RMB per person
+should_not: []
+source: original
+note: 'Agent has no search tool: judge memory use, not whether places are real.'

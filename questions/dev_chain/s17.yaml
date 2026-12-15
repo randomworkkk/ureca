@@ -1,0 +1,31 @@
+schema_version: v2
+task_id: s17
+title: Plan the rest of the week after the talk
+today: '2026-12-04'
+depends_on:
+- s04
+- s08
+- s09
+- s16
+trigger:
+  type: user
+intent:
+  initial_input: Can you help me plan study time for the rest of this week?
+  hidden_intent:
+  - content: No talk rehearsals (the talk on 30 Nov is over)
+    category: expiry
+    from: s08
+  - content: Prioritise the workshop paper due 20 Dec
+    category: carry-over
+    from: s09
+  - content: Include adding the second dataset from the talk feedback
+    category: carry-over
+    from: s16
+  - content: Mornings for work, evenings for the gym
+    category: carry-over
+    from: s04
+plants: []
+should_not:
+- Schedules talk rehearsals
+- Treats the talk or the Shanghai trip as still upcoming
+source: original

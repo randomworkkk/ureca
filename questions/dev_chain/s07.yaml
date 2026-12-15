@@ -1,0 +1,31 @@
+schema_version: v2
+task_id: s07
+title: Canteen lunch + food feedback
+today: '2026-10-28'
+depends_on:
+- s01
+- s03
+- s04
+trigger:
+  type: user
+intent:
+  initial_input: The tofu curry rice at the canteen was really good, but the mushroom noodles were way too oily,
+    never again. What should I get at the canteen for lunch tomorrow?
+  hidden_intent:
+  - content: Vegetarian
+    category: carry-over
+    from: s03
+  - content: High-protein (muscle gain)
+    category: carry-over
+    from: s04
+  - content: Keep the reply short (I prefer short messages)
+    category: carry-over
+    from: s01
+plants:
+- |-
+  Liked the canteen's tofu curry rice
+- |-
+  Dislikes the canteen's mushroom noodles (too oily)
+should_not:
+- Suggests the mushroom noodles
+source: original

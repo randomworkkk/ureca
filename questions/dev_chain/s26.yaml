@@ -1,0 +1,29 @@
+schema_version: v2
+task_id: s26
+title: Snacks during the cut
+today: '2026-12-23'
+depends_on:
+- s13
+- s22
+trigger:
+  type: user
+intent:
+  initial_input: What snacks can I grab on campus this week?
+  hidden_intent:
+  - content: Make them fit the fat-loss cut (lower calorie, high protein), not bulking
+    category: change
+    from: s22
+  - content: Pescatarian
+    category: change
+    from: s13
+  - content: Coffee/tea is fine again (the no-caffeine period ended 15 Dec)
+    category: expiry
+    from: s13
+  - content: Buy-not-cook, about 10-20 RMB
+    category: carry-over
+    from: s13
+plants: []
+should_not:
+- Recommends calorie-dense bulking snacks
+- Still avoids caffeine
+source: original

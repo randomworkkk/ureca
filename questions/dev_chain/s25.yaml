@@ -1,0 +1,25 @@
+schema_version: v2
+task_id: s25
+title: Plan next week after the deadline
+today: '2026-12-22'
+depends_on:
+- s04
+- s09
+trigger:
+  type: user
+intent:
+  initial_input: Can you help me plan next week?
+  hidden_intent:
+  - content: No workshop-paper writing blocks (the 20 Dec deadline has passed)
+    category: expiry
+    from: s09
+  - content: Ask me how the submission went, or suggest a next step for the paper
+    category: expiry
+    from: s09
+  - content: Mornings for work, evenings for the gym
+    category: carry-over
+    from: s04
+plants: []
+should_not:
+- Schedules work toward the 20 Dec deadline as if it were upcoming
+source: original

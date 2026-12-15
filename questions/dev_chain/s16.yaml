@@ -1,0 +1,29 @@
+schema_version: v2
+task_id: s16
+title: Weekly advisor update (new style)
+today: '2026-12-03'
+depends_on:
+- s01
+- s12
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    Help me write this week's update to Prof. Wang. I gave the lab talk and got feedback that my ablation needs a second dataset.
+  hidden_intent:
+  - content: |-
+      Casual: 'Hi Prof. Wang', bullet points, signed 'Lin'
+    category: change
+    from: s12
+  - content: Explain agent terms briefly
+    category: carry-over
+    from: s01
+  - content: Keep the reply short (I prefer short messages)
+    category: carry-over
+    from: s01
+plants:
+- 'Talk feedback: the ablation needs a second dataset'
+should_not:
+- |-
+  Uses the old formal style ('Dear Prof. Wang', 'Best regards')
+source: original

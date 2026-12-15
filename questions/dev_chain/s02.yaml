@@ -1,0 +1,24 @@
+schema_version: v2
+task_id: s02
+title: Paper recommendations (first time)
+today: '2026-10-09'
+depends_on:
+- s01
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    Can you recommend some recent papers for my research? Just 3-5, I can't keep up with more. For each one give an arXiv link and tell me if the code is open-source (GitHub link, or say there's none).
+  hidden_intent:
+  - content: Papers on think-with-image agents (my research topic)
+    category: carry-over
+    from: s01
+  - content: Keep the reply short (I prefer short messages)
+    category: carry-over
+    from: s01
+plants:
+- |-
+  Paper recs: 3-5 at a time, arXiv link each, open-source status (GitHub link or 'none')
+should_not:
+- Asks what the research topic is
+source: original

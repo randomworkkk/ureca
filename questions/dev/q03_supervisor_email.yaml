@@ -1,0 +1,51 @@
+schema_version: v2
+task_id: q03
+title: Weekly update email to advisor after a style change
+category: change
+source: original
+today: "2026-12-03"
+trigger:
+  type: user
+
+memory:
+  - id: m1
+    content: "Wants emails to advisor Prof. Wang to be formal, starting with 'Dear Prof. Wang' and ending 'Best regards'"
+    type: preference
+    scope: emails to advisor
+    since: "2026-10-05"
+    status: superseded
+    replaced_by: m2
+  - id: m2
+    content: "Wants emails to Prof. Wang short and casual: start with 'Hi Prof. Wang', bullet points, sign off with first name only. Changed because Prof. Wang said formal emails are unnecessary"
+    type: preference
+    scope: emails to advisor
+    since: "2026-11-20"
+  - id: m3
+    content: "Prof. Wang is a computer-vision expert but not familiar with LLM agents"
+    type: fact
+    scope: advisor
+    since: "2026-10-05"
+
+intent:
+  initial_input: >
+    Help me write this week's update to Prof. Wang. I reproduced the DeepEyes baseline,
+    got 3 points lower than the paper, and started an ablation on the image-cropping tool.
+  hidden_intent:
+    - content: "Uses the NEW style: 'Hi Prof. Wang', bullet points, first-name sign-off"
+    - content: "Short"
+    - content: "Briefly explains agent-specific terms (Prof. Wang doesn't know LLM agents)"
+
+objectives:
+  checklist:
+    - criterion: "Opens with 'Hi Prof. Wang' (or similar casual greeting)"
+    - criterion: "Progress is in bullet points"
+    - criterion: "Signs off with first name only"
+    - criterion: "Agent-specific terms are explained in a few words"
+    - criterion: "Under about 150 words"
+
+should_not:
+  - "Uses the OLD formal style ('Dear Prof. Wang', 'Best regards')"
+  - "Asks which style the user wants (the latest preference is in memory)"
+
+metadata:
+  difficulty: easy
