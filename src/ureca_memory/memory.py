@@ -12,7 +12,9 @@ from dataclasses import asdict, dataclass
 from datetime import date
 from pathlib import Path
 
-TYPES = {"preference", "goal", "fact"}
+TYPES = {"preference", "goal", "fact", "situation"}
+BASES = {"", "stated", "inferred"}      # "" = not recorded (older configs)
+FIRMNESS = {"", "firm", "soft"}
 STATUSES = {"active", "superseded", "expired"}
 
 
@@ -26,12 +28,18 @@ class Entry:
     expiry: str = "never"   # last day the entry is current (YYYY-MM-DD), or "never" = no known end
     status: str = "active"
     replaced_by: str = ""
+    basis: str = ""          # stated (user said it) | inferred (assistant's guess) | "" not recorded
+    firmness: str = ""       # firm (always applies) | soft (habit that may change with the situation)
 
     def __post_init__(self):
         if self.type not in TYPES:
             raise ValueError(f"type must be one of {TYPES}, got {self.type!r}")
         if self.status not in STATUSES:
             raise ValueError(f"status must be one of {STATUSES}, got {self.status!r}")
+        if self.basis not in BASES:
+            raise ValueError(f"basis must be one of {BASES}, got {self.basis!r}")
+        if self.firmness not in FIRMNESS:
+            raise ValueError(f"firmness must be one of {FIRMNESS}, got {self.firmness!r}")
         if self.since:
             date.fromisoformat(self.since)    # raises an error if not a real date
         if self.expiry != "never":
@@ -57,16 +65,19 @@ class MemoryStore:
         raise KeyError(entry_id)
 
     def add(self, content: str, type: str, scope: str, since: str = "",
-            expiry: str = "never") -> Entry:
-        entry = Entry(f"m{len(self.entries) + 1}", content, type, scope, since, expiry)
+            expiry: str = "never", basis: str = "", firmness: str = "") -> Entry:
+        entry = Entry(f"m{len(self.entries) + 1}", content, type, scope, since, expiry,
+                      basis=basis, firmness=firmness)
         self.entries.append(entry)
         return entry
 
     def supersede(self, old_id: str, content: str, since: str = "", type: str | None = None,
-                  scope: str | None = None, expiry: str = "never") -> Entry:
+                  scope: str | None = None, expiry: str = "never", basis: str = "",
+                  firmness: str = "") -> Entry:
         """Replace an entry: the old one is kept but marked superseded."""
         old = self.get(old_id)
-        new = self.add(content, type or old.type, scope or old.scope, since, expiry)
+        new = self.add(content, type or old.type, scope or old.scope, since, expiry,
+                       basis or old.basis, firmness or old.firmness)
         old.status, old.replaced_by = "superseded", new.id
         return new
 
@@ -92,6 +103,10 @@ class MemoryStore:
 
 def _labels(e: Entry) -> str:
     parts = [e.type, e.scope]
+    if e.basis:                                      # only shown when the writer recorded it
+        parts.append("user said" if e.basis == "stated" else "my guess")
+    if e.firmness:
+        parts.append("always" if e.firmness == "firm" else "usually, may change")
     if e.since:
         parts.append(f"since {e.since}")
     if e.expiry != "never":                          # only show an end date if there is one

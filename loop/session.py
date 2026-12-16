@@ -75,14 +75,16 @@ def write_memory(store: MemoryStore, turns: list[dict], today: date, writer_prom
     for a in plan.get("add", []):
         try:
             e = store.add(a["content"], a["type"], a["scope"], since=today.isoformat(),
-                          expiry=a.get("expiry") or "never")
+                          expiry=a.get("expiry") or "never",
+                          basis=a.get("basis") or "", firmness=a.get("firmness") or "")
             applied["added"].append(e.id)
         except (KeyError, ValueError) as err:
             applied["errors"].append(f"bad add {a}: {err}")
     for s in plan.get("supersede", []):
         try:
             e = store.supersede(s["old_id"], s["content"], since=today.isoformat(), type=s.get("type"),
-                                scope=s.get("scope"), expiry=s.get("expiry") or "never")
+                                scope=s.get("scope"), expiry=s.get("expiry") or "never",
+                                basis=s.get("basis") or "", firmness=s.get("firmness") or "")
             applied["superseded"].append(f"{s['old_id']}->{e.id}")
         except (KeyError, ValueError) as err:
             applied["errors"].append(f"bad supersede {s}: {err}")
