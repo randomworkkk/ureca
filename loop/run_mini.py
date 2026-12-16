@@ -24,6 +24,7 @@ import yaml
 
 import deepseek
 import judge_mini
+import judge_mini_a
 from judge_pibench import PiBenchTracker
 from nanobot_memory import NanobotMemory
 from session import write_memory
@@ -128,6 +129,10 @@ def main() -> None:
     ap.add_argument("--fake", action="store_true", help="no API calls (free test)")
     ap.add_argument("--agent-model", choices=["deepseek", "claude"], default="deepseek",
                     help="claude = agent role on claude-opus-5-5 (needs ANTHROPIC_API_KEY)")
+    ap.add_argument("--judge", choices=["mini", "pibench"], default="mini",
+                    help="mini = our edited Judge A (judge_mini_a.py); pibench = pi-Bench's verbatim prompts")
+    ap.add_argument("--config", default="config.yaml",
+                    help="settings file, e.g. config_ask.yaml; a non-default one is added to the condition name")
     args = ap.parse_args()
     if args.agent_model == "claude":
         deepseek.CLAUDE_AGENT_MODEL = "claude-opus-5-5"
@@ -135,9 +140,13 @@ def main() -> None:
         deepseek.FAKE = fake_llm
         judge_mini_sleep_off()
 
-    cfg = yaml.safe_load((ROOT / "config.yaml").read_text())
+    if args.judge == "mini":
+        judge_mini_a.enable()
+    cfg = yaml.safe_load((ROOT / args.config).read_text())
+    variant = Path(args.config).stem.removeprefix("config").strip("_")   # "" for config.yaml
+    label = args.condition + (f"+{variant}" if variant else "")
     sessions = load_sessions(args.upto)
-    run_dir = ROOT / "runs" / (datetime.now().strftime("%Y%m%d_%H%M%S") + f"_mini_{args.condition}"
+    run_dir = ROOT / "runs" / (datetime.now().strftime("%Y%m%d_%H%M%S") + f"_mini_{label}"
                                + ("_claude" if args.agent_model == "claude" else "")
                                + ("_fake" if args.fake else ""))
     while run_dir.exists():                  # two runs started in the same second
@@ -187,7 +196,8 @@ def main() -> None:
 
     summary = summarise(scores) if scores else {}
     records = [json.loads((run_dir / f"{q['task_id']}.json").read_text()) for q in sessions]
-    summary.update(condition=args.condition, agent_model=deepseek.CLAUDE_AGENT_MODEL or deepseek.MODELS["agent"], sessions=[q["task_id"] for q in sessions],
+    summary.update(condition=label, config=args.config,
+                   judge_rules=judge_mini_a.VERSION if args.judge == "mini" else "pibench", agent_model=deepseek.CLAUDE_AGENT_MODEL or deepseek.MODELS["agent"], sessions=[q["task_id"] for q in sessions],
                    usage={r: dict(u) for r, u in deepseek.USAGE.items()},
                    cost=cost_summary(records))
     (run_dir / "summary.json").write_text(json.dumps(summary, indent=2))

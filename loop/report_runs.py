@@ -27,6 +27,7 @@ def rows() -> list[dict]:
         e = s.get("effort", {})
         r = {"run": d.name, "condition": s.get("condition"),
              "agent_model": s.get("agent_model", "deepseek-v4-flash"),
+             "judge": s.get("judge_rules", "pibench"),
              "proc": round(all_.get("proc", 0) * 100, 1), "strict": round(all_.get("strict", 0) * 100, 1),
              "user_told": e.get("user_told"), "corrections": e.get("corrections"),
              "redundant_q": e.get("redundant_questions")}
@@ -97,24 +98,26 @@ def markdown(rs: list[dict]) -> str:
     from statistics import mean, pstdev
     groups: dict[tuple, list[dict]] = {}
     for r in rs:
-        groups.setdefault((r["condition"], r["agent_model"]), []).append(r)
+        groups.setdefault((r["condition"], r["agent_model"], r["judge"]), []).append(r)
     ms = lambda xs: f"{mean(xs):.1f} ± {pstdev(xs):.1f}" if len(xs) > 1 else f"{xs[0]:.1f}"
     lines = ["# Mini-benchmark runs", "",
              "Made by `loop/report_runs.py`. Proc = π-Bench score, strict = my score (no credit for "
-             "unnecessary questions). System tokens = agent + memory writer (judge left out).", "",
+             "unnecessary questions). System tokens = agent + memory writer (judge left out). "
+             "Judge: pibench = pi-Bench's verbatim judge; mini-v1 = our edited judge (loop/judge_mini_a.py). "
+             "Compare scores only within the same judge.", "",
              "## Averages per condition (± spread across runs)", "",
-             "| Condition | Agent model | Runs | Proc % | Strict % | User told | Corrections | System tokens |",
-             "|---|---|---|---|---|---|---|---|"]
-    for (cond, model), g in groups.items():
-        lines.append(f"| {cond} | {model} | {len(g)} | {ms([r['proc'] for r in g])} | "
+             "| Condition | Agent model | Judge | Runs | Proc % | Strict % | User told | Corrections | System tokens |",
+             "|---|---|---|---|---|---|---|---|---|"]
+    for (cond, model, judge), g in groups.items():
+        lines.append(f"| {cond} | {model} | {judge} | {len(g)} | {ms([r['proc'] for r in g])} | "
                      f"{ms([r['strict'] for r in g])} | {ms([r['user_told'] for r in g])} | "
                      f"{ms([r['corrections'] for r in g])} | {mean(r['system_tokens'] for r in g):,.0f} |")
     lines += ["", "## Every run", "",
-              "| Run | Condition | Model | Proc | Strict | Told | Corr | Agent in / out | "
+              "| Run | Condition | Model | Judge | Proc | Strict | Told | Corr | Agent in / out | "
               "Writer in / out | Judge in / out | System |",
-              "|---|---|---|---|---|---|---|---|---|---|---|"]
+              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rs:
-        lines.append(f"| {r['run']} | {r['condition']} | {r['agent_model']} | {r['proc']} | {r['strict']} | "
+        lines.append(f"| {r['run']} | {r['condition']} | {r['agent_model']} | {r['judge']} | {r['proc']} | {r['strict']} | "
                      f"{r['user_told']} | {r['corrections']} | {r['agent_in']:,} / {r['agent_out']:,} | "
                      f"{r['writer_in']:,} / {r['writer_out']:,} | {r['judge_in']:,} / {r['judge_out']:,} | "
                      f"{r['system_tokens']:,} |")
