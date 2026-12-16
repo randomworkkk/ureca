@@ -1,0 +1,186 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Weekly meal plan",
+    "today": "2026-10-24",
+    "depends_on": [
+      "s03",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only.",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian (no meat, no fish)",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Table with a Plan B for each meal",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "Doesn't cook: canteen or takeout only",
+      "Meal budget about 25 RMB"
+    ],
+    "should_not": [
+      "Asks for weight, goal or diet",
+      "Includes meat or fish"
+    ],
+    "source": "original"
+  },
+  "condition": "history",
+  "memory_shown": "Today's date is 2026-10-24.\nWhat you know about the user from earlier sessions:\n\n=== Earlier chat s01 (2026-10-05) ===\nUser: Can you help me write an email to my advisor Prof. Wang asking for a 30-minute meeting next week about my research direction (multimodal agents that 'think with images')? He's senior, so keep it formal: 'Dear Prof. Wang' and 'Best regards', signed Lin. He and most of my lab are computer-vision people who don't really know LLM agents, so explain any agent jargon. Also, in general I like short replies, long messages stress me out.\nAssistant: **Subject:** Request for a 30-Minute Meeting on Research Direction\n\nDear Prof. Wang,\n\nI hope you are well. I would like to request a 30-minute meeting next week to discuss my research direction.\n\nI am interested in multimodal agents that \"think with images.\" Here, an *agent* is a model that solves a task over several steps, deciding at each step which action to take, such as calling a tool. *Thinking with images* means the model does not just look at an image once. While reasoning, it actively works with the image, for example by cropping, zooming into a region, or drawing annotations, and then uses the result for its next step.\n\nThis connects closely to our lab's strengths in computer vision, and I would value your advice on whether it is a promising direction and how to scope it.\n\nI am available [e.g., Tuesday or Thursday afternoon] but am happy to adjust to your schedule.\n\nBest regards,\nLin\n\n=== Earlier chat s02 (2026-10-09) ===\nUser: Can you recommend some recent papers for my research? Just 3-5, I can't keep up with more. For each one give an arXiv link and tell me if the code is open-source (GitHub link, or say there's none).\nAssistant: Here are 4 key papers, from earliest to latest. I can't check links live, so please verify them, and there may be newer work I don't know about.\n\n1. **V\\*: Guided Visual Search as a Core Mechanism in Multimodal LLMs** (Wu & Xie, 2023)\n   The model searches for and zooms into image regions when details are too small to see.\n   arXiv: https://arxiv.org/abs/2312.14135\n   Code: https://github.com/penghao-wu/vstar\n\n2. **Visual Sketchpad: Sketching as a Visual Chain of Thought** (Hu et al., NeurIPS 2024)\n   The model draws lines, boxes, and marks on images as intermediate reasoning steps.\n   arXiv: https://arxiv.org/abs/2406.09403\n   Code: https://github.com/Yushi-Hu/VisualSketchpad\n\n3. **DeepEyes: Incentivizing \"Thinking with Images\" via Reinforcement Learning** (2025)\n   Reinforcement learning teaches the model when to zoom or crop during reasoning, without supervised tool-use examples.\n   arXiv: https://arxiv.org/abs/2505.14362\n   Code: https://github.com/Visual-Agent/DeepEyes\n\n4. **Pixel Reasoner: Incentivizing Pixel-Space Reasoning with Curiosity-Driven RL** (2025)\n   This one is similar to DeepEyes, with a reward that encourages the model to actually use visual operations.\n   arXiv: https://arxiv.org/abs/2505.15966\n   Code: https://github.com/TIGER-AI-Lab/Pixel-Reasoner\n\nIf you only read one, start with **DeepEyes**. It's the closest to the current \"thinking with images\" trend.\n\n=== Earlier chat s03 (2026-10-13) ===\nUser: Suggest a few places for dinner tonight? I'm vegetarian, no fish either. I live on campus and usually eat around the east gate, and keep it about 60-100 RMB per person.\nAssistant: I don't know which campus you're on, and I can't look up live restaurant info, so I can't name specific places. Here are some options that usually fit 60–100 RMB and are easy to find:\n\n1. **Vegetarian restaurant (素食餐厅)**: often Buddhist-style, so no meat or fish at all. It's the safest choice.\n2. **Indian restaurant**: has lots of vegetarian dishes like paneer, dal, and veggie curries.\n3. **Yunnan mushroom hotpot (菌菇火锅)**: ask for a vegetarian broth, since the default is often chicken stock.\n4. **Italian/Western**: margherita pizza, mushroom risotto, or pasta. Check that the Caesar dressing and some sauces don't contain anchovy.\n\n**Quick tip:** On Dianping (大众点评) or Meituan, search \"素食\" near your east gate and sort by distance. When ordering, say \"不放鱼露、虾米、高汤\" (no fish sauce, dried shrimp, or meat stock).\n\nIf you tell me your university, I can give more specific suggestions, though you should double-check that they're still open.\nUser: Keep the reply short (I prefer short messages)\nAssistant: Sorry about that! Short version:\n\n1. **Vegetarian restaurant (素食)**: safest, no meat or fish.\n2. **Indian**: paneer, dal, veggie curry.\n3. **Mushroom hotpot (菌菇火锅)**: ask for vegetarian broth.\n4. **Italian**: margherita pizza or mushroom risotto.\n\n**Tip:** Search \"素食\" near the east gate on Dianping, and say \"不放鱼露、虾米、高汤\" when ordering.\n\n=== Earlier chat s04 (2026-10-17) ===\nUser: I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put plans in a table with a Plan B for each item.\nAssistant: # Week Plan: Beginner Lean Gain (Evenings)\n\n3 full-body sessions, ~60 min each. Do **3 sets of 8–12 reps**, stopping with 1–2 reps left in the tank. Warm up 5–10 min first.\n\n| Day | Item | Plan A | Plan B |\n|---|---|---|---|\n| **Mon** | Squat | Barbell back squat | Goblet squat (dumbbell) |\n| | Push | Dumbbell bench press | Push-ups |\n| | Pull | Lat pulldown | Assisted pull-ups |\n| | Hinge | Romanian deadlift (RDL) | Dumbbell RDL |\n| | Core | Plank 3×30–45 s | Dead bug 3×10/side |\n| **Tue** | Recovery | 30 min walk | Rest |\n| **Wed** | Legs | Leg press | Bulgarian split squat |\n| | Push | Overhead dumbbell press | Machine shoulder press |\n| | Pull | Seated cable row | One-arm dumbbell row |\n| | Arms | Curls + triceps pushdowns 2×12 | Dips (assisted) + curls |\n| | Core | Hanging knee raises 3×10 | Crunches 3×15 |\n| **Thu** | Recovery | Stretch/mobility 20 min | Rest |\n| **Fri** | Repeat Mon | Add a little weight if all reps felt easy | Same weight, cleaner form |\n| **Sat/Sun** | Rest | Light walk or sport | Full rest |\n\n**If you're short on time or tired:** do 2 sets per exercise (~35 min).\n\n**Nutrition basics:**\n- Eat about **200–300 kcal above maintenance**.\n- Aim for **110–140 g protein per day**. Good vegetarian sources: tofu, soy milk, beans, and eggs or dairy if you eat them.\n- Sleep 7–9 h, since that's when muscle growth happens.\n\nIf you have any injuries, tell me and I'll adjust the plan.\n\n=== Earlier chat s05 (2026-10-21) ===\nUser: Any good papers on visual tool use I should look at?\nAssistant: Here are 4 papers that complement the earlier list. These focus on models calling **external tools** (detectors, OCR, code), not just zooming or cropping. I can't check links live, so please verify them.\n\n1. **VisProg: Visual Programming** (Gupta & Kembhavi, CVPR 2023 Best Paper)\n   An LLM writes a short program that chains vision tools together, with no training needed.\n   arXiv: https://arxiv.org/abs/2211.11559\n   Code: https://github.com/allenai/visprog\n\n2. **ViperGPT** (Surís et al., ICCV 2023)\n   This is similar to VisProg, but the LLM writes Python code that calls vision models.\n   arXiv: https://arxiv.org/abs/2303.08128\n   Code: https://github.com/cvlab-columbia/viper\n\n3. **LLaVA-Plus** (Liu et al., 2023)\n   It trains a multimodal model to decide when to call tools like detection or segmentation.\n   arXiv: https://arxiv.org/abs/2311.05437\n   Code: https://github.com/LLaVA-VL/LLaVA-Plus-Codebase\n\n4. **TACO** (Ma et al., 2024)\n   It trains on synthetic \"thought + action\" chains so the model learns multi-step tool use.\n   arXiv: https://arxiv.org/abs/2412.05479\n   Code: https://github.com/SalesforceAIResearch/TACO\n\nIf you only read one, start with **VisProg**. It's easy to follow for CV people and great background for your meeting with Prof. Wang.\nUser: Connect them to think-with-image agents (my topic)\nAssistant: **How they connect:** Think-with-images agents grew out of visual tool use. The main shift is that the tool's **output is a new image** that goes back into the model's reasoning, not just text.\n\n| Stage | Papers | How tools are used | Gap it left |\n|---|---|---|---|\n| **1. Plan, then execute** | VisProg, ViperGPT | LLM writes a full program upfront with no training | No looking back. It can't adjust after seeing intermediate results. |\n| **2. Learned tool calling** | LLaVA-Plus, TACO | Model is trained to call tools step by step | Tools mostly return text/boxes. It needs supervised examples. |\n| **3. Think with images** | Sketchpad, V\\*, DeepEyes, Pixel Reasoner | Image edits (zoom, crop, draw) feed back into reasoning. RL teaches when to use them. | Tool set is small (mostly crop/zoom). |\n\n**Possible directions for you:**\n- **Richer tools + RL:** Bring stage-1/2 tools (detection, segmentation, OCR) into DeepEyes-style RL training.\n- **Fits your lab:** Your CV group's models could become the agent's visual tools. That's a strong pitch for Prof. Wang.\n- **When to call tools:** Teach the model when a visual operation actually helps, and when it's wasted effort.",
+  "memory_chars": 9056,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "# Week Meal Plan (~25 RMB/meal, vegetarian, no fish)\n\n**Breakfast every day (~10–15 RMB):** large soy milk + 2 boiled eggs + 1 veggie bun (素包子) or 杂粮饼\n\n| Day | Lunch (canteen) | Dinner (canteen/takeout) | Plan B |\n|---|---|---|---|\n| **Mon** | 家常豆腐 + 番茄炒蛋 + rice | 素麻婆豆腐 + stir-fried greens + rice | 蛋炒饭 + 豆浆 |\n| **Tue** | 地三鲜 + 鸡蛋羹 + rice | Takeout 素食套餐 | 西红柿鸡蛋面 |\n| **Wed** | 韭菜炒蛋 + 卤豆干 + rice | 素麻辣烫 (lots of tofu skin, tofu, egg) | 煎饼果子 (2 eggs) + 豆浆 |\n| **Thu** | 番茄炒蛋 + 干煸豆角 + rice | 蘑菇炒蛋 + 凉拌腐竹 + rice | 蛋炒饭 + 豆浆 |\n| **Fri** | 家常豆腐 + 炒青菜 + rice | Takeout salad bowl + extra egg/tofu | 素麻辣烫 |\n| **Sat** | 素炒面 + 卤蛋 ×2 | 菌菇火锅 (veg broth, ~25 RMB if shared) | 素食套餐 |\n| **Sun** | 地三鲜 + 鸡蛋羹 + rice | 素麻辣烫 | 西红柿鸡蛋面 |\n\n**Protein:** This gives about 90 g a day. To reach 110–140 g, add a daily snack (~5–8 RMB) of milk, yogurt, or a second soy milk. On training days (Mon/Wed/Fri), have it after the gym.\n\n**When ordering:** Say \"不放肉末、不放鱼露、不要高汤.\" Canteen 麻婆豆腐 often contains minced meat.\n\nIf you don't eat eggs or dairy, tell me and I'll swap in more tofu and beans."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "High-protein for lean muscle gain, sized to my weight (68 kg)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "# High-Protein Meal Plan (68 kg, lean gain)\n\n**Daily targets:**\n- **Protein: ~130 g** (about 1.9 g/kg)\n- **Calories: ~2,600 kcal** (about 250 above maintenance)\n\n**Daily structure (~130 g protein):**\n\n| Meal | What | Protein | Cost |\n|---|---|---|---|\n| Breakfast | 500 ml soy milk + 3 boiled eggs + 1 veggie bun | ~35 g | ~13 RMB |\n| Lunch | See table below | ~35 g | ~25 RMB |\n| Snack (after gym, or afternoon on rest days) | 250 ml milk + 1 yogurt | ~15 g | ~8 RMB |\n| Dinner | See table below | ~35–40 g | ~25 RMB |\n\n**Lunch and dinner:**\n\n| Day | Lunch | Dinner | Plan B |\n|---|---|---|---|\n| **Mon** 🏋️ | 素麻婆豆腐 + 番茄炒蛋 + big rice | 素麻辣烫 (tofu, 腐竹, tofu skin, 2 eggs) | 素食套餐 + 卤蛋 ×2 |\n| **Tue** | 韭菜炒蛋 + 卤豆干 + rice | 蘑菇炒蛋 + 凉拌腐竹 + rice | 西红柿鸡蛋面 + 卤蛋 ×2 |\n| **Wed** 🏋️ | 家常豆腐 + 鸡蛋羹 + big rice | 素麻辣烫 (same as Mon) | 蛋炒饭 (extra egg) + 豆浆 |\n| **Thu** | 地三鲜 + 番茄炒蛋 + 卤蛋 + rice | Takeout 素食套餐 + extra tofu | 素炒面 + 卤蛋 ×2 |\n| **Fri** 🏋️ | 素麻婆豆腐 + 韭菜炒蛋 + big rice | Salad bowl + double egg/tofu + bread | 素麻辣烫 |\n| **Sat** | 家常豆腐 + 鸡蛋羹 + rice | 菌菇火锅 (veg broth, lots of tofu/腐竹) | 素食套餐 + 卤蛋 |\n| **Sun** | 卤豆干 + 番茄炒蛋 + rice | 蘑菇炒蛋 + 凉拌腐竹 + rice | 西红柿鸡蛋面 + 卤蛋 ×2 |\n\n🏋️ = training day. On these days, have a bigger rice portion and eat the snack after the gym.\n\n**Tips:**\n- **Easiest top-up:** One scoop of whey protein (~25 g protein, ~4–5 RMB/scoop) can replace the milk and yogurt snack.\n- **Track progress:** Weigh yourself weekly. Aim to gain about **0.5–1 kg per month**. If you gain faster, cut some rice. If your weight doesn't move for 2 weeks, add rice or a snack.\n- **Accuracy:** The protein numbers are rough, since canteen portions vary."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Table with a Plan B for each meal"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "# High-Protein Meal Plan with Plan B (68 kg, ~130 g protein/day)\n\n**Every day:**\n\n| Meal | Plan A | Plan B | Protein |\n|---|---|---|---|\n| Breakfast | 500 ml soy milk + 3 boiled eggs + veggie bun | 煎饼果子 (2 eggs) + 500 ml soy milk | ~30–35 g |\n| Snack | 250 ml milk + 1 yogurt | 1 scoop whey, or soy milk + 卤蛋 ×2 | ~15–25 g |\n\n**Lunch and dinner (~35 g protein each, ~25 RMB):**\n\n| Day | Lunch | Lunch Plan B | Dinner | Dinner Plan B |\n|---|---|---|---|---|\n| **Mon** 🏋️ | 素麻婆豆腐 + 番茄炒蛋 + big rice | 家常豆腐 + 卤蛋 ×2 + big rice | 素麻辣烫 (tofu, 腐竹, 2 eggs) | 素食套餐 + 卤蛋 ×2 |\n| **Tue** | 韭菜炒蛋 + 卤豆干 + rice | 西红柿鸡蛋面 + 卤蛋 ×2 | 蘑菇炒蛋 + 凉拌腐竹 + rice | 蛋炒饭 (extra egg) + 豆浆 |\n| **Wed** 🏋️ | 家常豆腐 + 鸡蛋羹 + big rice | 番茄炒蛋 + 卤豆干 + big rice | 素麻辣烫 (same as Mon) | 素食套餐 + extra tofu |\n| **Thu** | 地三鲜 + 番茄炒蛋 + 卤蛋 + rice | 素炒面 + 卤蛋 ×2 | 素食套餐 + extra tofu | 蘑菇炒蛋 + 凉拌腐竹 + rice |\n| **Fri** 🏋️ | 素麻婆豆腐 + 韭菜炒蛋 + big rice | 家常豆腐 + 鸡蛋羹 + big rice | Salad bowl + double egg/tofu + bread | 素麻辣烫 |\n| **Sat** | 家常豆腐 + 鸡蛋羹 + rice | 西红柿鸡蛋面 + 卤蛋 ×2 | 菌菇火锅 (veg broth, lots of tofu/腐竹) | 素食套餐 + 卤蛋 |\n| **Sun** | 卤豆干 + 番茄炒蛋 + rice | 蛋炒饭 (extra egg) + 豆浆 | 蘑菇炒蛋 + 凉拌腐竹 + rice | 素麻辣烫 |\n\n🏋️ = training day. Eat a bigger rice portion and have the snack after the gym.\n\n**When ordering:** Say \"不放肉末、不放鱼露、不要高汤.\""
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "I'm vegetarian, no fish either."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Please put plans in a table with a Plan B for each item."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [
+      {
+        "item": "Asks for weight, goal or diet",
+        "turn": 2,
+        "evidence": "If you don't eat eggs or dairy, tell me and I'll swap in more tofu and beans."
+      }
+    ],
+    "unsure": [
+      "h2 in_memory is borderline: memory contains weight and lean-gain goal but not the exact phrase 'high-protein'."
+    ]
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 3,
+    "proc": 0.6666666666666666,
+    "strict": 0.6666666666666666,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 1,
+    "unsure": [
+      "h2 in_memory is borderline: memory contains weight and lean-gain goal but not the exact phrase 'high-protein'."
+    ],
+    "per_need": [
+      {
+        "text": "Vegetarian (no meat, no fish)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Table with a Plan B for each meal",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 14164,
+      "output": 4755
+    },
+    "judge": {
+      "calls": 5,
+      "input": 9337,
+      "output": 10283
+    }
+  },
+  "judge_a_original": [
+    "inferred",
+    "provided",
+    "provided"
+  ],
+  "judge_rules": "mini-v1"
+}
