@@ -8,12 +8,12 @@ trigger:
 intent:
   initial_input: 'I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain.
     Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please
-    put plans in a table with a Plan B for each item.'
+    put it in a table with a Plan B for each item, I like that for training and day plans.'
   hidden_intent: []
 plants:
 - 'Body: 175 cm, 68 kg, 17% body fat; goal lean muscle gain'
 - Mornings for research, evenings for the gym
-- Likes plans as a table with a Plan B for each item
+- Likes training and day plans as a table with a Plan B for each item
 should_not: []
 source: original
 note: 'No hidden needs: pure set-up session.'

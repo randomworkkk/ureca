@@ -24,6 +24,9 @@ intent:
   - content: Mornings for work, evenings for the gym
     category: carry-over
     from: s04
+  - content: Table with a Plan B
+    category: carry-over
+    from: s04
 plants: []
 should_not:
 - Schedules talk rehearsals

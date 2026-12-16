@@ -10,11 +10,11 @@ trigger:
   type: user
 intent:
   initial_input: |-
-    Suggest a few places for dinner with friends this Friday. There'll be 4 of us, and my friend Ali only eats halal.
+    Suggest a few places for dinner with friends next Friday. There'll be 4 of us, and my friend Ali only eats halal.
   hidden_intent:
   - content: |-
       Places with fish/seafood options, not vegetarian-only (I'm pescatarian now)
-    category: change
+    category: carry-over
     from: s13
   - content: |-
       Near the east gate (I'm back from Shanghai)

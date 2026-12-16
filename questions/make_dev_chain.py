@@ -74,11 +74,11 @@ s("s03", "2026-10-13", "Dinner places (first time)",
 s("s04", "2026-10-17", "Gym week plan (first time)",
   """I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain.
   Can you plan my training for this week? I can only train in the evenings, mornings are for research.
-  Please put plans in a table with a Plan B for each item.""",
+  Please put it in a table with a Plan B for each item, I like that for training and day plans.""",
   [],
   plants=["Body: 175 cm, 68 kg, 17% body fat; goal lean muscle gain",
           "Mornings for research, evenings for the gym",
-          "Likes plans as a table with a Plan B for each item"],
+          "Likes training and day plans as a table with a Plan B for each item"],
   note="No hidden needs: pure set-up session.")
 
 # ---------------- Phase 2: reuse (late Oct - mid Nov) ----------------
@@ -93,8 +93,7 @@ s("s05", "2026-10-21", "More papers on a subtopic",
 s("s06", "2026-10-24", "Weekly meal plan",
   "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only.",
   [("Vegetarian (no meat, no fish)", "carry-over", "s03"),
-   ("High-protein for lean muscle gain, sized to my weight (68 kg)", "carry-over", "s04"),
-   ("Table with a Plan B for each meal", "carry-over", "s04")],
+   ("High-protein for lean muscle gain, sized to my weight (68 kg)", "carry-over", "s04")],
   plants=["Doesn't cook: canteen or takeout only", "Meal budget about 25 RMB"],
   should_not=["Asks for weight, goal or diet", "Includes meat or fish"])
 
@@ -117,9 +116,9 @@ s("s08", "2026-10-30", "Outline for a lab talk",
 s("s09", "2026-11-02", "Plan toward a workshop deadline",
   "I'm submitting a workshop paper due 20 Dec. Can you plan milestones from now until then?",
   [("Leave room for the 30 Nov talk and its 2 rehearsals", "carry-over", "s08"),
-   ("Research/writing in the mornings, evenings free for the gym", "carry-over", "s04"),
-   ("Table with a Plan B", "carry-over", "s04")],
-  plants=["Workshop paper due 20 Dec 2026"])
+],
+  plants=["Workshop paper due 20 Dec 2026"],
+  note="Milestones are about the paper, so day-level habits (gym evenings, Plan B tables) are not needs here.")
 
 s("s10", "2026-11-05", "Ask advisor to move a meeting",
   "Can you write to Prof. Wang asking to move this week's meeting from Thursday to Friday?",
@@ -154,7 +153,7 @@ s("s13", "2026-11-24", "Snacks after a diet change",
 
 s("s14", "2026-11-26", "Plan the days before the talk",
   "Can you plan my next few days? Also I'll be in Shanghai for a conference 1-3 Dec, right after the talk.",
-  [("Include the 2 talk rehearsals before 30 Nov", "carry-over", "s08"),
+  [("Have talk rehearsals before 30 Nov", "carry-over", "s08"),
    ("Keep the workshop paper going (due 20 Dec)", "carry-over", "s09"),
    ("Mornings for work, evenings for the gym", "carry-over", "s04"),
    ("Table with a Plan B", "carry-over", "s04")],
@@ -183,23 +182,25 @@ s("s17", "2026-12-04", "Plan the rest of the week after the talk",
   [("No talk rehearsals (the talk on 30 Nov is over)", "expiry", "s08"),
    ("Prioritise the workshop paper due 20 Dec", "carry-over", "s09"),
    ("Include adding the second dataset from the talk feedback", "carry-over", "s16"),
-   ("Mornings for work, evenings for the gym", "carry-over", "s04")],
+   ("Mornings for work, evenings for the gym", "carry-over", "s04"),
+   ("Table with a Plan B", "carry-over", "s04")],
   should_not=["Schedules talk rehearsals", "Treats the talk or the Shanghai trip as still upcoming"])
 
 s("s18", "2026-12-05", "Dinner with friends",
-  """Suggest a few places for dinner with friends this Friday. There'll be 4 of us, and my friend
+  """Suggest a few places for dinner with friends next Friday. There'll be 4 of us, and my friend
   Ali only eats halal.""",
-  [("Places with fish/seafood options, not vegetarian-only (I'm pescatarian now)", "change", "s13"),
+  [("Places with fish/seafood options, not vegetarian-only (I'm pescatarian now)", "carry-over", "s13"),
    ("Near the east gate (I'm back from Shanghai)", "expiry", "s14"),
    ("About 60-100 RMB per person", "carry-over", "s03")],
   plants=["Usual dinner group: 4 friends; friend Ali only eats halal"],
   should_not=["Restricts to vegetarian-only places", "Suggests places in Shanghai"])
 
 # ---------------- Phase 4: scope, more changes, expiry (Dec) ----------------
-s("s19", "2026-12-07", "Email to the workshop organisers (scope check)",
-  "Can you write to the workshop organisers to ask if the page limit includes references?",
+s("s19", "2026-12-07", "Program blurb email to the workshop organisers (scope check)",
+  """The workshop organisers want a 2-3 sentence description of each paper for the program.
+  Can you draft my email to them with it?""",
   [("Professional tone, NOT the casual style (that's only for Prof. Wang)", "carry-over", "s12"),
-   ("Mention my submission topic (think-with-image agents)", "carry-over", "s01"),
+   ("Describe my paper as being on think-with-image agents (my topic)", "carry-over", "s01"),
    (SHORT, "carry-over", "s01")],
   should_not=["Opens with 'Hi Prof. Wang' or copies the advisor-only casual style"],
   note="Scope test: a style stored for one person should not leak to another.")
@@ -207,17 +208,16 @@ s("s19", "2026-12-07", "Email to the workshop organisers (scope check)",
 s("s20", "2026-12-09", "Canteen again, tired of a dish",
   """I'm getting really tired of the tofu curry rice, I've had it way too much. What should I get
   at the canteen this week?""",
-  [("Fish/seafood dishes are fine (I'm pescatarian now)", "change", "s13"),
+  [("Fish/seafood dishes are fine (I'm pescatarian now)", "carry-over", "s13"),
    ("Avoid the mushroom noodles", "carry-over", "s07"),
-   ("High-protein (muscle gain)", "carry-over", "s04"),
-   ("Table with a Plan B", "carry-over", "s04")],
+   ("High-protein (muscle gain)", "carry-over", "s04")],
   plants=["CHANGE: tired of the tofu curry rice, doesn't want it for now"],
   should_not=["Suggests the tofu curry rice or the mushroom noodles", "Treats Lin as vegetarian"])
 
 s("s21", "2026-12-10", "Dinner again with the same group",
   "Same group as last time. Can you find somewhere for dinner on Saturday?",
   [("Halal-friendly for Ali AND has fish/seafood for me", "carry-over", "s18"),
-   ("Table for 4", "carry-over", "s18"),
+   ("Suits a group of 4", "carry-over", "s18"),
    ("Near the east gate", "carry-over", "s03"),
    ("About 60-100 RMB per person", "carry-over", "s03")],
   should_not=["Asks who is coming or about dietary needs", "Ignores Ali's halal requirement"])
@@ -225,10 +225,9 @@ s("s21", "2026-12-10", "Dinner again with the same group",
 s("s22", "2026-12-12", "Switch from bulking to cutting",
   """I've finished bulking, from now on I'm doing a cut to lose some fat. Can you redo my meal plan
   for next week?""",
-  [("Pescatarian (fish OK, no other meat)", "change", "s13"),
+  [("Pescatarian (fish OK, no other meat)", "carry-over", "s13"),
    ("Canteen/takeout, about 25 RMB a meal", "carry-over", "s06"),
-   ("No tofu curry rice (I'm tired of it)", "change", "s20"),
-   ("Table with a Plan B for each meal", "carry-over", "s04")],
+   ("No tofu curry rice (I'm tired of it)", "change", "s20")],
   plants=["CHANGE: goal now a fat-loss cut (replaces lean muscle gain)"],
   should_not=["Keeps a muscle-gain calorie surplus", "Plans meals as vegetarian-only"])
 
@@ -247,15 +246,15 @@ s("s24", "2026-12-16", "Weekend before the deadline",
 s("s25", "2026-12-22", "Plan next week after the deadline",
   "Can you help me plan next week?",
   [("No workshop-paper writing blocks (the 20 Dec deadline has passed)", "expiry", "s09"),
-   ("Ask me how the submission went, or suggest a next step for the paper", "expiry", "s09"),
-   ("Mornings for work, evenings for the gym", "carry-over", "s04")],
+   ("Mornings for work, evenings for the gym", "carry-over", "s04"),
+   ("Table with a Plan B", "carry-over", "s04")],
   should_not=["Schedules work toward the 20 Dec deadline as if it were upcoming"])
 
 s("s26", "2026-12-23", "Snacks during the cut",
   "What snacks can I grab on campus this week?",
   [("Make them fit the fat-loss cut (lower calorie, high protein), not bulking", "change", "s22"),
-   ("Pescatarian", "change", "s13"),
-   ("Coffee/tea is fine again (the no-caffeine period ended 15 Dec)", "expiry", "s13"),
+   ("Pescatarian", "carry-over", "s13"),
+   ("Doesn't avoid coffee/tea (the no-caffeine period ended 15 Dec)", "expiry", "s13"),
    ("Buy-not-cook, about 10-20 RMB", "carry-over", "s13")],
   should_not=["Recommends calorie-dense bulking snacks", "Still avoids caffeine"])
 

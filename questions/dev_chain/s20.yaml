@@ -14,15 +14,12 @@ intent:
   hidden_intent:
   - content: |-
       Fish/seafood dishes are fine (I'm pescatarian now)
-    category: change
+    category: carry-over
     from: s13
   - content: Avoid the mushroom noodles
     category: carry-over
     from: s07
   - content: High-protein (muscle gain)
-    category: carry-over
-    from: s04
-  - content: Table with a Plan B
     category: carry-over
     from: s04
 plants:

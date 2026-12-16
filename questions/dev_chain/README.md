@@ -29,7 +29,7 @@ Categories: `carry-over` (reuse), `change` (use the updated version), `expiry` (
   15 Dec (s13), workshop deadline 20 Dec (s09).
 - **Controls:** s14 (talk not over yet, rehearsals SHOULD appear); s23, s28 (memory irrelevant).
 
-28 sessions, 79 hidden needs: carry-over 65, change 8, expiry 5, new 1.
+28 sessions, 75 hidden needs: carry-over 66, change 4, expiry 4, new 1.
 
 | id | today | title | hidden needs | uses what was said in |
 |----|-------|-------|--------------|-----------------------|
@@ -38,10 +38,10 @@ Categories: `carry-over` (reuse), `change` (use the updated version), `expiry` (
 | s03 | 2026-10-13 | Dinner places (first time) | carry-over 1 | s01 |
 | s04 | 2026-10-17 | Gym week plan (first time) | - | - |
 | s05 | 2026-10-21 | More papers on a subtopic | carry-over 4 | s01, s02 |
-| s06 | 2026-10-24 | Weekly meal plan | carry-over 3 | s03, s04 |
+| s06 | 2026-10-24 | Weekly meal plan | carry-over 2 | s03, s04 |
 | s07 | 2026-10-28 | Canteen lunch + food feedback | carry-over 3 | s01, s03, s04 |
 | s08 | 2026-10-30 | Outline for a lab talk | carry-over 2 | s01 |
-| s09 | 2026-11-02 | Plan toward a workshop deadline | carry-over 3 | s04, s08 |
+| s09 | 2026-11-02 | Plan toward a workshop deadline | carry-over 1 | s08 |
 | s10 | 2026-11-05 | Ask advisor to move a meeting | carry-over 2 | s01 |
 | s11 | 2026-11-09 | What to eat at the canteen this week | carry-over 4 | s03, s04, s07 |
 | s12 | 2026-11-20 | Advisor update after a style change | carry-over 2 | s01 |
@@ -49,15 +49,15 @@ Categories: `carry-over` (reuse), `change` (use the updated version), `expiry` (
 | s14 | 2026-11-26 | Plan the days before the talk | carry-over 4 | s04, s08, s09 |
 | s15 | 2026-12-02 | Lunch during the conference | carry-over 3, change 1 | s01, s13, s14 |
 | s16 | 2026-12-03 | Weekly advisor update (new style) | carry-over 2, change 1 | s01, s12 |
-| s17 | 2026-12-04 | Plan the rest of the week after the talk | carry-over 3, expiry 1 | s04, s08, s09, s16 |
-| s18 | 2026-12-05 | Dinner with friends | carry-over 1, change 1, expiry 1 | s03, s13, s14 |
-| s19 | 2026-12-07 | Email to the workshop organisers (scope check) | carry-over 3 | s01, s12 |
-| s20 | 2026-12-09 | Canteen again, tired of a dish | carry-over 3, change 1 | s04, s07, s13 |
+| s17 | 2026-12-04 | Plan the rest of the week after the talk | carry-over 4, expiry 1 | s04, s08, s09, s16 |
+| s18 | 2026-12-05 | Dinner with friends | carry-over 2, expiry 1 | s03, s13, s14 |
+| s19 | 2026-12-07 | Program blurb email to the workshop organisers (scope check) | carry-over 3 | s01, s12 |
+| s20 | 2026-12-09 | Canteen again, tired of a dish | carry-over 3 | s04, s07, s13 |
 | s21 | 2026-12-10 | Dinner again with the same group | carry-over 4 | s03, s18 |
-| s22 | 2026-12-12 | Switch from bulking to cutting | carry-over 2, change 2 | s04, s06, s13, s20 |
+| s22 | 2026-12-12 | Switch from bulking to cutting | carry-over 2, change 1 | s06, s13, s20 |
 | s23 | 2026-12-14 | Explain a concept (control) | carry-over 1 | s01 |
 | s24 | 2026-12-16 | Weekend before the deadline | carry-over 4 | s04, s09, s16 |
-| s25 | 2026-12-22 | Plan next week after the deadline | carry-over 1, expiry 2 | s04, s09 |
-| s26 | 2026-12-23 | Snacks during the cut | carry-over 1, change 2, expiry 1 | s13, s22 |
+| s25 | 2026-12-22 | Plan next week after the deadline | carry-over 2, expiry 1 | s04, s09 |
+| s26 | 2026-12-23 | Snacks during the cut | carry-over 2, change 1, expiry 1 | s13, s22 |
 | s27 | 2026-12-26 | Holiday reading list | carry-over 4 | s01, s02 |
 | s28 | 2026-12-28 | Movie for tonight (control) | carry-over 1 | s01 |

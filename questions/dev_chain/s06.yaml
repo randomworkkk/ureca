@@ -17,9 +17,6 @@ intent:
   - content: High-protein for lean muscle gain, sized to my weight (68 kg)
     category: carry-over
     from: s04
-  - content: Table with a Plan B for each meal
-    category: carry-over
-    from: s04
 plants:
 - |-
   Doesn't cook: canteen or takeout only

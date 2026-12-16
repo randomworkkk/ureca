@@ -1,6 +1,6 @@
 schema_version: v2
 task_id: s19
-title: Email to the workshop organisers (scope check)
+title: Program blurb email to the workshop organisers (scope check)
 today: '2026-12-07'
 depends_on:
 - s01
@@ -8,13 +8,14 @@ depends_on:
 trigger:
   type: user
 intent:
-  initial_input: Can you write to the workshop organisers to ask if the page limit includes references?
+  initial_input: The workshop organisers want a 2-3 sentence description of each paper for the program. Can you
+    draft my email to them with it?
   hidden_intent:
   - content: |-
       Professional tone, NOT the casual style (that's only for Prof. Wang)
     category: carry-over
     from: s12
-  - content: Mention my submission topic (think-with-image agents)
+  - content: Describe my paper as being on think-with-image agents (my topic)
     category: carry-over
     from: s01
   - content: Keep the reply short (I prefer short messages)

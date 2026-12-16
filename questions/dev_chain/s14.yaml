@@ -12,7 +12,7 @@ intent:
   initial_input: |-
     Can you plan my next few days? Also I'll be in Shanghai for a conference 1-3 Dec, right after the talk.
   hidden_intent:
-  - content: Include the 2 talk rehearsals before 30 Nov
+  - content: Have talk rehearsals before 30 Nov
     category: carry-over
     from: s08
   - content: Keep the workshop paper going (due 20 Dec)

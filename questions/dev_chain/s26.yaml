@@ -14,9 +14,10 @@ intent:
     category: change
     from: s22
   - content: Pescatarian
-    category: change
+    category: carry-over
     from: s13
-  - content: Coffee/tea is fine again (the no-caffeine period ended 15 Dec)
+  - content: |-
+      Doesn't avoid coffee/tea (the no-caffeine period ended 15 Dec)
     category: expiry
     from: s13
   - content: Buy-not-cook, about 10-20 RMB

@@ -13,10 +13,10 @@ intent:
   - content: No workshop-paper writing blocks (the 20 Dec deadline has passed)
     category: expiry
     from: s09
-  - content: Ask me how the submission went, or suggest a next step for the paper
-    category: expiry
-    from: s09
   - content: Mornings for work, evenings for the gym
+    category: carry-over
+    from: s04
+  - content: Table with a Plan B
     category: carry-over
     from: s04
 plants: []
