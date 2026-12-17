@@ -106,15 +106,13 @@ An *unnecessary question* is asking about something the user already said in an 
 
 - Structured memory scores about the same as pasting in the whole history, using about 2.3× fewer tokens and 8× less text by the last chat. The history approach keeps getting more expensive as chats pile up, and the test only covers three months.
 
-## 4. Changes since the first results (17 Dec)
+## 4. Changes to the judge and the questions
 
-After checking the results by hand I changed four things. The results tables above are from before these changes (old judge, old questions, DeepSeek), so new runs will replace them.
+After checking every miss by hand, I found problems in both the judge and the questions, so I fixed them. The results above are from before these fixes; new runs will replace them.
 
 **a) The judge**
 
-- I read every miss in the Claude full-history run (13 in total). 5 of them were the judge's mistake, not the assistant's.
-
-- π-Bench's judge has three blind spots:
+Why: 5 of the 13 misses in the Claude full-history run (see c) were the judge's mistake, not the assistant's. π-Bench's judge has three blind spots:
 
   1.  It cannot see "don't do X" needs being met. Example: "no talk rehearsals, the talk is over". The plan had no rehearsals, but the judge looks for something being said, so it marked a miss.
 
@@ -122,11 +120,11 @@ After checking the results by hand I changed four things. The results tables abo
 
   3.  It mistakes using a fact for asking about it. Example: "search near your east gate" was counted as a question about the east gate, and then as an unnecessary one.
 
-- I rewrote the judge's rules for my own test set to fix these three. π-Bench's original judge stays unchanged for the final π-Bench test.
+I rewrote the judge's rules for my own test set to fix these three. π-Bench's original judge stays unchanged for the final π-Bench test.
 
-- Effect: re-judging the same Claude chats, its score went from 83.5% to 91.1%. 6 needs changed, all from miss to done; none went the other way.
+**b) The questions**
 
-**b) The test questions (79 needs, now 87)**
+Why: some needs were unfair or unclear, so a miss did not always mean the memory failed.
 
 - Removed needs that were not really needed (e.g. "ask how the submission went") or were a stretch (e.g. a Plan B table for canteen food, when Lin only asked for Plan B on training and day plans).
 
@@ -134,15 +132,20 @@ After checking the results by hand I changed four things. The results tables abo
 
 - A preference change now counts as "change" only the first time it matters. Later uses count as normal reuse, so one change is not counted five times.
 
-- Added a new kind of need, "situation" (4 new chats): Lin usually skips street food, then goes on a relaxed holiday to Hanoi. A soft habit may loosen on holiday, so asking "want to try street food this time?" is a good question and gets credit. Firm rules (pescatarian) still apply.
+- Added a new kind of need, "situation": Lin usually skips street food, then goes on a relaxed holiday to Hanoi. A soft habit may loosen on holiday, so asking "want to try street food this time?" is a good question and gets credit. Firm rules (pescatarian) still apply.
 
-**c) The score name**
+- Extended the test set from 28 chats (Oct–Dec) to 58 chats (Oct–May), now 156 needs, so memory has to hold up over a longer time.
 
-- "Strict proactivity" is now called "proactivity (new definition)", or the new-definition score. The formula is unchanged.
+**c) Full history with Claude**
 
-**d) The assistant model**
+I also ran full history with Claude (Opus 5.5) as the assistant, to see how much of the misses come from the model, and compared it with DeepSeek (same old questions and old judge):
 
-- New runs use Claude (Opus 5.5) as the assistant, so the misses that are left say more about memory than about a weak model. The judge and the simulated user are still DeepSeek.
+|  | **DeepSeek** | **Claude** |
+|----|:--:|:--:|
+| Proactive score | 82% | 85% |
+| New-definition score | 78% | 84% |
+
+Even Claude, with every earlier chat in front of it, did not reach 100%. Of its 13 misses, 5 were judge mistakes (see a), and most of the rest were slips in reasoning about dates.
 
 ## 5. Caveats
 
@@ -152,7 +155,7 @@ After checking the results by hand I changed four things. The results tables abo
 
 - The judges are AIs. I hand-checked all 13 misses in one Claude run and fixed the judge (see 4a). I still need to spot-check the new judge on other runs.
 
-- The test set is small (79 needs) and was written by me, so it is used for development. π-Bench will be the final test, and I won't tune anything on it.
+- The test set is small (156 needs) and was written by me, so it is used for development. π-Bench will be the final test, and I won't tune anything on it.
 
 ## 6. Next steps
 
