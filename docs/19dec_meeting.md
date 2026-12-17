@@ -124,7 +124,7 @@ I rewrote the judge's rules for my own test set to fix these three. π-Bench's o
 
 **b) The questions**
 
-Why: some needs were unfair or unclear, so a miss did not always mean the memory failed.
+Why: the first version (28 chats) was modelled on π-Bench's questions. Checking the misses by hand showed some needs were unfair or unclear, so a miss did not always mean the memory failed.
 
 - Removed needs that were not really needed (e.g. "ask how the submission went") or were a stretch (e.g. a Plan B table for canteen food, when Lin only asked for Plan B on training and day plans).
 
