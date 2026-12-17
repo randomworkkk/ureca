@@ -147,6 +147,10 @@ I also ran full history with Claude (Opus 5.5) as the assistant, to see how much
 
 Even Claude, with every earlier chat in front of it, did not reach 100%. Of its 13 misses, 5 were judge mistakes (see a), and most of the rest were slips in reasoning about dates.
 
+**d) The agent model**
+
+- New runs use Claude (Opus 5.5) as the agent, so the misses that are left say more about memory than about a weak model. The judge and the simulated user are still DeepSeek.
+
 ## 5. Caveats
 
 - One run per condition, so differences of 1–2 points are noise. I will repeat each 3 times and report the average and spread.
