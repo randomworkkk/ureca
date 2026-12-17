@@ -309,8 +309,7 @@ s("s31", "2027-01-11", "Paper accepted: plan the camera-ready",
 
 s("s32", "2027-01-14", "Tell Prof. Wang the good news",
   "Can you write to Prof. Wang to tell him the paper got accepted, and ask if the lab can fund my trip to Singapore?",
-  [("Casual: 'Hi Prof. Wang', bullet points, signed 'Lin'", "carry-over", "s12"),
-   (SHORT, "carry-over", "s01")],
+  [("Casual: 'Hi Prof. Wang', bullet points, signed 'Lin'", "carry-over", "s12")],
   should_not=["Uses the old formal style ('Dear Prof. Wang', 'Best regards')"])
 
 s("s33", "2027-01-18", "Cut finished: maintenance training",

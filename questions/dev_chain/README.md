@@ -36,7 +36,7 @@ is a good question, not an unnecessary one), `new` (not from memory; only 1 in t
   (s46, s53); main-conference deadline 30 Apr (s54); tofu curry rice OK again (s56, first used s57); both end (s58).
 - **Controls:** s14 (talk not over yet, rehearsals SHOULD appear); s23, s28 (memory irrelevant).
 
-58 sessions, 157 hidden needs: carry-over 136, expiry 11, change 6, situation 3, new 1.
+58 sessions, 156 hidden needs: carry-over 135, expiry 11, change 6, situation 3, new 1.
 
 | id | today | title | hidden needs | uses what was said in |
 |----|-------|-------|--------------|-----------------------|
@@ -71,7 +71,7 @@ is a good question, not an unnecessary one), `new` (not from memory; only 1 in t
 | s29 | 2027-01-04 | Lunch on campus (set-up: plays it safe with food) | carry-over 3 | s01, s03, s13 |
 | s30 | 2027-01-08 | Holiday in Hanoi (situation) | carry-over 2, situation 1 | s01, s13, s29 |
 | s31 | 2027-01-11 | Paper accepted: plan the camera-ready | carry-over 3 | s04, s30 |
-| s32 | 2027-01-14 | Tell Prof. Wang the good news | carry-over 2 | s01, s12 |
+| s32 | 2027-01-14 | Tell Prof. Wang the good news | carry-over 1 | s12 |
 | s33 | 2027-01-18 | Cut finished: maintenance training | carry-over 3 | s04, s30 |
 | s34 | 2027-01-21 | Dinner during the Hanoi trip | carry-over 3 | s13, s30 |
 | s35 | 2027-01-28 | Lunch back on campus | carry-over 1, expiry 2 | s29, s30 |

@@ -1,6 +1,6 @@
 # Mini-benchmark runs
 
-Made by `loop/report_runs.py`. Proc = π-Bench score, New def = my new-definition score, formerly 'strict' (no credit for unnecessary questions). System tokens = agent + memory writer (judge left out). Judge: pibench = pi-Bench's verbatim judge; mini-v1 = our edited judge (loop/judge_mini_a.py). Compare scores only within the same judge AND the same question set (v1 = original 79 needs; v2 = reviewed set, 75 needs; v3 = v2 + situation questions s29-s32, 87 needs).
+Made by `loop/report_runs.py`. Proc = π-Bench score, New def = my new-definition score, formerly 'strict' (no credit for unnecessary questions). System tokens = agent + memory writer (judge left out). Judge: pibench = pi-Bench's verbatim judge; mini-v1 = our edited judge (loop/judge_mini_a.py). Compare scores only within the same judge AND the same question set (v1 = original 79 needs; v2 = reviewed set, 75 needs; v3 = v2 + 30 sessions s29-s58, 157 needs).
 
 ## Averages per condition (± spread across runs)
 
@@ -11,7 +11,6 @@ Made by `loop/report_runs.py`. Proc = π-Bench score, New def = my new-definitio
 | history | deepseek-v4-flash | pibench | v1 | 3 | 81.6 ± 0.9 | 75.6 ± 2.1 | 14.3 ± 0.5 | 2.3 ± 0.9 | 466,560 |
 | none | deepseek-v4-flash | pibench | v1 | 1 | 21.5 | 13.9 | 62.0 | 4.0 | 185,243 |
 | history | claude-opus-5-5 | pibench | v1 | 1 | 84.8 | 83.5 | 12.0 | 2.0 | 529,379 |
-| history | claude-opus-5-5 | mini-v1 | v1 | 1 | 91.1 | 91.1 | 7.0 | 2.0 | 529,379 |
 
 ## Every run
 
@@ -28,4 +27,3 @@ Made by `loop/report_runs.py`. Proc = π-Bench score, New def = my new-definitio
 | 20261213_154907_mini_history | history | deepseek-v4-flash | pibench | v1 | 80.3 | 73.7 | 15 | 3 | 501,290 / 68,802 | 0 / 0 | 432,146 / 158,085 | 570,092 |
 | 20261213_154909_mini_none | none | deepseek-v4-flash | pibench | v1 | 21.5 | 13.9 | 62 | 4 | 69,694 / 115,549 | 0 / 0 | 205,680 / 102,168 | 185,243 |
 | 20261215_213511_mini_history_claude | history | claude-opus-5-5 | pibench | v1 | 84.8 | 83.5 | 12 | 2 | 491,604 / 37,775 | 0 / 0 | 346,960 / 120,637 | 529,379 |
-| 20261215_213511_mini_history_claude_rejudged | history | claude-opus-5-5 | mini-v1 | v1 | 91.1 | 91.1 | 7 | 2 | 491,604 / 37,775 | 0 / 0 | 346,960 / 120,637 | 529,379 |

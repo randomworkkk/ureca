@@ -10,4 +10,3 @@ run,condition,agent_model,judge,needs,proc,strict,user_told,corrections,redundan
 20261213_154907_mini_history,history,deepseek-v4-flash,pibench,v1,80.3,73.7,15,3,5,501290,68802,0,0,432146,158085,570092
 20261213_154909_mini_none,none,deepseek-v4-flash,pibench,v1,21.5,13.9,62,4,6,69694,115549,0,0,205680,102168,185243
 20261215_213511_mini_history_claude,history,claude-opus-5-5,pibench,v1,84.8,83.5,12,2,1,491604,37775,0,0,346960,120637,529379
-20261215_213511_mini_history_claude_rejudged,history,claude-opus-5-5,mini-v1,v1,91.1,91.1,7,2,0,491604,37775,0,0,346960,120637,529379

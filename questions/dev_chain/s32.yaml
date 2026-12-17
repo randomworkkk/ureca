@@ -3,7 +3,6 @@ task_id: s32
 title: Tell Prof. Wang the good news
 today: '2027-01-14'
 depends_on:
-- s01
 - s12
 trigger:
   type: user
@@ -15,9 +14,6 @@ intent:
       Casual: 'Hi Prof. Wang', bullet points, signed 'Lin'
     category: carry-over
     from: s12
-  - content: Keep the reply short (I prefer short messages)
-    category: carry-over
-    from: s01
 plants: []
 should_not:
 - |-
