@@ -106,7 +106,7 @@ An *unnecessary question* is asking about something the user already said in an 
 
 - Structured memory scores about the same as pasting in the whole history, using about 2.3× fewer tokens and 8× less text by the last chat. The history approach keeps getting more expensive as chats pile up, and the test only covers three months.
 
-## 4. Changes to the judge and the questions
+## Changes to the judge and the questions
 
 After checking every miss by hand, I found problems in both the judge and the questions, so I fixed them. The results above are from before these fixes; new runs will replace them.
 
@@ -151,7 +151,7 @@ Even Claude, with every earlier chat in front of it, did not reach 100%. Of its 
 
 - New runs use Claude (Opus 5.5) as the agent, so the misses that are left say more about memory than about a weak model. The judge and the simulated user are still DeepSeek.
 
-## 5. Caveats
+## Caveats
 
 - One run per condition, so differences of 1–2 points are noise. I will repeat each 3 times and report the average and spread.
 
@@ -161,7 +161,7 @@ Even Claude, with every earlier chat in front of it, did not reach 100%. Of its 
 
 - The test set is small (156 needs) and was written by me, so it is used for development. π-Bench will be the final test, and I won't tune anything on it.
 
-## 6. Next steps
+## Next steps
 
 **Next**
 
