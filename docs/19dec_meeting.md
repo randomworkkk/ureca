@@ -42,8 +42,6 @@ There are 79 hidden needs. After each assistant reply, a judge puts each need in
 
 An *unnecessary question* is asking about something the user already said in an earlier chat (e.g. "Any diet limits?" when they said they were pescatarian three chats ago). For the user this is no better than a miss: either way they have to repeat themselves. π-Bench still gives it full credit, so an assistant with no memory can score well by asking about everything. My new-definition score gives it no credit.
 
-**Example:** 4 needs. The assistant does 2 by itself, asks about 1 that the user already told it, and misses 1. Proactive = (2+1)/4 = 75%. New definition = (2+1−1)/4 = 50%. The gap between the two scores is the share of unnecessary questions.
-
 **Counting rules**
 
 - Scores are counted per hidden need, not per question. Each need ends with exactly one status (did it, asked, or user told), so asking about the same need twice is still one need.
