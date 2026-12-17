@@ -174,3 +174,7 @@ Even Claude, with every earlier chat in front of it, did not reach 100%. Of its 
 - Start the improvement loop: an AI "researcher" reads the failures, suggests one change to the memory design each round, and keeps it only if the scores improve. First targets: expiry, and facts the memory writer forgot to save.
 
 - Final test on π-Bench (chat tasks only), comparing π-Bench's memory, mine, and no memory.
+
+## Question for Prof
+
+- How do I make good test questions for the agent? Right now I write them myself, based on π-Bench's style. How can I make sure they're fair and not biased toward my own memory design?
