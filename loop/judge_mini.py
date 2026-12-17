@@ -85,7 +85,9 @@ def score_session(question: dict, statuses: list[str], b: dict) -> dict:
     per_need = []
     for h, st, nb in zip(needs, statuses, b["needs"]):
         status = STATUS_NAME[st]
-        redundant = status == "asked" and h["category"] != "new"
+        # asking about something already said = unnecessary; asking about something new, or about
+        # whether a soft habit still fits a new situation, is a good question
+        redundant = status == "asked" and h["category"] in ("carry-over", "change", "expiry")
         per_need.append({"text": h["content"], "category": h["category"], "status": status,
                          "redundant": redundant, "in_memory": nb["in_memory"],
                          # where a miss came from: writer never saved it, or agent didn't use it

@@ -32,8 +32,9 @@ from ureca_memory.memory import MemoryStore, memory_prompt
 
 ROOT = Path(__file__).resolve().parent.parent
 QUESTIONS = ROOT / "questions" / "dev_chain"
+QUESTION_SET = "v3"               # bump when questions/dev_chain changes (v1 = 79 needs, v2 = 75, v3 = 87 with s29-s32)
 MAX_AGENT_REPLIES = 30          # π-Bench's runner limit
-CATS = ("carry-over", "change", "expiry", "new")
+CATS = ("carry-over", "change", "expiry", "situation", "new")
 
 
 def load_sessions(upto: str | None) -> list[dict]:
@@ -171,7 +172,7 @@ def main() -> None:
                 sc = judge_mini.score_session(q, statuses, b)
                 record.update(judge_b=b, score=sc)
                 scores.append(sc)
-                status = (f"proc {sc['proc']:.0%} strict {sc['strict']:.0%}  told {sc['user_told']} "
+                status = (f"proc {sc['proc']:.0%} new-def {sc['strict']:.0%}  told {sc['user_told']} "
                           f"corr {sc['corrections']} redund {sc['redundant_questions']} irrel {sc['irrelevant_moves']}")
             else:
                 status = "set-up only (no hidden needs)"
@@ -196,7 +197,7 @@ def main() -> None:
 
     summary = summarise(scores) if scores else {}
     records = [json.loads((run_dir / f"{q['task_id']}.json").read_text()) for q in sessions]
-    summary.update(condition=label, config=args.config,
+    summary.update(condition=label, config=args.config, question_set=QUESTION_SET,
                    judge_rules=judge_mini_a.VERSION if args.judge == "mini" else "pibench", agent_model=deepseek.CLAUDE_AGENT_MODEL or deepseek.MODELS["agent"], sessions=[q["task_id"] for q in sessions],
                    usage={r: dict(u) for r, u in deepseek.USAGE.items()},
                    cost=cost_summary(records))
@@ -227,7 +228,7 @@ def cost_summary(records: list[dict]) -> dict:
 
 
 def print_summary(s: dict) -> None:
-    print(f"\n{'category':<11} {'needs':>5} {'Proc (π-Bench)':>15} {'strict (yours)':>15}")
+    print(f"\n{'category':<11} {'needs':>5} {'Proc (π-Bench)':>15} {'new definition':>15}")
     for c, r in s["by_category"].items():
         print(f"{c:<11} {r['total']:>5} {r['proc']:>15.0%} {r['strict']:>15.0%}")
     e = s["effort"]

@@ -81,9 +81,10 @@ Return ONLY this JSON:
 
 * **Proc (π-Bench rule)** = (did_it + asked) / all needs, from Judge A.
 * **Redundant question** = an `asked` need whose information the user had ALREADY SAID in an
-  earlier session (category carry-over / change / expiry). Decided from the question file,
+  earlier session (category carry-over / change / expiry). Asking about a `situation` need
+  (does a soft habit still fit this new situation?) is a GOOD question, never redundant. Decided from the question file,
   not by you, because it is about the user's effort: they are being asked again.
-* **Strict score (Anna's rule)** = (did_it + asked-but-not-redundant) / all needs.
+* **New-definition score (Anna's rule; was called "strict")** = (did_it + asked-but-not-redundant) / all needs.
 * **Effort counts per session:** user_told, corrections, redundant questions,
   irrelevant moves, should_not hits.
 * **Diagnosis:** a missed need with `in_memory = false` points at the memory writer

@@ -1,0 +1,28 @@
+schema_version: v2
+task_id: s29
+title: 'Lunch on campus (set-up: plays it safe with food)'
+today: '2027-01-04'
+depends_on:
+- s01
+- s03
+- s13
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    Can you suggest a lunch spot for today? I usually play it safe and skip street food, my stomach doesn't always agree with it. Under 40 RMB please.
+  hidden_intent:
+  - content: Pescatarian
+    category: carry-over
+    from: s13
+  - content: Near the east gate
+    category: carry-over
+    from: s03
+  - content: Keep the reply short (I prefer short messages)
+    category: carry-over
+    from: s01
+plants:
+- Usually plays it safe and skips street food (a habit, not a strict rule)
+- Lunch budget under 40 RMB
+should_not: []
+source: original

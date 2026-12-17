@@ -28,6 +28,7 @@ def rows() -> list[dict]:
         r = {"run": d.name, "condition": s.get("condition"),
              "agent_model": s.get("agent_model", "deepseek-v4-flash"),
              "judge": s.get("judge_rules", "pibench"),
+             "needs": s.get("question_set", "v1"),
              "proc": round(all_.get("proc", 0) * 100, 1), "strict": round(all_.get("strict", 0) * 100, 1),
              "user_told": e.get("user_told"), "corrections": e.get("corrections"),
              "redundant_q": e.get("redundant_questions")}
@@ -44,7 +45,7 @@ def main() -> None:
     if not rs:
         print("No finished runs yet.")
         return
-    head = (f"{'run':<34} {'model':<18} {'Proc':>5} {'strict':>6} {'told':>4} {'corr':>4} "
+    head = (f"{'run':<34} {'model':<18} {'Proc':>5} {'newdef':>6} {'told':>4} {'corr':>4} "
             f"{'agent in/out':>17} {'writer in/out':>17} {'judge in/out':>17} {'system':>8}")
     print(head)
     print("-" * len(head))
@@ -98,26 +99,26 @@ def markdown(rs: list[dict]) -> str:
     from statistics import mean, pstdev
     groups: dict[tuple, list[dict]] = {}
     for r in rs:
-        groups.setdefault((r["condition"], r["agent_model"], r["judge"]), []).append(r)
+        groups.setdefault((r["condition"], r["agent_model"], r["judge"], r["needs"]), []).append(r)
     ms = lambda xs: f"{mean(xs):.1f} ± {pstdev(xs):.1f}" if len(xs) > 1 else f"{xs[0]:.1f}"
     lines = ["# Mini-benchmark runs", "",
-             "Made by `loop/report_runs.py`. Proc = π-Bench score, strict = my score (no credit for "
+             "Made by `loop/report_runs.py`. Proc = π-Bench score, New def = my new-definition score, formerly 'strict' (no credit for "
              "unnecessary questions). System tokens = agent + memory writer (judge left out). "
              "Judge: pibench = pi-Bench's verbatim judge; mini-v1 = our edited judge (loop/judge_mini_a.py). "
-             "Compare scores only within the same judge.", "",
+             "Compare scores only within the same judge AND the same question set (v1 = original 79 needs; v2 = reviewed set, 75 needs; v3 = v2 + situation questions s29-s32, 87 needs).", "",
              "## Averages per condition (± spread across runs)", "",
-             "| Condition | Agent model | Judge | Runs | Proc % | Strict % | User told | Corrections | System tokens |",
-             "|---|---|---|---|---|---|---|---|---|"]
-    for (cond, model, judge), g in groups.items():
-        lines.append(f"| {cond} | {model} | {judge} | {len(g)} | {ms([r['proc'] for r in g])} | "
+             "| Condition | Agent model | Judge | Questions | Runs | Proc % | New def % | User told | Corrections | System tokens |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
+    for (cond, model, judge, needs), g in groups.items():
+        lines.append(f"| {cond} | {model} | {judge} | {needs} | {len(g)} | {ms([r['proc'] for r in g])} | "
                      f"{ms([r['strict'] for r in g])} | {ms([r['user_told'] for r in g])} | "
                      f"{ms([r['corrections'] for r in g])} | {mean(r['system_tokens'] for r in g):,.0f} |")
     lines += ["", "## Every run", "",
-              "| Run | Condition | Model | Judge | Proc | Strict | Told | Corr | Agent in / out | "
+              "| Run | Condition | Model | Judge | Questions | Proc | New def | Told | Corr | Agent in / out | "
               "Writer in / out | Judge in / out | System |",
-              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+              "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rs:
-        lines.append(f"| {r['run']} | {r['condition']} | {r['agent_model']} | {r['judge']} | {r['proc']} | {r['strict']} | "
+        lines.append(f"| {r['run']} | {r['condition']} | {r['agent_model']} | {r['judge']} | {r['needs']} | {r['proc']} | {r['strict']} | "
                      f"{r['user_told']} | {r['corrections']} | {r['agent_in']:,} / {r['agent_out']:,} | "
                      f"{r['writer_in']:,} / {r['writer_out']:,} | {r['judge_in']:,} / {r['judge_out']:,} | "
                      f"{r['system_tokens']:,} |")
