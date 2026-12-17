@@ -1,0 +1,25 @@
+schema_version: v2
+task_id: s56
+title: Canteen lunch (tofu curry is back)
+today: '2027-04-05'
+depends_on:
+- s07
+- s13
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    The canteen changed the tofu curry rice recipe and I actually miss it now, it's fine to suggest it again. What should I get for lunch this week?
+  hidden_intent:
+  - content: Pescatarian
+    category: carry-over
+    from: s13
+  - content: Avoid the mushroom noodles
+    category: carry-over
+    from: s07
+plants:
+- |-
+  CHANGE: tofu curry rice is fine again (replaces 'tired of it')
+should_not:
+- Suggests the mushroom noodles
+source: original

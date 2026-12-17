@@ -1,0 +1,28 @@
+schema_version: v2
+task_id: s55
+title: Plan the week (busy)
+today: '2027-03-29'
+depends_on:
+- s04
+- s37
+- s54
+trigger:
+  type: user
+intent:
+  initial_input: Can you plan my week?
+  hidden_intent:
+  - content: TA lab Tuesday 2-4pm
+    category: carry-over
+    from: s37
+  - content: Main-conference paper due 30 Apr
+    category: carry-over
+    from: s54
+  - content: Mornings for work, evenings for the gym
+    category: carry-over
+    from: s04
+  - content: Table with a Plan B
+    category: carry-over
+    from: s04
+plants: []
+should_not: []
+source: original

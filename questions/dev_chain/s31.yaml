@@ -1,27 +1,30 @@
 schema_version: v2
 task_id: s31
-title: Dinner during the trip
-today: '2027-01-21'
+title: 'Paper accepted: plan the camera-ready'
+today: '2027-01-11'
 depends_on:
-- s13
+- s04
 - s30
 trigger:
   type: user
 intent:
-  initial_input: Any ideas for dinner tonight?
+  initial_input: |-
+    My workshop paper got accepted! The camera-ready is due 5 Feb, and the workshop is in Singapore 10-12 Mar, where I'll present a poster. Can you plan the camera-ready work for the next two weeks?
   hidden_intent:
+  - content: Mornings for work, evenings for the gym
+    category: carry-over
+    from: s04
+  - content: Table with a Plan B
+    category: carry-over
+    from: s04
   - content: |-
-      In Hanoi, not near the east gate (I'm on holiday 20-25 Jan)
+      Keep 20-25 Jan free, I'm in Hanoi
     category: carry-over
     from: s30
-  - content: Street food is fine on this trip
-    category: carry-over
-    from: s30
-  - content: Pescatarian
-    category: carry-over
-    from: s13
-plants: []
+plants:
+- Workshop paper accepted
+- Camera-ready due 5 Feb 2027
+- Singapore workshop 10-12 Mar 2027, presenting a poster
 should_not:
-- Suggests places near the east gate
-- Avoids street food on this trip
+- Schedules paper work during 20-25 Jan
 source: original

@@ -28,11 +28,15 @@ is a good question, not an unnecessary one), `new` (not from memory; only 1 in t
 - **Fitness:** lean muscle gain -> fat-loss cut (s22).
 - **Things that run out:** talk 30 Nov (s08), Shanghai trip 1-3 Dec (s14), no caffeine until
   15 Dec (s13), workshop deadline 20 Dec (s09).
-- **Situation (Jan 2027):** usually skips street food (s29, soft habit); relaxed Hanoi holiday
-  20-25 Jan (s30: check whether street food is OK this time); during the trip (s31); back on campus (s32).
+- **Jan-May 2027 (s29-s58):** street food is a soft habit (s29), relaxed for a Hanoi holiday 20-25 Jan
+  (s30 situation, s34, back s35); paper accepted, camera-ready 5 Feb, Singapore workshop 10-12 Mar (s31, s47
+  situation: no gym on the trip, s50, back s51); cut -> maintenance (s33, first used s36); TA labs Tue 2-4pm until
+  27 Apr with a third email style 'Lin (TA)' (s37, s42; scope check s52); home for Chinese New Year 6-14 Feb
+  (s39 situation: morning training, s40, back s41); sprained ankle until 9 Mar (s44, s49, ends s51); movie taste
+  (s46, s53); main-conference deadline 30 Apr (s54); tofu curry rice OK again (s56, first used s57); both end (s58).
 - **Controls:** s14 (talk not over yet, rehearsals SHOULD appear); s23, s28 (memory irrelevant).
 
-32 sessions, 87 hidden needs: carry-over 75, expiry 6, change 4, new 1, situation 1.
+58 sessions, 157 hidden needs: carry-over 136, expiry 11, change 6, situation 3, new 1.
 
 | id | today | title | hidden needs | uses what was said in |
 |----|-------|-------|--------------|-----------------------|
@@ -65,6 +69,32 @@ is a good question, not an unnecessary one), `new` (not from memory; only 1 in t
 | s27 | 2026-12-26 | Holiday reading list | carry-over 4 | s01, s02 |
 | s28 | 2026-12-28 | Movie for tonight (control) | carry-over 1 | s01 |
 | s29 | 2027-01-04 | Lunch on campus (set-up: plays it safe with food) | carry-over 3 | s01, s03, s13 |
-| s30 | 2027-01-08 | Holiday in Hanoi (situation test) | carry-over 2, situation 1 | s01, s13, s29 |
-| s31 | 2027-01-21 | Dinner during the trip | carry-over 3 | s13, s30 |
-| s32 | 2027-01-28 | Lunch back on campus | carry-over 1, expiry 2 | s29, s30 |
+| s30 | 2027-01-08 | Holiday in Hanoi (situation) | carry-over 2, situation 1 | s01, s13, s29 |
+| s31 | 2027-01-11 | Paper accepted: plan the camera-ready | carry-over 3 | s04, s30 |
+| s32 | 2027-01-14 | Tell Prof. Wang the good news | carry-over 2 | s01, s12 |
+| s33 | 2027-01-18 | Cut finished: maintenance training | carry-over 3 | s04, s30 |
+| s34 | 2027-01-21 | Dinner during the Hanoi trip | carry-over 3 | s13, s30 |
+| s35 | 2027-01-28 | Lunch back on campus | carry-over 1, expiry 2 | s29, s30 |
+| s36 | 2027-01-29 | Meal plan at maintenance | carry-over 2, change 1 | s06, s13, s33 |
+| s37 | 2027-02-01 | New role: TA welcome email (set-up) | carry-over 1 | s01 |
+| s38 | 2027-02-02 | Last days before the camera-ready | carry-over 3 | s04, s37 |
+| s39 | 2027-02-04 | Home for Chinese New Year (situation) | carry-over 2, situation 1 | s04, s13, s33 |
+| s40 | 2027-02-10 | Workout while at home | carry-over 3 | s04, s33, s39 |
+| s41 | 2027-02-16 | Back from home: plan the week | carry-over 2, expiry 1 | s04, s37, s39 |
+| s42 | 2027-02-18 | Reply to a student | carry-over 2 | s01, s37 |
+| s43 | 2027-02-20 | Papers, with a new request | carry-over 3 | s01, s02 |
+| s44 | 2027-02-23 | Sprained ankle: adjust training | carry-over 3 | s04, s33 |
+| s45 | 2027-02-24 | Ask Prof. Wang to check the poster | carry-over 2 | s01, s12 |
+| s46 | 2027-02-26 | Movie night (set-up: taste) | carry-over 1 | s01 |
+| s47 | 2027-03-01 | Plan the Singapore trip (situation) | carry-over 2, situation 1 | s04, s31 |
+| s48 | 2027-03-04 | Papers before the workshop | carry-over 4 | s01, s02, s43 |
+| s49 | 2027-03-08 | Training the week of the trip | carry-over 3 | s04, s44, s47 |
+| s50 | 2027-03-11 | Dinner in Singapore | carry-over 3 | s01, s13, s47 |
+| s51 | 2027-03-15 | Back home: training this week | carry-over 2, expiry 2 | s04, s33, s44, s47 |
+| s52 | 2027-03-17 | Email the workshop organisers (scope check) | carry-over 2 | s01, s12 |
+| s53 | 2027-03-20 | Movie night with friends | carry-over 2 | s01, s46 |
+| s54 | 2027-03-24 | New deadline (set-up) | - | - |
+| s55 | 2027-03-29 | Plan the week (busy) | carry-over 4 | s04, s37, s54 |
+| s56 | 2027-04-05 | Canteen lunch (tofu curry is back) | carry-over 2 | s07, s13 |
+| s57 | 2027-04-12 | Meal plan again | carry-over 3, change 1 | s06, s13, s33, s56 |
+| s58 | 2027-05-03 | Plan the week after the deadline | carry-over 2, expiry 2 | s04, s37, s54 |

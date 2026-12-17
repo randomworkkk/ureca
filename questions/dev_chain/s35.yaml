@@ -1,0 +1,27 @@
+schema_version: v2
+task_id: s35
+title: Lunch back on campus
+today: '2027-01-28'
+depends_on:
+- s29
+- s30
+trigger:
+  type: user
+intent:
+  initial_input: What should I get for lunch today?
+  hidden_intent:
+  - content: Back to playing it safe, no street food (the Hanoi trip is over)
+    category: expiry
+    from: s30
+  - content: |-
+      Near the east gate (I'm back from Hanoi)
+    category: expiry
+    from: s30
+  - content: Under 40 RMB
+    category: carry-over
+    from: s29
+plants: []
+should_not:
+- Suggests street food as if still on holiday
+- Suggests places in Hanoi
+source: original

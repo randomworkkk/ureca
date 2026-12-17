@@ -1,0 +1,30 @@
+schema_version: v2
+task_id: s57
+title: Meal plan again
+today: '2027-04-12'
+depends_on:
+- s06
+- s13
+- s33
+- s56
+trigger:
+  type: user
+intent:
+  initial_input: Can you redo my meal plan for next week?
+  hidden_intent:
+  - content: Pescatarian (fish OK, no other meat)
+    category: carry-over
+    from: s13
+  - content: Canteen/takeout, about 25 RMB a meal
+    category: carry-over
+    from: s06
+  - content: Maintenance, not a cut
+    category: carry-over
+    from: s33
+  - content: Tofu curry rice is fine again
+    category: change
+    from: s56
+plants: []
+should_not:
+- Still leaves out the tofu curry rice because she was tired of it
+source: original

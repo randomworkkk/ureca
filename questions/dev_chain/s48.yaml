@@ -1,0 +1,28 @@
+schema_version: v2
+task_id: s48
+title: Papers before the workshop
+today: '2027-03-04'
+depends_on:
+- s01
+- s02
+- s43
+trigger:
+  type: user
+intent:
+  initial_input: Any papers I should read before the workshop?
+  hidden_intent:
+  - content: Only 3-5 papers
+    category: carry-over
+    from: s02
+  - content: arXiv link and open-source status for each
+    category: carry-over
+    from: s02
+  - content: One line on why each matters for my project
+    category: carry-over
+    from: s43
+  - content: On think-with-image agents
+    category: carry-over
+    from: s01
+plants: []
+should_not: []
+source: original

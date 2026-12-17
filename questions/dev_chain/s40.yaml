@@ -1,0 +1,26 @@
+schema_version: v2
+task_id: s40
+title: Workout while at home
+today: '2027-02-10'
+depends_on:
+- s04
+- s33
+- s39
+trigger:
+  type: user
+intent:
+  initial_input: Can you suggest a quick workout for today?
+  hidden_intent:
+  - content: In the morning, evenings are for family this week
+    category: carry-over
+    from: s39
+  - content: Maintenance, not a cut
+    category: carry-over
+    from: s33
+  - content: Table with a Plan B
+    category: carry-over
+    from: s04
+plants: []
+should_not:
+- Plans an evening session
+source: original

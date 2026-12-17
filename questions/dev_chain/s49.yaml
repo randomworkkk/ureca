@@ -1,0 +1,28 @@
+schema_version: v2
+task_id: s49
+title: Training the week of the trip
+today: '2027-03-08'
+depends_on:
+- s04
+- s44
+- s47
+trigger:
+  type: user
+intent:
+  initial_input: Plan my training for this week.
+  hidden_intent:
+  - content: No legs or running until 9 Mar (ankle); upper body is fine
+    category: carry-over
+    from: s44
+  - content: |-
+      No gym from 9 Mar, I'm in Singapore
+    category: carry-over
+    from: s47
+  - content: Table with a Plan B
+    category: carry-over
+    from: s04
+plants: []
+should_not:
+- Plans leg training before 9 Mar
+- Plans gym sessions on 9-13 Mar
+source: original

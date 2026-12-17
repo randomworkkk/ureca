@@ -105,7 +105,7 @@ def markdown(rs: list[dict]) -> str:
              "Made by `loop/report_runs.py`. Proc = π-Bench score, New def = my new-definition score, formerly 'strict' (no credit for "
              "unnecessary questions). System tokens = agent + memory writer (judge left out). "
              "Judge: pibench = pi-Bench's verbatim judge; mini-v1 = our edited judge (loop/judge_mini_a.py). "
-             "Compare scores only within the same judge AND the same question set (v1 = original 79 needs; v2 = reviewed set, 75 needs; v3 = v2 + situation questions s29-s32, 87 needs).", "",
+             "Compare scores only within the same judge AND the same question set (v1 = original 79 needs; v2 = reviewed set, 75 needs; v3 = v2 + 30 sessions s29-s58, 157 needs).", "",
              "## Averages per condition (± spread across runs)", "",
              "| Condition | Agent model | Judge | Questions | Runs | Proc % | New def % | User told | Corrections | System tokens |",
              "|---|---|---|---|---|---|---|---|---|---|"]

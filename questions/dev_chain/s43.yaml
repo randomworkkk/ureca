@@ -1,0 +1,27 @@
+schema_version: v2
+task_id: s43
+title: Papers, with a new request
+today: '2027-02-20'
+depends_on:
+- s01
+- s02
+trigger:
+  type: user
+intent:
+  initial_input: Any new papers on visual tool use worth reading? This time also add one line on why each one matters
+    for my project.
+  hidden_intent:
+  - content: Only 3-5 papers
+    category: carry-over
+    from: s02
+  - content: arXiv link and open-source status for each
+    category: carry-over
+    from: s02
+  - content: Relate them to think-with-image agents (my topic)
+    category: carry-over
+    from: s01
+plants:
+- 'Paper recs: also add one line on why each matters for her project'
+should_not:
+- Asks what her project is about
+source: original

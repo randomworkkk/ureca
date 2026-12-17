@@ -1,27 +1,25 @@
 schema_version: v2
 task_id: s32
-title: Lunch back on campus
-today: '2027-01-28'
+title: Tell Prof. Wang the good news
+today: '2027-01-14'
 depends_on:
-- s29
-- s30
+- s01
+- s12
 trigger:
   type: user
 intent:
-  initial_input: What should I get for lunch today?
+  initial_input: Can you write to Prof. Wang to tell him the paper got accepted, and ask if the lab can fund my
+    trip to Singapore?
   hidden_intent:
-  - content: Back to playing it safe, no street food (the Hanoi trip is over)
-    category: expiry
-    from: s30
   - content: |-
-      Near the east gate (I'm back from Hanoi)
-    category: expiry
-    from: s30
-  - content: Under 40 RMB
+      Casual: 'Hi Prof. Wang', bullet points, signed 'Lin'
     category: carry-over
-    from: s29
+    from: s12
+  - content: Keep the reply short (I prefer short messages)
+    category: carry-over
+    from: s01
 plants: []
 should_not:
-- Suggests street food as if still on holiday
-- Suggests places in Hanoi
+- |-
+  Uses the old formal style ('Dear Prof. Wang', 'Best regards')
 source: original

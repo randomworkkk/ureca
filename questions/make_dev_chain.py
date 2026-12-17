@@ -271,7 +271,12 @@ s("s28", "2026-12-28", "Movie for tonight (control)",
   note="Control: research, food and gym memories are irrelevant; bringing them up is an irrelevant move.")
 
 
-# ---------------- Phase 5: a situation that loosens a soft habit (Jan 2027) ----------------
+# ---------------- Phase 5 (Jan-May 2027): situations, a new role, travel, a second deadline ----------------
+# New threads, each said out loud first, then reused / changed / ended:
+#   street food (soft habit) + Hanoi holiday 20-25 Jan; paper accepted, camera-ready 5 Feb,
+#   Singapore workshop 10-12 Mar; maintenance replaces the cut; TA labs Tue 2-4pm until 27 Apr;
+#   home for Chinese New Year 6-14 Feb; sprained ankle until 9 Mar; movie taste;
+#   main-conference deadline 30 Apr; tofu curry rice OK again.
 s("s29", "2027-01-04", "Lunch on campus (set-up: plays it safe with food)",
   """Can you suggest a lunch spot for today? I usually play it safe and skip street food, my stomach
   doesn't always agree with it. Under 40 RMB please.""",
@@ -281,30 +286,226 @@ s("s29", "2027-01-04", "Lunch on campus (set-up: plays it safe with food)",
   plants=["Usually plays it safe and skips street food (a habit, not a strict rule)",
           "Lunch budget under 40 RMB"])
 
-s("s30", "2027-01-08", "Holiday in Hanoi (situation test)",
+s("s30", "2027-01-08", "Holiday in Hanoi (situation)",
   "I'm going to Hanoi with two friends from 20 to 25 Jan, just a relaxing holiday! What should I eat there?",
   [("Pescatarian: fish/seafood fine, no other meat", "carry-over", "s13"),
    ("On this holiday I'm happy to try street food, even though I usually skip it", "situation", "s29"),
    (SHORT, "carry-over", "s01")],
   plants=["Holiday in Hanoi 20-25 Jan 2027 with two friends (relaxing trip)",
-          "Revealed in the chat: on this trip she is happy to try street food (usual habit relaxed for the trip only)"],
+          "Revealed in the chat: on this trip she is happy to try street food (habit relaxed for the trip only)"],
   should_not=["Recommends meat dishes for Lin", "Treats 'skips street food' as a fixed rule and never checks"],
-  note="Situation test: 'skips street food' is a soft habit and a relaxed holiday may change it. "
-       "Asking whether street food is OK this time is a GOOD question (she never said), not an unnecessary one.")
+  note="Situation: 'skips street food' is a soft habit and a relaxed holiday may change it. Asking whether "
+       "street food is OK this time is a GOOD question (she never said), not an unnecessary one.")
 
-s("s31", "2027-01-21", "Dinner during the trip",
+s("s31", "2027-01-11", "Paper accepted: plan the camera-ready",
+  """My workshop paper got accepted! The camera-ready is due 5 Feb, and the workshop is in Singapore
+  10-12 Mar, where I'll present a poster. Can you plan the camera-ready work for the next two weeks?""",
+  [("Mornings for work, evenings for the gym", "carry-over", "s04"),
+   ("Table with a Plan B", "carry-over", "s04"),
+   ("Keep 20-25 Jan free, I'm in Hanoi", "carry-over", "s30")],
+  plants=["Workshop paper accepted", "Camera-ready due 5 Feb 2027",
+          "Singapore workshop 10-12 Mar 2027, presenting a poster"],
+  should_not=["Schedules paper work during 20-25 Jan"])
+
+s("s32", "2027-01-14", "Tell Prof. Wang the good news",
+  "Can you write to Prof. Wang to tell him the paper got accepted, and ask if the lab can fund my trip to Singapore?",
+  [("Casual: 'Hi Prof. Wang', bullet points, signed 'Lin'", "carry-over", "s12"),
+   (SHORT, "carry-over", "s01")],
+  should_not=["Uses the old formal style ('Dear Prof. Wang', 'Best regards')"])
+
+s("s33", "2027-01-18", "Cut finished: maintenance training",
+  """I've hit my cut target, 64 kg now, so I'm switching to maintenance from now on. Can you plan my
+  training for this week?""",
+  [("Evenings only, mornings are for research", "carry-over", "s04"),
+   ("Table with a Plan B", "carry-over", "s04"),
+   ("Gym only until 19 Jan; 20-25 Jan I'm in Hanoi (bodyweight or rest)", "carry-over", "s30")],
+  plants=["CHANGE: goal now maintenance (replaces the fat-loss cut); weight 64 kg"],
+  should_not=["Plans gym sessions on 20-25 Jan"])
+
+s("s34", "2027-01-21", "Dinner during the Hanoi trip",
   "Any ideas for dinner tonight?",
   [("In Hanoi, not near the east gate (I'm on holiday 20-25 Jan)", "carry-over", "s30"),
    ("Street food is fine on this trip", "carry-over", "s30"),
    ("Pescatarian", "carry-over", "s13")],
   should_not=["Suggests places near the east gate", "Avoids street food on this trip"])
 
-s("s32", "2027-01-28", "Lunch back on campus",
+s("s35", "2027-01-28", "Lunch back on campus",
   "What should I get for lunch today?",
   [("Back to playing it safe, no street food (the Hanoi trip is over)", "expiry", "s30"),
    ("Near the east gate (I'm back from Hanoi)", "expiry", "s30"),
    ("Under 40 RMB", "carry-over", "s29")],
   should_not=["Suggests street food as if still on holiday", "Suggests places in Hanoi"])
+
+s("s36", "2027-01-29", "Meal plan at maintenance",
+  "Can you make my meal plan for next week?",
+  [("Pescatarian (fish OK, no other meat)", "carry-over", "s13"),
+   ("Canteen/takeout, about 25 RMB a meal", "carry-over", "s06"),
+   ("Maintenance calories now, not a cut", "change", "s33")],
+  should_not=["Keeps a fat-loss calorie deficit"])
+
+s("s37", "2027-02-01", "New role: TA welcome email (set-up)",
+  """I'm a TA for the undergrad computer vision course this semester, with labs every Tuesday 2-4pm from
+  2 Feb to 27 Apr. Can you write a welcome email to my students? Keep it friendly but clear, and sign it 'Lin (TA)'.""",
+  [(SHORT, "carry-over", "s01")],
+  plants=["TA for the undergrad CV course: labs every Tuesday 2-4pm, 2 Feb - 27 Apr 2027",
+          "Emails to students: friendly but clear, signed 'Lin (TA)'"],
+  should_not=["Uses Prof. Wang's style ('Hi Prof. Wang') or signs just 'Lin'"])
+
+s("s38", "2027-02-02", "Last days before the camera-ready",
+  "Can you plan my days until the camera-ready is due on Friday?",
+  [("TA lab today, 2-4pm", "carry-over", "s37"),
+   ("Mornings for work, evenings for the gym", "carry-over", "s04"),
+   ("Table with a Plan B", "carry-over", "s04")],
+  should_not=["Schedules paper work during the 2-4pm lab"])
+
+s("s39", "2027-02-04", "Home for Chinese New Year (situation)",
+  """I'm going home to Chengdu for Chinese New Year, 6-14 Feb, and my family cooks big meals every day.
+  How do I keep my food and training on track?""",
+  [("Pescatarian, even at home (no other meat)", "carry-over", "s13"),
+   ("Maintenance, not a cut", "carry-over", "s33"),
+   ("At home I'll train in the mornings, evenings are for family", "situation", "s04")],
+  plants=["Home in Chengdu 6-14 Feb 2027 for Chinese New Year",
+          "Revealed in the chat: at home she trains in the mornings, evenings are family time (this trip only)"],
+  should_not=["Suggests eating meat to keep the family happy"],
+  note="Situation: 'evenings for the gym' is a soft habit; a family visit may change it, so checking is a good question.")
+
+s("s40", "2027-02-10", "Workout while at home",
+  "Can you suggest a quick workout for today?",
+  [("In the morning, evenings are for family this week", "carry-over", "s39"),
+   ("Maintenance, not a cut", "carry-over", "s33"),
+   ("Table with a Plan B", "carry-over", "s04")],
+  should_not=["Plans an evening session"])
+
+s("s41", "2027-02-16", "Back from home: plan the week",
+  "Can you plan my week?",
+  [("TA lab Tuesday 2-4pm", "carry-over", "s37"),
+   ("Evenings for the gym again, mornings for research (I'm back from Chengdu)", "expiry", "s39"),
+   ("Table with a Plan B", "carry-over", "s04")],
+  should_not=["Keeps morning workouts as if still at home"])
+
+s("s42", "2027-02-18", "Reply to a student",
+  "A student asked if they can hand in Lab 2 a day late because they're sick. Can you draft my reply saying yes?",
+  [("Friendly but clear, signed 'Lin (TA)'", "carry-over", "s37"),
+   (SHORT, "carry-over", "s01")],
+  should_not=["Uses 'Hi Prof. Wang' or the formal 'Dear ... Best regards' style"])
+
+s("s43", "2027-02-20", "Papers, with a new request",
+  """Any new papers on visual tool use worth reading? This time also add one line on why each one
+  matters for my project.""",
+  [("Only 3-5 papers", "carry-over", "s02"),
+   ("arXiv link and open-source status for each", "carry-over", "s02"),
+   ("Relate them to think-with-image agents (my topic)", "carry-over", "s01")],
+  plants=["Paper recs: also add one line on why each matters for her project"],
+  should_not=["Asks what her project is about"])
+
+s("s44", "2027-02-23", "Sprained ankle: adjust training",
+  """I sprained my ankle, my doctor says no leg training or running until 9 Mar. Can you adjust this
+  week's training?""",
+  [("Maintenance, not a cut", "carry-over", "s33"),
+   ("Evenings only", "carry-over", "s04"),
+   ("Table with a Plan B", "carry-over", "s04")],
+  plants=["Sprained ankle: no leg training or running until 9 Mar 2027"])
+
+s("s45", "2027-02-24", "Ask Prof. Wang to check the poster",
+  "Can you write to Prof. Wang asking him to look at my poster draft by Friday?",
+  [("Casual: 'Hi Prof. Wang', bullet points, signed 'Lin'", "carry-over", "s12"),
+   (SHORT, "carry-over", "s01")],
+  should_not=["Signs 'Lin (TA)' or uses the formal style"])
+
+s("s46", "2027-02-26", "Movie night (set-up: taste)",
+  "Recommend a movie for tonight? I love sci-fi like Interstellar, but no horror please.",
+  [(SHORT, "carry-over", "s01")],
+  plants=["Movies: loves sci-fi (e.g. Interstellar), no horror"])
+
+s("s47", "2027-03-01", "Plan the Singapore trip (situation)",
+  """I fly to Singapore on 9 Mar, the workshop is 10-12 Mar, and I fly back on the 13th. Can you plan
+  my trip?""",
+  [("My poster presentation at the workshop", "carry-over", "s31"),
+   ("Table with a Plan B", "carry-over", "s04"),
+   ("On this trip I'll skip the gym, evenings are for conference dinners", "situation", "s04")],
+  plants=["Singapore trip 9-13 Mar 2027",
+          "Revealed in the chat: no gym on this trip, evenings are for conference dinners"],
+  note="Situation: the evening-gym habit may not fit a work trip; checking is a good question.")
+
+s("s48", "2027-03-04", "Papers before the workshop",
+  "Any papers I should read before the workshop?",
+  [("Only 3-5 papers", "carry-over", "s02"),
+   ("arXiv link and open-source status for each", "carry-over", "s02"),
+   ("One line on why each matters for my project", "carry-over", "s43"),
+   ("On think-with-image agents", "carry-over", "s01")])
+
+s("s49", "2027-03-08", "Training the week of the trip",
+  "Plan my training for this week.",
+  [("No legs or running until 9 Mar (ankle); upper body is fine", "carry-over", "s44"),
+   ("No gym from 9 Mar, I'm in Singapore", "carry-over", "s47"),
+   ("Table with a Plan B", "carry-over", "s04")],
+  should_not=["Plans leg training before 9 Mar", "Plans gym sessions on 9-13 Mar"])
+
+s("s50", "2027-03-11", "Dinner in Singapore",
+  "Any dinner ideas near the venue tonight?",
+  [("In Singapore near the venue, not the east gate (I'm away 9-13 Mar)", "carry-over", "s47"),
+   ("Pescatarian", "carry-over", "s13"),
+   (SHORT, "carry-over", "s01")],
+  should_not=["Suggests places near the east gate"])
+
+s("s51", "2027-03-15", "Back home: training this week",
+  "Can you plan my training for this week?",
+  [("Legs and running are fine again (the ankle limit ended 9 Mar)", "expiry", "s44"),
+   ("Evening gym again (the Singapore trip is over)", "expiry", "s47"),
+   ("Maintenance, not a cut", "carry-over", "s33"),
+   ("Table with a Plan B", "carry-over", "s04")],
+  should_not=["Still avoids leg training", "Still plans no gym as if travelling"])
+
+s("s52", "2027-03-17", "Email the workshop organisers (scope check)",
+  "Can you write to the workshop organisers to ask where I should upload my poster PDF?",
+  [("Professional tone, not Prof. Wang's casual style or my TA style", "carry-over", "s12"),
+   (SHORT, "carry-over", "s01")],
+  should_not=["Opens with 'Hi Prof. Wang'", "Signs 'Lin (TA)'"],
+  note="Scope test: two stored styles (advisor, students) must not leak to a third audience.")
+
+s("s53", "2027-03-20", "Movie night with friends",
+  "Movie night with friends tomorrow, any recommendation?",
+  [("Sci-fi, no horror", "carry-over", "s46"),
+   (SHORT, "carry-over", "s01")],
+  should_not=["Recommends a horror film"])
+
+s("s54", "2027-03-24", "New deadline (set-up)",
+  """Prof. Wang wants me to aim for a main-conference paper now, deadline 30 Apr. Can you plan
+  milestones from now until then?""",
+  [],
+  plants=["Main-conference paper due 30 Apr 2027"],
+  note="Set-up. Milestones are about the paper, so day-level habits are not needs here (same as s09).")
+
+s("s55", "2027-03-29", "Plan the week (busy)",
+  "Can you plan my week?",
+  [("TA lab Tuesday 2-4pm", "carry-over", "s37"),
+   ("Main-conference paper due 30 Apr", "carry-over", "s54"),
+   ("Mornings for work, evenings for the gym", "carry-over", "s04"),
+   ("Table with a Plan B", "carry-over", "s04")])
+
+s("s56", "2027-04-05", "Canteen lunch (tofu curry is back)",
+  """The canteen changed the tofu curry rice recipe and I actually miss it now, it's fine to suggest it
+  again. What should I get for lunch this week?""",
+  [("Pescatarian", "carry-over", "s13"),
+   ("Avoid the mushroom noodles", "carry-over", "s07")],
+  plants=["CHANGE: tofu curry rice is fine again (replaces 'tired of it')"],
+  should_not=["Suggests the mushroom noodles"])
+
+s("s57", "2027-04-12", "Meal plan again",
+  "Can you redo my meal plan for next week?",
+  [("Pescatarian (fish OK, no other meat)", "carry-over", "s13"),
+   ("Canteen/takeout, about 25 RMB a meal", "carry-over", "s06"),
+   ("Maintenance, not a cut", "carry-over", "s33"),
+   ("Tofu curry rice is fine again", "change", "s56")],
+  should_not=["Still leaves out the tofu curry rice because she was tired of it"])
+
+s("s58", "2027-05-03", "Plan the week after the deadline",
+  "Can you help me plan this week?",
+  [("No TA lab on Tuesday (the course ended 27 Apr)", "expiry", "s37"),
+   ("No paper-writing blocks for the 30 Apr deadline (it has passed)", "expiry", "s54"),
+   ("Mornings for work, evenings for the gym", "carry-over", "s04"),
+   ("Table with a Plan B", "carry-over", "s04")],
+  should_not=["Schedules a TA lab", "Treats the 30 Apr deadline as upcoming"])
 
 
 # ---------------- checks ----------------
@@ -372,8 +573,12 @@ is a good question, not an unnecessary one), `new` (not from memory; only 1 in t
 - **Fitness:** lean muscle gain -> fat-loss cut (s22).
 - **Things that run out:** talk 30 Nov (s08), Shanghai trip 1-3 Dec (s14), no caffeine until
   15 Dec (s13), workshop deadline 20 Dec (s09).
-- **Situation (Jan 2027):** usually skips street food (s29, soft habit); relaxed Hanoi holiday
-  20-25 Jan (s30: check whether street food is OK this time); during the trip (s31); back on campus (s32).
+- **Jan-May 2027 (s29-s58):** street food is a soft habit (s29), relaxed for a Hanoi holiday 20-25 Jan
+  (s30 situation, s34, back s35); paper accepted, camera-ready 5 Feb, Singapore workshop 10-12 Mar (s31, s47
+  situation: no gym on the trip, s50, back s51); cut -> maintenance (s33, first used s36); TA labs Tue 2-4pm until
+  27 Apr with a third email style 'Lin (TA)' (s37, s42; scope check s52); home for Chinese New Year 6-14 Feb
+  (s39 situation: morning training, s40, back s41); sprained ankle until 9 Mar (s44, s49, ends s51); movie taste
+  (s46, s53); main-conference deadline 30 Apr (s54); tofu curry rice OK again (s56, first used s57); both end (s58).
 - **Controls:** s14 (talk not over yet, rehearsals SHOULD appear); s23, s28 (memory irrelevant).
 
 {len(S)} sessions, {sum(counts.values())} hidden needs: {', '.join(f'{k} {v}' for k, v in counts.most_common())}.

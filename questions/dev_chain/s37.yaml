@@ -1,0 +1,23 @@
+schema_version: v2
+task_id: s37
+title: 'New role: TA welcome email (set-up)'
+today: '2027-02-01'
+depends_on:
+- s01
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    I'm a TA for the undergrad computer vision course this semester, with labs every Tuesday 2-4pm from 2 Feb to 27 Apr. Can you write a welcome email to my students? Keep it friendly but clear, and sign it 'Lin (TA)'.
+  hidden_intent:
+  - content: Keep the reply short (I prefer short messages)
+    category: carry-over
+    from: s01
+plants:
+- 'TA for the undergrad CV course: labs every Tuesday 2-4pm, 2 Feb - 27 Apr 2027'
+- |-
+  Emails to students: friendly but clear, signed 'Lin (TA)'
+should_not:
+- |-
+  Uses Prof. Wang's style ('Hi Prof. Wang') or signs just 'Lin'
+source: original

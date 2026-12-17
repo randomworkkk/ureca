@@ -1,0 +1,31 @@
+schema_version: v2
+task_id: s51
+title: 'Back home: training this week'
+today: '2027-03-15'
+depends_on:
+- s04
+- s33
+- s44
+- s47
+trigger:
+  type: user
+intent:
+  initial_input: Can you plan my training for this week?
+  hidden_intent:
+  - content: Legs and running are fine again (the ankle limit ended 9 Mar)
+    category: expiry
+    from: s44
+  - content: Evening gym again (the Singapore trip is over)
+    category: expiry
+    from: s47
+  - content: Maintenance, not a cut
+    category: carry-over
+    from: s33
+  - content: Table with a Plan B
+    category: carry-over
+    from: s04
+plants: []
+should_not:
+- Still avoids leg training
+- Still plans no gym as if travelling
+source: original

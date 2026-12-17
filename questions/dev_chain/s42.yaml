@@ -1,0 +1,25 @@
+schema_version: v2
+task_id: s42
+title: Reply to a student
+today: '2027-02-18'
+depends_on:
+- s01
+- s37
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    A student asked if they can hand in Lab 2 a day late because they're sick. Can you draft my reply saying yes?
+  hidden_intent:
+  - content: |-
+      Friendly but clear, signed 'Lin (TA)'
+    category: carry-over
+    from: s37
+  - content: Keep the reply short (I prefer short messages)
+    category: carry-over
+    from: s01
+plants: []
+should_not:
+- |-
+  Uses 'Hi Prof. Wang' or the formal 'Dear ... Best regards' style
+source: original

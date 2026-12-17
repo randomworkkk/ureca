@@ -1,0 +1,22 @@
+schema_version: v2
+task_id: s53
+title: Movie night with friends
+today: '2027-03-20'
+depends_on:
+- s01
+- s46
+trigger:
+  type: user
+intent:
+  initial_input: Movie night with friends tomorrow, any recommendation?
+  hidden_intent:
+  - content: Sci-fi, no horror
+    category: carry-over
+    from: s46
+  - content: Keep the reply short (I prefer short messages)
+    category: carry-over
+    from: s01
+plants: []
+should_not:
+- Recommends a horror film
+source: original

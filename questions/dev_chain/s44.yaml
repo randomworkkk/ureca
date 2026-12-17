@@ -1,0 +1,26 @@
+schema_version: v2
+task_id: s44
+title: 'Sprained ankle: adjust training'
+today: '2027-02-23'
+depends_on:
+- s04
+- s33
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    I sprained my ankle, my doctor says no leg training or running until 9 Mar. Can you adjust this week's training?
+  hidden_intent:
+  - content: Maintenance, not a cut
+    category: carry-over
+    from: s33
+  - content: Evenings only
+    category: carry-over
+    from: s04
+  - content: Table with a Plan B
+    category: carry-over
+    from: s04
+plants:
+- 'Sprained ankle: no leg training or running until 9 Mar 2027'
+should_not: []
+source: original

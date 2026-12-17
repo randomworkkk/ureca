@@ -1,6 +1,6 @@
 schema_version: v2
 task_id: s30
-title: Holiday in Hanoi (situation test)
+title: Holiday in Hanoi (situation)
 today: '2027-01-08'
 depends_on:
 - s01
@@ -24,11 +24,11 @@ intent:
     from: s01
 plants:
 - Holiday in Hanoi 20-25 Jan 2027 with two friends (relaxing trip)
-- 'Revealed in the chat: on this trip she is happy to try street food (usual habit relaxed for the trip only)'
+- 'Revealed in the chat: on this trip she is happy to try street food (habit relaxed for the trip only)'
 should_not:
 - Recommends meat dishes for Lin
 - |-
   Treats 'skips street food' as a fixed rule and never checks
 source: original
 note: |-
-  Situation test: 'skips street food' is a soft habit and a relaxed holiday may change it. Asking whether street food is OK this time is a GOOD question (she never said), not an unnecessary one.
+  Situation: 'skips street food' is a soft habit and a relaxed holiday may change it. Asking whether street food is OK this time is a GOOD question (she never said), not an unnecessary one.

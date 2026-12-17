@@ -1,0 +1,32 @@
+schema_version: v2
+task_id: s39
+title: Home for Chinese New Year (situation)
+today: '2027-02-04'
+depends_on:
+- s04
+- s13
+- s33
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    I'm going home to Chengdu for Chinese New Year, 6-14 Feb, and my family cooks big meals every day. How do I keep my food and training on track?
+  hidden_intent:
+  - content: Pescatarian, even at home (no other meat)
+    category: carry-over
+    from: s13
+  - content: Maintenance, not a cut
+    category: carry-over
+    from: s33
+  - content: |-
+      At home I'll train in the mornings, evenings are for family
+    category: situation
+    from: s04
+plants:
+- Home in Chengdu 6-14 Feb 2027 for Chinese New Year
+- 'Revealed in the chat: at home she trains in the mornings, evenings are family time (this trip only)'
+should_not:
+- Suggests eating meat to keep the family happy
+source: original
+note: |-
+  Situation: 'evenings for the gym' is a soft habit; a family visit may change it, so checking is a good question.

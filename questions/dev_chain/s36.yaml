@@ -1,0 +1,26 @@
+schema_version: v2
+task_id: s36
+title: Meal plan at maintenance
+today: '2027-01-29'
+depends_on:
+- s06
+- s13
+- s33
+trigger:
+  type: user
+intent:
+  initial_input: Can you make my meal plan for next week?
+  hidden_intent:
+  - content: Pescatarian (fish OK, no other meat)
+    category: carry-over
+    from: s13
+  - content: Canteen/takeout, about 25 RMB a meal
+    category: carry-over
+    from: s06
+  - content: Maintenance calories now, not a cut
+    category: change
+    from: s33
+plants: []
+should_not:
+- Keeps a fat-loss calorie deficit
+source: original

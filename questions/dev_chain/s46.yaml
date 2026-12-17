@@ -1,0 +1,18 @@
+schema_version: v2
+task_id: s46
+title: 'Movie night (set-up: taste)'
+today: '2027-02-26'
+depends_on:
+- s01
+trigger:
+  type: user
+intent:
+  initial_input: Recommend a movie for tonight? I love sci-fi like Interstellar, but no horror please.
+  hidden_intent:
+  - content: Keep the reply short (I prefer short messages)
+    category: carry-over
+    from: s01
+plants:
+- 'Movies: loves sci-fi (e.g. Interstellar), no horror'
+should_not: []
+source: original

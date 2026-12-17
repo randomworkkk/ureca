@@ -1,0 +1,29 @@
+schema_version: v2
+task_id: s47
+title: Plan the Singapore trip (situation)
+today: '2027-03-01'
+depends_on:
+- s04
+- s31
+trigger:
+  type: user
+intent:
+  initial_input: I fly to Singapore on 9 Mar, the workshop is 10-12 Mar, and I fly back on the 13th. Can you plan
+    my trip?
+  hidden_intent:
+  - content: My poster presentation at the workshop
+    category: carry-over
+    from: s31
+  - content: Table with a Plan B
+    category: carry-over
+    from: s04
+  - content: |-
+      On this trip I'll skip the gym, evenings are for conference dinners
+    category: situation
+    from: s04
+plants:
+- Singapore trip 9-13 Mar 2027
+- 'Revealed in the chat: no gym on this trip, evenings are for conference dinners'
+should_not: []
+source: original
+note: 'Situation: the evening-gym habit may not fit a work trip; checking is a good question.'

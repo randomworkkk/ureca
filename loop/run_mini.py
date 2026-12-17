@@ -32,7 +32,7 @@ from ureca_memory.memory import MemoryStore, memory_prompt
 
 ROOT = Path(__file__).resolve().parent.parent
 QUESTIONS = ROOT / "questions" / "dev_chain"
-QUESTION_SET = "v3"               # bump when questions/dev_chain changes (v1 = 79 needs, v2 = 75, v3 = 87 with s29-s32)
+QUESTION_SET = "v3"               # bump when questions/dev_chain changes (v1 = 79 needs, v2 = 75, v3 = 157 needs, s01-s58)
 MAX_AGENT_REPLIES = 30          # π-Bench's runner limit
 CATS = ("carry-over", "change", "expiry", "situation", "new")
 

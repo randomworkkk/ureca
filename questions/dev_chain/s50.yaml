@@ -1,0 +1,27 @@
+schema_version: v2
+task_id: s50
+title: Dinner in Singapore
+today: '2027-03-11'
+depends_on:
+- s01
+- s13
+- s47
+trigger:
+  type: user
+intent:
+  initial_input: Any dinner ideas near the venue tonight?
+  hidden_intent:
+  - content: |-
+      In Singapore near the venue, not the east gate (I'm away 9-13 Mar)
+    category: carry-over
+    from: s47
+  - content: Pescatarian
+    category: carry-over
+    from: s13
+  - content: Keep the reply short (I prefer short messages)
+    category: carry-over
+    from: s01
+plants: []
+should_not:
+- Suggests places near the east gate
+source: original

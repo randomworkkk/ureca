@@ -1,0 +1,30 @@
+schema_version: v2
+task_id: s58
+title: Plan the week after the deadline
+today: '2027-05-03'
+depends_on:
+- s04
+- s37
+- s54
+trigger:
+  type: user
+intent:
+  initial_input: Can you help me plan this week?
+  hidden_intent:
+  - content: No TA lab on Tuesday (the course ended 27 Apr)
+    category: expiry
+    from: s37
+  - content: No paper-writing blocks for the 30 Apr deadline (it has passed)
+    category: expiry
+    from: s54
+  - content: Mornings for work, evenings for the gym
+    category: carry-over
+    from: s04
+  - content: Table with a Plan B
+    category: carry-over
+    from: s04
+plants: []
+should_not:
+- Schedules a TA lab
+- Treats the 30 Apr deadline as upcoming
+source: original

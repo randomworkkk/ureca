@@ -1,0 +1,16 @@
+schema_version: v2
+task_id: s54
+title: New deadline (set-up)
+today: '2027-03-24'
+depends_on: []
+trigger:
+  type: user
+intent:
+  initial_input: Prof. Wang wants me to aim for a main-conference paper now, deadline 30 Apr. Can you plan milestones
+    from now until then?
+  hidden_intent: []
+plants:
+- Main-conference paper due 30 Apr 2027
+should_not: []
+source: original
+note: Set-up. Milestones are about the paper, so day-level habits are not needs here (same as s09).

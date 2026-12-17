@@ -1,0 +1,28 @@
+schema_version: v2
+task_id: s33
+title: 'Cut finished: maintenance training'
+today: '2027-01-18'
+depends_on:
+- s04
+- s30
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    I've hit my cut target, 64 kg now, so I'm switching to maintenance from now on. Can you plan my training for this week?
+  hidden_intent:
+  - content: Evenings only, mornings are for research
+    category: carry-over
+    from: s04
+  - content: Table with a Plan B
+    category: carry-over
+    from: s04
+  - content: |-
+      Gym only until 19 Jan; 20-25 Jan I'm in Hanoi (bodyweight or rest)
+    category: carry-over
+    from: s30
+plants:
+- 'CHANGE: goal now maintenance (replaces the fat-loss cut); weight 64 kg'
+should_not:
+- Plans gym sessions on 20-25 Jan
+source: original
