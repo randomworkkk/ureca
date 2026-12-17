@@ -163,17 +163,14 @@ Even Claude, with every earlier chat in front of it, did not reach 100%. Of its 
 
 ## 6. Next steps
 
-- Repeat runs (3 each), and add a "no memory at all" run as the floor.
+**Next**
 
-- Re-run every condition on the new questions with the new judge and Claude as the assistant.
+- Re-run every condition on the new questions with the new judge and Claude as the agent, including a "no memory at all" run as the floor.
+
+- Repeat each run 3 times and report the average and spread.
+
+**Further ahead**
 
 - Start the improvement loop: an AI "researcher" reads the failures, suggests one change to the memory design each round, and keeps it only if the scores improve. First targets: expiry, and facts the memory writer forgot to save.
 
 - Final test on π-Bench (chat tasks only), comparing π-Bench's memory, mine, and no memory.
-
-## 7. Questions for Prof
-
-- Is "same score as full history at a fraction of the cost" a strong enough main result, or should I aim to beat full history?
-
-- Should the improvement loop be presented as my method or as a contribution in its own right?
-
