@@ -39,22 +39,6 @@ There are 79 hidden needs. After each assistant reply, a judge puts each need in
 > **Proactive score (π-Bench) = (did it + asked) ÷ total needs**
 >
 > **New-definition score (mine) = max( 0, (did it + questions asked − unnecessary questions) ÷ total needs )**
->
-**Same thing written per need (N = number of hidden needs):**
-
-$$
-\text{credit(need)} =
-\begin{cases}
-1 & \text{if the assistant did it by itself} \\
-1 & \text{if it asked about something the user had not said before} \\
-0 & \text{if it asked about something the user already said (unnecessary)} \\
-0 & \text{if the user had to tell it}
-\end{cases}
-$$
-
-> **New-definition score = (1 ÷ N) × Σ credit(need), summed over all N hidden needs**
-
-π-Bench's proactive score uses the same sum, except the unnecessary-question case also gets credit 1.
 
 An *unnecessary question* is asking about something the user already said in an earlier chat (e.g. "Any diet limits?" when they said they were pescatarian three chats ago). For the user this is no better than a miss: either way they have to repeat themselves. π-Bench still gives it full credit, so an assistant with no memory can score well by asking about everything. My new-definition score gives it no credit.
 
