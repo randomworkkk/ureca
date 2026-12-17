@@ -24,7 +24,9 @@
 
 - **Why the difference matters:** if an assistant has 3 hidden needs and only asks about all 3, even though the user said all of them before, π-Bench gives 100% but the new-definition score is 0%. So π-Bench can make an assistant with no memory look good, and may understate how much memory helps.
 
-## Results (one run each)
+## First results (old judge, old questions, DeepSeek agent; one run each)
+
+*These were made before I changed the judge and the questions (see "Changes to the judge and the questions" below), so they will be replaced by new runs.*
 
 **How the scores are counted**
 
