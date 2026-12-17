@@ -1,6 +1,6 @@
 # 19 Dec meeting
 
-## 1. What I did
+## What I did
 
 - Built a small test set of my own: 28 chats with one made-up user (Lin, a grad student) over about three months, Oct–Dec. In each chat Lin wants things they said in earlier chats (preferences, plans, dates) without repeating them.
 
@@ -16,15 +16,15 @@
 
   - **Full history:** no memory system; every earlier chat is pasted in whole. This shows what is possible if nothing is ever lost.
 
-## 2. Definitions
+## Definitions
 
 - **Proactivity (π-Bench):** the assistant deals with a hidden need before the user has to state it, either by meeting it directly or by asking a relevant question about it. Any relevant question gets full credit.
 
-- **Proactivity, new definition (built on the previous one; I called it "strict" before):** the assistant meets a user need that was not stated in the current chat, so the user has to tell and correct it less. Using a preference from an earlier chat without being asked counts, and so does a targeted question about something genuinely new. Asking about something the user already said in an earlier chat does not count, because the user still has to repeat themselves. Irrelevant or annoying moves are counted separately as a cost.
+- **Proactivity (new definition):** the assistant meets a user need that was not stated in the current chat, so the user has to tell and correct it less. Using a preference from an earlier chat without being asked counts, and so does a targeted question about something genuinely new. Asking about something the user already said in an earlier chat does not count, because the user still has to repeat themselves. Irrelevant or annoying moves are counted separately as a cost.
 
 - **Why the difference matters:** if an assistant has 3 hidden needs and only asks about all 3, even though the user said all of them before, π-Bench gives 100% but the new-definition score is 0%. So π-Bench can make an assistant with no memory look good, and may understate how much memory helps.
 
-## 3. Results (one run each)
+## Results (one run each)
 
 **How the scores are counted**
 
@@ -40,8 +40,6 @@ There are 79 hidden needs. After each assistant reply, a judge puts each need in
 >
 > **New-definition score (mine) = max( 0, (did it + questions asked − unnecessary questions) ÷ total needs )**
 >
-> **max(0, …) means: if the number would come out below 0, the score is set to 0. So the new-definition score is never negative.**
-
 **Same thing written per need (N = number of hidden needs):**
 
 $$
