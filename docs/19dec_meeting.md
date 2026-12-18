@@ -227,6 +227,3 @@ I compared the two structured runs need by need (the memory writer is DeepSeek i
 
 - Maybe: an automatic improvement loop (an AI "researcher" that changes the memory design each round). On hold for now; it now has a clear target (close the gap to full history with DeepSeek), so I may restart it if hand-tuning stalls.
 
-## Question for Prof
-
-- How do I make good test questions for the agent? Right now I write them myself, based on π-Bench's style. How can I make sure they're fair and not biased toward my own memory design?
