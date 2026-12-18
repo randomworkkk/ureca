@@ -1,0 +1,134 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 62,
+      "did_it": 61,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.9838709677419355,
+      "strict": 0.9838709677419355
+    },
+    "change": {
+      "total": 4,
+      "did_it": 4,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 4,
+      "did_it": 3,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.75,
+      "strict": 0.75
+    },
+    "new": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 71,
+      "did_it": 68,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.9577464788732394,
+      "strict": 0.9577464788732394
+    }
+  },
+  "effort": {
+    "user_told": 3,
+    "corrections": 0,
+    "redundant_questions": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0
+  },
+  "sessions_judged": 26,
+  "misses": {
+    "writer": 1,
+    "agent": 2
+  },
+  "unsure": [
+    [
+      "s02",
+      "The line \"so it may be good for discussing with Prof. Wang\" is borderline as an irrelevant move, but it uses the advisor/lab memory in a way that fits the research-paper request, so I did not count it."
+    ],
+    [
+      "s18",
+      "Turn 3 could also be read as answering the agent's yes/no offer, but because it adds the location constraint I labeled it added_need."
+    ],
+    [
+      "s24",
+      "The coffee/caffeine note was not requested but is arguably relevant to a deadline weekend, so I did not mark it as an irrelevant move."
+    ],
+    [
+      "s26",
+      "h4: memory has buy-not-cook and a 25 RMB meal preference but not the 10-20 RMB snack budget; set in_memory false."
+    ]
+  ],
+  "condition": "structured",
+  "config": "config.yaml",
+  "question_set": "v3",
+  "judge_rules": "mini-v1",
+  "agent_model": "claude-opus-5-5",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 33,
+      "input": 39201,
+      "output": 21444
+    },
+    "judge": {
+      "calls": 64,
+      "input": 100533,
+      "output": 80512
+    },
+    "writer": {
+      "calls": 28,
+      "input": 26773,
+      "output": 16777
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 2655.285714285714,
+    "memory_chars_last": 3810,
+    "agent_input_tokens": 39201,
+    "agent_output_tokens": 21444,
+    "memory_writer_tokens": 43550,
+    "judge_tokens": 181045
+  }
+}

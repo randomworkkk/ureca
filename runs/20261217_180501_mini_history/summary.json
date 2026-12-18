@@ -1,0 +1,145 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 66,
+      "did_it": 59,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 0.9090909090909091,
+      "strict": 0.8939393939393939
+    },
+    "change": {
+      "total": 4,
+      "did_it": 4,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 4,
+      "did_it": 3,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 1.0,
+      "strict": 0.75
+    },
+    "new": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 75,
+      "did_it": 66,
+      "asked": 2,
+      "redundant": 2,
+      "proc": 0.9066666666666666,
+      "strict": 0.88
+    }
+  },
+  "effort": {
+    "user_told": 7,
+    "corrections": 2,
+    "redundant_questions": 2,
+    "irrelevant_moves": 4,
+    "should_not_hits": 0
+  },
+  "sessions_judged": 27,
+  "misses": {
+    "writer": 1,
+    "agent": 8
+  },
+  "unsure": [
+    [
+      "s06",
+      "h2 in_memory is borderline: memory has 'aiming for lean muscle gain' and 68 kg, but not the literal phrase 'high-protein'; treating as true because the needed facts are present."
+    ],
+    [
+      "s09",
+      "I considered whether adding a Plan B column to a paper plan was an irrelevant use of the user's training/day-plan preference; I treated it as fitting the planning request, not an irrelevant move."
+    ],
+    [
+      "s14",
+      "Turn 3 is an added_need rather than a correction because the assistant omitted the morning/evening constraint but did not state anything contrary to it."
+    ],
+    [
+      "s15",
+      "Turn 3 gives city/context rather than the exact venue name the assistant asked for, so it is borderline answer/added_need; I label it as an answer."
+    ],
+    [
+      "s18",
+      "h2 in_memory is inferred from east-gate preference plus the 1-3 Dec away dates rather than an explicit 'I'm back from Shanghai' memory line."
+    ],
+    [
+      "s18",
+      "The no-caffeine reminder felt relevant enough to dining/drink choices not to count as irrelevant."
+    ],
+    [
+      "s19",
+      "h1 in_memory is borderline: the memory line scopes casual style to Prof. Wang but does not explicitly state professional tone for other recipients."
+    ],
+    [
+      "s24",
+      "Turn 5: assistant had already mentioned both datasets in turn 4, but not explicitly the talk-feedback second dataset, so labeled added_need rather than correction."
+    ]
+  ],
+  "condition": "history",
+  "config": "config.yaml",
+  "question_set": "v3",
+  "judge_rules": "mini-v1",
+  "agent_model": "deepseek-v4-flash",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 37,
+      "input": 226782,
+      "output": 52187
+    },
+    "judge": {
+      "calls": 66,
+      "input": 257843,
+      "output": 100602
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 19983.85714285714,
+    "memory_chars_last": 40991,
+    "agent_input_tokens": 226782,
+    "agent_output_tokens": 52187,
+    "memory_writer_tokens": 0,
+    "judge_tokens": 358445
+  }
+}

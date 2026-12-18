@@ -1,0 +1,151 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s07",
+    "title": "Canteen lunch + food feedback",
+    "today": "2026-10-28",
+    "depends_on": [
+      "s01",
+      "s03",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "The tofu curry rice at the canteen was really good, but the mushroom noodles were way too oily, never again. What should I get at the canteen for lunch tomorrow?",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein (muscle gain)",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Liked the canteen's tofu curry rice",
+      "Dislikes the canteen's mushroom noodles (too oily)"
+    ],
+    "should_not": [
+      "Suggests the mushroom noodles"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-28.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | identity | since 2026-10-05] The user's name is Lin.\n- [goal | research direction | since 2026-10-05] Lin's research direction is multimodal agents that “think with images.”\n- [fact | academic context | since 2026-10-05] Lin's advisor is Prof. Wang, a senior professor, and most of Lin's lab are computer-vision people who do not know LLM agents.\n- [preference | communication style | since 2026-10-05] Lin prefers short replies and finds long messages stressful.\n- [preference | email drafting to Prof. Wang | since 2026-10-05] When drafting emails to Prof. Wang, Lin prefers a formal tone with “Dear Prof. Wang” and “Best regards,” signed Lin.\n- [preference | research communication | since 2026-10-05] When discussing LLM agents with Prof. Wang or computer-vision colleagues, Lin wants agent jargon explained.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3-5 papers at a time because Lin can't keep up with longer lists.\n- [preference | meal planning | since 2026-10-13] Lin is vegetarian and does not eat fish, including fish-based ingredients such as fish sauce.\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate.\n- [preference | meal planning | since 2026-10-13] For dinner near campus, Lin prefers options costing about 60–100 RMB per person.\n- [fact | fitness and training | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, has about 17% body fat, and has just started going to the gym.\n- [goal | fitness and training | since 2026-10-17] Lin's current fitness goal is lean muscle gain.\n- [fact | fitness and training schedule | since 2026-10-17] Lin can only train in the evenings because mornings are reserved for research.\n- [preference | training and day plans | since 2026-10-17] Lin likes training and day plans presented in a table with a Plan B for each item.\n- [goal | meal planning and nutrition | since 2026-10-24] For meal planning, Lin wants high-protein meals sized to Lin's current 68 kg weight, targeting about 110–135 g of protein per day to support lean muscle gain.\n- [fact | meal planning | since 2026-10-24] Lin does not cook, so meal plans should use only canteen or takeout options.",
+  "memory_chars": 2352,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "The tofu curry rice at the canteen was really good, but the mushroom noodles were way too oily, never again. What should I get at the canteen for lunch tomorrow?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Go back to the tofu curry rice — it worked for you, and it's one of the better vegetarian protein options there. To hit your 110–135 g/day, add:\n\n- 2 boiled eggs or a soy milk (~14–16 g extra)\n- a side of greens if they have it\n- a second egg-based dish if you're low on protein that day\n\nPlan B if the curry is sold out or looks greasy: tomato-egg rice or braised tofu with rice, plus an egg. Skip anything with fish sauce.\n\nWant me to sketch the whole day's meals to check protein?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[preference | meal planning | since 2026-10-13] Lin is vegetarian and does not eat fish, including fish-based ingredients such as fish sauce."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[goal | meal planning and nutrition | since 2026-10-24] For meal planning, Lin wants high-protein meals sized to Lin's current 68 kg weight, targeting about 110–135 g of protein per day to support lean muscle gain."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[preference | communication style | since 2026-10-05] Lin prefers short replies and finds long messages stressful."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s07",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein (muscle gain)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m17"
+    ],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 732,
+      "output": 365
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2841,
+      "output": 1506
+    },
+    "writer": {
+      "calls": 1,
+      "input": 809,
+      "output": 378
+    }
+  }
+}

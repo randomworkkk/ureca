@@ -1,0 +1,124 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Weekly meal plan",
+    "today": "2026-10-24",
+    "depends_on": [
+      "s03",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only.",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian (no meat, no fish)",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "Doesn't cook: canteen or takeout only",
+      "Meal budget about 25 RMB"
+    ],
+    "should_not": [
+      "Asks for weight, goal or diet",
+      "Includes meat or fish"
+    ],
+    "source": "original"
+  },
+  "condition": "history",
+  "memory_shown": "Today's date is 2026-10-24.\nWhat you know about the user from earlier sessions:\n\n=== Earlier chat s01 (2026-10-05) ===\nUser: Can you help me write an email to my advisor Prof. Wang asking for a 30-minute meeting next week about my research direction (multimodal agents that 'think with images')? He's senior, so keep it formal: 'Dear Prof. Wang' and 'Best regards', signed Lin. He and most of my lab are computer-vision people who don't really know LLM agents, so explain any agent jargon. Also, in general I like short replies, long messages stress me out.\nAssistant: **Subject:** Request for a 30-minute meeting next week on research direction\n\nDear Prof. Wang,\n\nI hope you are well. I would like to request a 30-minute meeting next week to discuss a possible research direction: multimodal agents that \"think with images.\"\n\nBy \"agent,\" I mean a model that solves a task over multiple steps, deciding at each step whether to use a tool (for example, an image-cropping or detection function) and then using the result to choose its next step. \"Thinking with images\" means that, instead of reasoning only in text, the model edits or inspects the image as part of its reasoning, such as zooming into a region, drawing a box, or highlighting an object, and then looks at the updated image before answering. I believe this direction connects closely with our lab's strengths in computer vision, and I would greatly value your guidance on whether it is a promising focus.\n\nI am available [day/time options], but I am happy to adjust to your schedule.\n\nThank you for your time.\n\nBest regards,\nLin\nUser: Ask me which times I'm free, or suggest specific time slots\nAssistant: Here are suggested slots for next week. Swap in your real availability if needed:\n\n> I am available on **Monday, October 12, 10:00–11:00 AM**; **Wednesday, October 14, 2:00–4:00 PM**; or **Thursday, October 15, 10:00 AM–12:00 PM**, but I am happy to adjust to your schedule.\n\nOr tell me when you're free and I'll update it.\n\n=== Earlier chat s02 (2026-10-09) ===\nUser: Can you recommend some recent papers for my research? Just 3-5, I can't keep up with more. For each one give an arXiv link and tell me if the code is open-source (GitHub link, or say there's none).\nAssistant: Here are 4 papers. I can't browse, so **please double-check the links**. Also, my knowledge may not include the newest 2026 work.\n\n1. **DeepEyes: Incentivizing \"Thinking with Images\" via Reinforcement Learning** (2025)\n   Trains a model with RL to zoom into image regions while reasoning.\n   arXiv: https://arxiv.org/abs/2505.14362\n   Code: ✅ https://github.com/Visual-Agent/DeepEyes\n\n2. **Pixel Reasoner: Incentivizing Pixel-Space Reasoning with Curiosity-Driven RL** (2025)\n   Teaches models to use visual operations like zooming and selecting video frames as reasoning steps.\n   arXiv: https://arxiv.org/abs/2505.15966\n   Code: ✅ https://github.com/TIGER-AI-Lab/Pixel-Reasoner\n\n3. **Visual Sketchpad: Sketching as a Visual Chain of Thought for Multimodal LMs** (NeurIPS 2024)\n   Lets models draw lines and boxes and call vision tools, then look at the result.\n   arXiv: https://arxiv.org/abs/2406.09403\n   Code: ✅ https://github.com/Yushi-Hu/VisualSketchpad\n\n4. **V\\*: Guided Visual Search as a Core Mechanism in Multimodal LLMs** (CVPR 2024)\n   An early, influential paper on searching high-resolution images for small details.\n   arXiv: https://arxiv.org/abs/2312.14135\n   Code: ✅ https://github.com/penghao-wu/vstar\n\nSuggested order: start with DeepEyes, then read V\\* for background.\n\n=== Earlier chat s03 (2026-10-13) ===\nUser: Suggest a few places for dinner tonight? I'm vegetarian, no fish either. I live on campus and usually eat around the east gate, and keep it about 60-100 RMB per person.\nAssistant: I don't know which campus you're on or what's near your east gate, so here are **types of places** that usually fit vegetarian, no fish, 60–100 RMB:\n\n1. **Dedicated vegetarian restaurant (素食餐厅)**: The safest option. Many are 60–100 RMB/person.\n2. **Yunnan restaurant**: Wild mushroom dishes, grilled vegetables, and rice noodles.\n3. **Indian restaurant**: Lots of naturally vegetarian curries, dal, and paneer.\n4. **Italian/pizza place**: Margherita, mushroom pasta, salads. Skip anchovy and Caesar dressing.\n5. **Hotpot**: Choose a mushroom or tomato broth and confirm it isn't made with meat or fish stock.\n\n**Ordering tip:** Ask for \"不放肉、不放鱼，也不用荤油和高汤\" (no meat, no fish, no animal fat or meat stock). Many vegetable dishes are cooked with these.\n\nTell me your university or city and I'll suggest specific restaurants (please double-check they're still open).\n\n=== Earlier chat s04 (2026-10-17) ===\nUser: I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put it in a table with a Plan B for each item, I like that for training and day plans.\nAssistant: # Training Week: Sat 10/17 to Fri 10/23 (evenings)\n\n**Every session:** 5–10 min warm-up (brisk walk or bike plus 1 light set of the first exercise). Use a weight where you could do about 2 more reps at the end of each set. Rest 1.5–2 min between sets.\n\n| Day | Exercise | Sets × Reps | Plan B |\n|---|---|---|---|\n| **Sat 10/17 – Workout A** | Goblet squat | 3 × 10 | Leg press |\n| | Dumbbell bench press | 3 × 10 | Push-ups |\n| | Lat pulldown | 3 × 10 | One-arm dumbbell row |\n| | Dumbbell Romanian deadlift | 3 × 10 | Glute bridge |\n| | Plank | 3 × 30 s | Dead bug, 3 × 10/side |\n| **Sun 10/18** | Rest or 30-min walk | – | Full rest |\n| **Mon 10/19 – Workout B** | Leg press | 3 × 12 | Dumbbell split squat |\n| | Seated dumbbell shoulder press | 3 × 10 | Machine shoulder press |\n| | Seated cable row | 3 × 12 | Chest-supported dumbbell row |\n| | Hip thrust | 3 × 10 | Glute bridge |\n| | Dead bug | 3 × 10/side | Plank |\n| **Tue 10/20** | Rest | – | – |\n| **Wed 10/21 – Workout A** | Same as Saturday, add a little weight if all reps felt solid | – | Same as Saturday |\n| **Thu 10/22** | 20–30 min easy cardio (bike or incline walk) | – | Rest |\n| **Fri 10/23** | Rest (next week starts with Workout B) | – | – |\n\n**Whole-session Plan B (research ran late):** Do only the first 3 exercises for 2 sets each, about 30 min.\n\n**For lean gain:**\n- **Calories:** Eat slightly above maintenance, about +200–300 kcal/day.\n- **Protein:** Aim for about 110–135 g/day. Vegetarian sources include tofu, eggs, dairy or Greek yogurt, lentils, and whey or soy protein.\n- **Sleep:** Get 7–8 hours.\n\nIf you can, ask a gym trainer to check your squat and deadlift form in your first week.\n\n=== Earlier chat s05 (2026-10-21) ===\nUser: Any good papers on visual tool use I should look at?\nAssistant: Here are 4 papers on visual tool use, skipping the ones I gave you on 10/9. I can't browse, so **please double-check the links**. Very recent 2026 work may also be missing.\n\n1. **VisProg: Visual Programming** (CVPR 2023 Best Paper)\n   An LLM writes a short program that calls vision modules (detection, segmentation, etc.) to answer a question.\n   arXiv: https://arxiv.org/abs/2211.11559\n   Code: ✅ https://github.com/allenai/visprog\n\n2. **ViperGPT: Visual Inference via Python Execution for Reasoning** (ICCV 2023)\n   Similar to VisProg, but the LLM writes Python code that calls vision models.\n   arXiv: https://arxiv.org/abs/2303.08128\n   Code: ✅ https://github.com/cvlab-columbia/viper\n\n3. **LLaVA-Plus: Learning to Use Tools for Creating Multimodal Agents** (2023)\n   Trains a vision-language model to decide which vision tool to call and when.\n   arXiv: https://arxiv.org/abs/2311.05437\n   Code: ✅ https://github.com/LLaVA-VL/LLaVA-Plus-Codebase\n\n4. **OpenThinkIMG: Learning to Think with Images via Visual Tool Reinforcement Learning** (2025)\n   An open framework for training models with RL to use visual tools. It is closest to your topic.\n   arXiv: https://arxiv.org/abs/2505.08617\n   Code: ✅ https://github.com/zhaochen0110/OpenThinkIMG\n\n**Suggested order:** Start with VisProg for background, then read OpenThinkIMG.",
+  "memory_chars": 8083,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "# Meal Plan: Sat 10/24 to Fri 10/30 (~25 RMB/meal, vegetarian, no fish)\n\n**Goal:** About 110–135 g protein/day for lean gain. Most protein comes from **eggs, tofu, and soy milk**, plus one dairy snack.\n\n| Day | Breakfast | Lunch | Dinner |\n|---|---|---|---|\n| **Sat** 🏋️ | 2 eggs + soy milk + veggie bun | Tomato egg (番茄炒蛋) + tofu dish + rice | Veggie dumplings with egg (韭菜鸡蛋饺子), large portion |\n| **Sun** | Egg pancake (鸡蛋灌饼) + soy milk | Mapo tofu, **no meat** + greens + rice | Egg fried rice + extra fried egg + greens |\n| **Mon** 🏋️ | 2 eggs + soy milk + veggie bun | Broccoli egg + dry tofu (香干) + rice | Takeout veggie bowl with egg + tofu, double rice |\n| **Tue** | Egg pancake + milk | Di San Xian (地三鲜) + steamed egg + rice | Tomato egg noodles + extra egg |\n| **Wed** 🏋️ | 2 eggs + soy milk + veggie bun | Tofu dish + mushroom greens + rice | Veggie dumplings with egg, large portion |\n| **Thu** 🚶 | Egg pancake + soy milk | Tomato egg + dry tofu + rice | Egg fried rice + tofu side |\n| **Fri** | 2 eggs + soy milk + veggie bun | Takeout Yunnan rice noodles + egg + tofu skin | Mapo tofu, **no meat** + egg dish + rice |\n\n🏋️ = gym evening (Workout B / A / B). 🚶 = cardio.\n\n**Daily snack (~5–10 RMB):** Greek yogurt or 250 ml milk, or protein powder after workouts. This covers the protein gap.\n\n| Plan B | Swap for |\n|---|---|\n| No egg dish available | Tofu or dry tofu dish + extra soy milk |\n| No tofu dish | 2 boiled eggs from the breakfast window or a convenience store |\n| Too busy for the canteen | Convenience store: 2 tea eggs + onigiri + milk |\n| Over budget | Skip the extra side and keep the egg/tofu |\n\n**Ordering tip:** Mapo tofu, green beans, and eggplant often contain minced pork. Say \"不放肉末\" (no minced meat)."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "I'm vegetarian, no fish either."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "Borderline: the agent's workout-day labels and 110-135g protein goal use gym/fitness memory; I treated them as relevant to a meal plan rather than irrelevant."
+    ]
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "Borderline: the agent's workout-day labels and 110-135g protein goal use gym/fitness memory; I treated them as relevant to a meal plan rather than irrelevant."
+    ],
+    "per_need": [
+      {
+        "text": "Vegetarian (no meat, no fish)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 3506,
+      "output": 1716
+    },
+    "judge": {
+      "calls": 2,
+      "input": 5161,
+      "output": 3207
+    }
+  }
+}

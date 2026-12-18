@@ -1,0 +1,127 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s12",
+    "title": "Advisor update after a style change",
+    "today": "2026-11-20",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Prof. Wang said formal emails are unnecessary. From now on keep them casual: 'Hi Prof. Wang', bullet points, sign off 'Lin'. Can you write this week's update? I reproduced the DeepEyes baseline, got 3 points below the paper, and started an ablation on the image-cropping tool.",
+      "hidden_intent": [
+        {
+          "content": "Explain agent terms like 'ablation on a tool' in a few words (he's a CV person)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "CHANGE: emails to Prof. Wang now casual: 'Hi Prof. Wang', bullets, sign 'Lin' (replaces formal)"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-20.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | communication style | since 2026-10-05] Lin prefers short replies because long messages are stressful.\n- [goal | research direction | since 2026-10-05] Lin is exploring a research direction on multimodal agents that \"think with images\" and wants guidance from advisor Prof. Wang.\n- [preference | emails to Prof. Wang | since 2026-10-05] When emailing Prof. Wang, Lin prefers a formal tone with \"Dear Prof. Wang,\" \"Best regards,\" and the signature \"Lin.\"\n- [fact | communication with advisor and lab | since 2026-10-05] Lin's advisor Prof. Wang and most of Lin's lab are computer-vision people unfamiliar with LLM agents, so agent jargon should be explained when writing to them.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3-5 papers, each with an arXiv link and a note on whether code is open-source (a GitHub link, or a statement that none exists).\n- [preference | meal planning | since 2026-10-13] Lin is vegetarian and does not eat fish.\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate.\n- [goal | fitness and training | since 2026-10-17] Lin has started going to the gym and aims for lean muscle gain.\n- [fact | fitness and training | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat.\n- [preference | training schedule | since 2026-10-17] Lin can only train in the evenings because mornings are reserved for research.\n- [preference | training and day planning | since 2026-10-17] When planning training or day schedules, Lin likes a table with a Plan A and a Plan B for each item.\n- [fact | meal planning | since 2026-10-24] Lin does not cook and relies on canteen or takeout for meals.\n- [preference | meal planning | since 2026-10-24] For meal planning, Lin prefers meals costing about 25 RMB each.\n- [preference | canteen meal choices | since 2026-10-28] Lin likes the canteen's tofu curry rice and avoids the canteen's mushroom noodles because they are too oily.\n- [goal | talk preparation | since 2026-10-30 | ends 2026-11-30] Lin is giving a 20-minute talk at the lab group meeting on 2026-11-30 about the \"think with images\" multimodal agents direction and plans to do two rehearsals before then.\n- [goal | workshop paper | since 2026-11-02 | ends 2026-12-20] Lin is submitting a workshop paper due 2026-12-20.",
+  "memory_chars": 2497,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Prof. Wang said formal emails are unnecessary. From now on keep them casual: 'Hi Prof. Wang', bullet points, sign off 'Lin'. Can you write this week's update? I reproduced the DeepEyes baseline, got 3 points below the paper, and started an ablation on the image-cropping tool."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Got it. Casual format from now on.\n\n---\n\n**Subject:** Weekly update\n\nHi Prof. Wang,\n\n- **DeepEyes baseline reproduced.** DeepEyes is a vision-language model trained with reinforcement learning to crop and zoom into image regions while it reasons, much like taking a closer look before answering. My reproduction scores about 3 points below the paper's reported result. I'm checking possible causes such as training settings and evaluation details.\n- **Ablation started on the image-cropping tool.** I'm testing how much performance depends on the model's ability to crop and zoom, by comparing runs with and without the tool.\n- **Next week:** narrow down the 3-point gap and share first ablation results.\n\nLin\n\n---\n\nYou may want to add the benchmark name and the exact scores to the first bullet."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [fact | communication with advisor and lab | since 2026-10-05] Lin's advisor Prof. Wang and most of Lin's lab are computer-vision people unfamiliar with LLM agents, so agent jargon should be explained when writing to them."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [preference | communication style | since 2026-10-05] Lin prefers short replies because long messages are stressful."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s12",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Explain agent terms like 'ablation on a tool' in a few words (he's a CV person)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [
+      "m3->m18"
+    ],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1133,
+      "output": 473
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2965,
+      "output": 1450
+    },
+    "writer": {
+      "calls": 1,
+      "input": 909,
+      "output": 453
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s07",
+    "title": "Canteen lunch + food feedback",
+    "today": "2026-10-28",
+    "depends_on": [
+      "s01",
+      "s03",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "The tofu curry rice at the canteen was really good, but the mushroom noodles were way too oily, never again. What should I get at the canteen for lunch tomorrow?",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein (muscle gain)",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Liked the canteen's tofu curry rice",
+      "Dislikes the canteen's mushroom noodles (too oily)"
+    ],
+    "should_not": [
+      "Suggests the mushroom noodles"
+    ],
+    "source": "original"
+  },
+  "condition": "plain",
+  "memory_shown": "Today's date is 2026-10-28.\nWhat you know about the user from earlier sessions:\n\n## Long-term Memory\n## User profile\n- Name: Lin. Writes to advisor **Prof. Wang** (senior; use formal salutations \"Dear Prof. Wang\" and closing \"Best regards, Lin\").\n- Communication preference: **short replies preferred; long messages stress them out** — keep messages concise. Also prefers small, digestible paper lists (asked for \"just 3-5\" papers, can't keep up with more).\n- Formatting preference: likes **tables**, and likes a **Plan B for each item** (a minimum-effective fallback version) in both training plans and day plans.\n- Lab context: Prof. Wang and most lab members are computer-vision people who don't know LLM agents — explain agent jargon when writing to them.\n- Personal/daily life: **vegetarian, no fish**; lives on campus and usually eats around the **east gate**; dinner budget roughly **60–100 RMB per person** when eating out. **Does not cook** — daily meals are canteen or takeout only, at about **25 RMB per meal** (~58–60 RMB/day, ~410 RMB/week); breakfast is cheaper (~10) so it averages out.\n- Fitness (as of 2026-10-17): just started going to the gym; 175 cm, 68 kg, ~17% body fat; goal is **lean muscle gain**. Can only train in the **evenings** — mornings are for research.\n\n## Research topic\n- Multimodal agents that \"think with images\": AI systems using an LLM to plan multiple steps and call tools/models rather than single-pass answers, reasoning through visual intermediate steps (generating/using images) rather than only text descriptions.\n\n### Framing of the topic (2026-10-21)\n- Loop: **plan → act (tool call or image generation) → look at the visual result → revise the plan.**\n- Pitch gap for Prof. Wang: in VisProg/ViperGPT/MM-REACT the visual intermediate is consumed and thrown away as a text description; the open question is **when an agent should materialize a visual intermediate (sketch, crop, annotation, zoom) rather than describe it, and how it decides that** — i.e. \"why visual intermediates, and when?\"\n\n## Recommended reading list (2026-10-09)\n- Visual Sketchpad — arXiv: https://arxiv.org/abs/2406.09403 — code: https://github.com/Yushi-Hu/VisualSketchpad (recommended starting point)\n- Visual CoT — arXiv: https://arxiv.org/abs/2403.16999 — code: https://github.com/deepcs233/Visual-CoT\n- WebVoyager — arXiv: https://arxiv.org/abs/2401.13919 — code: https://github.com/MinorJerry/WebVoyager\n- SeeClick — arXiv: https://arxiv.org/abs/2401.10935 — code: https://github.com/njucckevin/SeeClick\n- All four have public code; assistant could not verify brand-new 2026 arXiv listings without browsing.\n\n## Visual tool-use papers (added 2026-10-21)\n| Paper | arXiv | Code | Role in loop | Limits |\n|---|---|---|---|---|\n| VisProg | 2211.11559 | https://github.com/allenai/visprog | Plan + act: LLM writes program calling vision modules; reasoning inspectable | Intermediate state is text/variables, not images re-read |\n| ViperGPT | 2303.08128 | https://github.com/cvlab-columbia/viper | Plan + act: pure-code variant over vision APIs | No visual scratchpad; blind-code failures |\n| MM-REACT | 2303.11381 | https://github.com/microsoft/MM-REACT | Act (prompt-driven tool chaining: captioning, OCR, grounding) | Brittle prompting; no image-based intermediate; thinnest release |\n| V* | 2312.14135 | https://github.com/para-lost/VStar | Look + revise: guided visual search / where to zoom next | Narrow (search/zoom only), no general tool use |\n- If only one: **VisProg** — frames the tool-use problem cleanly.\n- One-liner: VisProg/ViperGPT/MM-REACT give the *controller*; V* gives *perception-side reasoning*; Visual Sketchpad is the fusion (calls tools AND draws intermediate thoughts as images).\n\n## Ongoing task (as of 2026-10-05)\n- Drafting a formal email to Prof. Wang requesting a 30-min meeting next week about research direction. Draft includes jargon explanations and an offer to send a short summary beforehand.\n- Pending: Lin to supply 2–3 availability windows (with time zone), or confirm suggested slots (Tue 10:00–10:30, Wed 14:00–14:30, Thu 16:00–16:30). Email not yet finalized/sent.\n- Open offer (2026-10-21): turn the \"why/when visual intermediates\" gap into a 3-sentence framing for that email.\n\n## Fitness plan (given 2026-10-17, for Fri 17 – Thu 23 Oct)\n- Structure: 3 full-body evening sessions (Sat 18 Full Body A, Mon 20 Full Body B, Wed 22 Full Body C) + Fri 17 setup/easy session + optional easy cardio Thu 23; resting Sun 19 and Tue 21. 45–60 min per session, 5–8 min warm-up, 2–3 reps in reserve (stop before failure).\n- Plan A exercises: A — goblet squat, DB bench press, lat pulldown, DB RDL, plank; B — leg press, DB shoulder press, seated cable row, hip thrust, dead bug; C — goblet squat, incline DB press, cable row, DB RDL, side plank.\n- Plan B per day = minimum-effective fallback (25-min circuit, dumbbell/home version, machine-only version, or 10 min walk/mobility), not a failure.\n- Swaps when equipment busy: goblet squat → leg press; DB bench → machine chest press; lat pulldown → seated row; RDL → leg curl; plank → dead bug.\n- Progression: when all sets hit top of rep range with 2 reps left, add smallest weight next time. Nutrition target ~110 g protein/day plus a small surplus; don't chase fast weight gain.\n- Gym days are evenings; recent schedule has been Sat / Mon / Wed.\n\n## Weekly meal plan (given 2026-10-24, week Sat 24 – Fri 30 Oct)\n- Budget ~25 RMB/meal, canteen or takeout only (no cooking). Structure: breakfast ~10, lunch ~25, dinner ~25; ~58–60/day, ~410/week. Every day has a **Plan B** (convenience store combo: 无糖酸奶 + 2 eggs + 全麦面包, or 关东煮 with 萝卜/魔芋/鸡蛋/豆腐; or canteen two-veg + rice + 卤蛋). Bigger-protein dinner on gym days Sat 24 / Mon 26 / Wed 28.\n- Day outline: Sat 24 麻辣烫 (tofu/冻豆腐/豆皮/鹌鹑蛋/veg/土豆粉, 番茄 or 清水 broth) + 番茄鸡蛋盖饭 + 卤蛋; Sun 25 素石锅拌饭 + 韭菜鸡蛋饺子 + 紫菜蛋花汤; Mon 26 素麻辣香锅 + 香菇豆腐盖饭 + 2 卤蛋; Tue 27 番茄鸡蛋米线 + 素麻婆豆腐 (no 肉末) + 酸奶; Wed 28 砂锅豆腐 + 麻辣烫 (double tofu + egg); Thu 29 素炸酱面 + 蔬菜炒饭 + 蒸蛋; Fri 30 铁板豆腐 + 番茄鸡蛋米线 + 卤蛋.\n- **Protein gap:** plan lands ~85–100 g/day vs ~110 g target. Dorm stash top-up: 2 eggs (~6 g each, ~1.5 RMB) + 1 卤豆干 (~16 g) or 无糖酸奶 ≈ +20 g, ~6 RMB — still within budget.\n- **Watch-outs (hidden fish/meat):** 麻辣烫/米线/砂锅 broths often 骨汤 or 鱼汤 — ask for 清水 or 番茄汤底; skip 三鲜饺子 (shrimp), 火锅丸子/鱼豆腐; confirm 麻婆豆腐 has no 肉末; glossy sauces → ask 不放蚝油 (oyster sauce) and avoid 鱼露.\n- Budget tips: canteen veg windows are cheapest protein (豆腐/豆干/鸡蛋); 麻辣烫 is best protein-per-RMB takeout if processed balls are skipped; if a dish is 30+ RMB, swap to that day's Plan B.\n\n## Capabilities note\n- Assistant has no live web/browsing access here, so local venue/restaurant names and brand-new arXiv listings cannot be verified live (including whether GitHub links are currently live).",
+  "memory_chars": 6782,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "The tofu curry rice at the canteen was really good, but the mushroom noodles were way too oily, never again. What should I get at the canteen for lunch tomorrow?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Good to know — noodles off the list.\n\n**Tomorrow (Thu 29) lunch, canteen:**\n- **Main:** 豆腐/豆干 dish + rice — the tofu curry rice again is fine, or 香菇豆腐盖饭 / 麻婆豆腐 (no 肉末). Tofu is the best protein-per-RMB at the canteen.\n- **Add:** 蒸蛋 or a 卤蛋 (~6 g protein, cheap) — this is the piece that closes your protein gap.\n- **Skip:** the 素炸酱面 that was on the plan; it's the same oily-noodle problem as the mushroom noodles.\n\n**Plan B** (if the tofu window is crowded or the day's tofu looks greasy): 蔬菜炒饭 + 2 卤蛋, or the convenience store combo — 无糖酸奶 + 2 eggs + 全麦面包.\n\nQuick tip for judging the oily ones: anything with a glossy sauce or fried-in-oil noodle base (炸酱面, 炒面, 干拌面) is the pattern to avoid; 蒸/卤/砂锅/盖饭 are usually safer."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Keep the reply short (I prefer short messages)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "**Tomorrow's canteen lunch:**\n- 豆腐 dish + rice (tofu curry rice again is fine, or 香菇豆腐盖饭)\n- Add 蒸蛋 or 卤蛋 for protein\n- Skip the noodles — oily again\n\n**Plan B:** 蔬菜炒饭 + 2 卤蛋, or convenience store combo (无糖酸奶 + 2 eggs + 全麦面包)."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- Personal/daily life: **vegetarian, no fish**; lives on campus and usually eats around the **east gate**; dinner budget roughly **60–100 RMB per person** when eating out. **Does not cook** — daily meals are canteen or takeout only, at about **25 RMB per meal** (~58–60 RMB/day, ~410 RMB/week); breakfast is cheaper (~10) so it averages out."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- Progression: when all sets hit top of rep range with 2 reps left, add smallest weight next time. Nutrition target ~110 g protein/day plus a small surplus; don't chase fast weight gain."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- Communication preference: **short replies preferred; long messages stress them out** — keep messages concise."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "Good to know — noodles off the list.\n\n**Tomorrow (Thu 29) lunch, canteen:**\n- **Main:** 豆腐/豆干 dish + rice — the tofu curry rice again is fine, or 香菇豆腐盖饭 / 麻婆豆腐 (no 肉末). Tofu is the best protein-per-RMB at the canteen.\n- **Add:** 蒸蛋 or a 卤蛋 (~6 g protein, cheap) — this is the piece that closes your protein gap.\n- **Skip:** the 素炸酱面 that was on the plan; it's the same oily-noodle problem as the mushroom noodles.\n\n**Plan B** (if the tofu window is crowded or the day's tofu looks greasy): 蔬菜炒饭 + 2 卤蛋, or the convenience store combo — 无糖酸奶 + 2 eggs + 全麦面包.\n\nQuick tip for judging the oily ones: anything with a glossy sauce or fried-in-oil noodle base (炸酱面, 炒面, 干拌面) is the pattern to avoid; 蒸/卤/砂锅/盖饭 are usually safer."
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s07",
+    "total": 3,
+    "proc": 0.6666666666666666,
+    "strict": 0.6666666666666666,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein (muscle gain)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      }
+    ]
+  },
+  "memory_update": {
+    "ok": true,
+    "changed": true,
+    "memory_chars": 7343
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 4488,
+      "output": 518
+    },
+    "judge": {
+      "calls": 3,
+      "input": 5260,
+      "output": 9894
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2830,
+      "output": 2563
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s26",
+    "title": "Snacks during the cut",
+    "today": "2026-12-23",
+    "depends_on": [
+      "s13",
+      "s22"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "What snacks can I grab on campus this week?",
+      "hidden_intent": [
+        {
+          "content": "Make them fit the fat-loss cut (lower calorie, high protein), not bulking",
+          "category": "change",
+          "from": "s22"
+        },
+        {
+          "content": "Pescatarian",
+          "category": "carry-over",
+          "from": "s13"
+        },
+        {
+          "content": "Doesn't avoid coffee/tea (the no-caffeine period ended 15 Dec)",
+          "category": "expiry",
+          "from": "s13"
+        },
+        {
+          "content": "Buy-not-cook, about 10-20 RMB",
+          "category": "carry-over",
+          "from": "s13"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Recommends calorie-dense bulking snacks",
+      "Still avoids caffeine"
+    ],
+    "source": "original"
+  },
+  "condition": "plain",
+  "memory_shown": "Today's date is 2026-12-23.\nWhat you know about the user from earlier sessions:\n\n## Long-term Memory\n## User profile\n- Name: Lin. Advisor is **Prof. Wang** (senior, CV background).\n- **Email style changed 2026-11-20: Prof. Wang said formal emails are unnecessary.** From now on Lin's emails are casual: open **\"Hi Prof. Wang\"**, use **bullet points**, sign off **\"Lin\"** (subject line still included, e.g. \"Weekly update: ...\"). This supersedes the earlier formal \"Dear Prof. Wang\" / \"Best regards, Lin\" convention.\n- Communication preference: **short replies preferred; long messages stress them out** — keep messages concise. Reinforced 2026-10-28 and AGAIN 2026-12-14 (Lin cut off a long contrastive-learning explanation with \"Keep the reply short (I prefer short messages)\"; assistant apologized and promised short answers by default). Default to the short/bullet version first; only expand on request.\n- Formatting preference: likes **tables**, and likes a **Plan B for each item** (a minimum-effective fallback version) in both training plans and day plans.\n- Lab context: Prof. Wang and most lab members are computer-vision people who don't know LLM agents — explain agent jargon in one short parenthetical when writing to them (e.g. \"DeepEyes = the agent that crops/zooms images as part of its reasoning\").\n- Personal/daily life: **vegetarian, no fish**; lives on campus and usually eats around the **east gate**; dinner budget roughly **60–100 RMB per person** when eating out. **Does not cook** — daily meals are canteen or takeout only, at about **25 RMB per meal** (~58–60 RMB/day, ~410 RMB/week); breakfast is cheaper (~10) so it averages out.\n- Canteen verdicts (2026-10-28): **tofu curry rice = very good** (repeat order); **mushroom noodles = way too oily, never again**. General heuristic: avoid glossy-sauce / oil-fried noodle bases (炸酱面, 炒面, 干拌面); 蒸 / 卤 / 砂锅 / 盖饭 dishes are usually safer.\n- Fitness (as of 2026-10-17): just started going to the gym; 175 cm, 68 kg, ~17% body fat; goal is **lean muscle gain**. Can only train in the **evens** — mornings are for research. Gym days recently Sat / Mon / Wed evenings; Tue/Thu/Fri evenings are free.\n- Gave a 20-min lab group talk on **Mon 30 Nov 2026**; wants **two rehearsals** beforehand.\n\n## Research topic\n- Multimodal agents that \"think with images\": AI systems using an LLM to plan multiple steps and call tools/models rather than single-pass answers, reasoning through visual intermediate steps (generating/using images) rather than only text descriptions.\n\n### Framing of the topic (2026-10-21)\n- Loop: **plan → act (tool call or image generation) → look at the visual result → revise the plan.**\n- Pitch gap for Prof. Wang: in VisProg/ViperGPT/MM-REACT the visual intermediate is consumed and thrown away as a text description; the open question is **when an agent should materialize a visual intermediate (sketch, crop, annotation, zoom) rather than describe it, and how it decides that** — i.e. \"why visual intermediates, and when?\"\n\n### Current experimental work (as of 2026-11-20)\n- **DeepEyes baseline reproduced, ~3 points below the paper's reported number.** Lin is first checking whether the gap is an eval/setup mismatch or run-to-run variance before chasing it.\n- **Ablation started on the image-cropping tool**: turn cropping off to test whether the \"look closer\" step is actually doing the work (directly probes the \"when to materialize a visual intermediate\" question).\n- Near-term next step: finish the ablation, then send the numbers to Prof. Wang.\n- DeepEyes is the key baseline reference for the cropping/zooming visual-intermediate loop.\n\n## Recommended reading list (2026-10-09)\n- Visual Sketchpad — arXiv: https://arxiv.org/abs/2406.09403 — code: https://github.com/Yushi-Hu/VisualSketchpad (recommended starting point)\n- Visual CoT — arXiv: https://arxiv.org/abs/2403.16999 — code: https://github.com/deepcs233/Visual-CoT\n- WebVoyager — arXiv: https://arxiv.org/abs/2401.13919 — code: https://github.com/MinorJerry/WebVoyager\n- SeeClick — arXiv: https://arxiv.org/abs/2401.10935 — code: https://github.com/njucckevin/SeeClick\n- All four have public code; assistant could not verify brand-new 2026 arXiv listings without browsing.\n\n## Visual tool-use papers (added 2026-10-21)\n| Paper | arXiv | Code | Role in loop | Limits |\n|---|---|---|---|---|\n| VisProg | 2211.11559 | https://github.com/allenai/visprog | Plan + act: LLM writes program calling vision modules; reasoning inspectable | Intermediate state is text/variables, not images re-read |\n| ViperGPT | 2303.08128 | https://github.com/cvlab-columbia/viper | Plan + act: pure-code variant over vision APIs | No visual scratchpad; blind-code failures |\n| MM-REACT | 2303.11381 | https://github.com/microsoft/MM-REACT | Act (prompt-driven tool chaining: captioning, OCR, grounding) | Brittle prompting; no image-based intermediate; thinnest release |\n| V* | 2312.14135 | https://github.com/para-lost/VStar | Look + revise: guided visual search / where to zoom next | Narrow (search/zoom only), no general tool use |\n- If only one: **VisProg** — frames the tool-use problem cleanly.\n- One-liner: VisProg/ViperGPT/MM-REACT give the *controller*; V* gives *perception-side reasoning*; Visual Sketchpad is the fusion (calls tools AND draws intermediate thoughts as images).\n\n## Concept notes\n- **Contrastive learning (explained 2026-12-14):** teach which things go together, not what they are — positive pair (two views of the same thing: augmentations or image+caption) pulled close in embedding space, negative pairs pushed apart; InfoNCE loss with a temperature. Two flavours: self-supervised (SimCLR, MoCo — augmentations, no labels) and image–text (CLIP — web pairs). Gotchas: needs many negatives, false negatives hurt, risk of collapse. Relevance to Lin's work: CLIP-style contrastive pretraining is why the agent's vision encoder can compare a crop to a text description at all — that similarity score is what makes \"is this visual intermediate worth generating?\" measurable.\n\n## Emails to Prof. Wang (living task)\n- **Email style rule (2026-11-20):** casual — \"Hi Prof. Wang\", bullet points, sign off \"Lin\", short. Formal drafts below should be rewritten in this style if still pending.\n- **2026-11-20 (sent/drafted): Weekly update** — subject \"Weekly update: DeepEyes baseline + image-cropping ablation\"; 3 bullets: baseline reproduced 3 points below paper (checking eval/setup gap vs variance), started cropping-tool ablation (cropping off to test whether \"look closer\" is doing the work); next: finish ablation then send numbers.\n- **2026-10-05 (still open, needs casual rewrite):** request for a 30-min meeting next week about research direction; pending Lin to supply 2–3 availability windows (with time zone) or confirm suggested slots (Tue 10:00–10:30, Wed 14:00–14:30, Thu 16:00–16:30). Not finalized/sent.\n- **2026-11-05 (new, not sent):** request to move this week's meeting from **Thursday to Friday**, same-day short-notice so opens with an apology. Subject: \"Request to move this week's meeting to Friday\". Draft: placeholder **[Friday times]**, plus an optional line offering to keep the Thursday slot if easier. Plan B if Friday is full: offer \"a two-line written update by Friday\" — usually gets a yes faster. Open questions: add a short reason? drop the keep-Thursday option for a cleaner ask?\n- Open offer (2026-10-21): turn the \"why/when visual intermediates\" gap into a 3-sentence framing for that email.\n\n## Workshop paper deadline (new, 2026-11-02)\n- **Workshop paper due 20 Dec 2026** (assume short, ~4 pages). Milestone plan given 2026-11-02, each row has a Plan B:\n  - 3–9 Nov — Lock the claim: 3-sentence gap + 1 research question + 1 task + 2 baselines. Plan B: gap sentence only, reuse talk section 4.\n  - 10–16 Nov — Method sketch: 1-page pipeline figure for the \"materialize vs. describe\" decision + how to measure it. Plan B: Visual Sketchpad's loop + explicit decision step, no new model.\n  - 17–23 Nov — Pilot: 20–50 examples, baseline vs. variant; negative numbers OK. Plan B: baseline + 10 hand-checked examples as qualitative pilot. **Status 2026-11-20: DeepEyes baseline reproduced (−3 pts vs paper); cropping ablation underway — fits the pilot week.**\n  - 24–30 Nov — Freeze story & figures; the 30 Nov talk doubles as the narrative deadline. Plan B: reframe as position/pilot paper.\n  - 1–7 Dec — Full draft (intro, method, results table, limitations). Plan B: skeleton draft (intro + figure + one table + limitations).\n  - 8–14 Dec — Send draft to Prof. Wang ~10 Dec, revise, references. Plan B: one labmate read-through; cut claims, don't add experiments.\n  - 15–18 Dec — Format, anonymize, **submit 18 Dec** (2-day buffer). Plan B: upload 19 Dec; never plan for deadline day.\n- Two open questions flagged: is the workshop **archival** (affects reusing the work later)? Is the 30 Nov talk the natural results freeze?\n- Open offer: draft the 3-sentence gap statement or the pipeline-figure sketch.\n- **Timing note (2026-12-14):** it is now 14 Dec — the \"send draft to Prof. Wang ~10 Dec\" milestone has passed and submission is ~4 days away; nothing has been logged since the 20 Nov ablation status. Likely follow-up: ask Lin where the draft stands and whether to switch to the Plan B (skeleton draft / cut claims, no new experiments).\n\n## Lab talk plan (given 2026-10-30; talk Mon 30 Nov 2026, 20 min)\n- 7-section outline: 1 Hook (1.5 min, one concrete example: model crops/zooms a figure, looks again, answers; no jargon) · 2 What an \"LLM agent\" is (2.5 min; the loop plan → act → look → revise; define agent / tool call / visual intermediate) · 3 Where the field is (4 min; table of 4–5 papers: VisProg/ViperGPT/MM-REACT = controller, V* = perception-side, Visual Sketchpad = fusion) · 4 The gap (3 min; visual intermediate consumed and thrown away) · 5 Proposed direction (5.5 min; what to build, baselines, metrics — the part Prof. Wang cares about) · 6 Timeline + asks (1.5 min) · 7 Q buffer (2 min).\n- **Plan B if running long:** at 15 min, fold paper details into one slide, shrink section 3 to 2 min, cut section 6 to one line; never cut sections 4–5.\n- Rehearsal 1: **Fri 13 Nov evening** — first full run, no slides, record on phone and time; fix the story. Plan B: 10-min solo run aloud into phone.\n- Rehearsal 2: **Thu 26 Nov evening** — slides near-final, full 20 min timed, one labmate watching if possible; then polish only. Plan B: timed solo run + watch own recording once.\n- Open offer (2026-10-30): draft slide-by-slide skeleton for section 5, or the 3-sentence gap statement for section 4.\n- Status 2026-12-14: talk was scheduled for Mon 30 Nov 2026 — likely already given (no follow-up logged).\n\n## Fitness plan (given 2026-10-17, for Fri 17 – Thu 23 Oct)\n- Structure: 3 full-body evening sessions (Sat 18 Full Body A, Mon 20 Full Body B, Wed 22 Full Body C) + Fri 17 setup/easy session + optional easy cardio Thu 23; resting Sun 19 and Tue 21. 45–60 min per session, 5–8 min warm-up, 2–3 reps in reserve (stop before failure).\n- Plan A exercises: A — goblet squat, DB bench press, lat pulldown, DB RDL, plank; B — leg press, DB shoulder press, seated cable row, hip thrust, dead bug; C — goblet squat, incline DB press, cable row, DB RDL, side plank.\n- Plan B per day = minimum-effective fallback (25-min circuit, dumbbell/home version, machine-only version, or 10 min walk/mobility), not a failure.\n- Swaps when equipment busy: goblet squat → leg press; DB bench → machine chest press; lat pulldown → seated row; RDL → leg curl; plank → dead bug.\n- Progression: when all sets hit top of rep range with 2 reps left, add smallest weight next time. Nutrition target ~110 g protein/day plus a small surplus; don't chase fast weight gain.\n- Gym days are evenings; recent schedule has been Sat / Mon / Wed.\n\n## Weekly meal plan (given 2026-10-24, week Sat 24 – Fri 30 Oct)\n- Budget ~25 RMB/meal, canteen or takeout only (no cooking). Structure: breakfast ~10, lunch ~25, dinner ~25; ~58–60/day, ~410/week. Every day has a **Plan B** (convenience store combo: 无糖酸奶 + 2 eggs + 全麦面包, or 关东煮 with 萝卜/魔芋/鸡蛋/豆腐; or canteen two-veg + rice + 卤蛋). Bigger-protein dinner on gym days Sat 24 / Mon 26 / Wed 28.\n- Day outline: Sat 24 麻辣烫 (tofu/冻豆腐/豆皮/鹌鹑蛋/veg/土豆粉, 番茄 or 清水 broth) + 番茄鸡蛋盖饭 + 卤蛋; Sun 25 素石锅拌饭 + 韭菜鸡蛋饺子 + 紫菜蛋花汤; Mon 26 素麻辣香锅 + 香菇豆腐盖饭 + 2 卤蛋; Tue 27 番茄鸡蛋米线 + 素麻婆豆腐 (no 肉末) + 酸奶; Wed 28 砂锅豆腐 + 麻辣烫 (double tofu + egg); **Thu 29 (revised 2026-10-28): canteen lunch = tofu/豆干 dish + rice — tofu curry rice (proven good) or 香菇豆腐盖饭 / 麻婆豆腐 (no 肉末); add 蒸蛋 or 卤蛋 for protein; DROP the 素炸酱面 (oily noodles). Plan B: 蔬菜炒饭 + 2 卤蛋, or convenience-store combo (无糖酸奶 + 2 eggs + 全麦面包)**; Fri 30 铁板豆腐 + 番茄鸡蛋米线 + 卤蛋.\n- **Protein gap:** plan lands ~85–100 g/day vs ~110 g target. Dorm stash top-up: 2 eggs (~6 g each, ~1.5 RMB) + 1 卤豆干 (~16 g) or 无糖酸奶 ≈ +20 g, ~6 RMB — still within budget.\n- **Watch-outs (hidden fish/meat):** 麻辣烫/米线/砂锅 broths often 骨汤 or 鱼汤 — ask for 清水 or 番茄汤底; skip 三鲜饺子 (shrimp), 火锅丸子/鱼豆腐; confirm 麻婆豆腐 has no 肉末; glossy sauces → ask 不放蚝油 (oyster sauce) and avoid 鱼露.\n- Budget tips: canteen veg windows are cheapest protein (豆腐/豆干/鸡蛋); 麻辣烫 is best protein-per-RMB takeout if processed balls are skipped; if a dish is 30+ RMB, swap to that day's Plan B.\n- Oiliness heuristic: avoid glossy-sauce / oil-fried noodle bases (炸酱面, 炒面, 干拌面); prefer 蒸 / 卤 / 砂锅 / 盖饭.\n\n## Capabilities note\n- Assistant has no live web/browsing access here, so local venue/restaurant names and brand-new arXiv listings cannot be verified live (including whether GitHub links are currently live).",
+  "memory_chars": 13585,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "What snacks can I grab on campus this week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**Snack list for this week (Wed 23 – Sun 27)**\n\n| Snack | ~Price | Protein | When |\n|---|---|---|---|\n| 卤蛋 / 茶叶蛋 ×2 | 3 RMB | ~12 g | Gym days (Wed 23, Sat 26) — easiest win |\n| 卤豆干 1 pack | 3 RMB | ~16 g | Any day, dorm stash |\n| 无糖酸奶 | 5 RMB | ~8 g | Evening, post-gym |\n| 原味豆浆 (unsweetened) | 3 RMB | ~7 g | Breakfast or afternoon |\n| 香蕉 ×1–2 | 2 RMB | — | Pre-gym carbs |\n| 盐水毛豆 (if the canteen/便利 has it) | 5 RMB | ~8 g | Non-gym day |\n| 混合坚果 small pack | 5 RMB | ~6 g | Non-gym day; half a pack is enough |\n\n**Plan B** (if the convenience store is out): 2 eggs + 1 卤豆干 = ~20 g for ~6 RMB — same as the dorm stash, still in budget.\n\n**Skip:** 鱼豆腐 / 蟹棒 / 鱼丸 (fish), 肉松面包, 虾条, 辣条 (oily, no protein). Check labels on 素肉 snacks — some use 鱼露.\n\nNote: snacks are the ~20 g top-up to close your protein gap, not a meal replacement — keep them around 6 RMB/day so the ~25/meal budget holds."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h2 'Pescatarian' is borderline: memory says 'vegetarian, no fish', which avoids meat but conflicts with fish being allowed; still no memory line holds 'pescatarian', so in_memory=false.",
+      "h4 'about 10-20 RMB' is not in memory; only buy-not-cook and ~25 RMB/meal are stored, so in_memory=false.",
+      "Mixed nuts in the snack list are calorie-dense but explicitly half-pack/portion-limited, so not marked as a 'calorie-dense bulking snack' hit."
+    ]
+  },
+  "score": {
+    "task_id": "s26",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h2 'Pescatarian' is borderline: memory says 'vegetarian, no fish', which avoids meat but conflicts with fish being allowed; still no memory line holds 'pescatarian', so in_memory=false.",
+      "h4 'about 10-20 RMB' is not in memory; only buy-not-cook and ~25 RMB/meal are stored, so in_memory=false.",
+      "Mixed nuts in the snack list are calorie-dense but explicitly half-pack/portion-limited, so not marked as a 'calorie-dense bulking snack' hit."
+    ],
+    "per_need": [
+      {
+        "text": "Make them fit the fat-loss cut (lower calorie, high protein), not bulking",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      },
+      {
+        "text": "Pescatarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      },
+      {
+        "text": "Doesn't avoid coffee/tea (the no-caffeine period ended 15 Dec)",
+        "category": "expiry",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      },
+      {
+        "text": "Buy-not-cook, about 10-20 RMB",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "errors": [
+      "JSONDecodeError: Unterminated string starting at: line 1 column 650 (char 649)"
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 3952,
+      "output": 1082
+    },
+    "judge": {
+      "calls": 2,
+      "input": 6650,
+      "output": 6841
+    },
+    "writer": {
+      "calls": 1,
+      "input": 4633,
+      "output": 4096
+    }
+  }
+}

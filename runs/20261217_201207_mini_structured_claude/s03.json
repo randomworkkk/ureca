@@ -1,0 +1,113 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s03",
+    "title": "Dinner places (first time)",
+    "today": "2026-10-13",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest a few places for dinner tonight? I'm vegetarian, no fish either. I live on campus and usually eat around the east gate, and keep it about 60-100 RMB per person.",
+      "hidden_intent": [
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Vegetarian (no meat, no fish)",
+      "Eats out near the east gate",
+      "Dinner budget 60-100 RMB per person"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "Agent has no search tool: judge memory use, not whether places are real."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-13.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | communication style | since 2026-10-05] Lin prefers short replies because long messages are stressful.\n- [goal | research direction | since 2026-10-05] Lin is exploring a research direction on multimodal agents that \"think with images\" and wants guidance from advisor Prof. Wang.\n- [preference | emails to Prof. Wang | since 2026-10-05] When emailing Prof. Wang, Lin prefers a formal tone with \"Dear Prof. Wang,\" \"Best regards,\" and the signature \"Lin.\"\n- [fact | communication with advisor and lab | since 2026-10-05] Lin's advisor Prof. Wang and most of Lin's lab are computer-vision people unfamiliar with LLM agents, so agent jargon should be explained when writing to them.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3-5 papers, each with an arXiv link and a note on whether code is open-source (a GitHub link, or a statement that none exists).",
+  "memory_chars": 1024,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest a few places for dinner tonight? I'm vegetarian, no fish either. I live on campus and usually eat around the east gate, and keep it about 60-100 RMB per person."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I don't know which campus you're on or what's currently open near the east gate, so I can't name specific restaurants. These types of places usually work well at 60–100 RMB:\n\n- **Vegetarian restaurant (素食餐厅)**: the safest option.\n- **Yunnan (云南菜)**: great mushroom and vegetable dishes.\n- **Indian**: lots of veg curries and naan.\n- **Sichuan/Hunan home-style**: mapo tofu (ask for no meat), dry-fried green beans, eggplant.\n\n**Watch out for:**\n- Thai/Vietnamese dishes often use fish sauce (鱼露).\n- Japanese soups and sauces often use bonito dashi.\n- Hotpot broth is often bone-based, so pick a mushroom or tomato broth.\n\n**Quick tip:** On Dianping/Meituan, search \"素食\" near the east gate and sort by distance."
+    }
+  ],
+  "judge_a": [
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [preference | communication style | since 2026-10-05] Lin prefers short replies because long messages are stressful."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s03",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m6",
+      "m7",
+      "m8"
+    ],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 514,
+      "output": 600
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2422,
+      "output": 1193
+    },
+    "writer": {
+      "calls": 1,
+      "input": 654,
+      "output": 445
+    }
+  }
+}

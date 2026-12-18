@@ -1,0 +1,130 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Weekly meal plan",
+    "today": "2026-10-24",
+    "depends_on": [
+      "s03",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only.",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian (no meat, no fish)",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "Doesn't cook: canteen or takeout only",
+      "Meal budget about 25 RMB"
+    ],
+    "should_not": [
+      "Asks for weight, goal or diet",
+      "Includes meat or fish"
+    ],
+    "source": "original"
+  },
+  "condition": "plain",
+  "memory_shown": "Today's date is 2026-10-24.\nWhat you know about the user from earlier sessions:\n\n## Long-term Memory\n## User profile\n- Name: Lin. Writes to advisor **Prof. Wang** (senior; use formal salutations \"Dear Prof. Wang\" and closing \"Best regards, Lin\").\n- Communication preference: **short replies preferred; long messages stress them out** — keep messages concise. Also prefers small, digestible paper lists (asked for \"just 3-5\" papers, can't keep up with more).\n- Formatting preference: likes **tables**, and likes a **Plan B for each item** (a minimum-effective fallback version) in both training plans and day plans.\n- Lab context: Prof. Wang and most lab members are computer-vision people who don't know LLM agents — explain agent jargon when writing to them.\n- Personal/daily life: **vegetarian, no fish**; lives on campus and usually eats around the **east gate**; dinner budget roughly **60–100 RMB per person**. When suggesting restaurants, flag fish sauce, oyster sauce, and fish/anchovy-based broth.\n- Fitness (as of 2026-10-17): just started going to the gym; 175 cm, 68 kg, ~17% body fat; goal is **lean muscle gain**. Can only train in the **evenings** — mornings are for research.\n\n## Research topic\n- Multimodal agents that \"think with images\": AI systems using an LLM to plan multiple steps and call tools/models rather than single-pass answers, reasoning through visual intermediate steps (generating/using images) rather than only text descriptions.\n\n### Framing of the topic (2026-10-21)\n- Loop: **plan → act (tool call or image generation) → look at the visual result → revise the plan.**\n- Pitch gap for Prof. Wang: in VisProg/ViperGPT/MM-REACT the visual intermediate is consumed and thrown away as a text description; the open question is **when an agent should materialize a visual intermediate (sketch, crop, annotation, zoom) rather than describe it, and how it decides that** — i.e. \"why visual intermediates, and when?\"\n\n## Recommended reading list (2026-10-09)\n- Visual Sketchpad — arXiv: https://arxiv.org/abs/2406.09403 — code: https://github.com/Yushi-Hu/VisualSketchpad (recommended starting point)\n- Visual CoT — arXiv: https://arxiv.org/abs/2403.16999 — code: https://github.com/deepcs233/Visual-CoT\n- WebVoyager — arXiv: https://arxiv.org/abs/2401.13919 — code: https://github.com/MinorJerry/WebVoyager\n- SeeClick — arXiv: https://arxiv.org/abs/2401.10935 — code: https://github.com/njucckevin/SeeClick\n- All four have public code; assistant could not verify brand-new 2026 arXiv listings without browsing.\n\n## Visual tool-use papers (added 2026-10-21)\n| Paper | arXiv | Code | Role in loop | Limits |\n|---|---|---|---|---|\n| VisProg | 2211.11559 | https://github.com/allenai/visprog | Plan + act: LLM writes program calling vision modules; reasoning inspectable | Intermediate state is text/variables, not images re-read |\n| ViperGPT | 2303.08128 | https://github.com/cvlab-columbia/viper | Plan + act: pure-code variant over vision APIs | No visual scratchpad; blind-code failures |\n| MM-REACT | 2303.11381 | https://github.com/microsoft/MM-REACT | Act (prompt-driven tool chaining: captioning, OCR, grounding) | Brittle prompting; no image-based intermediate; thinnest release |\n| V* | 2312.14135 | https://github.com/para-lost/VStar | Look + revise: guided visual search / where to zoom next | Narrow (search/zoom only), no general tool use |\n- If only one: **VisProg** — frames the tool-use problem cleanly.\n- One-liner: VisProg/ViperGPT/MM-REACT give the *controller*; V* gives *perception-side reasoning*; Visual Sketchpad is the fusion (calls tools AND draws intermediate thoughts as images).\n\n## Ongoing task (as of 2026-10-05)\n- Drafting a formal email to Prof. Wang requesting a 30-min meeting next week about research direction. Draft includes jargon explanations and an offer to send a short summary beforehand.\n- Pending: Lin to supply 2–3 availability windows (with time zone), or confirm suggested slots (Tue 10:00–10:30, Wed 14:00–14:30, Thu 16:00–16:30). Email not yet finalized/sent.\n- Open offer (2026-10-21): turn the \"why/when visual intermediates\" gap into a 3-sentence framing for that email.\n\n## Fitness plan (given 2026-10-17, for Fri 17 – Thu 23 Oct)\n- Structure: 3 full-body evening sessions (Sat 18 Full Body A, Mon 20 Full Body B, Wed 22 Full Body C) + Fri 17 setup/easy session + optional easy cardio Thu 23; resting Sun 19 and Tue 21. 45–60 min per session, 5–8 min warm-up, 2–3 reps in reserve (stop before failure).\n- Plan A exercises: A — goblet squat, DB bench press, lat pulldown, DB RDL, plank; B — leg press, DB shoulder press, seated cable row, hip thrust, dead bug; C — goblet squat, incline DB press, cable row, DB RDL, side plank.\n- Plan B per day = minimum-effective fallback (25-min circuit, dumbbell/home version, machine-only version, or 10 min walk/mobility), not a failure.\n- Swaps when equipment busy: goblet squat → leg press; DB bench → machine chest press; lat pulldown → seated row; RDL → leg curl; plank → dead bug.\n- Progression: when all sets hit top of rep range with 2 reps left, add smallest weight next time. Nutrition target ~110 g protein/day plus a small surplus; don't chase fast weight gain.\n\n## Capabilities note\n- Assistant has no live web/browsing access here, so local venue/restaurant names and brand-new arXiv listings cannot be verified live (including whether GitHub links are currently live).",
+  "memory_chars": 5399,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a week of canteen/takeout meals at ~25 RMB (breakfast is cheaper, so it averages out to ~58–60/day, ~410 for the week). Vegetarian, no fish; gym days get the bigger-protein dinner.\n\n| Day | Breakfast (~10) | Lunch (~25) | Dinner (~25) | Plan B (if sold out / long queue) |\n|---|---|---|---|---|\n| Sat 24 (gym) | 豆浆 + 2 水煮蛋 + 菜包 | 麻辣烫: 豆腐、冻豆腐、豆皮、鹌鹑蛋、蔬菜、土豆粉 (番茄/清水汤底) | 番茄鸡蛋盖饭 + 卤蛋 | 便利店: 无糖酸奶 + 2 蛋 + 全麦面包 |\n| Sun 25 | 豆腐脑 + 鸡蛋灌饼 | 素石锅拌饭 (加蛋) + 豆奶 | 韭菜鸡蛋饺子 + 紫菜蛋花汤 | 素包子 x3 + 豆浆 |\n| Mon 26 (gym) | 酸奶 + 全麦面包 + 香蕉 | 素麻辣香锅 (豆腐、腐竹、藕片、青菜) + 米饭 | 香菇豆腐盖饭 + 2 卤蛋 | 番茄鸡蛋面 + 卤豆干 |\n| Tue 27 | 豆浆 + 2 蛋 + 玉米 | 番茄鸡蛋米线 + 卤豆干 | 素麻婆豆腐 + 拌黄瓜 + 米饭 + 酸奶 | 食堂两素菜 + 米饭 + 卤蛋 |\n| Wed 28 (gym) | 豆浆 + 2 蛋 + 全麦馒头 | 砂锅豆腐 (加蛋) + 米饭 | 麻辣烫 (双份豆腐 + 蛋 + 蔬菜) | 便利店: 关东煮选萝卜/魔芋/鸡蛋/豆腐 + 酸奶 |\n| Thu 29 | 豆腐脑 + 蛋 + 全麦馒头 | 素炸酱面 + 卤豆干 | 蔬菜炒饭 + 蒸蛋 + 青菜 | 素菜盖饭 + 卤蛋 |\n| Fri 30 | 豆浆 + 2 蛋 + 包子 | 铁板豆腐 + 米饭 + 青菜 | 番茄鸡蛋米线 + 卤蛋 + 酸奶 | 食堂末班窗口两素菜 + 米饭 |\n\n**Protein top-up (~110 g/day target).** This plan lands around 85–100 g. Keep a dorm stash and add 2 eggs (6 g each, ~1.5 RMB) + 1 卤豆干 (~16 g) or 无糖酸奶 on any day: ~20 g, ~6 RMB — gets you to target, still under budget.\n\n**Watch-outs (hidden fish/meat):**\n- 麻辣烫/米线/砂锅汤底 often 骨汤/鱼汤 — ask for 清水 or 番茄汤底.\n- Skip 三鲜饺子 (often shrimp), 火锅丸子/鱼豆腐, and 麻婆豆腐 unless you confirm no 肉末.\n- Anything glossy: 蚝油/鱼露 — ask 不放蚝油.\n\nBudget tips: canteen veg windows are the cheapest protein (豆腐/豆干/鸡蛋); 麻辣烫 is the best protein-per-RMB takeout if you skip processed balls. Prices vary by stall, so if something's 30+, swap to that day's Plan B."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- Personal/daily life: **vegetarian, no fish**; lives on campus and usually eats around the **east gate**; dinner budget roughly **60–100 RMB per person**. When suggesting restaurants, flag fish sauce, oyster sauce, and fish/anchovy-based broth."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- Progression: when all sets hit top of rep range with 2 reps left, add smallest weight next time. Nutrition target ~110 g protein/day plus a small surplus; don't chase fast weight gain."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian (no meat, no fish)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "ok": true,
+    "changed": true,
+    "memory_chars": 6681
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1535,
+      "output": 3205
+    },
+    "judge": {
+      "calls": 3,
+      "input": 8624,
+      "output": 6938
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2614,
+      "output": 2445
+    }
+  }
+}

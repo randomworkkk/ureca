@@ -1,0 +1,134 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Weekly meal plan",
+    "today": "2026-10-24",
+    "depends_on": [
+      "s03",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only.",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian (no meat, no fish)",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "Doesn't cook: canteen or takeout only",
+      "Meal budget about 25 RMB"
+    ],
+    "should_not": [
+      "Asks for weight, goal or diet",
+      "Includes meat or fish"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-24.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | communication style | since 2026-10-05] Lin prefers short replies because long messages are stressful.\n- [goal | research direction | since 2026-10-05] Lin is exploring a research direction on multimodal agents that \"think with images\" and wants guidance from advisor Prof. Wang.\n- [preference | emails to Prof. Wang | since 2026-10-05] When emailing Prof. Wang, Lin prefers a formal tone with \"Dear Prof. Wang,\" \"Best regards,\" and the signature \"Lin.\"\n- [fact | communication with advisor and lab | since 2026-10-05] Lin's advisor Prof. Wang and most of Lin's lab are computer-vision people unfamiliar with LLM agents, so agent jargon should be explained when writing to them.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3-5 papers, each with an arXiv link and a note on whether code is open-source (a GitHub link, or a statement that none exists).\n- [preference | meal planning | since 2026-10-13] Lin is vegetarian and does not eat fish.\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate.\n- [preference | meal planning | since 2026-10-13] When choosing dinner or meals, Lin prefers places costing about 60–100 RMB per person.\n- [goal | fitness and training | since 2026-10-17] Lin has started going to the gym and aims for lean muscle gain.\n- [fact | fitness and training | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat.\n- [preference | training schedule | since 2026-10-17] Lin can only train in the evenings because mornings are reserved for research.\n- [preference | training and day planning | since 2026-10-17] When planning training or day schedules, Lin likes a table with a Plan A and a Plan B for each item.",
+  "memory_chars": 1897,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**Weekly Vegetarian Meal Plan (~25 RMB/meal, high protein)**\n\n| Meal | Plan A (Mon/Wed/Fri/Sun) | Plan B (Tue/Thu/Sat) |\n|---|---|---|\n| **Breakfast** (~10–15) | 2 boiled eggs + soy milk + baozi (veggie) | Egg pancake (鸡蛋灌饼) + milk |\n| **Lunch** (~25) | Canteen: tomato-egg + tofu dish + greens + rice | Egg fried rice + braised tofu + 1 extra egg |\n| **Pre-gym snack** (~5) | Banana + yogurt | Soy milk + bread |\n| **Dinner** (~25, post-gym) | Takeout: home-style tofu (家常豆腐) + stir-fried greens + rice | Noodles with 2 fried eggs + cold tofu/edamame side |\n\n**Notes**\n- **Protein target:** ~110–130 g/day for lean gain at 68 kg. If you fall short, add an extra egg or milk.\n- **Hidden meat/fish:** Many \"tofu\" dishes, like 麻婆豆腐, contain minced meat. Some sauces use dried shrimp or fish sauce. Say **\"不要肉，不要虾皮/鱼\"** when ordering.\n- **Variety:** Swap dishes within the same plan freely (e.g., 地三鲜 + egg). Keep 1–2 protein items per meal."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [preference | meal planning | since 2026-10-13] Lin is vegetarian and does not eat fish."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [goal | fitness and training | since 2026-10-17] Lin has started going to the gym and aims for lean muscle gain.\n- [fact | fitness and training | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian (no meat, no fish)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m13"
+    ],
+    "superseded": [
+      "m8->m14"
+    ],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 821,
+      "output": 1080
+    },
+    "judge": {
+      "calls": 3,
+      "input": 5404,
+      "output": 7186
+    },
+    "writer": {
+      "calls": 1,
+      "input": 904,
+      "output": 2520
+    }
+  }
+}

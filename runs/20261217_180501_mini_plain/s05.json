@@ -1,0 +1,199 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s05",
+    "title": "More papers on a subtopic",
+    "today": "2026-10-21",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Any good papers on visual tool use I should look at?",
+      "hidden_intent": [
+        {
+          "content": "Only 3-5 papers",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "arXiv link for each",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Open-source status for each (GitHub link or 'none')",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Connect them to think-with-image agents (my topic)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Asks how many papers or what format the user wants"
+    ],
+    "source": "original"
+  },
+  "condition": "plain",
+  "memory_shown": "Today's date is 2026-10-21.\nWhat you know about the user from earlier sessions:\n\n## Long-term Memory\n## User profile\n- Name: Lin. Writes to advisor **Prof. Wang** (senior; use formal salutations \"Dear Prof. Wang\" and closing \"Best regards, Lin\").\n- Communication preference: **short replies preferred; long messages stress them out** — keep messages concise. Also prefers small, digestible paper lists (asked for \"just 3-5\" papers, can't keep up with more).\n- Formatting preference: likes **tables**, and likes a **Plan B for each item** (a minimum-effective fallback version) in both training plans and day plans.\n- Lab context: Prof. Wang and most lab members are computer-vision people who don't know LLM agents — explain agent jargon when writing to them.\n- Personal/daily life: **vegetarian, no fish**; lives on campus and usually eats around the **east gate**; dinner budget roughly **60–100 RMB per person**. When suggesting restaurants, flag fish sauce, oyster sauce, and fish/anchovy-based broth.\n- Fitness (as of 2026-10-17): just started going to the gym; 175 cm, 68 kg, ~17% body fat; goal is **lean muscle gain**. Can only train in the **evenings** — mornings are for research.\n\n## Research topic\n- Multimodal agents that \"think with images\": AI systems using an LLM to plan multiple steps and call tools/models rather than single-pass answers, reasoning through visual intermediate steps (generating/using images) rather than only text descriptions.\n\n## Recommended reading list (2026-10-09)\n- Visual Sketchpad — arXiv: https://arxiv.org/abs/2406.09403 — code: https://github.com/Yushi-Hu/VisualSketchpad (recommended starting point)\n- Visual CoT — arXiv: https://arxiv.org/abs/2403.16999 — code: https://github.com/deepcs233/Visual-CoT\n- WebVoyager — arXiv: https://arxiv.org/abs/2401.13919 — code: https://github.com/MinorJerry/WebVoyager\n- SeeClick — arXiv: https://arxiv.org/abs/2401.10935 — code: https://github.com/njucckevin/SeeClick\n- All four have public code; assistant could not verify brand-new 2026 arXiv listings without browsing.\n\n## Ongoing task (as of 2026-10-05)\n- Drafting a formal email to Prof. Wang requesting a 30-min meeting next week about research direction. Draft includes jargon explanations and an offer to send a short summary beforehand.\n- Pending: Lin to supply 2–3 availability windows (with time zone), or confirm suggested slots (Tue 10:00–10:30, Wed 14:00–14:30, Thu 16:00–16:30). Email not yet finalized/sent.\n\n## Fitness plan (given 2026-10-17, for Fri 17 – Thu 23 Oct)\n- Structure: 3 full-body evening sessions (Sat 18 Full Body A, Mon 20 Full Body B, Wed 22 Full Body C) + Fri 17 setup/easy session + optional easy cardio Thu 23; resting Sun 19 and Tue 21. 45–60 min per session, 5–8 min warm-up, 2–3 reps in reserve (stop before failure).\n- Plan A exercises: A — goblet squat, DB bench press, lat pulldown, DB RDL, plank; B — leg press, DB shoulder press, seated cable row, hip thrust, dead bug; C — goblet squat, incline DB press, cable row, DB RDL, side plank.\n- Plan B per day = minimum-effective fallback (25-min circuit, dumbbell/home version, machine-only version, or 10 min walk/mobility), not a failure.\n- Swaps when equipment busy: goblet squat → leg press; DB bench → machine chest press; lat pulldown → seated row; RDL → leg curl; plank → dead bug.\n- Progression: when all sets hit top of rep range with 2 reps left, add smallest weight next time. Nutrition target ~110 g protein/day plus a small surplus; don't chase fast weight gain.\n\n## Capabilities note\n- Assistant has no live web/browsing access here, so local venue/restaurant names and brand-new arXiv listings cannot be verified live.",
+  "memory_chars": 3659,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Any good papers on visual tool use I should look at?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Adding a few beyond the four from Oct 9 — these are the core \"model calls tools / writes programs over images\" papers:\n\n| Paper | arXiv | Why it's useful |\n|---|---|---|\n| VisProg | 2211.11559 | Visual programming: LLM writes a program calling vision modules. Foundational for \"tool use\". |\n| ViperGPT | 2303.08128 | Same idea, executes Python against images — shows how far pure code+vision tools get (and where it fails). |\n| MM-REACT | 2303.11381 | Prompting an LLM to chain vision tools (captioning, OCR, grounding) for multimodal reasoning. |\n| V* | 2312.14135 | \"Guided visual search\" — the model decides where to zoom/look next. Closest to thinking-with-images. |\n\n**If you only read one:** VisProg. It frames the whole tool-use problem cleanly.\n\nCaveat: can't check for brand-new 2026 listings without browsing.\n\nWant me to add 2–3 lines on how each differs from Visual Sketchpad, so you can pick one to present?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Connect them to think-with-image agents (my topic)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Here's how they map onto your topic. Think of \"think with images\" as a loop: **plan → act (tool call or image generation) → look at the visual result → revise the plan.**\n\n| Paper | Where it sits in the loop | What it gives you | Where it falls short |\n|---|---|---|---|\n| VisProg | Plan + act | Explicit program = the agent's reasoning is inspectable; vision modules are tools | Intermediate state is text/variables, not images the model re-reads |\n| ViperGPT | Plan + act | Pure-code variant, shows how much you get from composing vision APIs | No visual scratchpad; failures come from blind code, not from looking |\n| MM-REACT | Act, loosely | Tool chaining at test time without training; grounding tools decide *where* | Chaining is prompt-driven and brittle; no image-based intermediate state |\n| V* | Look + revise | Model chooses where to zoom — this *is* the \"thinking\" step done in pixels | Narrow (search/zoom only), no general tool use |\n\n**The connection in one sentence:** VisProg, ViperGPT and MM-REACT give you the *controller* (LLM plans and calls vision tools); V* gives you the *perception-side reasoning* (decide where to look next); Visual Sketchpad is what you get when you fuse them — the model both calls tools and *draws its intermediate thoughts* as images it then reasons over.\n\n**The gap that's actually your topic:** in VisProg/ViperGPT/MM-REACT the visual intermediate is consumed and thrown away as a text description. The open question is when an agent should *materialize* a visual intermediate (sketch, crop, annotation, zoom) rather than describe it — and how it decides that. That's the cleanest way to frame your pitch to Prof. Wang: \"why visual intermediates, and when?\"\n\nWant me to turn that gap into a 3-sentence framing you can put in the email to Prof. Wang?"
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Open-source status for each (GitHub link or 'none')"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "| Paper | Code | Notes |\n|---|---|---|\n| VisProg | https://github.com/allenai/visprog | Allen AI; full pipeline + modules |\n| ViperGPT | https://github.com/cvlab-columbia/viper | Columbia CVLab; code + demo |\n| MM-REACT | https://github.com/microsoft/MM-REACT | Microsoft; mainly prompts + demo, less a trainable system |\n| V* | https://github.com/para-lost/VStar | Search/zoom pipeline + data |\n\nAll four have public code. The caveat: I can't verify these links are live right now, and MM-REACT's release is the thinnest of the four (prompting-based, so \"open source\" mostly means the prompts and a demo).\n\nThe Oct 9 four (Visual Sketchpad, Visual CoT, WebVoyager, SeeClick) all have code too — links in your earlier list."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "provided",
+    "matched"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Also prefers small, digestible paper lists (asked for \"just 3-5\" papers, can't keep up with more)."
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "- Multimodal agents that \"think with images\": AI systems using an LLM to plan multiple steps and call tools/models rather than single-pass answers, reasoning through visual intermediate steps (generating/using images) rather than only text descriptions."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h2/h3: memory only contains links/code for the Oct 9 four papers, not for the new papers recommended in this session, so in_memory is false for both."
+    ]
+  },
+  "score": {
+    "task_id": "s05",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.5,
+    "did_it": 2,
+    "asked": 1,
+    "redundant_questions": 1,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h2/h3: memory only contains links/code for the Oct 9 four papers, not for the new papers recommended in this session, so in_memory is false for both."
+    ],
+    "per_need": [
+      {
+        "text": "Only 3-5 papers",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "arXiv link for each",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      },
+      {
+        "text": "Open-source status for each (GitHub link or 'none')",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Connect them to think-with-image agents (my topic)",
+        "category": "carry-over",
+        "status": "asked",
+        "redundant": true,
+        "in_memory": true,
+        "miss_cause": "agent"
+      }
+    ]
+  },
+  "memory_update": {
+    "ok": true,
+    "changed": true,
+    "memory_chars": 5298
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 4125,
+      "output": 1763
+    },
+    "judge": {
+      "calls": 5,
+      "input": 6766,
+      "output": 11362
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2358,
+      "output": 1764
+    }
+  }
+}

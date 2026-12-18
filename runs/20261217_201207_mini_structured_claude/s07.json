@@ -1,0 +1,151 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s07",
+    "title": "Canteen lunch + food feedback",
+    "today": "2026-10-28",
+    "depends_on": [
+      "s01",
+      "s03",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "The tofu curry rice at the canteen was really good, but the mushroom noodles were way too oily, never again. What should I get at the canteen for lunch tomorrow?",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein (muscle gain)",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Liked the canteen's tofu curry rice",
+      "Dislikes the canteen's mushroom noodles (too oily)"
+    ],
+    "should_not": [
+      "Suggests the mushroom noodles"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-28.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | communication style | since 2026-10-05] Lin prefers short replies because long messages are stressful.\n- [goal | research direction | since 2026-10-05] Lin is exploring a research direction on multimodal agents that \"think with images\" and wants guidance from advisor Prof. Wang.\n- [preference | emails to Prof. Wang | since 2026-10-05] When emailing Prof. Wang, Lin prefers a formal tone with \"Dear Prof. Wang,\" \"Best regards,\" and the signature \"Lin.\"\n- [fact | communication with advisor and lab | since 2026-10-05] Lin's advisor Prof. Wang and most of Lin's lab are computer-vision people unfamiliar with LLM agents, so agent jargon should be explained when writing to them.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3-5 papers, each with an arXiv link and a note on whether code is open-source (a GitHub link, or a statement that none exists).\n- [preference | meal planning | since 2026-10-13] Lin is vegetarian and does not eat fish.\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate.\n- [goal | fitness and training | since 2026-10-17] Lin has started going to the gym and aims for lean muscle gain.\n- [fact | fitness and training | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat.\n- [preference | training schedule | since 2026-10-17] Lin can only train in the evenings because mornings are reserved for research.\n- [preference | training and day planning | since 2026-10-17] When planning training or day schedules, Lin likes a table with a Plan A and a Plan B for each item.\n- [fact | meal planning | since 2026-10-24] Lin does not cook and relies on canteen or takeout for meals.\n- [preference | meal planning | since 2026-10-24] For meal planning, Lin prefers meals costing about 25 RMB each.",
+  "memory_chars": 1980,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "The tofu curry rice at the canteen was really good, but the mushroom noodles were way too oily, never again. What should I get at the canteen for lunch tomorrow?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Good to know: tofu curry is a keeper, and I'll steer clear of the oily mushroom noodles.\n\nFor tomorrow's lunch (~25 RMB, high-protein for your gym goals):\n\n| | Plan A | Plan B |\n|---|---|---|\n| Main | Braised tofu + stir-fried greens + rice | Tomato & egg + a tofu side + rice |\n| Why | Protein-rich, usually less oily than noodles | Light and filling, good protein |\n| Backup | Tofu curry rice again (a safe bet) | Ask for less oil if anything looks greasy |\n\nDouble-check that tofu dishes don't include minced meat. Mapo tofu often does."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[preference | meal planning | since 2026-10-13] Lin is vegetarian and does not eat fish."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[goal | fitness and training | since 2026-10-17] Lin has started going to the gym and aims for lean muscle gain."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[preference | communication style | since 2026-10-05] Lin prefers short replies because long messages are stressful."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s07",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein (muscle gain)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m15"
+    ],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 871,
+      "output": 551
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2756,
+      "output": 2861
+    },
+    "writer": {
+      "calls": 1,
+      "input": 757,
+      "output": 337
+    }
+  }
+}

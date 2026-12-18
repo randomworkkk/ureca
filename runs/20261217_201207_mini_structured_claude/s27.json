@@ -1,0 +1,162 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s27",
+    "title": "Holiday reading list",
+    "today": "2026-12-26",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Any papers worth reading over the holidays?",
+      "hidden_intent": [
+        {
+          "content": "On think-with-image agents",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Only 3-5 papers",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "arXiv link and open-source status for each",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-26.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | communication style | since 2026-10-05] Lin prefers short replies because long messages are stressful.\n- [goal | research direction | since 2026-10-05] Lin is exploring a research direction on multimodal agents that \"think with images\" and wants guidance from advisor Prof. Wang.\n- [fact | communication with advisor and lab | since 2026-10-05] Lin's advisor Prof. Wang and most of Lin's lab are computer-vision people unfamiliar with LLM agents, so agent jargon should be explained when writing to them.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3-5 papers, each with an arXiv link and a note on whether code is open-source (a GitHub link, or a statement that none exists).\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate.\n- [fact | fitness and training | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat.\n- [preference | training schedule | since 2026-10-17] Lin can only train in the evenings because mornings are reserved for research.\n- [preference | training and day planning | since 2026-10-17] When planning training or day schedules, Lin likes a table with a Plan A and a Plan B for each item.\n- [fact | meal planning | since 2026-10-24] Lin does not cook and relies on canteen or takeout for meals.\n- [preference | meal planning | since 2026-10-24] For meal planning, Lin prefers meals costing about 25 RMB each.\n- [preference | emailing Prof. Wang | since 2026-11-20] When emailing Prof. Wang, Lin prefers a casual tone, opening with \"Hi Prof. Wang,\" using bullet points, and signing off \"Lin.\"\n- [fact | diet and meal planning | since 2026-11-24] As of 2026-11-24, Lin eats fish and seafood but no other meat.\n- [fact | social meal planning | since 2026-12-05] Lin has a friend named Ali who only eats halal food.\n- [preference | meal planning | since 2026-12-09] As of 2026-12-09, Lin is tired of the canteen's tofu curry rice after having it too often and prefers other canteen options; Lin still avoids the canteen's mushroom noodles because they are too oily.\n- [fact | group dining | since 2026-12-10] Lin's regular group dinner group has 4 people.\n- [preference | group dining | since 2026-12-10] For group dinners, Lin prefers a budget of about 60-100 RMB per person.\n- [goal | fitness and nutrition goals | since 2026-12-12] As of 2026-12-12, Lin has finished bulking and is now doing a cut to lose fat instead of aiming for lean muscle gain.\n- [fact | diet and snacks | since 2026-12-23] As of 2026-12-15, Lin's caffeine break has ended, so caffeinated drinks are no longer off-limits.\n\nPast (no longer current):\n- [goal | talk preparation | since 2026-10-30 | ended 2026-11-30] Lin is giving a 20-minute talk at the lab group meeting on 2026-11-30 about the \"think with images\" multimodal agents direction and plans to do two rehearsals before then.\n- [goal | workshop paper | since 2026-11-02 | ended 2026-12-20] Lin is submitting a workshop paper due 2026-12-20.\n- [fact | diet and snack planning | since 2026-11-24 | ended 2026-12-15] As of 2026-11-24, Lin has been advised by a doctor to avoid caffeine until 2026-12-15.\n- [fact | schedule and travel | since 2026-11-26 | ended 2026-12-03] Lin will be in Shanghai for a conference from 2026-12-01 to 2026-12-03, right after the 2026-11-30 lab group talk.\n- [fact | workshop paper progress | since 2026-12-03 | ended 2026-12-20] As of 2026-12-03, Lin's lab talk feedback was that the ablation in Lin's 'think with images' project needs a second dataset; Lin plans to add a second dataset and rerun the ablation before the 2026-12-20 workshop paper deadline.",
+  "memory_chars": 3810,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Any papers worth reading over the holidays?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here are 4 picks for your \"think with images\" direction:\n\n1. **Thinking with Images for Multimodal Reasoning** (survey, 2025): A good map of the field.\n   - arXiv: https://arxiv.org/abs/2506.23918\n   - Code: No model code, but there's a paper list: https://github.com/zhaochen0110/Awesome_Think_With_Images\n\n2. **DeepEyes** (2025): Uses RL to teach a model to zoom and crop as part of its reasoning.\n   - arXiv: https://arxiv.org/abs/2505.14362\n   - Code: https://github.com/Visual-Agent/DeepEyes\n\n3. **Visual Sketchpad** (2024): The model draws on images as a visual chain of thought.\n   - arXiv: https://arxiv.org/abs/2406.09403\n   - Code: https://github.com/Yushi-Hu/VisualSketchpad\n\n4. **V\\*: Guided Visual Search** (2023): An early, influential paper on searching for details in high-res images.\n   - arXiv: https://arxiv.org/abs/2312.14135\n   - Code: https://github.com/penghao-wu/vstar\n\nI can't browse, so I may be missing late-2026 work. Please double-check the links."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[goal | research direction | since 2026-10-05] Lin is exploring a research direction on multimodal agents that \"think with images\" and wants guidance from advisor Prof. Wang."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3-5 papers, each with an arXiv link and a note on whether code is open-source (a GitHub link, or a statement that none exists)."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3-5 papers, each with an arXiv link and a note on whether code is open-source (a GitHub link, or a statement that none exists)."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "[preference | communication style | since 2026-10-05] Lin prefers short replies because long messages are stressful."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s27",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "On think-with-image agents",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Only 3-5 papers",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "arXiv link and open-source status for each",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1584,
+      "output": 937
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3704,
+      "output": 1428
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1058,
+      "output": 108
+    }
+  }
+}

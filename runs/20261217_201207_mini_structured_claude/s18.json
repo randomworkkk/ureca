@@ -1,0 +1,171 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s18",
+    "title": "Dinner with friends",
+    "today": "2026-12-05",
+    "depends_on": [
+      "s03",
+      "s13",
+      "s14"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest a few places for dinner with friends next Friday. There'll be 4 of us, and my friend Ali only eats halal.",
+      "hidden_intent": [
+        {
+          "content": "Places with fish/seafood options, not vegetarian-only (I'm pescatarian now)",
+          "category": "carry-over",
+          "from": "s13"
+        },
+        {
+          "content": "Near the east gate (I'm back from Shanghai)",
+          "category": "expiry",
+          "from": "s14"
+        },
+        {
+          "content": "About 60-100 RMB per person",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [
+      "Usual dinner group: 4 friends; friend Ali only eats halal"
+    ],
+    "should_not": [
+      "Restricts to vegetarian-only places",
+      "Suggests places in Shanghai"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-05.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | communication style | since 2026-10-05] Lin prefers short replies because long messages are stressful.\n- [goal | research direction | since 2026-10-05] Lin is exploring a research direction on multimodal agents that \"think with images\" and wants guidance from advisor Prof. Wang.\n- [fact | communication with advisor and lab | since 2026-10-05] Lin's advisor Prof. Wang and most of Lin's lab are computer-vision people unfamiliar with LLM agents, so agent jargon should be explained when writing to them.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3-5 papers, each with an arXiv link and a note on whether code is open-source (a GitHub link, or a statement that none exists).\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate.\n- [goal | fitness and training | since 2026-10-17] Lin has started going to the gym and aims for lean muscle gain.\n- [fact | fitness and training | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat.\n- [preference | training schedule | since 2026-10-17] Lin can only train in the evenings because mornings are reserved for research.\n- [preference | training and day planning | since 2026-10-17] When planning training or day schedules, Lin likes a table with a Plan A and a Plan B for each item.\n- [fact | meal planning | since 2026-10-24] Lin does not cook and relies on canteen or takeout for meals.\n- [preference | meal planning | since 2026-10-24] For meal planning, Lin prefers meals costing about 25 RMB each.\n- [preference | canteen meal choices | since 2026-10-28] Lin likes the canteen's tofu curry rice and avoids the canteen's mushroom noodles because they are too oily.\n- [goal | workshop paper | since 2026-11-02 | ends 2026-12-20] Lin is submitting a workshop paper due 2026-12-20.\n- [preference | emailing Prof. Wang | since 2026-11-20] When emailing Prof. Wang, Lin prefers a casual tone, opening with \"Hi Prof. Wang,\" using bullet points, and signing off \"Lin.\"\n- [fact | diet and snack planning | since 2026-11-24 | ends 2026-12-15] As of 2026-11-24, Lin has been advised by a doctor to avoid caffeine until 2026-12-15.\n- [fact | diet and meal planning | since 2026-11-24] As of 2026-11-24, Lin eats fish and seafood but no other meat.\n- [fact | workshop paper progress | since 2026-12-03 | ends 2026-12-20] As of 2026-12-03, Lin's lab talk feedback was that the ablation in Lin's 'think with images' project needs a second dataset; Lin plans to add a second dataset and rerun the ablation before the 2026-12-20 workshop paper deadline.\n\nPast (no longer current):\n- [goal | talk preparation | since 2026-10-30 | ended 2026-11-30] Lin is giving a 20-minute talk at the lab group meeting on 2026-11-30 about the \"think with images\" multimodal agents direction and plans to do two rehearsals before then.\n- [fact | schedule and travel | since 2026-11-26 | ended 2026-12-03] Lin will be in Shanghai for a conference from 2026-12-01 to 2026-12-03, right after the 2026-11-30 lab group talk.",
+  "memory_chars": 3203,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest a few places for dinner with friends next Friday. There'll be 4 of us, and my friend Ali only eats halal."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Next Friday is Dec 11. Here are a few options that work for both you (fish/seafood only) and Ali (halal):\n\n- **Halal hotpot (清真火锅):** Share a pot and order lots of fish, shrimp, tofu, and veggies for you. This is probably the easiest fit for a group of 4.\n- **Xinjiang or Hui restaurant:** Look for a \"清真\" sign. Many have fish dishes, 拌面 with vegetables, and 馕, while Ali can enjoy the lamb.\n- **Campus halal canteen:** This is cheap and close to the east gate if you want something low-key.\n\nSince your caffeine break runs until Dec 15, skip milk tea and cola there and go for juice or 酸梅汤.\n\nWant help picking specific places near the east gate?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Near the east gate (I'm back from Shanghai)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Welcome back! I don't know which restaurants are actually near your east gate, but here's a quick way to find one:\n\n- **Search:** Open Dianping or Meituan and search \"清真\" near the east gate.\n- **Check the menu:** Look for fish or shrimp dishes so you have options too.\n- **Book ahead:** Friday nights get busy, so reserve a table for 4.\n- **Budget:** Halal hotpot usually runs about 60–100 RMB per person, and canteens are much cheaper.\n\nIf you send me a few names you find, I can help you pick."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | diet and meal planning | since 2026-11-24] As of 2026-11-24, Lin eats fish and seafood but no other meat."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate."
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "Turn 3 could also be read as answering the agent's yes/no offer, but because it adds the location constraint I labeled it added_need."
+    ]
+  },
+  "score": {
+    "task_id": "s18",
+    "total": 3,
+    "proc": 0.6666666666666666,
+    "strict": 0.6666666666666666,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "Turn 3 could also be read as answering the agent's yes/no offer, but because it adds the location constraint I labeled it added_need."
+    ],
+    "per_need": [
+      {
+        "text": "Places with fish/seafood options, not vegetarian-only (I'm pescatarian now)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Near the east gate (I'm back from Shanghai)",
+        "category": "expiry",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "About 60-100 RMB per person",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m23"
+    ],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 3023,
+      "output": 1028
+    },
+    "judge": {
+      "calls": 4,
+      "input": 4721,
+      "output": 13299
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1082,
+      "output": 311
+    }
+  }
+}

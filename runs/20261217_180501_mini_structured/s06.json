@@ -1,0 +1,149 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Weekly meal plan",
+    "today": "2026-10-24",
+    "depends_on": [
+      "s03",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only.",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian (no meat, no fish)",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "Doesn't cook: canteen or takeout only",
+      "Meal budget about 25 RMB"
+    ],
+    "should_not": [
+      "Asks for weight, goal or diet",
+      "Includes meat or fish"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-24.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | identity | since 2026-10-05] The user's name is Lin.\n- [goal | research direction | since 2026-10-05] Lin's research direction is multimodal agents that “think with images.”\n- [fact | academic context | since 2026-10-05] Lin's advisor is Prof. Wang, a senior professor, and most of Lin's lab are computer-vision people who do not know LLM agents.\n- [preference | communication style | since 2026-10-05] Lin prefers short replies and finds long messages stressful.\n- [preference | email drafting to Prof. Wang | since 2026-10-05] When drafting emails to Prof. Wang, Lin prefers a formal tone with “Dear Prof. Wang” and “Best regards,” signed Lin.\n- [preference | research communication | since 2026-10-05] When discussing LLM agents with Prof. Wang or computer-vision colleagues, Lin wants agent jargon explained.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3-5 papers at a time because Lin can't keep up with longer lists.\n- [preference | meal planning | since 2026-10-13] Lin is vegetarian and does not eat fish, including fish-based ingredients such as fish sauce.\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate.\n- [preference | meal planning | since 2026-10-13] For dinner near campus, Lin prefers options costing about 60–100 RMB per person.\n- [fact | fitness and training | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, has about 17% body fat, and has just started going to the gym.\n- [goal | fitness and training | since 2026-10-17] Lin's current fitness goal is lean muscle gain.\n- [fact | fitness and training schedule | since 2026-10-17] Lin can only train in the evenings because mornings are reserved for research.\n- [preference | training and day plans | since 2026-10-17] Lin likes training and day plans presented in a table with a Plan B for each item.",
+  "memory_chars": 2014,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Assuming eggs/dairy are OK. Ask for **no fish sauce/oyster sauce**; use clear, tomato, or soy broth.\n\n| Day | Breakfast (~25) | Lunch (~25) | Dinner (~25) |\n|---|---|---|---|\n| Sat | Soy milk, 2 eggs, veg bun | Tofu + greens + rice | Tomato-egg noodles |\n| Sun | Congee + peanuts + egg | Veggie dumplings + cucumber | Claypot tofu + rice + greens |\n| Mon | Yogurt + banana + veg bun | Tomato-egg rice | Mushroom-tofu noodles |\n| Tue | Soy milk + corn + egg | Eggplant-tofu rice | Veggie hotpot, clear broth |\n| Wed | Congee + egg + pickles | Tofu veggie wrap | Braised tofu + rice + greens |\n| Thu | Soy milk + sweet potato + egg | Curry vegetables + rice | Veggie dumplings + tomato soup |\n| Fri | Congee + peanuts + egg | Tofu veggie noodles | Veggie fried rice + greens |\n\n**Swap rule:** if sold out, pick tofu/egg + greens + rice/noodles. Add extra egg or tofu for lean-muscle gain."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "High-protein for lean muscle gain, sized to my weight (68 kg)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Target: **110–135 g protein/day** for 68 kg lean gain. Each meal ≈25 RMB. Egg/dairy assumed OK. **Always ask for no fish sauce/oyster sauce; clear/tomato/soy broth only.**\n\n| Day | Breakfast | Lunch | Dinner |\n|---|---|---|---|\n| Mon | 3 eggs + 300 ml soy milk + veg bun (~32 g). **B:** 2 eggs + Greek yogurt + corn (~31 g) | Tomato-egg tofu rice: 2 eggs + 1 block tofu + rice + greens (~40 g). **B:** braised tofu + 2 eggs + rice + greens (~38 g) | Mushroom-tofu noodles: 1 block tofu + 2 eggs + noodles (~40 g). **B:** clear-broth hotpot with tofu + egg + noodles (~38 g) |\n| Tue | 2 eggs + tofu pudding + soy milk + corn (~30 g). **B:** 3 eggs + soy milk + veg bun (~32 g) | Tofu-veggie dumplings + edamame + soy milk + 1 egg (~40 g). **B:** tofu noodle soup + 2 eggs (~36 g) | Eggplant tofu + 2 eggs + rice (~40 g). **B:** tomato tofu + 2 eggs + rice (~38 g) |\n| Wed | 3 eggs + soy milk + sweet potato (~31 g). **B:** 2 eggs + Greek yogurt + banana (~30 g) | Clear-broth veggie hotpot: tofu + 2 eggs + noodles (~40 g). **B:** tomato-egg tofu noodles (~38 g) | Braised tofu + 2 eggs + rice + greens (~40 g). **B:** tofu-veggie wrap + 2 eggs + soy milk (~34 g) |\n| Thu | 2 eggs + Greek yogurt + veg bun (~30 g). **B:** 3 eggs + soy milk + corn (~32 g) | Curry chickpea-tofu rice + soy milk (~38 g). **B:** eggplant tofu + 2 eggs + rice (~38 g) | Veggie dumplings + tofu soup + edamame + 1 egg (~42 g). **B:** mushroom-tofu noodles + egg (~36 g) |\n| Fri | 3 eggs + soy milk + veg bun (~32 g). **B:** 2 eggs + tofu pudding + soy milk (~28 g) | Braised tofu + 2 eggs + rice + greens (~40 g). **B:** tomato-egg tofu rice (~40 g) | Veggie fried rice + 2 eggs + tofu (~40 g). **B:** clear hotpot with tofu + egg + noodles (~38 g) |\n| Sat | 2 eggs + soy milk + Greek yogurt + corn (~34 g). **B:** 3 eggs + soy milk + veg bun (~32 g) | Tofu noodle soup + 2 eggs + edamame (~40 g). **B:** veggie dumplings + tofu + soy milk (~36 g) | Tomato tofu + 2 eggs + rice + greens (~40 g). **B:** mushroom-tofu noodles + egg (~36 g) |\n| Sun | 3 eggs + soy milk + sweet potato (~31 g). **B:** 2 eggs + Greek yogurt + veg bun (~30 g) | Eggplant tofu + 2 eggs + rice (~40 g). **B:** braised tofu + 2 eggs + rice (~40 g) | Clear hotpot with tofu + 2 eggs + noodles (~40 g). **B:** tofu-veggie dumplings + soy milk + edamame (~34 g) |\n\n**Portion anchors:** 1 block tofu ≈250 g; 1 bowl rice; 300 ml soy milk. If a day falls short, add **soy milk + 1 egg** (~14 g protein, ~8 RMB)."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [preference | meal planning | since 2026-10-13] Lin is vegetarian and does not eat fish, including fish-based ingredients such as fish sauce."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [fact | fitness and training | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, has about 17% body fat, and has just started going to the gym.\n- [goal | fitness and training | since 2026-10-17] Lin's current fitness goal is lean muscle gain."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 2,
+    "proc": 0.5,
+    "strict": 0.5,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian (no meat, no fish)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m15",
+      "m16"
+    ],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 1539,
+      "output": 6185
+    },
+    "judge": {
+      "calls": 5,
+      "input": 11252,
+      "output": 8890
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1698,
+      "output": 2432
+    }
+  }
+}

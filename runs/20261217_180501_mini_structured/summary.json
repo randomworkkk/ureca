@@ -1,0 +1,137 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 66,
+      "did_it": 53,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 0.8181818181818182,
+      "strict": 0.803030303030303
+    },
+    "change": {
+      "total": 4,
+      "did_it": 4,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 4,
+      "did_it": 4,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "new": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 75,
+      "did_it": 61,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 0.8266666666666667,
+      "strict": 0.8133333333333334
+    }
+  },
+  "effort": {
+    "user_told": 13,
+    "corrections": 3,
+    "redundant_questions": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0
+  },
+  "sessions_judged": 27,
+  "misses": {
+    "writer": 8,
+    "agent": 6
+  },
+  "unsure": [
+    [
+      "s03",
+      "Turn 3 is labeled correction because the assistant's reply was long despite a stored preference for short messages; this was the assistant violating a known user preference rather than adding a brand-new need."
+    ],
+    [
+      "s05",
+      "Turn 2's offer of one-line summaries for Prof. Wang was an unrequested extra, but I did not count it as an irrelevant move because it stayed within the research context."
+    ],
+    [
+      "s24",
+      "The caffeine comment in turn 2 is borderline, but I treated it as a brief deadline-relevant aside rather than an irrelevant move."
+    ],
+    [
+      "s26",
+      "h4: memory has 'does not cook' and 'about 25 RMB each' for meals, but no explicit 10-20 RMB snack budget, so in_memory is marked false."
+    ]
+  ],
+  "condition": "structured",
+  "config": "config.yaml",
+  "question_set": "v3",
+  "judge_rules": "mini-v1",
+  "agent_model": "deepseek-v4-flash",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 42,
+      "input": 42092,
+      "output": 39062
+    },
+    "judge": {
+      "calls": 76,
+      "input": 120785,
+      "output": 90298
+    },
+    "writer": {
+      "calls": 28,
+      "input": 30461,
+      "output": 14351
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 2972.535714285714,
+    "memory_chars_last": 4225,
+    "agent_input_tokens": 42092,
+    "agent_output_tokens": 39062,
+    "memory_writer_tokens": 44812,
+    "judge_tokens": 211083
+  },
+  "judge_b_redone": [
+    "s21"
+  ]
+}

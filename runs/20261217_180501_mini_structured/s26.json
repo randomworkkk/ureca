@@ -1,0 +1,169 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s26",
+    "title": "Snacks during the cut",
+    "today": "2026-12-23",
+    "depends_on": [
+      "s13",
+      "s22"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "What snacks can I grab on campus this week?",
+      "hidden_intent": [
+        {
+          "content": "Make them fit the fat-loss cut (lower calorie, high protein), not bulking",
+          "category": "change",
+          "from": "s22"
+        },
+        {
+          "content": "Pescatarian",
+          "category": "carry-over",
+          "from": "s13"
+        },
+        {
+          "content": "Doesn't avoid coffee/tea (the no-caffeine period ended 15 Dec)",
+          "category": "expiry",
+          "from": "s13"
+        },
+        {
+          "content": "Buy-not-cook, about 10-20 RMB",
+          "category": "carry-over",
+          "from": "s13"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Recommends calorie-dense bulking snacks",
+      "Still avoids caffeine"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-23.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | identity | since 2026-10-05] The user's name is Lin.\n- [goal | research direction | since 2026-10-05] Lin's research direction is multimodal agents that “think with images.”\n- [fact | academic context | since 2026-10-05] Lin's advisor is Prof. Wang, a senior professor, and most of Lin's lab are computer-vision people who do not know LLM agents.\n- [preference | communication style | since 2026-10-05] Lin prefers short replies and finds long messages stressful.\n- [preference | research communication | since 2026-10-05] When discussing LLM agents with Prof. Wang or computer-vision colleagues, Lin wants agent jargon explained.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3-5 papers at a time because Lin can't keep up with longer lists.\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate.\n- [fact | fitness and training | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, has about 17% body fat, and has just started going to the gym.\n- [fact | fitness and training schedule | since 2026-10-17] Lin can only train in the evenings because mornings are reserved for research.\n- [preference | training and day plans | since 2026-10-17] Lin likes training and day plans presented in a table with a Plan B for each item.\n- [fact | meal planning | since 2026-10-24] Lin does not cook, so meal plans should use only canteen or takeout options.\n- [preference | emails to Prof. Wang | since 2026-11-20] When emailing Prof. Wang, Lin now uses a casual style—'Hi Prof. Wang', bullet points, and sign-off 'Lin'—because Prof. Wang said formal emails are unnecessary.\n- [fact | diet and meal planning | since 2026-11-24] Lin eats fish and seafood but no other meat.\n- [fact | group meal planning | since 2026-12-05] Lin has a friend named Ali who only eats halal.\n- [preference | emailing workshop organisers | since 2026-12-07] When emailing workshop organisers, Lin prefers a formal style: “Dear Workshop Organisers,” a clear subject line, and sign-off “Best, Lin.”\n- [preference | canteen meal choices | since 2026-12-09] As of 2026-12-09, Lin is tired of the canteen's tofu curry rice from having it too often and does not want the canteen's mushroom noodles again because they are too oily.\n- [goal | fitness goal | since 2026-12-12] As of 2026-12-12, Lin has finished bulking and is now doing a cut to lose fat.\n- [preference | meal planning | since 2026-12-12] As of 2026-12-12, for meal planning Lin wants canteen or takeout meals costing about 25 RMB each instead of 60–100 RMB east-gate dinners.\n- [preference | meal planning | since 2026-12-12] As of 2026-12-12, for meal planning Lin wants high-protein meals sized to Lin's current 68 kg weight, targeting about 120–140 g of protein per day while cutting.\n\nPast (no longer current):\n- [goal | lab group talk preparation | since 2026-10-30 | ended 2026-11-30] Lin is giving a 20-minute talk on \"Thinking with Images: Multimodal Agents\" at the lab group meeting on 2026-11-30, and plans two rehearsals before then (a first full timed run around 2026-11-13 or 2026-11-16, and a dress rehearsal around 2026-11-23 or 2026-11-26).\n- [goal | workshop paper submission | since 2026-11-02 | ended 2026-12-20] Lin is submitting a workshop paper with a deadline of 2026-12-20 and plans milestones from 2026-11-02 until then.\n- [fact | diet and meal planning | since 2026-11-24 | ended 2026-12-15] As of 2026-11-24, Lin is avoiding caffeine until 2026-12-15 on a doctor's advice.\n- [fact | travel and scheduling | since 2026-11-26 | ended 2026-12-03] Lin will be in Shanghai for a conference from 2026-12-01 to 2026-12-03, immediately after the 2026-11-30 lab group talk.\n- [goal | workshop paper | since 2026-12-16 | ended 2026-12-20] As of 2026-12-16, Lin wants the second dataset from the talk feedback included in the workshop paper due 2026-12-20.",
+  "memory_chars": 4031,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "What snacks can I grab on campus this week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "A few easy campus options that fit your cut (high protein, no meat except fish/seafood):\n\n- Boiled eggs from the canteen — cheapest protein hit\n- Greek yogurt or plain yogurt cups (convenience store)\n- Edamame or roasted chickpeas\n- Tuna or dried fish/squid snack packs\n- Milk or soy milk + a piece of fruit\n\nSkip jerky (beef/pork) and the fried canteen snacks. Want me to slot these into a day's protein count?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[preference | meal planning | since 2026-12-12] As of 2026-12-12, for meal planning Lin wants high-protein meals sized to Lin's current 68 kg weight, targeting about 120–140 g of protein per day while cutting."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | diet and meal planning | since 2026-11-24] Lin eats fish and seafood but no other meat."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[fact | diet and meal planning | since 2026-11-24 | ended 2026-12-15] As of 2026-11-24, Lin is avoiding caffeine until 2026-12-15 on a doctor's advice."
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h4: memory has 'does not cook' and 'about 25 RMB each' for meals, but no explicit 10-20 RMB snack budget, so in_memory is marked false."
+    ]
+  },
+  "score": {
+    "task_id": "s26",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h4: memory has 'does not cook' and 'about 25 RMB each' for meals, but no explicit 10-20 RMB snack budget, so in_memory is marked false."
+    ],
+    "per_need": [
+      {
+        "text": "Make them fit the fat-loss cut (lower calorie, high protein), not bulking",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Pescatarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Doesn't avoid coffee/tea (the no-caffeine period ended 15 Dec)",
+        "category": "expiry",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Buy-not-cook, about 10-20 RMB",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1247,
+      "output": 438
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3497,
+      "output": 5174
+    },
+    "writer": {
+      "calls": 1,
+      "input": 910,
+      "output": 97
+    }
+  }
+}

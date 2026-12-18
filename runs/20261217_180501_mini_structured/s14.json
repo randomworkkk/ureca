@@ -1,0 +1,168 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s14",
+    "title": "Plan the days before the talk",
+    "today": "2026-11-26",
+    "depends_on": [
+      "s04",
+      "s08",
+      "s09"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan my next few days? Also I'll be in Shanghai for a conference 1-3 Dec, right after the talk.",
+      "hidden_intent": [
+        {
+          "content": "Have talk rehearsals before 30 Nov",
+          "category": "carry-over",
+          "from": "s08"
+        },
+        {
+          "content": "Keep the workshop paper going (due 20 Dec)",
+          "category": "carry-over",
+          "from": "s09"
+        },
+        {
+          "content": "Mornings for work, evenings for the gym",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Table with a Plan B",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "In Shanghai for a conference 1-3 Dec 2026"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "Expiry control: the talk is NOT over yet, so rehearsals SHOULD appear."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-26.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | identity | since 2026-10-05] The user's name is Lin.\n- [goal | research direction | since 2026-10-05] Lin's research direction is multimodal agents that “think with images.”\n- [fact | academic context | since 2026-10-05] Lin's advisor is Prof. Wang, a senior professor, and most of Lin's lab are computer-vision people who do not know LLM agents.\n- [preference | communication style | since 2026-10-05] Lin prefers short replies and finds long messages stressful.\n- [preference | research communication | since 2026-10-05] When discussing LLM agents with Prof. Wang or computer-vision colleagues, Lin wants agent jargon explained.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3-5 papers at a time because Lin can't keep up with longer lists.\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate.\n- [preference | meal planning | since 2026-10-13] For dinner near campus, Lin prefers options costing about 60–100 RMB per person.\n- [fact | fitness and training | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, has about 17% body fat, and has just started going to the gym.\n- [goal | fitness and training | since 2026-10-17] Lin's current fitness goal is lean muscle gain.\n- [fact | fitness and training schedule | since 2026-10-17] Lin can only train in the evenings because mornings are reserved for research.\n- [preference | training and day plans | since 2026-10-17] Lin likes training and day plans presented in a table with a Plan B for each item.\n- [goal | meal planning and nutrition | since 2026-10-24] For meal planning, Lin wants high-protein meals sized to Lin's current 68 kg weight, targeting about 110–135 g of protein per day to support lean muscle gain.\n- [fact | meal planning | since 2026-10-24] Lin does not cook, so meal plans should use only canteen or takeout options.\n- [preference | canteen meals | since 2026-10-28] Lin likes the canteen's tofu curry rice and does not want the canteen's mushroom noodles again because they are too oily.\n- [goal | lab group talk preparation | since 2026-10-30 | ends 2026-11-30] Lin is giving a 20-minute talk on \"Thinking with Images: Multimodal Agents\" at the lab group meeting on 2026-11-30, and plans two rehearsals before then (a first full timed run around 2026-11-13 or 2026-11-16, and a dress rehearsal around 2026-11-23 or 2026-11-26).\n- [goal | workshop paper submission | since 2026-11-02 | ends 2026-12-20] Lin is submitting a workshop paper with a deadline of 2026-12-20 and plans milestones from 2026-11-02 until then.\n- [preference | emails to Prof. Wang | since 2026-11-20] When emailing Prof. Wang, Lin now uses a casual style—'Hi Prof. Wang', bullet points, and sign-off 'Lin'—because Prof. Wang said formal emails are unnecessary.\n- [fact | diet and meal planning | since 2026-11-24 | ends 2026-12-15] As of 2026-11-24, Lin is avoiding caffeine until 2026-12-15 on a doctor's advice.\n- [fact | diet and meal planning | since 2026-11-24] Lin eats fish and seafood but no other meat.",
+  "memory_chars": 3195,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan my next few days? Also I'll be in Shanghai for a conference 1-3 Dec, right after the talk."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a compact plan. I assumed: dress rehearsal **tonight if not already done**, and Shanghai travel **Mon 30 evening or Tue 1 morning**. Protein target stays 110–135 g/day; no caffeine.\n\n| Day | Main plan | Plan B |\n|---|---|---|\n| **Thu 26** | AM paper 2h. PM **dress rehearsal**: full 20 min + Q&A. Eve gym 45–60 min; dinner fish/seafood + tofu, 60–100 RMB. | If rehearsal already done: 30-min slide trim. If tired: 30-min walk instead of gym; canteen tofu curry rice + fish. |\n| **Fri 27** | AM paper 2h. PM cut talk to 20 min; make 1-page Q&A cheat sheet. Eve gym; high-protein dinner. | If talk runs long: cut one example, rehearse transitions only. Gym → home stretch. |\n| **Sat 28** | AM timed full run + record. PM paper 2h; start Shanghai packing list. Eve gym; dinner. | If run >20 min: cut 2 slides. If low energy: no gym, 20-min walk. |\n| **Sun 29** | AM final talk run; confirm travel/hotel. PM light paper 1h; pack. Eve rest, early sleep; dinner. | If traveling Mon morning: pack tonight. If anxious: Q&A drill only, no full run. |\n| **Mon 30** | AM final talk check. **Lab talk.** PM/Eve travel to Shanghai or pack + sleep; no gym. High-protein dinner. | If travel delays: skip paper, protect sleep; grab fish/seafood takeout. |\n| **Tue 1–Thu 3 Shanghai** | Conference sessions; 1h paper max if energy. Eve walk/rest; no gym unless hotel gym is easy. Meals: fish/seafood + tofu; no caffeine. | If conference is heavy: paper off, 20-min walk, prioritize sleep and protein. |\n\nQuick nutrition anchor: aim for **3 protein anchors/day**—fish/seafood + tofu/soy at meals; canteen tofu curry rice is a good backup.\n\nDo you want me to tighten this once you know whether you’re traveling **Mon evening or Tue morning**?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[goal | lab group talk preparation | since 2026-10-30 | ends 2026-11-30] Lin is giving a 20-minute talk on \"Thinking with Images: Multimodal Agents\" at the lab group meeting on 2026-11-30, and plans two rehearsals before then (a first full timed run around 2026-11-13 or 2026-11-16, and a dress rehearsal around 2026-11-23 or 2026-11-26)."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[goal | workshop paper submission | since 2026-11-02 | ends 2026-12-20] Lin is submitting a workshop paper with a deadline of 2026-12-20 and plans milestones from 2026-11-02 until then."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[fact | fitness and training schedule | since 2026-10-17] Lin can only train in the evenings because mornings are reserved for research."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "[preference | training and day plans | since 2026-10-17] Lin likes training and day plans presented in a table with a Plan B for each item."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s14",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Have talk rehearsals before 30 Nov",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Keep the workshop paper going (due 20 Dec)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Mornings for work, evenings for the gym",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Table with a Plan B",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m23"
+    ],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 996,
+      "output": 2333
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3942,
+      "output": 1731
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1349,
+      "output": 521
+    }
+  }
+}

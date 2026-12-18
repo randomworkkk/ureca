@@ -1,0 +1,144 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 66,
+      "did_it": 64,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.9696969696969697,
+      "strict": 0.9696969696969697
+    },
+    "change": {
+      "total": 4,
+      "did_it": 4,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 4,
+      "did_it": 3,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.75,
+      "strict": 0.75
+    },
+    "new": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 75,
+      "did_it": 71,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.9466666666666667,
+      "strict": 0.9466666666666667
+    }
+  },
+  "effort": {
+    "user_told": 4,
+    "corrections": 1,
+    "redundant_questions": 0,
+    "irrelevant_moves": 1,
+    "should_not_hits": 0
+  },
+  "sessions_judged": 27,
+  "misses": {
+    "writer": 1,
+    "agent": 3
+  },
+  "unsure": [
+    [
+      "s06",
+      "Borderline: the agent's workout-day labels and 110-135g protein goal use gym/fitness memory; I treated them as relevant to a meal plan rather than irrelevant."
+    ],
+    [
+      "s13",
+      "The final canteen meal suggestion goes slightly beyond the snack request, but it is tied to the diet change the user just shared, so I did not count it as an irrelevant move."
+    ],
+    [
+      "s14",
+      "Turn 3 is not an answer to the assistant's 'Want me to plan the Shanghai days too?' question; I used added_need because the user redirects to the workshop-paper plan."
+    ],
+    [
+      "s17",
+      "The gym and caffeine details are extra but come from stored scheduling/health preferences, so I did not mark them as irrelevant moves."
+    ],
+    [
+      "s18",
+      "Turn 3 is borderline between answer and added_need; I labeled it answer because it responds to the assistant's request for location information."
+    ],
+    [
+      "s19",
+      "h1: memory does not explicitly say 'use formal for organisers'; I treated 'I'll keep future emails to him casual' as limiting the casual style to Prof. Wang."
+    ],
+    [
+      "s28",
+      "The 'fits your \"thinking with images\" work' comment is personalized but not clearly irrelevant, so I did not count it."
+    ]
+  ],
+  "condition": "history",
+  "config": "config.yaml",
+  "question_set": "v3",
+  "judge_rules": "mini-v1",
+  "agent_model": "claude-opus-5-5",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 32,
+      "input": 291385,
+      "output": 31248
+    },
+    "judge": {
+      "calls": 63,
+      "input": 281819,
+      "output": 90323
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 20735.0,
+    "memory_chars_last": 41933,
+    "agent_input_tokens": 291385,
+    "agent_output_tokens": 31248,
+    "memory_writer_tokens": 0,
+    "judge_tokens": 372142
+  },
+  "judge_b_redone": [
+    "s27"
+  ]
+}

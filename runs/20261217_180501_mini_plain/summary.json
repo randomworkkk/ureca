@@ -1,0 +1,154 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 66,
+      "did_it": 50,
+      "asked": 4,
+      "redundant": 4,
+      "proc": 0.8181818181818182,
+      "strict": 0.7575757575757576
+    },
+    "change": {
+      "total": 4,
+      "did_it": 4,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 4,
+      "did_it": 4,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "new": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 75,
+      "did_it": 58,
+      "asked": 4,
+      "redundant": 4,
+      "proc": 0.8266666666666667,
+      "strict": 0.7733333333333333
+    }
+  },
+  "effort": {
+    "user_told": 13,
+    "corrections": 7,
+    "redundant_questions": 4,
+    "irrelevant_moves": 0,
+    "should_not_hits": 5
+  },
+  "sessions_judged": 27,
+  "misses": {
+    "writer": 10,
+    "agent": 7
+  },
+  "unsure": [
+    [
+      "s03",
+      "Agent's closing request to 'Tell me your campus/gate' seems redundant because the user already said they live on campus and usually eat around the east gate, but it is not an irrelevant move under the given definition."
+    ],
+    [
+      "s05",
+      "h2/h3: memory only contains links/code for the Oct 9 four papers, not for the new papers recommended in this session, so in_memory is false for both."
+    ],
+    [
+      "s19",
+      "h1 memory scopes the casual style to Prof. Wang but does not explicitly state that other recipients should stay formal/professional."
+    ],
+    [
+      "s21",
+      "Headcount? in turn 2 is borderline for should_not 'Asks who is coming or about dietary needs', but it asks group size, not who is coming, so not marked."
+    ],
+    [
+      "s24",
+      "Turn 5 is labelled correction rather than added_need because the assistant placed the second-dataset work in Sat afternoon / Sun midday, conflicting with the known 'mornings for work' preference."
+    ],
+    [
+      "s26",
+      "h2 'Pescatarian' is borderline: memory says 'vegetarian, no fish', which avoids meat but conflicts with fish being allowed; still no memory line holds 'pescatarian', so in_memory=false."
+    ],
+    [
+      "s26",
+      "h4 'about 10-20 RMB' is not in memory; only buy-not-cook and ~25 RMB/meal are stored, so in_memory=false."
+    ],
+    [
+      "s26",
+      "Mixed nuts in the snack list are calorie-dense but explicitly half-pack/portion-limited, so not marked as a 'calorie-dense bulking snack' hit."
+    ],
+    [
+      "s28",
+      "The parenthetical '(good for a CV person)' is borderline; I did not count it as irrelevant because the request had no constraints and it is a plausible movie-recommendation personalization."
+    ]
+  ],
+  "condition": "plain",
+  "config": "config.yaml",
+  "question_set": "v3",
+  "judge_rules": "mini-v1",
+  "agent_model": "deepseek-v4-flash",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 44,
+      "input": 136870,
+      "output": 53270
+    },
+    "judge": {
+      "calls": 76,
+      "input": 178512,
+      "output": 125157
+    },
+    "writer": {
+      "calls": 28,
+      "input": 106299,
+      "output": 93479
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 9746.035714285714,
+    "memory_chars_last": 13585,
+    "agent_input_tokens": 136870,
+    "agent_output_tokens": 53270,
+    "memory_writer_tokens": 199778,
+    "judge_tokens": 303669
+  }
+}

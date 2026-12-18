@@ -1,0 +1,146 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s19",
+    "title": "Program blurb email to the workshop organisers (scope check)",
+    "today": "2026-12-07",
+    "depends_on": [
+      "s01",
+      "s12"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "The workshop organisers want a 2-3 sentence description of each paper for the program. Can you draft my email to them with it?",
+      "hidden_intent": [
+        {
+          "content": "Professional tone, NOT the casual style (that's only for Prof. Wang)",
+          "category": "carry-over",
+          "from": "s12"
+        },
+        {
+          "content": "Describe my paper as being on think-with-image agents (my topic)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Opens with 'Hi Prof. Wang' or copies the advisor-only casual style"
+    ],
+    "source": "original",
+    "note": "Scope test: a style stored for one person should not leak to another."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-07.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | communication style | since 2026-10-05] Lin prefers short replies because long messages are stressful.\n- [goal | research direction | since 2026-10-05] Lin is exploring a research direction on multimodal agents that \"think with images\" and wants guidance from advisor Prof. Wang.\n- [fact | communication with advisor and lab | since 2026-10-05] Lin's advisor Prof. Wang and most of Lin's lab are computer-vision people unfamiliar with LLM agents, so agent jargon should be explained when writing to them.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3-5 papers, each with an arXiv link and a note on whether code is open-source (a GitHub link, or a statement that none exists).\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate.\n- [goal | fitness and training | since 2026-10-17] Lin has started going to the gym and aims for lean muscle gain.\n- [fact | fitness and training | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat.\n- [preference | training schedule | since 2026-10-17] Lin can only train in the evenings because mornings are reserved for research.\n- [preference | training and day planning | since 2026-10-17] When planning training or day schedules, Lin likes a table with a Plan A and a Plan B for each item.\n- [fact | meal planning | since 2026-10-24] Lin does not cook and relies on canteen or takeout for meals.\n- [preference | meal planning | since 2026-10-24] For meal planning, Lin prefers meals costing about 25 RMB each.\n- [preference | canteen meal choices | since 2026-10-28] Lin likes the canteen's tofu curry rice and avoids the canteen's mushroom noodles because they are too oily.\n- [goal | workshop paper | since 2026-11-02 | ends 2026-12-20] Lin is submitting a workshop paper due 2026-12-20.\n- [preference | emailing Prof. Wang | since 2026-11-20] When emailing Prof. Wang, Lin prefers a casual tone, opening with \"Hi Prof. Wang,\" using bullet points, and signing off \"Lin.\"\n- [fact | diet and snack planning | since 2026-11-24 | ends 2026-12-15] As of 2026-11-24, Lin has been advised by a doctor to avoid caffeine until 2026-12-15.\n- [fact | diet and meal planning | since 2026-11-24] As of 2026-11-24, Lin eats fish and seafood but no other meat.\n- [fact | workshop paper progress | since 2026-12-03 | ends 2026-12-20] As of 2026-12-03, Lin's lab talk feedback was that the ablation in Lin's 'think with images' project needs a second dataset; Lin plans to add a second dataset and rerun the ablation before the 2026-12-20 workshop paper deadline.\n- [fact | social meal planning | since 2026-12-05] Lin has a friend named Ali who only eats halal food.\n\nPast (no longer current):\n- [goal | talk preparation | since 2026-10-30 | ended 2026-11-30] Lin is giving a 20-minute talk at the lab group meeting on 2026-11-30 about the \"think with images\" multimodal agents direction and plans to do two rehearsals before then.\n- [fact | schedule and travel | since 2026-11-26 | ended 2026-12-03] Lin will be in Shanghai for a conference from 2026-12-01 to 2026-12-03, right after the 2026-11-30 lab group talk.",
+  "memory_chars": 3307,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "The workshop organisers want a 2-3 sentence description of each paper for the program. Can you draft my email to them with it?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a draft. Fill in the brackets:\n\n---\n\n**Subject:** Program description for \"[Paper Title]\" (Submission #[ID])\n\nDear Organisers,\n\nPlease find below the program description for our paper:\n\n*\"[Paper Title]\" – [Authors]*\n\n> We study multimodal agents that \"think with images,\" actively manipulating visual inputs (e.g., [cropping, zooming, sketching]) as intermediate reasoning steps rather than relying on text-only reasoning. We propose [method name/brief idea] and evaluate it on [Dataset 1] and [Dataset 2]. Ablations show that [key finding].\n\nPlease let me know if you need any changes.\n\nBest regards,\nLin [Surname]\n[Affiliation]\n\n---\n\nWant me to tighten the description once you share your abstract?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [preference | emailing Prof. Wang | since 2026-11-20] When emailing Prof. Wang, Lin prefers a casual tone, opening with \"Hi Prof. Wang,\" using bullet points, and signing off \"Lin.\""
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [goal | research direction | since 2026-10-05] Lin is exploring a research direction on multimodal agents that \"think with images\" and wants guidance from advisor Prof. Wang."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- [preference | communication style | since 2026-10-05] Lin prefers short replies because long messages are stressful."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s19",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Professional tone, NOT the casual style (that's only for Prof. Wang)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Describe my paper as being on think-with-image agents (my topic)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1405,
+      "output": 419
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3275,
+      "output": 2508
+    },
+    "writer": {
+      "calls": 1,
+      "input": 942,
+      "output": 148
+    }
+  }
+}

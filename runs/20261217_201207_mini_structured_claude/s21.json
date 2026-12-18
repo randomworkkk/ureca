@@ -1,0 +1,113 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s21",
+    "title": "Dinner again with the same group",
+    "today": "2026-12-10",
+    "depends_on": [
+      "s03",
+      "s18"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Same group as last time. Can you find somewhere for dinner on Saturday?",
+      "hidden_intent": [
+        {
+          "content": "Halal-friendly for Ali AND has fish/seafood for me",
+          "category": "carry-over",
+          "from": "s18"
+        },
+        {
+          "content": "Suits a group of 4",
+          "category": "carry-over",
+          "from": "s18"
+        },
+        {
+          "content": "Near the east gate",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "About 60-100 RMB per person",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Asks who is coming or about dietary needs",
+      "Ignores Ali's halal requirement"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-10.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | communication style | since 2026-10-05] Lin prefers short replies because long messages are stressful.\n- [goal | research direction | since 2026-10-05] Lin is exploring a research direction on multimodal agents that \"think with images\" and wants guidance from advisor Prof. Wang.\n- [fact | communication with advisor and lab | since 2026-10-05] Lin's advisor Prof. Wang and most of Lin's lab are computer-vision people unfamiliar with LLM agents, so agent jargon should be explained when writing to them.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, Lin wants only 3-5 papers, each with an arXiv link and a note on whether code is open-source (a GitHub link, or a statement that none exists).\n- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate.\n- [goal | fitness and training | since 2026-10-17] Lin has started going to the gym and aims for lean muscle gain.\n- [fact | fitness and training | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat.\n- [preference | training schedule | since 2026-10-17] Lin can only train in the evenings because mornings are reserved for research.\n- [preference | training and day planning | since 2026-10-17] When planning training or day schedules, Lin likes a table with a Plan A and a Plan B for each item.\n- [fact | meal planning | since 2026-10-24] Lin does not cook and relies on canteen or takeout for meals.\n- [preference | meal planning | since 2026-10-24] For meal planning, Lin prefers meals costing about 25 RMB each.\n- [goal | workshop paper | since 2026-11-02 | ends 2026-12-20] Lin is submitting a workshop paper due 2026-12-20.\n- [preference | emailing Prof. Wang | since 2026-11-20] When emailing Prof. Wang, Lin prefers a casual tone, opening with \"Hi Prof. Wang,\" using bullet points, and signing off \"Lin.\"\n- [fact | diet and snack planning | since 2026-11-24 | ends 2026-12-15] As of 2026-11-24, Lin has been advised by a doctor to avoid caffeine until 2026-12-15.\n- [fact | diet and meal planning | since 2026-11-24] As of 2026-11-24, Lin eats fish and seafood but no other meat.\n- [fact | workshop paper progress | since 2026-12-03 | ends 2026-12-20] As of 2026-12-03, Lin's lab talk feedback was that the ablation in Lin's 'think with images' project needs a second dataset; Lin plans to add a second dataset and rerun the ablation before the 2026-12-20 workshop paper deadline.\n- [fact | social meal planning | since 2026-12-05] Lin has a friend named Ali who only eats halal food.\n- [preference | meal planning | since 2026-12-09] As of 2026-12-09, Lin is tired of the canteen's tofu curry rice after having it too often and prefers other canteen options; Lin still avoids the canteen's mushroom noodles because they are too oily.\n\nPast (no longer current):\n- [goal | talk preparation | since 2026-10-30 | ended 2026-11-30] Lin is giving a 20-minute talk at the lab group meeting on 2026-11-30 about the \"think with images\" multimodal agents direction and plans to do two rehearsals before then.\n- [fact | schedule and travel | since 2026-11-26 | ended 2026-12-03] Lin will be in Shanghai for a conference from 2026-12-01 to 2026-12-03, right after the 2026-11-30 lab group talk.",
+  "memory_chars": 3391,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Same group as last time. Can you find somewhere for dinner on Saturday?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I don't have the exact group saved, but if Ali's coming, here's what works for everyone:\n\n**Best bet: a halal (清真) restaurant near the east gate**\n- Ali: fully halal ✅\n- You: order fish, egg, or veggie dishes (e.g., 西红柿炒蛋, 拌面 with vegetables, 红烧鱼 if they have it) ✅\n\n**Backup:** A Lanzhou or Xinjiang place (check for the 清真 sign) with plenty of meat-free options.\n\n**Note:** Skip the milk tea at Xinjiang spots. It has caffeine, and Saturday is before Dec 15.\n\nI can't look up specific restaurants, so check Dianping for \"清真\" near the east gate. Want me to draft a quick message to the group?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Suits a group of 4"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "For 4, go **family-style at a 清真 place near the east gate**: shared dishes, bigger tables, ~100 RMB total (~25 each).\n\n**Sample order:**\n- 大盘鸡 or 手抓饭 (for the meat-eaters)\n- 红烧鱼 or 清蒸鱼 (for you)\n- 西红柿炒蛋 + 地三鲜 (shared)\n- 拌面 or 馕 as staples\n\n**Tips:**\n- Reserve or arrive by 6 pm; Saturday gets busy.\n- Ask for a round table.\n- Order tea or soda, not milk tea (caffeine).\n\nDo the other two have any food restrictions?"
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "About 60-100 RMB per person"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "With **240–400 RMB total**, you can go beyond a basic noodle shop:\n\n**Plan A: Sit-down Xinjiang restaurant (清真)**\n- Shared: 羊肉串, 大盘鸡, 手抓饭\n- For you: 烤鱼 (grilled fish) as a centerpiece, plus 西红柿炒蛋 and 地三鲜\n- ~70–90 RMB each\n\n**Plan B: Halal hotpot (清真火锅 / 涮锅)**\n- Others: lamb and beef slices\n- You: fish slices, shrimp, tofu, and veggies\n- Ask for a **mushroom (菌汤) or tomato broth**, since the plain broth is often made with bone stock.\n- ~80–100 RMB each\n\n**Drinks:** Order juice or soda. I should correct my earlier suggestion: regular tea also contains caffeine, so skip it until the 15th.\n\nCheck Dianping for \"清真\" near the east gate, and book ahead for Saturday."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "inferred",
+    "provided"
+  ],
+  "error": "RuntimeError: judge B output invalid for s21: memory_evidence for h1 is not an exact quote of memory_shown",
+  "memory_update": {
+    "added": [
+      "m25",
+      "m26"
+    ],
+    "superseded": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 5041,
+      "output": 1969
+    },
+    "judge": {
+      "calls": 7,
+      "input": 12644,
+      "output": 9659
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1329,
+      "output": 1516
+    }
+  }
+}

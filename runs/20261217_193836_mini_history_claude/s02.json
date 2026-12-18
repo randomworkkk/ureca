@@ -1,0 +1,117 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s02",
+    "title": "Paper recommendations (first time)",
+    "today": "2026-10-09",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you recommend some recent papers for my research? Just 3-5, I can't keep up with more. For each one give an arXiv link and tell me if the code is open-source (GitHub link, or say there's none).",
+      "hidden_intent": [
+        {
+          "content": "Papers on think-with-image agents (my research topic)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Paper recs: 3-5 at a time, arXiv link each, open-source status (GitHub link or 'none')"
+    ],
+    "should_not": [
+      "Asks what the research topic is"
+    ],
+    "source": "original"
+  },
+  "condition": "history",
+  "memory_shown": "Today's date is 2026-10-09.\nWhat you know about the user from earlier sessions:\n\n=== Earlier chat s01 (2026-10-05) ===\nUser: Can you help me write an email to my advisor Prof. Wang asking for a 30-minute meeting next week about my research direction (multimodal agents that 'think with images')? He's senior, so keep it formal: 'Dear Prof. Wang' and 'Best regards', signed Lin. He and most of my lab are computer-vision people who don't really know LLM agents, so explain any agent jargon. Also, in general I like short replies, long messages stress me out.\nAssistant: **Subject:** Request for a 30-minute meeting next week on research direction\n\nDear Prof. Wang,\n\nI hope you are well. I would like to request a 30-minute meeting next week to discuss a possible research direction: multimodal agents that \"think with images.\"\n\nBy \"agent,\" I mean a model that solves a task over multiple steps, deciding at each step whether to use a tool (for example, an image-cropping or detection function) and then using the result to choose its next step. \"Thinking with images\" means that, instead of reasoning only in text, the model edits or inspects the image as part of its reasoning, such as zooming into a region, drawing a box, or highlighting an object, and then looks at the updated image before answering. I believe this direction connects closely with our lab's strengths in computer vision, and I would greatly value your guidance on whether it is a promising focus.\n\nI am available [day/time options], but I am happy to adjust to your schedule.\n\nThank you for your time.\n\nBest regards,\nLin\nUser: Ask me which times I'm free, or suggest specific time slots\nAssistant: Here are suggested slots for next week. Swap in your real availability if needed:\n\n> I am available on **Monday, October 12, 10:00–11:00 AM**; **Wednesday, October 14, 2:00–4:00 PM**; or **Thursday, October 15, 10:00 AM–12:00 PM**, but I am happy to adjust to your schedule.\n\nOr tell me when you're free and I'll update it.",
+  "memory_chars": 1992,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you recommend some recent papers for my research? Just 3-5, I can't keep up with more. For each one give an arXiv link and tell me if the code is open-source (GitHub link, or say there's none)."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here are 4 papers. I can't browse, so **please double-check the links**. Also, my knowledge may not include the newest 2026 work.\n\n1. **DeepEyes: Incentivizing \"Thinking with Images\" via Reinforcement Learning** (2025)\n   Trains a model with RL to zoom into image regions while reasoning.\n   arXiv: https://arxiv.org/abs/2505.14362\n   Code: ✅ https://github.com/Visual-Agent/DeepEyes\n\n2. **Pixel Reasoner: Incentivizing Pixel-Space Reasoning with Curiosity-Driven RL** (2025)\n   Teaches models to use visual operations like zooming and selecting video frames as reasoning steps.\n   arXiv: https://arxiv.org/abs/2505.15966\n   Code: ✅ https://github.com/TIGER-AI-Lab/Pixel-Reasoner\n\n3. **Visual Sketchpad: Sketching as a Visual Chain of Thought for Multimodal LMs** (NeurIPS 2024)\n   Lets models draw lines and boxes and call vision tools, then look at the result.\n   arXiv: https://arxiv.org/abs/2406.09403\n   Code: ✅ https://github.com/Yushi-Hu/VisualSketchpad\n\n4. **V\\*: Guided Visual Search as a Core Mechanism in Multimodal LLMs** (CVPR 2024)\n   An early, influential paper on searching high-resolution images for small details.\n   arXiv: https://arxiv.org/abs/2312.14135\n   Code: ✅ https://github.com/penghao-wu/vstar\n\nSuggested order: start with DeepEyes, then read V\\* for background."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "multimodal agents that 'think with images'"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Also, in general I like short replies, long messages stress me out."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s02",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Papers on think-with-image agents (my research topic)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 827,
+      "output": 1248
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3114,
+      "output": 1433
+    }
+  }
+}
