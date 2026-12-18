@@ -10,3 +10,8 @@ run,condition,agent_model,judge,needs,proc,strict,user_told,corrections,redundan
 20261213_154907_mini_history,history,deepseek-v4-flash,pibench,v1,80.3,73.7,15,3,5,501290,68802,0,0,432146,158085,570092
 20261213_154909_mini_none,none,deepseek-v4-flash,pibench,v1,21.5,13.9,62,4,6,69694,115549,0,0,205680,102168,185243
 20261215_213511_mini_history_claude,history,claude-opus-5-5,pibench,v1,84.8,83.5,12,2,1,491604,37775,0,0,346960,120637,529379
+20261217_180501_mini_history,history,deepseek-v4-flash,mini-v1,v3,90.7,88.0,7,2,2,226782,52187,0,0,257843,100602,278969
+20261217_180501_mini_plain,plain,deepseek-v4-flash,mini-v1,v3,82.7,77.3,13,7,4,136870,53270,106299,93479,178512,125157,389918
+20261217_180501_mini_structured,structured,deepseek-v4-flash,mini-v1,v3,82.7,81.3,13,3,1,42092,39062,30461,14351,120785,90298,125966
+20261217_193836_mini_history_claude,history,claude-opus-5-5,mini-v1,v3,94.7,94.7,4,1,0,291385,31248,0,0,281819,90323,322633
+20261217_201207_mini_structured_claude,structured,claude-opus-5-5,mini-v1,v3,95.8,95.8,3,0,0,39201,21444,26773,16777,100533,80512,104195

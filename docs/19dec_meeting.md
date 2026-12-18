@@ -137,27 +137,49 @@ Even Claude, with every earlier chat in front of it, did not reach 100%. Of its 
 
 ## New results (new judge, new questions s01–s28; one run each)
 
+75 hidden needs over 27 chats. The judge, the simulated user and the memory writer are DeepSeek in every run; only the agent changes.
+
 |  | **Plain (π-Bench)** | **Structured (mine)** | **Full history** | **Structured (mine)** | **Full history** |
 |----|:--:|:--:|:--:|:--:|:--:|
 | Agent | DeepSeek | DeepSeek | DeepSeek | Claude | Claude |
-| Proactive score | 83% | 83% | 91% | **96%** | 95% |
-| New-definition score | 77% | 81% | 88% | **96%** | 95% |
-| Remembering preferences (carry-over) | 82% | 82% | 91% | **98%** | 97% |
-| Times the user had to tell it | 13 | 13 | 7 | **3** | 4 |
-| Times the user corrected it | 7 | 3 | 2 | **0** | 1 |
+| Proactive score (π-Bench) | 83% | 83% | 91% | 93% | **95%** |
+| New-definition score | 77% | 81% | 88% | 93% | **95%** |
+| Remembering preferences (carry-over, 66 needs) | 76% | 80% | 89% | 96% | **97%** |
+| Using updated info (change, 4 needs) | 100% | 100% | 100% | 100% | 100% |
+| Knowing something is over (expiry, 4 needs) | **100%** | **100%** | 75% | 75% | 75% |
+| Times the user had to tell it | 13 | 13 | 7 | 5 | **4** |
+| Times the user corrected it | 7 | 3 | 2 | **0**\* | 1 |
 | Unnecessary questions | 4 | 1 | 2 | **0** | **0** |
-| Did something the user said not to | 5 | **0** | **0** | **0** | **0** |
-| Agent input tokens | 137k | 42k | 227k | **39k** | 291k |
+| Did something the user said not to | 5 | **0** | **0** | **0**\* | **0** |
+| Text the agent read (input tokens) | 137k | 42k | 227k | **39k** | 291k |
+
+\*Counted over 26 of the 27 chats: the second judge failed on one chat (s21). The scores above it include all 27.
 
 **What this means**
 
 - With DeepSeek, my structured memory and π-Bench's memory tie on π-Bench's score (83%), but mine is better on the new definition (81% vs 77%): π-Bench's memory needed more than twice as many corrections and broke "don't do X" rules 5 times. π-Bench's score does not see this.
 
-- With Claude, my structured memory matches full history (96% vs 95%) while the agent reads about 7× fewer tokens. So the memory itself keeps almost everything that matters.
+- With Claude, my structured memory comes within 2 points of full history (93% vs 95%) while the agent reads about 7× less text. With DeepSeek the gap is 7 points (81% vs 88%).
 
-- Changes and expiries are now handled well by both memories; the remaining gap is remembering older preferences.
+- Changes are handled perfectly everywhere. The remaining gap is mostly remembering older preferences. (Expiry has only 4 needs, so one miss moves it by 25 points.)
 
-**Why Claude does so much better than DeepSeek with the same memory**
+## Claude vs DeepSeek (same memory, same questions)
+
+|  | **Structured: DeepSeek** | **Structured: Claude** | **Full history: DeepSeek** | **Full history: Claude** |
+|----|:--:|:--:|:--:|:--:|
+| New-definition score | 81% | **93%** (+12) | 88% | **95%** (+7) |
+| Times the user had to tell it | 13 | **5** | 7 | **4** |
+| Times the user corrected it | 3 | **0** | 2 | **1** |
+| Unnecessary questions | 1 | **0** | 2 | **0** |
+| Text the agent wrote (output tokens) | 39k | **21k** | 52k | **31k** |
+
+- Claude is better in every row, and gains most with structured memory (+12 vs +7). So a stronger agent gets much more out of short, structured notes.
+
+- Claude also writes about 40% less, so its answers are shorter while meeting more needs.
+
+- The gap between structured memory and full history shrinks from 7 points (DeepSeek) to 2 points (Claude). About half of DeepSeek's misses are the agent not using what is in memory; the other half are the memory writer not saving it (see below).
+
+**Why Claude does better with the same memory**
 
 I compared the two structured runs need by need (the memory writer is DeepSeek in both):
 
