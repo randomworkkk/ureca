@@ -133,15 +133,47 @@ Even Claude, with every earlier chat in front of it, did not reach 100%. Of its 
 
 **d) The agent model**
 
-- New runs use Claude (Opus 5.5) as the agent, so the misses that are left say more about memory than about a weak model. The judge and the simulated user are still DeepSeek.
+- New runs use both DeepSeek and Claude (Opus 5.5) as the agent, to see how much depends on the model. The judge, the simulated user and the memory writer are always DeepSeek.
+
+## New results (new judge, new questions s01–s28; one run each)
+
+|  | **Plain (π-Bench)** | **Structured (mine)** | **Full history** | **Structured (mine)** | **Full history** |
+|----|:--:|:--:|:--:|:--:|:--:|
+| Agent | DeepSeek | DeepSeek | DeepSeek | Claude | Claude |
+| Proactive score | 83% | 83% | 91% | **96%** | 95% |
+| New-definition score | 77% | 81% | 88% | **96%** | 95% |
+| Remembering preferences (carry-over) | 82% | 82% | 91% | **98%** | 97% |
+| Times the user had to tell it | 13 | 13 | 7 | **3** | 4 |
+| Times the user corrected it | 7 | 3 | 2 | **0** | 1 |
+| Unnecessary questions | 4 | 1 | 2 | **0** | **0** |
+| Did something the user said not to | 5 | **0** | **0** | **0** | **0** |
+| Agent input tokens | 137k | 42k | 227k | **39k** | 291k |
+
+**What this means**
+
+- With DeepSeek, my structured memory and π-Bench's memory tie on π-Bench's score (83%), but mine is better on the new definition (81% vs 77%): π-Bench's memory needed more than twice as many corrections and broke "don't do X" rules 5 times. π-Bench's score does not see this.
+
+- With Claude, my structured memory matches full history (96% vs 95%) while the agent reads about 7× fewer tokens. So the memory itself keeps almost everything that matters.
+
+- Changes and expiries are now handled well by both memories; the remaining gap is remembering older preferences.
+
+**Why Claude does so much better than DeepSeek with the same memory**
+
+I compared the two structured runs need by need (the memory writer is DeepSeek in both):
+
+- **Using the memory (6 of DeepSeek's 13 misses).** The information was in memory, but DeepSeek gave a generic answer. Claude applied it: e.g. in an email to her computer-vision advisor it explained the agent terms in a few words; in a meal plan it set protein to her 68 kg and put a snack before evening gym.
+
+- **Saving the memory (7 misses).** The same DeepSeek writer saved different things in the two runs. In the DeepSeek run it dropped "arXiv link and open-source status for each paper" until very late, and wrongly replaced the group-dinner budget with the daily-meal budget. In the Claude run it saved both properly. The writer seems to react to how clearly the agent's replies spell things out, so it is the less reliable part.
+
+**What I tried:** a stronger "harness" for DeepSeek, i.e. clearer instructions. The agent is told to go through every note and apply each one that fits; the writer is told to also save formats, budgets and to-dos, and not to replace an entry meant for a different situation. Built, not yet tested.
 
 ## Caveats
 
 - One run per condition, so differences of 1–2 points are noise. I will repeat each 3 times and report the average and spread.
 
-- The first results used DeepSeek as the assistant; new runs use Claude. Results may still differ for other models.
+- Results depend a lot on the agent model (see New results).
 
-- The judges are AIs. I hand-checked all 13 misses in one Claude run and fixed the judge (see 4a). I still need to spot-check the new judge on other runs.
+- The judges are AIs. I hand-checked all 13 misses in one Claude run and fixed the judge (see "Changes to the judge and the questions"). I still need to spot-check the new judge on other runs.
 
 - The test set is small (156 needs) and was written by me, so it is used for development. π-Bench will be the final test, and I won't tune anything on it.
 
@@ -149,15 +181,15 @@ Even Claude, with every earlier chat in front of it, did not reach 100%. Of its 
 
 **Next**
 
-- Re-run every condition on the new questions with the new judge and Claude as the agent, including a "no memory at all" run as the floor.
+- Test the new DeepSeek harness: tune on chats s01–s28, then check on s29–s58 (chats it was not tuned on), so the gain is not just fitted to these questions.
 
-- Repeat each run 3 times and report the average and spread.
+- Repeat runs (3 each) and report the average and spread.
 
 **Further ahead**
 
-- Start the improvement loop: an AI "researcher" reads the failures, suggests one change to the memory design each round, and keeps it only if the scores improve. First targets: expiry, and facts the memory writer forgot to save.
-
 - Final test on π-Bench (chat tasks only), comparing π-Bench's memory, mine, and no memory.
+
+- On hold: an automatic improvement loop (an AI "researcher" that changes the memory design each round). With Claude there is little left to improve, and it is not yet clear what it should target for DeepSeek.
 
 ## Question for Prof
 
