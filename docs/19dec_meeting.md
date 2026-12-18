@@ -187,7 +187,7 @@ I compared the two structured runs need by need (the memory writer is DeepSeek i
 
 - **Saving the memory (7 misses).** The same DeepSeek writer saved different things in the two runs. In the DeepSeek run it dropped "arXiv link and open-source status for each paper" until very late, and wrongly replaced the group-dinner budget with the daily-meal budget. In the Claude run it saved both properly. The writer seems to react to how clearly the agent's replies spell things out, so it is the less reliable part.
 
-**What I tried:** a stronger "harness" for DeepSeek, i.e. clearer instructions. The agent is told to go through every note and apply each one that fits; the writer is told to also save formats, budgets and to-dos, and not to replace an entry meant for a different situation. Built, not yet tested.
+**What I built next:** a stronger "harness" for DeepSeek, i.e. clearer instructions. The agent is told to go through every note and apply each one that fits; the writer is told to also save formats, budgets and to-dos, and not to replace an entry meant for a different situation. Built, not yet tested.
 
 ## Caveats
 
@@ -199,11 +199,25 @@ I compared the two structured runs need by need (the memory writer is DeepSeek i
 
 - The test set is small (156 needs) and was written by me, so it is used for development. π-Bench will be the final test, and I won't tune anything on it.
 
+## My direction
+
+- **Goal:** make my structured memory with DeepSeek as good as full history with DeepSeek, or at least much closer. Right now it is 81% vs 88% (new definition).
+
+- **Why DeepSeek:** with Claude the gap is already small (93% vs 95%), so there is little left to show. With DeepSeek the gap is 7 points, and memory has to do more of the work, so a better memory design shows up clearly.
+
+- **Why it matters:** if short structured notes can match pasting in every earlier chat, you get the same proactivity while reading far less text (42k vs 227k input tokens with DeepSeek), and the cost does not keep growing as chats pile up.
+
+- **Where the gap comes from:** about half of DeepSeek's misses are the agent not using what is in memory, and half are the memory writer not saving it. So I will work on both: how the notes are shown to the agent, and what the writer saves.
+
 ## Next steps
 
 **Next**
 
-- Test the new DeepSeek harness: tune on chats s01–s28, then check on s29–s58 (chats it was not tuned on), so the gain is not just fitted to these questions.
+- Test the new DeepSeek harness (clearer instructions for the agent and the writer) and see how much of the 7-point gap it closes.
+
+- Tune on chats s01–s28, then check on s29–s58 (chats it was not tuned on), so the gain is not just fitted to these questions.
+
+- Check on two new made-up users that are being written now: one who changes their mind often, and one who deals with many different people. This tests whether the memory design works beyond Lin.
 
 - Repeat runs (3 each) and report the average and spread.
 
@@ -211,7 +225,7 @@ I compared the two structured runs need by need (the memory writer is DeepSeek i
 
 - Final test on π-Bench (chat tasks only), comparing π-Bench's memory, mine, and no memory.
 
-- On hold: an automatic improvement loop (an AI "researcher" that changes the memory design each round). With Claude there is little left to improve, and it is not yet clear what it should target for DeepSeek.
+- Maybe: an automatic improvement loop (an AI "researcher" that changes the memory design each round). On hold for now; it now has a clear target (close the gap to full history with DeepSeek), so I may restart it if hand-tuning stalls.
 
 ## Question for Prof
 
