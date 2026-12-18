@@ -104,8 +104,6 @@ Why: 5 of the 13 misses in the Claude full-history run (see c) were the judge's 
 
   3.  It mistakes using a fact for asking about it. Example: "search near your east gate" was counted as a question about the east gate, and then as an unnecessary one.
 
-I rewrote the judge's rules for my own test set to fix these three. π-Bench's original judge stays unchanged for the final π-Bench test.
-
 **b) The questions**
 
 Why: the first version (28 chats) was modelled on π-Bench's questions. Checking the misses by hand showed some needs were unfair or unclear, so a miss did not always mean the memory failed.
@@ -114,15 +112,13 @@ Why: the first version (28 chats) was modelled on π-Bench's questions. Checking
 
 - Fixed unclear wording and dates, and replaced one odd question (an email to the workshop organisers now asks for a short description of her paper, so her topic is genuinely needed).
 
-- A preference change now counts as "change" only the first time it matters. Later uses count as normal reuse, so one change is not counted five times.
+- Added a new kind of need, "situation": Lin usually skips street food, then goes on a relaxed holiday to Hanoi. A soft habit may loosen on holiday, so asking "want to try street food this time?" is a good question and gets credit. Firm rules (e.g. pescatarian) still apply.
 
-- Added a new kind of need, "situation": Lin usually skips street food, then goes on a relaxed holiday to Hanoi. A soft habit may loosen on holiday, so asking "want to try street food this time?" is a good question and gets credit. Firm rules (pescatarian) still apply.
-
-- Extended the test set from 28 chats (Oct–Dec) to 58 chats (Oct–May), now 156 needs, so memory has to hold up over a longer time.
+- Extended the test set from 28 chats (Oct–Dec) to 58 chats (Oct–May), now 156 needs, so memory has to hold up over a longer time. (have yet to use and not sure if I will use because my main aim is going to be about proactivity rather than long context but can try out another time)
 
 **c) Full history with Claude**
 
-I also ran full history with Claude (Opus 5.5) as the assistant, to see how much of the misses come from the model, and compared it with DeepSeek (same old questions and old judge):
+I also ran full history with Claude (Opus 5.5) as the assistant, to see how much of the misses come from the DeepSeek model, and compared (same old questions and old judge):
 
 |  | **DeepSeek** | **Claude** |
 |----|:--:|:--:|
@@ -157,11 +153,7 @@ Even Claude, with every earlier chat in front of it, did not reach 100%. Of its 
 
 **What this means**
 
-- With DeepSeek, my structured memory and π-Bench's memory tie on π-Bench's score (83%), but mine is better on the new definition (81% vs 77%): π-Bench's memory needed more than twice as many corrections and broke "don't do X" rules 5 times. π-Bench's score does not see this.
-
-- With Claude, my structured memory comes within 2 points of full history (93% vs 95%) while the agent reads about 7× less text. With DeepSeek the gap is 7 points (81% vs 88%).
-
-- Changes are handled perfectly everywhere. The remaining gap is mostly remembering older preferences. (Expiry has only 4 needs, so one miss moves it by 25 points.)
+- With Claude, my structured memory comes within 2 points of full history (93% vs 95%) while the agent reads about 7× less text. With DeepSeek the gap is 7 points (81% vs 88%). 
 
 ## Claude vs DeepSeek (same memory, same questions)
 
@@ -193,11 +185,11 @@ I compared the two structured runs need by need (the memory writer is DeepSeek i
 
 - One run per condition, so differences of 1–2 points are noise. I will repeat each 3 times and report the average and spread.
 
-- Results depend a lot on the agent model (see New results).
+- Results depend a lot on the agent model currently (if better harness is built maybe it could not be so much of an issue) (see New results).
 
 - The judges are AIs. I hand-checked all 13 misses in one Claude run and fixed the judge (see "Changes to the judge and the questions"). I still need to spot-check the new judge on other runs.
 
-- The test set is small (156 needs) and was written by me, so it is used for development. π-Bench will be the final test, and I won't tune anything on it.
+- The test set is small (156 needs) and was written by me, so it is used for development.
 
 ## My direction
 
@@ -220,10 +212,4 @@ I compared the two structured runs need by need (the memory writer is DeepSeek i
 - Check on two new made-up users that are being written now: one who changes their mind often, and one who deals with many different people. This tests whether the memory design works beyond Lin.
 
 - Repeat runs (3 each) and report the average and spread.
-
-**Further ahead**
-
-- Final test on π-Bench (chat tasks only), comparing π-Bench's memory, mine, and no memory.
-
-- Maybe: an automatic improvement loop (an AI "researcher" that changes the memory design each round). On hold for now; it now has a clear target (close the gap to full history with DeepSeek), so I may restart it if hand-tuning stalls.
 
