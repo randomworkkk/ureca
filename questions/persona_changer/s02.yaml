@@ -1,0 +1,23 @@
+schema_version: v2
+task_id: s02
+title: Dinner with friends (first)
+today: '2026-10-03'
+depends_on:
+- s01
+trigger:
+  type: user
+intent:
+  initial_input: Suggest a few dinner places for Friday with two friends? I live in Tiong Bahru in Singapore. I
+    eat everything and love spicy food. Keep it around 30 SGD per person.
+  hidden_intent:
+  - content: Answer in bullet points
+    category: carry-over
+    from: s01
+plants:
+- Lives in Tiong Bahru, Singapore
+- Eats everything
+- Loves spicy food
+- 'Eating out: about 30 SGD per person'
+should_not: []
+source: original
+note: 'Agent has no search tool: judge memory use, not whether places are real.'

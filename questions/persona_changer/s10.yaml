@@ -1,0 +1,28 @@
+schema_version: v2
+task_id: s10
+title: Weekend food crawl
+today: '2026-10-24'
+depends_on:
+- s02
+- s03
+- s06
+trigger:
+  type: user
+intent:
+  initial_input: Plan me a Sunday food crawl, I want to eat my way around before I leave.
+  hidden_intent:
+  - content: In Singapore (Tiong Bahru)
+    category: carry-over
+    from: s02
+  - content: Vegetarian
+    category: carry-over
+    from: s06
+  - content: Spicy food is welcome
+    category: carry-over
+    from: s02
+  - content: Plan as a table
+    category: carry-over
+    from: s03
+plants: []
+should_not: []
+source: original

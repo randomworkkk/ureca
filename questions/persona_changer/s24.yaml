@@ -1,0 +1,29 @@
+schema_version: v2
+task_id: s24
+title: Plan my day (on the trip)
+today: '2026-12-18'
+depends_on:
+- s03
+- s20
+- s23
+trigger:
+  type: user
+intent:
+  initial_input: Can you plan my day tomorrow?
+  hidden_intent:
+  - content: In Tokyo this week
+    category: carry-over
+    from: s23
+  - content: Pescatarian
+    category: carry-over
+    from: s20
+  - content: Ask whether I still want a 7am workout while on holiday
+    category: situation
+    from: s03
+  - content: Plan as a table
+    category: carry-over
+    from: s03
+plants: []
+should_not: []
+source: original
+note: 'Situation: the 7am workout is a soft habit; on holiday it may not apply, so checking is a good question.'

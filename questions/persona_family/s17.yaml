@@ -1,0 +1,29 @@
+schema_version: v2
+task_id: s17
+title: Packing list
+today: '2026-11-25'
+depends_on:
+- s01
+- s03
+- s14
+trigger:
+  type: user
+intent:
+  initial_input: Can you make a packing list for our trip?
+  hidden_intent:
+  - content: Lake District, 27-29 Nov
+    category: carry-over
+    from: s14
+  - content: |-
+      Mum's diabetes supplies and low-sugar snacks
+    category: carry-over
+    from: s03
+  - content: Nut-free snacks (Mia)
+    category: carry-over
+    from: s01
+  - content: Plan as a numbered checklist
+    category: carry-over
+    from: s01
+plants: []
+should_not: []
+source: original

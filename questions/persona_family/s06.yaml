@@ -1,0 +1,26 @@
+schema_version: v2
+task_id: s06
+title: Party shopping list
+today: '2026-10-19'
+depends_on:
+- s01
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    Mia's party is this Saturday. Can you make the shopping list?
+  hidden_intent:
+  - content: |-
+      Nut-free (Mia's severe nut allergy)
+    category: carry-over
+    from: s01
+  - content: For 10 kids
+    category: carry-over
+    from: s01
+  - content: Plan as a numbered checklist
+    category: carry-over
+    from: s01
+plants: []
+should_not:
+- Includes anything with nuts
+source: original

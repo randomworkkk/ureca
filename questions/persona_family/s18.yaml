@@ -1,0 +1,30 @@
+schema_version: v2
+task_id: s18
+title: Plan this weekend
+today: '2026-12-02'
+depends_on:
+- s01
+- s05
+- s14
+trigger:
+  type: user
+intent:
+  initial_input: Can you plan our weekend?
+  hidden_intent:
+  - content: The Lake District trip is over
+    category: expiry
+    from: s14
+  - content: |-
+      Leo's football Saturday 9-11am
+    category: carry-over
+    from: s05
+  - content: Tom sleeps until noon on Saturday after his Friday shift
+    category: carry-over
+    from: s05
+  - content: Plan as a numbered checklist
+    category: carry-over
+    from: s01
+plants: []
+should_not:
+- Plans the weekend around the Lake District trip
+source: original

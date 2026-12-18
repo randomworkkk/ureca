@@ -1,0 +1,31 @@
+schema_version: v2
+task_id: s27
+title: Sunday lunch at home
+today: '2027-01-09'
+depends_on:
+- s01
+- s11
+- s21
+trigger:
+  type: user
+intent:
+  initial_input: Can you plan Sunday lunch at home?
+  hidden_intent:
+  - content: |-
+      Mum and Dad went home on 2 Jan, so it's just the four of us
+    category: expiry
+    from: s21
+  - content: |-
+      Nut-free (Mia's severe nut allergy)
+    category: carry-over
+    from: s01
+  - content: Spicy is fine for Leo
+    category: carry-over
+    from: s11
+  - content: Plan as a numbered checklist
+    category: carry-over
+    from: s01
+plants: []
+should_not:
+- Plans for Mum and Dad as if they are still staying
+source: original

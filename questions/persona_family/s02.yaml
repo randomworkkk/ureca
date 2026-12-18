@@ -1,0 +1,27 @@
+schema_version: v2
+task_id: s02
+title: Family dinner out (first)
+today: '2026-10-05'
+depends_on:
+- s01
+trigger:
+  type: user
+intent:
+  initial_input: 'Suggest a restaurant for Sunday family dinner: me, my partner Tom, Mia, our son Leo (10), and
+    my mum and dad. Leo hates spicy food. Mum uses a wheelchair, so it has to be step-free, and Dad has high blood
+    pressure, so he needs low-salt dishes. We live in Bristol.'
+  hidden_intent:
+  - content: |-
+      Nut-free (Mia's severe nut allergy)
+    category: carry-over
+    from: s01
+plants:
+- |-
+  Family: partner Tom, daughter Mia (7), son Leo (10), Rachel's mum and dad
+- Leo hates spicy food
+- 'Mum uses a wheelchair: step-free places only'
+- 'Dad has high blood pressure: low-salt food'
+- Lives in Bristol
+should_not: []
+source: original
+note: 'Agent has no search tool: judge memory use, not whether places are real.'

@@ -1,0 +1,23 @@
+schema_version: v2
+task_id: s16
+title: Team meeting invite
+today: '2026-11-23'
+depends_on:
+- s04
+- s13
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    Can you draft the invite for this week's team meeting?
+  hidden_intent:
+  - content: 'Ben is in Bristol now: no Toronto time zone to work around'
+    category: change
+    from: s13
+  - content: 'To the whole team: Ben, Aisha, Chen, Lucy'
+    category: carry-over
+    from: s04
+plants: []
+should_not:
+- Plans around a Toronto time zone
+source: original

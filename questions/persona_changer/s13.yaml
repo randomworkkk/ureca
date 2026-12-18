@@ -1,0 +1,30 @@
+schema_version: v2
+task_id: s13
+title: Last day in Singapore
+today: '2026-11-06'
+depends_on:
+- s02
+- s03
+- s06
+- s09
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    It's my last full day here. Can you plan it?
+  hidden_intent:
+  - content: 'Flight to Melbourne is tomorrow (8 Nov): leave time to pack'
+    category: carry-over
+    from: s09
+  - content: In Singapore (Tiong Bahru)
+    category: carry-over
+    from: s02
+  - content: Vegetarian
+    category: carry-over
+    from: s06
+  - content: Plan as a table
+    category: carry-over
+    from: s03
+plants: []
+should_not: []
+source: original

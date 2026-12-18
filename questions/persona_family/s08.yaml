@@ -1,0 +1,19 @@
+schema_version: v2
+task_id: s08
+title: |-
+  Email to Leo's teacher (first)
+today: '2026-10-26'
+depends_on: []
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    Write an email to Leo's teacher, Mr Hall, saying Leo will miss school on Friday for a dentist appointment. I always sign my emails 'Best wishes, Rachel'.
+  hidden_intent: []
+plants:
+- |-
+  Leo's teacher: Mr Hall
+- |-
+  Signs emails 'Best wishes, Rachel'
+should_not: []
+source: original

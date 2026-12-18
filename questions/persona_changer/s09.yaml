@@ -1,0 +1,21 @@
+schema_version: v2
+task_id: s09
+title: 'Big news: moving (set-up)'
+today: '2026-10-20'
+depends_on:
+- s01
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    Big news: I got a new job at Koala Media in Melbourne! My last day at Brightwave is 6 Nov, I fly out 8 Nov, and I start on 16 Nov. I'll be living in Fitzroy. Can you make me a moving checklist?
+  hidden_intent:
+  - content: Answer in bullet points
+    category: carry-over
+    from: s01
+plants:
+- 'New job: Koala Media, Melbourne, starts 16 Nov 2026'
+- Last day at Brightwave 6 Nov; flies to Melbourne 8 Nov
+- Will live in Fitzroy, Melbourne
+should_not: []
+source: original

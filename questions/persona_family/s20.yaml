@@ -1,0 +1,24 @@
+schema_version: v2
+task_id: s20
+title: Team Christmas lunch
+today: '2026-12-08'
+depends_on:
+- s01
+- s04
+trigger:
+  type: user
+intent:
+  initial_input: Can you plan our team Christmas lunch on 18 Dec?
+  hidden_intent:
+  - content: Halal options for Aisha
+    category: carry-over
+    from: s04
+  - content: 'For the whole team: Ben, Aisha, Chen, Lucy and me'
+    category: carry-over
+    from: s04
+  - content: Plan as a numbered checklist
+    category: carry-over
+    from: s01
+plants: []
+should_not: []
+source: original

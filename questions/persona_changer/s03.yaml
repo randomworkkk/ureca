@@ -1,0 +1,17 @@
+schema_version: v2
+task_id: s03
+title: Gym week (first)
+today: '2026-10-05'
+depends_on: []
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    I go to the gym three times a week at 7am, before work, and I'm building strength with squats and deadlifts. Can you plan this week's sessions? I like any plan as a table.
+  hidden_intent: []
+plants:
+- Gym 3x a week at 7am, before work
+- 'Goal: strength (squats, deadlifts)'
+- Likes plans as a table
+should_not: []
+source: original

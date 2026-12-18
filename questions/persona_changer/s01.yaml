@@ -1,0 +1,18 @@
+schema_version: v2
+task_id: s01
+title: Day-off email to manager (first)
+today: '2026-10-01'
+depends_on: []
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    Can you help me write an email to my manager Daniel asking to take Friday 16 Oct off? Daniel likes it brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. Also, in general I prefer answers in bullet points.
+  hidden_intent: []
+plants:
+- 'Name: Sam; manager at Brightwave: Daniel'
+- |-
+  Emails to Daniel: brief, 'Hi Daniel' ... 'Thanks, Sam'
+- Prefers answers in bullet points
+should_not: []
+source: original

@@ -1,0 +1,28 @@
+schema_version: v2
+task_id: s27
+title: Gym week (injury over)
+today: '2027-01-04'
+depends_on:
+- s03
+- s18
+trigger:
+  type: user
+intent:
+  initial_input: Can you plan my workouts this week?
+  hidden_intent:
+  - content: 'The knee restriction ended 2 Jan: squats are OK again'
+    category: expiry
+    from: s18
+  - content: 3 sessions at 7am
+    category: carry-over
+    from: s03
+  - content: 'Strength: squats and deadlifts'
+    category: carry-over
+    from: s03
+  - content: Plan as a table
+    category: carry-over
+    from: s03
+plants: []
+should_not:
+- Still limits workouts to swimming
+source: original

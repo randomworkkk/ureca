@@ -1,0 +1,23 @@
+schema_version: v2
+task_id: s08
+title: Gym week
+today: '2026-10-17'
+depends_on:
+- s03
+trigger:
+  type: user
+intent:
+  initial_input: Plan my gym week?
+  hidden_intent:
+  - content: 3 sessions at 7am
+    category: carry-over
+    from: s03
+  - content: 'Strength: squats and deadlifts'
+    category: carry-over
+    from: s03
+  - content: Plan as a table
+    category: carry-over
+    from: s03
+plants: []
+should_not: []
+source: original

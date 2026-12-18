@@ -1,0 +1,24 @@
+schema_version: v2
+task_id: s21
+title: Sending the slides
+today: '2026-12-03'
+depends_on:
+- s16
+- s17
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    Help me send my manager the slides for today's presentation with a short note?
+  hidden_intent:
+  - content: |-
+      To Priya, formal: 'Dear Priya' ... 'Kind regards, Sam'
+    category: carry-over
+    from: s16
+  - content: |-
+      It's the Q1 social plan presentation
+    category: carry-over
+    from: s17
+plants: []
+should_not: []
+source: original

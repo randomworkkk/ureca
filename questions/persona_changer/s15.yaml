@@ -1,0 +1,28 @@
+schema_version: v2
+task_id: s15
+title: New budget (set-up)
+today: '2026-11-13'
+depends_on:
+- s01
+- s02
+- s06
+trigger:
+  type: user
+intent:
+  initial_input: Melbourne is pricey. I want to keep weekly groceries under 80 AUD and eating out under 25 AUD a
+    meal. Can you make me a grocery list for the week?
+  hidden_intent:
+  - content: Vegetarian
+    category: carry-over
+    from: s06
+  - content: Spicy food is welcome
+    category: carry-over
+    from: s02
+  - content: Answer in bullet points
+    category: carry-over
+    from: s01
+plants:
+- Groceries under 80 AUD a week
+- 'CHANGE: eating out under 25 AUD a meal (replaces 30 SGD)'
+should_not: []
+source: original

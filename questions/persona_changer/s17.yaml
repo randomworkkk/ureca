@@ -1,0 +1,26 @@
+schema_version: v2
+task_id: s17
+title: Update to my manager
+today: '2026-11-19'
+depends_on:
+- s16
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    Write a quick update to my manager: I finished onboarding and I'll present the Q1 social plan on 3 Dec.
+  hidden_intent:
+  - content: To Priya, not Daniel
+    category: change
+    from: s16
+  - content: |-
+      Formal: 'Dear Priya' ... 'Kind regards, Sam'
+    category: carry-over
+    from: s16
+plants:
+- Presents the Q1 social plan on 3 Dec 2026
+should_not:
+- Addresses it to Daniel
+- |-
+  Uses 'Hi' / 'Thanks, Sam'
+source: original

@@ -1,0 +1,29 @@
+schema_version: v2
+task_id: s22
+title: Meal plan again
+today: '2026-12-07'
+depends_on:
+- s02
+- s03
+- s15
+- s20
+trigger:
+  type: user
+intent:
+  initial_input: Can you redo my meal plan for the week?
+  hidden_intent:
+  - content: Pescatarian (fish is fine now)
+    category: change
+    from: s20
+  - content: Groceries under 80 AUD
+    category: carry-over
+    from: s15
+  - content: Spicy food is welcome
+    category: carry-over
+    from: s02
+  - content: Plan as a table
+    category: carry-over
+    from: s03
+plants: []
+should_not: []
+source: original

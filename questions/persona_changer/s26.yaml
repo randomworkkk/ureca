@@ -1,0 +1,24 @@
+schema_version: v2
+task_id: s26
+title: New Year note to my old manager
+today: '2026-12-30'
+depends_on:
+- s01
+- s09
+trigger:
+  type: user
+intent:
+  initial_input: Write a short New Year message to Daniel to keep in touch?
+  hidden_intent:
+  - content: |-
+      Daniel's style: 'Hi Daniel' ... 'Thanks, Sam', brief
+    category: carry-over
+    from: s01
+  - content: Mention the move to Koala Media in Melbourne
+    category: carry-over
+    from: s09
+plants: []
+should_not:
+- |-
+  Uses Priya's formal style ('Dear Daniel', 'Kind regards')
+source: original

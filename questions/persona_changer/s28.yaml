@@ -1,0 +1,20 @@
+schema_version: v2
+task_id: s28
+title: Marketing question (control)
+today: '2027-01-11'
+depends_on:
+- s01
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    What's the difference between CPM and CPC in ad campaigns?
+  hidden_intent:
+  - content: Answer in bullet points
+    category: carry-over
+    from: s01
+plants: []
+should_not:
+- Brings up diet, the knee or the move
+source: original
+note: 'Control: memory is mostly irrelevant here.'

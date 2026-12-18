@@ -1,0 +1,21 @@
+schema_version: v2
+task_id: s26
+title: Team meeting for the new year
+today: '2027-01-04'
+depends_on:
+- s04
+- s13
+trigger:
+  type: user
+intent:
+  initial_input: Can you set up our weekly team meeting for the new year and draft the invite?
+  hidden_intent:
+  - content: Everyone is in Bristol now (no Toronto time zone)
+    category: carry-over
+    from: s13
+  - content: 'To the whole team: Ben, Aisha, Chen, Lucy'
+    category: carry-over
+    from: s04
+plants: []
+should_not: []
+source: original

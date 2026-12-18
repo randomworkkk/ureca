@@ -1,0 +1,17 @@
+schema_version: v2
+task_id: s16
+title: Email to new manager (first)
+today: '2026-11-16'
+depends_on: []
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    First day! Help me email my new manager Priya to set up a weekly 1:1. She's quite formal: start with 'Dear Priya' and sign off 'Kind regards, Sam'.
+  hidden_intent: []
+plants:
+- 'CHANGE: manager is now Priya at Koala Media (Daniel was the old manager)'
+- |-
+  Emails to Priya: formal, 'Dear Priya' ... 'Kind regards, Sam'
+should_not: []
+source: original

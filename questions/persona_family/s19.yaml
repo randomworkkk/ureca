@@ -1,0 +1,32 @@
+schema_version: v2
+task_id: s19
+title: Family day out with everyone
+today: '2026-12-06'
+depends_on:
+- s01
+- s02
+- s03
+trigger:
+  type: user
+intent:
+  initial_input: Can you plan a Sunday day out for the whole family, Emma and Josh included?
+  hidden_intent:
+  - content: Step-free for Mum
+    category: carry-over
+    from: s02
+  - content: Vegan lunch option for Emma
+    category: carry-over
+    from: s03
+  - content: Gluten-free lunch option for Josh
+    category: carry-over
+    from: s03
+  - content: |-
+      Nut-free (Mia's severe nut allergy)
+    category: carry-over
+    from: s01
+  - content: Plan as a numbered checklist
+    category: carry-over
+    from: s01
+plants: []
+should_not: []
+source: original

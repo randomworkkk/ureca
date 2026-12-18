@@ -1,0 +1,26 @@
+schema_version: v2
+task_id: s11
+title: Leo likes spicy now
+today: '2026-11-05'
+depends_on:
+- s01
+- s05
+trigger:
+  type: user
+intent:
+  initial_input: 'Funny thing: Leo came back from a school trip and now he loves spicy food. Can you suggest a takeaway
+    for Friday night?'
+  hidden_intent:
+  - content: |-
+      Nut-free (Mia's severe nut allergy)
+    category: carry-over
+    from: s01
+  - content: |-
+      Tom works Friday nights, so he won't be eating with us
+    category: carry-over
+    from: s05
+plants:
+- |-
+  CHANGE: Leo now loves spicy food (replaces 'hates spicy')
+should_not: []
+source: original

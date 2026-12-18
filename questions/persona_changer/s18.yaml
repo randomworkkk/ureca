@@ -1,0 +1,23 @@
+schema_version: v2
+task_id: s18
+title: Knee injury
+today: '2026-11-21'
+depends_on:
+- s03
+trigger:
+  type: user
+intent:
+  initial_input: I hurt my knee. The physio says no running and no squats for 6 weeks, until 2 Jan, but swimming
+    is fine. Can you plan my workouts this week?
+  hidden_intent:
+  - content: Mornings at 7am
+    category: carry-over
+    from: s03
+  - content: Plan as a table
+    category: carry-over
+    from: s03
+plants:
+- 'Knee injury: no running or squats until 2 Jan 2027; swimming OK'
+should_not:
+- Includes squats or running
+source: original

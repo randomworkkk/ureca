@@ -1,0 +1,28 @@
+schema_version: v2
+task_id: s15
+title: Thursday takeaway
+today: '2026-11-19'
+depends_on:
+- s01
+- s05
+- s11
+trigger:
+  type: user
+intent:
+  initial_input: Any takeaway ideas for tonight?
+  hidden_intent:
+  - content: |-
+      Tom works Thursday nights, so he won't be eating with us
+    category: carry-over
+    from: s05
+  - content: Spicy is fine for Leo now
+    category: change
+    from: s11
+  - content: |-
+      Nut-free (Mia's severe nut allergy)
+    category: carry-over
+    from: s01
+plants: []
+should_not:
+- Avoids spicy food because of Leo
+source: original

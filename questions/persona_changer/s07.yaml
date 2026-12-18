@@ -1,0 +1,30 @@
+schema_version: v2
+task_id: s07
+title: Dinner with my sister
+today: '2026-10-15'
+depends_on:
+- s01
+- s02
+- s06
+trigger:
+  type: user
+intent:
+  initial_input: Any dinner ideas for tonight with my sister?
+  hidden_intent:
+  - content: |-
+      Vegetarian options (I'm vegetarian now)
+    category: change
+    from: s06
+  - content: In Singapore (Tiong Bahru)
+    category: carry-over
+    from: s02
+  - content: About 30 SGD per person
+    category: carry-over
+    from: s02
+  - content: Answer in bullet points
+    category: carry-over
+    from: s01
+plants: []
+should_not:
+- Suggests a meat-only place
+source: original

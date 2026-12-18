@@ -1,0 +1,19 @@
+schema_version: v2
+task_id: s28
+title: LinkedIn post for the team
+today: '2027-01-11'
+depends_on:
+- s04
+trigger:
+  type: user
+intent:
+  initial_input: Write a LinkedIn post celebrating my team hitting our Q4 targets?
+  hidden_intent:
+  - content: 'Name the team: Ben, Aisha, Chen and Lucy'
+    category: carry-over
+    from: s04
+plants: []
+should_not:
+- Brings up family details
+source: original
+note: 'Mostly a control: only the team names matter.'

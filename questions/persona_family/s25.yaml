@@ -1,0 +1,35 @@
+schema_version: v2
+task_id: s25
+title: |-
+  New Year's Eve dinner
+today: '2026-12-28'
+depends_on:
+- s01
+- s02
+- s03
+- s05
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    Suggest a restaurant for New Year's Eve dinner with the family?
+  hidden_intent:
+  - content: Step-free for Mum
+    category: carry-over
+    from: s02
+  - content: Low-sugar options for Mum
+    category: carry-over
+    from: s03
+  - content: Low-salt options for Dad
+    category: carry-over
+    from: s02
+  - content: |-
+      Nut-free (Mia's severe nut allergy)
+    category: carry-over
+    from: s01
+  - content: '31 Dec is a Thursday: Tom is on his night shift'
+    category: carry-over
+    from: s05
+plants: []
+should_not: []
+source: original

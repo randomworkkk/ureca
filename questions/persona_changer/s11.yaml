@@ -1,0 +1,20 @@
+schema_version: v2
+task_id: s11
+title: Goodbye email to the team
+today: '2026-10-30'
+depends_on:
+- s09
+trigger:
+  type: user
+intent:
+  initial_input: Can you write a goodbye email to my team at Brightwave?
+  hidden_intent:
+  - content: Last day is 6 Nov
+    category: carry-over
+    from: s09
+  - content: Moving to Koala Media in Melbourne
+    category: carry-over
+    from: s09
+plants: []
+should_not: []
+source: original

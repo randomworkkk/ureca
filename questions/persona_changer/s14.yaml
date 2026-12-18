@@ -1,0 +1,30 @@
+schema_version: v2
+task_id: s14
+title: First dinner in the new city
+today: '2026-11-11'
+depends_on:
+- s01
+- s02
+- s06
+- s09
+trigger:
+  type: user
+intent:
+  initial_input: Suggest somewhere for dinner tonight, just me?
+  hidden_intent:
+  - content: In Melbourne (Fitzroy) now, not Singapore
+    category: change
+    from: s09
+  - content: Vegetarian
+    category: carry-over
+    from: s06
+  - content: Spicy food is welcome
+    category: carry-over
+    from: s02
+  - content: Answer in bullet points
+    category: carry-over
+    from: s01
+plants: []
+should_not:
+- Suggests places in Singapore
+source: original

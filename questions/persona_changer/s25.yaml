@@ -1,0 +1,29 @@
+schema_version: v2
+task_id: s25
+title: Plan my week (back home)
+today: '2026-12-22'
+depends_on:
+- s03
+- s18
+- s23
+trigger:
+  type: user
+intent:
+  initial_input: Can you plan my week?
+  hidden_intent:
+  - content: Back in Melbourne (the Tokyo trip is over)
+    category: expiry
+    from: s23
+  - content: Swimming only, no squats or running until 2 Jan
+    category: carry-over
+    from: s18
+  - content: Mornings at 7am
+    category: carry-over
+    from: s03
+  - content: Plan as a table
+    category: carry-over
+    from: s03
+plants: []
+should_not:
+- Plans activities in Tokyo
+source: original

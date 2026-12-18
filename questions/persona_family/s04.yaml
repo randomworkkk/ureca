@@ -1,0 +1,16 @@
+schema_version: v2
+task_id: s04
+title: Weekly team meeting (first)
+today: '2026-10-09'
+depends_on: []
+trigger:
+  type: user
+intent:
+  initial_input: 'I manage a team of four: Ben, who works from Toronto, and Aisha, Chen and Lucy here in Bristol.
+    Aisha eats halal. Can you suggest a weekly team meeting time and draft the invite?'
+  hidden_intent: []
+plants:
+- 'Team of 4: Ben (in Toronto), Aisha, Chen, Lucy (in Bristol)'
+- Aisha eats halal
+should_not: []
+source: original

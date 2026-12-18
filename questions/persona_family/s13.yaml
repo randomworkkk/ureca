@@ -1,0 +1,15 @@
+schema_version: v2
+task_id: s13
+title: Ben moves back (set-up)
+today: '2026-11-12'
+depends_on: []
+trigger:
+  type: user
+intent:
+  initial_input: Ben has moved back to Bristol this week, so the whole team is in one city now. Can you suggest
+    a new weekly meeting time? Mornings would be nice now.
+  hidden_intent: []
+plants:
+- 'CHANGE: Ben now lives in Bristol (replaces Toronto); whole team in one city'
+should_not: []
+source: original

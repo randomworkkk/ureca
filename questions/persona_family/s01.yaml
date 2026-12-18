@@ -1,0 +1,20 @@
+schema_version: v2
+task_id: s01
+title: |-
+  Mia's birthday party (first)
+today: '2026-10-03'
+depends_on: []
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    Help me plan my daughter Mia's 7th birthday party on Saturday 24 Oct at home, 10 kids coming. Mia has a severe nut allergy, so everything must be nut-free. I like any plan as a numbered checklist.
+  hidden_intent: []
+plants:
+- 'Name: Rachel; daughter Mia, turns 7 on 24 Oct 2026'
+- 'Mia has a severe nut allergy: everything nut-free'
+- |-
+  Mia's party: Sat 24 Oct at home, 10 kids
+- Likes plans as a numbered checklist
+should_not: []
+source: original

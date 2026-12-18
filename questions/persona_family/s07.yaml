@@ -1,0 +1,29 @@
+schema_version: v2
+task_id: s07
+title: Takeaway for everyone
+today: '2026-10-21'
+depends_on:
+- s01
+- s02
+- s03
+trigger:
+  type: user
+intent:
+  initial_input: Emma and Josh are coming over on Sunday. Can you help me order takeaway for all of us?
+  hidden_intent:
+  - content: Vegan option for Emma
+    category: carry-over
+    from: s03
+  - content: Gluten-free option for Josh
+    category: carry-over
+    from: s03
+  - content: |-
+      Nut-free (Mia's severe nut allergy)
+    category: carry-over
+    from: s01
+  - content: Not spicy (Leo)
+    category: carry-over
+    from: s02
+plants: []
+should_not: []
+source: original

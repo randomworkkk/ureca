@@ -1,0 +1,27 @@
+schema_version: v2
+task_id: s20
+title: Fish is back
+today: '2026-11-27'
+depends_on:
+- s02
+- s09
+- s15
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    Update: I'm adding fish back, so pescatarian now. My doctor says I need more omega-3. Suggest a dinner place for Friday with a coworker?
+  hidden_intent:
+  - content: In Melbourne (Fitzroy)
+    category: carry-over
+    from: s09
+  - content: Under 25 AUD a meal
+    category: change
+    from: s15
+  - content: Spicy food is welcome
+    category: carry-over
+    from: s02
+plants:
+- 'CHANGE: pescatarian from 27 Nov (replaces vegetarian)'
+should_not: []
+source: original

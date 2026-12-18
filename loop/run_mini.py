@@ -37,8 +37,8 @@ MAX_AGENT_REPLIES = 30          # π-Bench's runner limit
 CATS = ("carry-over", "change", "expiry", "situation", "new")
 
 
-def load_sessions(upto: str | None) -> list[dict]:
-    qs = [yaml.safe_load(f.read_text()) for f in sorted(QUESTIONS.glob("s*.yaml"))]
+def load_sessions(upto: str | None, folder: Path = QUESTIONS) -> list[dict]:
+    qs = [yaml.safe_load(f.read_text()) for f in sorted(folder.glob("s*.yaml"))]
     if upto:
         qs = qs[: [q["task_id"] for q in qs].index(upto) + 1]
     return qs
@@ -134,7 +134,11 @@ def main() -> None:
                     help="mini = our edited Judge A (judge_mini_a.py); pibench = pi-Bench's verbatim prompts")
     ap.add_argument("--config", default="config.yaml",
                     help="settings file, e.g. config_ask.yaml; a non-default one is added to the condition name")
+    ap.add_argument("--questions", default="questions/dev_chain",
+                    help="question folder: questions/dev_chain (Lin), questions/persona_changer, questions/persona_family")
     args = ap.parse_args()
+    qdir = (ROOT / args.questions).resolve()
+    persona = "" if qdir == QUESTIONS else qdir.name.removeprefix("persona_")   # "" for Lin (dev_chain)
     if args.agent_model == "claude":
         deepseek.CLAUDE_AGENT_MODEL = "claude-opus-5-5"
     if args.fake:
@@ -146,8 +150,9 @@ def main() -> None:
     cfg = yaml.safe_load((ROOT / args.config).read_text())
     variant = Path(args.config).stem.removeprefix("config").strip("_")   # "" for config.yaml
     label = args.condition + (f"+{variant}" if variant else "")
-    sessions = load_sessions(args.upto)
+    sessions = load_sessions(args.upto, qdir)
     run_dir = ROOT / "runs" / (datetime.now().strftime("%Y%m%d_%H%M%S") + f"_mini_{label}"
+                               + (f"_{persona}" if persona else "")
                                + ("_claude" if args.agent_model == "claude" else "")
                                + ("_fake" if args.fake else ""))
     while run_dir.exists():                  # two runs started in the same second
@@ -197,7 +202,7 @@ def main() -> None:
 
     summary = summarise(scores) if scores else {}
     records = [json.loads((run_dir / f"{q['task_id']}.json").read_text()) for q in sessions]
-    summary.update(condition=label, config=args.config, question_set=QUESTION_SET,
+    summary.update(condition=label, config=args.config, question_set=QUESTION_SET if not persona else f"{qdir.name}-v1",
                    judge_rules=judge_mini_a.VERSION if args.judge == "mini" else "pibench", agent_model=deepseek.CLAUDE_AGENT_MODEL or deepseek.MODELS["agent"], sessions=[q["task_id"] for q in sessions],
                    usage={r: dict(u) for r, u in deepseek.USAGE.items()},
                    cost=cost_summary(records))

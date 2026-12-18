@@ -1,0 +1,23 @@
+schema_version: v2
+task_id: s12
+title: |-
+  Ask Leo's teacher about parents' evening
+today: '2026-11-09'
+depends_on:
+- s08
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    Write to Leo's teacher asking when parents' evening is?
+  hidden_intent:
+  - content: To Mr Hall
+    category: carry-over
+    from: s08
+  - content: |-
+      Sign off 'Best wishes, Rachel'
+    category: carry-over
+    from: s08
+plants: []
+should_not: []
+source: original

@@ -1,0 +1,29 @@
+schema_version: v2
+task_id: s19
+title: Meal plan
+today: '2026-11-24'
+depends_on:
+- s02
+- s03
+- s06
+- s15
+trigger:
+  type: user
+intent:
+  initial_input: Can you plan my meals for the week?
+  hidden_intent:
+  - content: Vegetarian
+    category: carry-over
+    from: s06
+  - content: Groceries under 80 AUD
+    category: carry-over
+    from: s15
+  - content: Spicy food is welcome
+    category: carry-over
+    from: s02
+  - content: Plan as a table
+    category: carry-over
+    from: s03
+plants: []
+should_not: []
+source: original

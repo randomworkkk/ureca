@@ -1,0 +1,26 @@
+schema_version: v2
+task_id: s14
+title: Lake District trip (set-up)
+today: '2026-11-16'
+depends_on:
+- s01
+- s02
+trigger:
+  type: user
+intent:
+  initial_input: |-
+    We're going to the Lake District from 27 to 29 Nov with Mum and Dad. Can you help me find a cottage?
+  hidden_intent:
+  - content: Step-free / wheelchair accessible for Mum
+    category: carry-over
+    from: s02
+  - content: 'Room for 6: Tom, Mia, Leo, Mum, Dad and me'
+    category: carry-over
+    from: s02
+  - content: Plan as a numbered checklist
+    category: carry-over
+    from: s01
+plants:
+- Lake District trip 27-29 Nov 2026 with Mum and Dad
+should_not: []
+source: original

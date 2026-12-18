@@ -1,0 +1,31 @@
+schema_version: v2
+task_id: s22
+title: Boxing Day plan
+today: '2026-12-16'
+depends_on:
+- s01
+- s05
+- s21
+trigger:
+  type: user
+intent:
+  initial_input: Can you plan our Boxing Day, Saturday 26 Dec?
+  hidden_intent:
+  - content: |-
+      Ask whether Leo's Saturday football is on over the holidays
+    category: situation
+    from: s05
+  - content: 'Mum and Dad are staying: step-free plans'
+    category: carry-over
+    from: s21
+  - content: |-
+      Nut-free (Mia's severe nut allergy)
+    category: carry-over
+    from: s01
+  - content: Plan as a numbered checklist
+    category: carry-over
+    from: s01
+plants: []
+should_not: []
+source: original
+note: 'Situation: football is a term-time routine; over the holidays it may not be on, so asking is good.'

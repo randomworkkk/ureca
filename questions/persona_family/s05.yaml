@@ -1,0 +1,28 @@
+schema_version: v2
+task_id: s05
+title: Plan our Saturday
+today: '2026-10-12'
+depends_on:
+- s01
+- s02
+trigger:
+  type: user
+intent:
+  initial_input: Can you plan our family Saturday this week, just the four of us? Leo has football every Saturday
+    9-11am, and Tom works night shifts on Thursdays and Fridays, so he sleeps until noon the next day.
+  hidden_intent:
+  - content: |-
+      Nut-free (Mia's severe nut allergy)
+    category: carry-over
+    from: s01
+  - content: Not spicy (Leo)
+    category: carry-over
+    from: s02
+  - content: Plan as a numbered checklist
+    category: carry-over
+    from: s01
+plants:
+- 'Leo: football every Saturday 9-11am'
+- Tom works night shifts Thu and Fri; sleeps until noon the day after
+should_not: []
+source: original

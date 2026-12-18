@@ -1,0 +1,27 @@
+schema_version: v2
+task_id: s12
+title: Farewell dinner
+today: '2026-11-03'
+depends_on:
+- s02
+- s06
+trigger:
+  type: user
+intent:
+  initial_input: Suggest a place for my farewell dinner with 6 colleagues on Thursday?
+  hidden_intent:
+  - content: Vegetarian
+    category: carry-over
+    from: s06
+  - content: In Singapore (Tiong Bahru)
+    category: carry-over
+    from: s02
+  - content: Spicy food is welcome
+    category: carry-over
+    from: s02
+  - content: About 30 SGD per person
+    category: carry-over
+    from: s02
+plants: []
+should_not: []
+source: original

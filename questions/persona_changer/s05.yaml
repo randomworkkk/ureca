@@ -1,0 +1,19 @@
+schema_version: v2
+task_id: s05
+title: Status update to Daniel
+today: '2026-10-10'
+depends_on:
+- s01
+trigger:
+  type: user
+intent:
+  initial_input: 'Write a quick status update to my manager: the campaign launch moved to 2 Nov and I need the design
+    review done by 26 Oct.'
+  hidden_intent:
+  - content: |-
+      To Daniel, brief, 'Hi Daniel' ... 'Thanks, Sam'
+    category: carry-over
+    from: s01
+plants: []
+should_not: []
+source: original
