@@ -15,7 +15,7 @@ Made by `loop/report_runs.py`. Proc = π-Bench score, New def = my new-definitio
 | plain | deepseek-v4-flash | mini-v1 | v3 | 1 | 82.7 | 77.3 | 13.0 | 7.0 | 389,918 |
 | structured | deepseek-v4-flash | mini-v1 | v3 | 1 | 82.7 | 81.3 | 13.0 | 3.0 | 125,966 |
 | history | claude-opus-5-5 | mini-v1 | v3 | 1 | 94.7 | 94.7 | 4.0 | 1.0 | 322,633 |
-| structured | claude-opus-5-5 | mini-v1 | v3 | 1 | 95.8 | 95.8 | 3.0 | 0.0 | 104,195 |
+| structured | claude-opus-5-5 | mini-v1 | v3 | 1 | 93.3 | 93.3 | 5.0 | 0.0 | 104,195 |
 | plain | claude-opus-5-5 | mini-v1 | v3 | 1 | 78.7 | 76.0 | 16.0 | 9.0 | 457,352 |
 
 ## Every run
@@ -37,5 +37,5 @@ Made by `loop/report_runs.py`. Proc = π-Bench score, New def = my new-definitio
 | 20261217_180501_mini_plain | plain | deepseek-v4-flash | mini-v1 | v3 | 82.7 | 77.3 | 13 | 7 | 136,870 / 53,270 | 106,299 / 93,479 | 178,512 / 125,157 | 389,918 |
 | 20261217_180501_mini_structured | structured | deepseek-v4-flash | mini-v1 | v3 | 82.7 | 81.3 | 13 | 3 | 42,092 / 39,062 | 30,461 / 14,351 | 120,785 / 90,298 | 125,966 |
 | 20261217_193836_mini_history_claude | history | claude-opus-5-5 | mini-v1 | v3 | 94.7 | 94.7 | 4 | 1 | 291,385 / 31,248 | 0 / 0 | 281,819 / 90,323 | 322,633 |
-| 20261217_201207_mini_structured_claude | structured | claude-opus-5-5 | mini-v1 | v3 | 95.8 | 95.8 | 3 | 0 | 39,201 / 21,444 | 26,773 / 16,777 | 100,533 / 80,512 | 104,195 |
+| 20261217_201207_mini_structured_claude | structured | claude-opus-5-5 | mini-v1 | v3 | 93.3 | 93.3 | 5 | 0 | 39,201 / 21,444 | 26,773 / 16,777 | 103,526 / 83,106 | 104,195 |
 | 20261218_220319_mini_plain_claude | plain | claude-opus-5-5 | mini-v1 | v3 | 78.7 | 76.0 | 16 | 9 | 225,523 / 36,235 | 102,981 / 92,613 | 172,608 / 124,421 | 457,352 |

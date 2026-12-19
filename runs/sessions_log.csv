@@ -439,7 +439,7 @@ run,condition,question,date,memory_chars,memory_tokens_est,agent_replies,agent_i
 20261217_201207_mini_structured_claude,structured,s18,2026-12-05,3203,971,2,3023,1028,1082,311,4721,13299,66.7,66.7,1,
 20261217_201207_mini_structured_claude,structured,s19,2026-12-07,3307,1002,1,1405,419,942,148,3275,2508,100.0,100.0,0,
 20261217_201207_mini_structured_claude,structured,s20,2026-12-09,3307,1002,1,1405,652,971,431,3291,3272,100.0,100.0,0,
-20261217_201207_mini_structured_claude,structured,s21,2026-12-10,3391,1028,3,5041,1969,1329,1516,12644,9659,,,,RuntimeError: judge B output invalid for s21: memory_evidence for h1 is not an exact quote of memory_shown
+20261217_201207_mini_structured_claude,structured,s21,2026-12-10,3391,1028,3,5041,1969,1329,1516,15637,12253,50.0,50.0,2,
 20261217_201207_mini_structured_claude,structured,s22,2026-12-12,3602,1092,1,1517,853,1124,1191,3592,3197,100.0,100.0,0,
 20261217_201207_mini_structured_claude,structured,s23,2026-12-14,3663,1110,1,1521,309,1026,70,3169,546,100.0,100.0,0,
 20261217_201207_mini_structured_claude,structured,s24,2026-12-16,3664,1110,1,1517,727,1101,2453,3667,2146,100.0,100.0,0,

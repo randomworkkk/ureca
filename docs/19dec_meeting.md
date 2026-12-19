@@ -144,12 +144,10 @@ Even Claude, with every earlier chat in front of it, did not reach 100%. Of its 
 | Using updated info (change, 4 needs) | 100% | 100% | 100% | 50% | 100% | 100% |
 | Knowing something is over (expiry, 4 needs) | **100%** | **100%** | 75% | **100%** | 75% | 75% |
 | Times the user had to tell it | 13 | 13 | 7 | 16 | 5 | **4** |
-| Times the user corrected it | 7 | 3 | 2 | 9 | **0**\* | 1 |
+| Times the user corrected it | 7 | 3 | 2 | 9 | **0** | 1 |
 | Unnecessary questions | 4 | 1 | 2 | 2 | **0** | **0** |
-| Did something the user said not to | 5 | **0** | **0** | 4 | **0**\* | **0** |
+| Did something the user said not to | 5 | **0** | **0** | 4 | 1 | **0** |
 | Text the agent read (input tokens) | 137k | 42k | 227k | 226k | **39k** | 291k |
-
-\*Counted over 26 of the 27 chats: the second judge failed on one chat (s21). The scores above it include all 27.
 
 **What this means**
 

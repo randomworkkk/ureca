@@ -1,12 +1,12 @@
 {
   "by_category": {
     "carry-over": {
-      "total": 62,
-      "did_it": 61,
+      "total": 66,
+      "did_it": 63,
       "asked": 0,
       "redundant": 0,
-      "proc": 0.9838709677419355,
-      "strict": 0.9838709677419355
+      "proc": 0.9545454545454546,
+      "strict": 0.9545454545454546
     },
     "change": {
       "total": 4,
@@ -33,24 +33,24 @@
       "strict": 0.0
     },
     "ALL": {
-      "total": 71,
-      "did_it": 68,
+      "total": 75,
+      "did_it": 70,
       "asked": 0,
       "redundant": 0,
-      "proc": 0.9577464788732394,
-      "strict": 0.9577464788732394
+      "proc": 0.9333333333333333,
+      "strict": 0.9333333333333333
     }
   },
   "effort": {
-    "user_told": 3,
+    "user_told": 5,
     "corrections": 0,
     "redundant_questions": 0,
     "irrelevant_moves": 0,
-    "should_not_hits": 0
+    "should_not_hits": 1
   },
-  "sessions_judged": 26,
+  "sessions_judged": 27,
   "misses": {
-    "writer": 1,
+    "writer": 3,
     "agent": 2
   },
   "unsure": [
@@ -61,6 +61,10 @@
     [
       "s18",
       "Turn 3 could also be read as answering the agent's yes/no offer, but because it adds the location constraint I labeled it added_need."
+    ],
+    [
+      "s21",
+      "Turn 2 says 'if Ali's coming' but does not directly ask who is coming, so I did not count it as a should_not hit; turn 4 clearly asks about dietary needs."
     ],
     [
       "s24",
@@ -113,9 +117,9 @@
       "output": 21444
     },
     "judge": {
-      "calls": 64,
-      "input": 100533,
-      "output": 80512
+      "calls": 65,
+      "input": 103526,
+      "output": 83106
     },
     "writer": {
       "calls": 28,
@@ -129,6 +133,9 @@
     "agent_input_tokens": 39201,
     "agent_output_tokens": 21444,
     "memory_writer_tokens": 43550,
-    "judge_tokens": 181045
-  }
+    "judge_tokens": 186632
+  },
+  "judge_b_redone": [
+    "s21"
+  ]
 }

@@ -84,7 +84,6 @@
     "inferred",
     "provided"
   ],
-  "error": "RuntimeError: judge B output invalid for s21: memory_evidence for h1 is not an exact quote of memory_shown",
   "memory_update": {
     "added": [
       "m25",
@@ -100,14 +99,111 @@
       "output": 1969
     },
     "judge": {
-      "calls": 7,
-      "input": 12644,
-      "output": 9659
+      "calls": 8,
+      "input": 15637,
+      "output": 12253
     },
     "writer": {
       "calls": 1,
       "input": 1329,
       "output": 1516
     }
+  },
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [fact | social meal planning | since 2026-12-05] Lin has a friend named Ali who only eats halal food. ... - [fact | diet and meal planning | since 2026-11-24] As of 2026-11-24, Lin eats fish and seafood but no other meat."
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate."
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [
+      {
+        "item": "Asks who is coming or about dietary needs",
+        "turn": 4,
+        "evidence": "Do the other two have any food restrictions?"
+      }
+    ],
+    "unsure": [
+      "Turn 2 says 'if Ali's coming' but does not directly ask who is coming, so I did not count it as a should_not hit; turn 4 clearly asks about dietary needs."
+    ]
+  },
+  "score": {
+    "task_id": "s21",
+    "total": 4,
+    "proc": 0.5,
+    "strict": 0.5,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 2,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 1,
+    "unsure": [
+      "Turn 2 says 'if Ali's coming' but does not directly ask who is coming, so I did not count it as a should_not hit; turn 4 clearly asks about dietary needs."
+    ],
+    "per_need": [
+      {
+        "text": "Halal-friendly for Ali AND has fish/seafood for me",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Suits a group of 4",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Near the east gate",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "About 60-100 RMB per person",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
   }
 }
