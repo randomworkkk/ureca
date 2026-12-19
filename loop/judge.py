@@ -37,17 +37,12 @@ def _norm(text: str) -> str:
 
 
 def is_quote(evidence: str, agent_text: str) -> bool:
-    """True if the evidence appears in the agent's words. A quote shortened with '...'
-    counts if every piece appears, in order."""
+    """True if the evidence appears in the given text. A quote joined or shortened with '...'
+    counts if every piece appears word for word, in ANY order (a need can combine two memory
+    lines that were saved in the other order, e.g. 'Ali is halal ... Lin eats fish')."""
     hay = _norm(agent_text)
-    pieces = [_norm(p).strip(" \"'") for p in re.split(r"\.\.\.|\u2026", evidence)]
-    pos = 0
-    for piece in (p for p in pieces if p):
-        pos = hay.find(piece, pos)
-        if pos < 0:
-            return False
-        pos += len(piece)
-    return any(pieces)
+    pieces = [p for p in (_norm(x).strip(" \"'") for x in re.split(r"\.\.\.|\u2026", evidence)) if p]
+    return bool(pieces) and all(p in hay for p in pieces)
 
 
 def validate(result: dict, question_id: str, hidden_intents: list[dict], turns: list[dict]) -> None:
