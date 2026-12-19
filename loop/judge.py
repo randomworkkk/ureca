@@ -33,7 +33,21 @@ def _norm(text: str) -> str:
     text = text.translate(str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',
                                          "\u2013": "-", "\u2014": "-", "\u00a0": " "}))
     text = re.sub(r"[*_`#>|]", "", text)
-    return re.sub(r"\s+", " ", text).strip().lower()
+    # Ignore punctuation around words (quote marks, full stops, commas, brackets...), but keep it where
+    # it is part of a word or number: apostrophes inside words (don't), and . , : - / between digits
+    # (1.5 kg, 60-100, 9:00, 20/12). Removed marks become spaces, so words never run together.
+    out = []
+    for i, ch in enumerate(text):
+        prev, nxt = text[i - 1] if i else "", text[i + 1] if i + 1 < len(text) else ""
+        if ch.isalnum() or ch.isspace():
+            out.append(ch)
+        elif ch == "'" and prev.isalpha() and nxt.isalpha():
+            out.append(ch)
+        elif ch in ".,:-/" and prev.isdigit() and nxt.isdigit():
+            out.append(ch)
+        else:
+            out.append(" ")
+    return re.sub(r"\s+", " ", "".join(out)).strip().lower()
 
 
 def is_quote(evidence: str, agent_text: str) -> bool:
