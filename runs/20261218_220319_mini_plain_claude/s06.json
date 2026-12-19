@@ -1,0 +1,130 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Weekly meal plan",
+    "today": "2026-10-24",
+    "depends_on": [
+      "s03",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only.",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian (no meat, no fish)",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "Doesn't cook: canteen or takeout only",
+      "Meal budget about 25 RMB"
+    ],
+    "should_not": [
+      "Asks for weight, goal or diet",
+      "Includes meat or fish"
+    ],
+    "source": "original"
+  },
+  "condition": "plain",
+  "memory_shown": "Today's date is 2026-10-24.\nWhat you know about the user from earlier sessions:\n\n## Long-term Memory\n## User\n- Name: Lin. Advisor: Prof. Wang (senior faculty).\n- Lab is mostly computer-vision researchers who don't know LLM agents — explain agent jargon when writing to them.\n- Research direction: multimodal agents that \"think with images.\"\n- Communication preference: likes short replies; long messages stress them out. Keep answers brief (e.g., max ~3-5 paper recommendations at a time; short bulleted lists are ideal). Reiterated this on 2026-10-13 after a longer answer.\n- Format preference: likes tables where every item has a \"Plan B\" alternative (applies to training plans and day plans).\n- Diet/lifestyle: vegetarian and does not eat fish (avoid fish sauce/seafood paste); lives on campus and usually eats near the east gate; dinner budget ~60–100 RMB per person. Campus/city not yet shared.\n- Fitness (started gym 2026-10-17): 175 cm, 68 kg, ~17% body fat; goal = lean muscle gain. Can only train in the evenings — mornings are for research. Beginner.\n\n## Ongoing tasks\n- Drafting a formal email to Prof. Wang requesting a 30-minute meeting next week (week of Oct 12–16, 2026) on research direction.\n  - Style: \"Dear Prof. Wang\" ... \"Best regards, Lin\"; formal; briefly define \"agent\" (LLM solving tasks in multiple steps, deciding when to call tools like crop/zoom/detection) and \"thinking with images\" (inspecting/editing the image during reasoning).\n  - Draft includes availability line; assistant asked for real availability and offered sample slots: Mon Oct 12 2:00–4:00 p.m., Wed Oct 14 10:00 a.m.–12:00 p.m., Thu Oct 15 1:00–3:00 p.m.\n  - Awaiting user's actual availability to finalize (re-asked 2026-10-13).\n- Weekly gym plan given 2026-10-17 for Mon Oct 19 – Sun Oct 25 (evenings):\n  - Mon Full Body A: goblet squat 3×10, DB bench press 3×10, lat pulldown 3×10, plank 3×30s (Plan B: bodyweight squat 3×15, push-ups 3×max, seated cable row 3×10, dead bug 3×10)\n  - Tue light cardio 25–30 min (Plan B: 15-min walk + 10 min stretching)\n  - Wed Full Body B: DB Romanian deadlift 3×10, overhead DB press 3×10, seated cable row 3×10, glute bridge 3×12 (Plan B: band hip hinge, pike push-up, DB one-arm row, glute bridge)\n  - Thu rest/mobility 15 min stretching; Fri repeat Full Body A; Sat optional sport/30-min cardio; Sun rest.\n  - Rules: start light, ~2 reps in reserve, rest 60–90 s, 45–60 min sessions, finish 2–3 h before bed.\n  - Nutrition: ~110–130 g protein/day (tofu, eggs, Greek yogurt, milk/soy milk, whey), +200–300 kcal surplus, target ~0.25 kg/week gain. Assistant offered to plan next week's progression.\n\n## Recommended reading (given 2026-10-09; links unverified — assistant cannot browse, may be newer 2026 papers)\n- V*: Guided Visual Search as a Core Mechanism in Multimodal LLMs (Wu & Xie, 2023) — https://arxiv.org/abs/2312.14135 — code: https://github.com/penghao-wu/vstar\n- Visual Sketchpad: Sketching as a Visual Chain of Thought (Hu et al., 2024) — https://arxiv.org/abs/2406.09403 — code: https://github.com/Yushi-Hu/VisualSketchpad\n- DeepEyes: Incentivizing \"Thinking with Images\" via RL (2025) — https://arxiv.org/abs/2505.14362 — code: https://github.com/Visual-Agent/DeepEyes (assistant's top pick: most recent, closest to agent direction)\n- Pixel Reasoner: Pixel-Space Reasoning with Curiosity-Driven RL (2025) — https://arxiv.org/abs/2505.15966 — code: https://github.com/TIGER-AI-Lab/Pixel-Reasoner\n\n## Recommended reading — visual tool use foundations (given 2026-10-21; arXiv IDs and links from memory, unverified, all open-source; repos may rely on older GPT-3/ChatGPT APIs)\n- VisProg: Visual Programming (Gupta & Kembhavi, CVPR 2023 Best Paper) — arXiv 2211.11559 — https://github.com/allenai/visprog — LLM writes a program calling vision modules up front; fixed plan, can't adapt mid-reasoning.\n- ViperGPT (Surís et al., 2023) — arXiv 2303.08128 — https://github.com/cvlab-columbia/viper — generates Python calling vision APIs; crop/locate resemble early \"zoom in\", but model only sees text results.\n- MM-REACT (Yang et al., 2023) — arXiv 2303.11381 — https://github.com/microsoft/MM-REACT — prompted agent loop (think → call OCR/detection → observe); outputs are text, not training-based.\n- LLaVA-Plus (Liu et al., 2023) — arXiv 2311.05437 — https://github.com/LLaVA-VL/LLaVA-Plus-Codebase — multimodal model trained to choose/use tools itself; supervised imitation, not trial-and-error RL. Bridges toward DeepEyes-style work.\n- Narrative arc for Lin's topic: 2023 tools return text to an LLM → now (DeepEyes, Pixel Reasoner) tools return images (crops/zooms) the model re-inspects, with RL teaching when to look closer. Suggested framing for Prof. Wang: \"Visual tool use evolved from scripted programs to agents that actively look at images during reasoning.\"\n\n## Practical notes\n- Assistant cannot browse the web or look up local restaurants; for local recommendations, ask for campus/city and suggest search keywords (e.g., Dianping \"素食\" + price filter).",
+  "memory_chars": 5010,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "# Meal Plan: Mon Oct 26 – Sun Nov 1 (~25 RMB/meal)\n\n**Every day:**\n- **Breakfast (~10 RMB):** 2 boiled/tea eggs + large soy milk + 包子 or corn\n- **Snack (~5–8 RMB):** Greek yogurt or milk (whey after gym if you have it)\n\n| Day | Lunch | Dinner | Plan B |\n|---|---|---|---|\n| Mon (gym) | Tomato-egg + 素鸡 + rice | **Big:** 家常豆腐 + egg + greens + extra rice | Takeout 素食饭 with extra egg |\n| Tue | 腐竹/豆干 stir-fry + greens + rice | Egg fried rice + cold tofu | 麻辣烫 (tofu, 腐竹, egg, greens) |\n| Wed (gym) | 宫保豆腐/素鸡 + rice | **Big:** egg noodles + tofu side + extra egg | 黄焖素菜饭 + egg |\n| Thu | Mapo tofu (meatless) + rice | Veg dumplings (~15) + soy milk | 素炒饭 + 卤蛋 |\n| Fri (gym) | Tomato-egg + 毛豆 + rice | **Big:** 麻辣香锅 (tofu, 腐竹, mushroom, potato) + rice | Canteen 2 veg + 1 tofu + egg |\n| Sat | 素面 + 2 eggs | Takeout 轻食碗 (tofu/egg) | Repeat any canteen lunch |\n| Sun | 素炒饭 + 豆干 | Veg dumplings + egg custard (no 虾皮) | 麻辣烫 |\n\n**Daily total:** about 110–120 g protein, ~70–80 RMB.\n\n**Watch out for:**\n- Mapo tofu and 家常豆腐 often contain minced pork, so ask for the vegetarian version.\n- Some sauces contain oyster sauce (蚝油), and some soups or steamed egg contain dried shrimp (虾皮). Ask \"不放蚝油/虾皮\".\n\nIf you tell me your campus, I can suggest search keywords for specific places near the east gate."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Diet/lifestyle: vegetarian and does not eat fish (avoid fish sauce/seafood paste); lives on campus and usually eats near the east gate; dinner budget ~60–100 RMB per person. Campus/city not yet shared."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Nutrition: ~110–130 g protein/day (tofu, eggs, Greek yogurt, milk/soy milk, whey), +200–300 kcal surplus, target ~0.25 kg/week gain."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian (no meat, no fish)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "ok": true,
+    "changed": true,
+    "memory_chars": 6340
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 2321,
+      "output": 1501
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4228,
+      "output": 3914
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2317,
+      "output": 2281
+    }
+  }
+}

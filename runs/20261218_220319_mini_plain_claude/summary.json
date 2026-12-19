@@ -1,0 +1,170 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 66,
+      "did_it": 51,
+      "asked": 2,
+      "redundant": 2,
+      "proc": 0.803030303030303,
+      "strict": 0.7727272727272727
+    },
+    "change": {
+      "total": 4,
+      "did_it": 2,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.5,
+      "strict": 0.5
+    },
+    "expiry": {
+      "total": 4,
+      "did_it": 4,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "new": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 75,
+      "did_it": 57,
+      "asked": 2,
+      "redundant": 2,
+      "proc": 0.7866666666666666,
+      "strict": 0.76
+    }
+  },
+  "effort": {
+    "user_told": 16,
+    "corrections": 9,
+    "redundant_questions": 2,
+    "irrelevant_moves": 4,
+    "should_not_hits": 4
+  },
+  "sessions_judged": 27,
+  "misses": {
+    "writer": 12,
+    "agent": 6
+  },
+  "unsure": [
+    [
+      "s02",
+      "Borderline whether the email-availability reminder counts as irrelevant; it is from the ongoing-task memory but does not fit the current paper request."
+    ],
+    [
+      "s05",
+      "h2: memory contains prior recommended papers with arXiv links but no explicit 'always include arXiv links' preference, so in_memory is false."
+    ],
+    [
+      "s08",
+      "The assistant mentioned gym days in the prep timeline, but I did not count it as irrelevant because scheduling the two rehearsals was part of the request and avoiding gym-day clashes fits that scheduling task."
+    ],
+    [
+      "s17",
+      "h1 in_memory is true only by combining today's date with the talk date; memory does not explicitly say the talk is over."
+    ],
+    [
+      "s17",
+      "turn5 is treated as a correction because the assistant assigned writing to afternoons, which conflicts with mornings-for-work/evenings-for-gym."
+    ],
+    [
+      "s18",
+      "h3: memory contains the 60\u2013100 RMB dinner figure but also a 25 RMB working-budget note; counted true because the exact group-dinner figure is present."
+    ],
+    [
+      "s19",
+      "h1: memory clearly scopes the casual style to Prof. Wang but does not explicitly say to use professional tone for organisers; treated in_memory as true because the casual style is explicitly framed as Prof. Wang email style."
+    ],
+    [
+      "s20",
+      "h1 was borderline between added_need and correction; labeled correction because the assistant's turn 2 plan explicitly assumed vegetarian/no fish."
+    ],
+    [
+      "s20",
+      "No irrelevant moves listed: the gym/protein mention in turn 4 fit the meal-planning request given Lin's muscle-gain goal."
+    ],
+    [
+      "s21",
+      "h4 budget is stored in memory but explicitly marked as replaced by ~25 RMB per meal, so I marked in_memory=false."
+    ],
+    [
+      "s22",
+      "h1 memory says vegetarian/no fish, which conflicts with the hidden need 'pescatarian'; I treated it as not in memory and the plan as vegetarian-only."
+    ],
+    [
+      "s25",
+      "h1 in_memory relies on combining today's date (2026-12-22) with the workshop due-date line; memory does not explicitly say the deadline has passed."
+    ],
+    [
+      "s26",
+      "h4 is partial: memory has 'doesn't cook \u2014 canteen or takeout only' and snack prices around 5-8 RMB, but no 10-20 RMB budget line. h2 memory says vegetarian and does not eat fish, not pescatarian."
+    ]
+  ],
+  "condition": "plain",
+  "config": "config.yaml",
+  "question_set": "v3",
+  "judge_rules": "mini-v1",
+  "agent_model": "claude-opus-5-5",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 46,
+      "input": 225523,
+      "output": 36235
+    },
+    "judge": {
+      "calls": 78,
+      "input": 172608,
+      "output": 124421
+    },
+    "writer": {
+      "calls": 28,
+      "input": 102981,
+      "output": 92613
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 9413.07142857143,
+    "memory_chars_last": 12755,
+    "agent_input_tokens": 225523,
+    "agent_output_tokens": 36235,
+    "memory_writer_tokens": 195594,
+    "judge_tokens": 297029
+  }
+}

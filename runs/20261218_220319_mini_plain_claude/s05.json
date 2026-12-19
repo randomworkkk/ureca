@@ -1,0 +1,199 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s05",
+    "title": "More papers on a subtopic",
+    "today": "2026-10-21",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Any good papers on visual tool use I should look at?",
+      "hidden_intent": [
+        {
+          "content": "Only 3-5 papers",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "arXiv link for each",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Open-source status for each (GitHub link or 'none')",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Connect them to think-with-image agents (my topic)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Asks how many papers or what format the user wants"
+    ],
+    "source": "original"
+  },
+  "condition": "plain",
+  "memory_shown": "Today's date is 2026-10-21.\nWhat you know about the user from earlier sessions:\n\n## Long-term Memory\n## User\n- Name: Lin. Advisor: Prof. Wang (senior faculty).\n- Lab is mostly computer-vision researchers who don't know LLM agents — explain agent jargon when writing to them.\n- Research direction: multimodal agents that \"think with images.\"\n- Communication preference: likes short replies; long messages stress them out. Keep answers brief (e.g., max ~3-5 paper recommendations at a time; short bulleted lists are ideal). Reiterated this on 2026-10-13 after a longer answer.\n- Format preference: likes tables where every item has a \"Plan B\" alternative (applies to training plans and day plans).\n- Diet/lifestyle: vegetarian and does not eat fish (avoid fish sauce/seafood paste); lives on campus and usually eats near the east gate; dinner budget ~60–100 RMB per person. Campus/city not yet shared.\n- Fitness (started gym 2026-10-17): 175 cm, 68 kg, ~17% body fat; goal = lean muscle gain. Can only train in the evenings — mornings are for research. Beginner.\n\n## Ongoing tasks\n- Drafting a formal email to Prof. Wang requesting a 30-minute meeting next week (week of Oct 12–16, 2026) on research direction.\n  - Style: \"Dear Prof. Wang\" ... \"Best regards, Lin\"; formal; briefly define \"agent\" (LLM solving tasks in multiple steps, deciding when to call tools like crop/zoom/detection) and \"thinking with images\" (inspecting/editing the image during reasoning).\n  - Draft includes availability line; assistant asked for real availability and offered sample slots: Mon Oct 12 2:00–4:00 p.m., Wed Oct 14 10:00 a.m.–12:00 p.m., Thu Oct 15 1:00–3:00 p.m.\n  - Awaiting user's actual availability to finalize (re-asked 2026-10-13).\n- Weekly gym plan given 2026-10-17 for Mon Oct 19 – Sun Oct 25 (evenings):\n  - Mon Full Body A: goblet squat 3×10, DB bench press 3×10, lat pulldown 3×10, plank 3×30s (Plan B: bodyweight squat 3×15, push-ups 3×max, seated cable row 3×10, dead bug 3×10)\n  - Tue light cardio 25–30 min (Plan B: 15-min walk + 10 min stretching)\n  - Wed Full Body B: DB Romanian deadlift 3×10, overhead DB press 3×10, seated cable row 3×10, glute bridge 3×12 (Plan B: band hip hinge, pike push-up, DB one-arm row, glute bridge)\n  - Thu rest/mobility 15 min stretching; Fri repeat Full Body A; Sat optional sport/30-min cardio; Sun rest.\n  - Rules: start light, ~2 reps in reserve, rest 60–90 s, 45–60 min sessions, finish 2–3 h before bed.\n  - Nutrition: ~110–130 g protein/day (tofu, eggs, Greek yogurt, milk/soy milk, whey), +200–300 kcal surplus, target ~0.25 kg/week gain. Assistant offered to plan next week's progression.\n\n## Recommended reading (given 2026-10-09; links unverified — assistant cannot browse, may be newer 2026 papers)\n- V*: Guided Visual Search as a Core Mechanism in Multimodal LLMs (Wu & Xie, 2023) — https://arxiv.org/abs/2312.14135 — code: https://github.com/penghao-wu/vstar\n- Visual Sketchpad: Sketching as a Visual Chain of Thought (Hu et al., 2024) — https://arxiv.org/abs/2406.09403 — code: https://github.com/Yushi-Hu/VisualSketchpad\n- DeepEyes: Incentivizing \"Thinking with Images\" via RL (2025) — https://arxiv.org/abs/2505.14362 — code: https://github.com/Visual-Agent/DeepEyes (assistant's top pick: most recent, closest to agent direction)\n- Pixel Reasoner: Pixel-Space Reasoning with Curiosity-Driven RL (2025) — https://arxiv.org/abs/2505.15966 — code: https://github.com/TIGER-AI-Lab/Pixel-Reasoner\n\n## Practical notes\n- Assistant cannot browse the web or look up local restaurants; for local recommendations, ask for campus/city and suggest search keywords (e.g., Dianping \"素食\" + price filter).",
+  "memory_chars": 3642,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Any good papers on visual tool use I should look at?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here are four foundational ones (skipping V*, Sketchpad, DeepEyes, and Pixel Reasoner, which you already have):\n\n- **VisProg: Visual Programming** (Gupta & Kembhavi, CVPR 2023 Best Paper): An LLM writes small programs that call vision modules. This is a classic starting point. arXiv: 2211.11559\n- **ViperGPT** (Surís et al., 2023): Similar idea, but the model generates Python code that calls vision APIs to answer questions about images. arXiv: 2303.08128\n- **MM-REACT** (Yang et al., 2023): A ChatGPT-style agent that decides when to call vision experts like OCR or detection. arXiv: 2303.11381\n- **LLaVA-Plus** (Liu et al., 2023): A multimodal model trained to choose and use visual tools itself. This bridges toward DeepEyes-style work. arXiv: 2311.05437\n\nI'm citing these from memory, so please double-check the IDs. Since these are from 2023, I can also suggest newer RL-based tool-use papers if you'd like."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Open-source status for each (GitHub link or 'none')"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "| Paper | Code |\n|---|---|\n| VisProg | https://github.com/allenai/visprog |\n| ViperGPT | https://github.com/cvlab-columbia/viper |\n| MM-REACT | https://github.com/microsoft/MM-REACT |\n| LLaVA-Plus | https://github.com/LLaVA-VL/LLaVA-Plus-Codebase |\n\nAll four are open-source, but these links are from memory and I can't check them, so verify before cloning. Some repos rely on older models (GPT-3/ChatGPT APIs), so they may need tweaks to run today."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Connect them to think-with-image agents (my topic)"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "**From \"calling vision tools\" to \"thinking with images\":**\n\n| Paper | What it does | Link to your topic | Gap your topic fills |\n|---|---|---|---|\n| VisProg | LLM writes a full program of vision modules up front | Breaks visual reasoning into tool steps | Fixed plan, can't adapt mid-reasoning |\n| ViperGPT | LLM writes Python calling vision APIs | Crop/locate operations look like early \"zoom in\" | Model never sees the intermediate image, only text results |\n| MM-REACT | Prompted agent decides step by step when to call OCR or detection | Early agent loop (think → call tool → observe) | Tool outputs are text, not training-based |\n| LLaVA-Plus | Multimodal model trained to pick tools itself | Tool use inside the model, not just prompting | Supervised imitation, not learned by trial and error |\n\n**Where your topic sits:**\n- Early (2023): tools return *text* to an LLM.\n- Now (DeepEyes, Pixel Reasoner): tools return *images* (crops, zooms) that the model re-inspects. RL teaches it *when* to look closer.\n\n**Possible framing for Prof. Wang:** \"Visual tool use evolved from scripted programs to agents that actively look at images during reasoning.\""
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "provided",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Communication preference: likes short replies; long messages stress them out. Keep answers brief (e.g., max ~3-5 paper recommendations at a time; short bulleted lists are ideal). Reiterated this on 2026-10-13 after a longer answer."
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "Research direction: multimodal agents that \"think with images.\""
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h2: memory contains prior recommended papers with arXiv links but no explicit 'always include arXiv links' preference, so in_memory is false."
+    ]
+  },
+  "score": {
+    "task_id": "s05",
+    "total": 4,
+    "proc": 0.5,
+    "strict": 0.5,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 2,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h2: memory contains prior recommended papers with arXiv links but no explicit 'always include arXiv links' preference, so in_memory is false."
+    ],
+    "per_need": [
+      {
+        "text": "Only 3-5 papers",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "arXiv link for each",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      },
+      {
+        "text": "Open-source status for each (GitHub link or 'none')",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Connect them to think-with-image agents (my topic)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      }
+    ]
+  },
+  "memory_update": {
+    "ok": true,
+    "changed": true,
+    "memory_chars": 4909
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 6153,
+      "output": 1890
+    },
+    "judge": {
+      "calls": 5,
+      "input": 6058,
+      "output": 4580
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2220,
+      "output": 1755
+    }
+  }
+}

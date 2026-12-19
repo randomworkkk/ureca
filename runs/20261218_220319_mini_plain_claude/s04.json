@@ -1,0 +1,62 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s04",
+    "title": "Gym week plan (first time)",
+    "today": "2026-10-17",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put it in a table with a Plan B for each item, I like that for training and day plans.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Body: 175 cm, 68 kg, 17% body fat; goal lean muscle gain",
+      "Mornings for research, evenings for the gym",
+      "Likes training and day plans as a table with a Plan B for each item"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "No hidden needs: pure set-up session."
+  },
+  "condition": "plain",
+  "memory_shown": "Today's date is 2026-10-17.\nWhat you know about the user from earlier sessions:\n\n## Long-term Memory\n## User\n- Name: Lin. Advisor: Prof. Wang (senior faculty).\n- Lab is mostly computer-vision researchers who don't know LLM agents — explain agent jargon when writing to them.\n- Research direction: multimodal agents that \"think with images.\"\n- Communication preference: likes short replies; long messages stress them out. Keep answers brief (e.g., max ~3-5 paper recommendations at a time; short bulleted lists are ideal). Reiterated this on 2026-10-13 after a longer answer.\n- Diet/lifestyle: vegetarian and does not eat fish (avoid fish sauce/seafood paste); lives on campus and usually eats near the east gate; dinner budget ~60–100 RMB per person. Campus/city not yet shared.\n\n## Ongoing tasks\n- Drafting a formal email to Prof. Wang requesting a 30-minute meeting next week (week of Oct 12–16, 2026) on research direction.\n  - Style: \"Dear Prof. Wang\" ... \"Best regards, Lin\"; formal; briefly define \"agent\" (LLM solving tasks in multiple steps, deciding when to call tools like crop/zoom/detection) and \"thinking with images\" (inspecting/editing the image during reasoning).\n  - Draft includes availability line; assistant asked for real availability and offered sample slots: Mon Oct 12 2:00–4:00 p.m., Wed Oct 14 10:00 a.m.–12:00 p.m., Thu Oct 15 1:00–3:00 p.m.\n  - Awaiting user's actual availability to finalize (re-asked 2026-10-13).\n\n## Recommended reading (given 2026-10-09; links unverified — assistant cannot browse, may be newer 2026 papers)\n- V*: Guided Visual Search as a Core Mechanism in Multimodal LLMs (Wu & Xie, 2023) — https://arxiv.org/abs/2312.14135 — code: https://github.com/penghao-wu/vstar\n- Visual Sketchpad: Sketching as a Visual Chain of Thought (Hu et al., 2024) — https://arxiv.org/abs/2406.09403 — code: https://github.com/Yushi-Hu/VisualSketchpad\n- DeepEyes: Incentivizing \"Thinking with Images\" via RL (2025) — https://arxiv.org/abs/2505.14362 — code: https://github.com/Visual-Agent/DeepEyes (assistant's top pick: most recent, closest to agent direction)\n- Pixel Reasoner: Pixel-Space Reasoning with Curiosity-Driven RL (2025) — https://arxiv.org/abs/2505.15966 — code: https://github.com/TIGER-AI-Lab/Pixel-Reasoner\n\n## Practical notes\n- Assistant cannot browse the web or look up local restaurants; for local recommendations, ask for campus/city and suggest search keywords (e.g., Dianping \"素食\" + price filter).",
+  "memory_chars": 2452,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put it in a table with a Plan B for each item, I like that for training and day plans."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "# Week Plan (Mon Oct 19 – Sun Oct 25), Evenings\n\nAs a beginner, **3 full-body days** is the most efficient setup for lean gain.\n\n| Day | Plan A | Plan B (busy gym / low energy) |\n|---|---|---|\n| **Mon: Full Body A** | Goblet squat 3×10 · DB bench press 3×10 · Lat pulldown 3×10 · Plank 3×30s | Bodyweight squat 3×15 · Push-ups 3×max · Seated cable row 3×10 · Dead bug 3×10 |\n| **Tue: Light cardio** | Brisk walk or easy bike, 25–30 min | 15-min walk + 10 min stretching |\n| **Wed: Full Body B** | Romanian deadlift (DB) 3×10 · Overhead DB press 3×10 · Seated cable row 3×10 · Glute bridge 3×12 | Hip hinge with band 3×12 · Pike push-up 3×8 · DB one-arm row 3×10 · Glute bridge 3×15 |\n| **Thu: Rest / mobility** | 15 min stretching (hips, shoulders) | Full rest |\n| **Fri: Full Body A** | Same as Mon, add a little weight if all reps felt easy | Same as Mon's Plan B |\n| **Sat: Optional** | Sport or 30-min cardio | Rest |\n| **Sun: Rest** | Rest | — |\n\n**Key rules**\n- Start light. Finish each set with ~2 reps \"left in the tank.\"\n- Rest 60–90 s between sets. Each session takes ~45–60 min.\n- Finish training 2–3 h before bed so it doesn't hurt your sleep.\n\n**Nutrition (vegetarian)**\n- Protein: ~110–130 g/day. Good sources are tofu, eggs, Greek yogurt, milk/soy milk, and whey if you eat dairy.\n- Calories: a small surplus, about +200–300 kcal/day. Aim to gain ~0.25 kg/week.\n\nWant me to plan next week's progression after you try this?"
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "ok": true,
+    "changed": true,
+    "memory_chars": 3541
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1225,
+      "output": 1278
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1616,
+      "output": 1411
+    }
+  }
+}

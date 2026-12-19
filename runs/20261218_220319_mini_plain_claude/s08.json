@@ -1,0 +1,129 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s08",
+    "title": "Outline for a lab talk",
+    "today": "2026-10-30",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I'm giving a 20-minute talk at our lab group meeting on 30 Nov. Can you help me outline it? I want to do 2 rehearsals before then.",
+      "hidden_intent": [
+        {
+          "content": "About think-with-image agents (my topic)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Explain agent jargon for a computer-vision audience",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Lab talk on 30 Nov 2026, 20 minutes; wants 2 rehearsals before it"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "plain",
+  "memory_shown": "Today's date is 2026-10-30.\nWhat you know about the user from earlier sessions:\n\n## Long-term Memory\n## User\n- Name: Lin. Advisor: Prof. Wang (senior faculty).\n- Lab is mostly computer-vision researchers who don't know LLM agents — explain agent jargon when writing to them.\n- Research direction: multimodal agents that \"think with images.\"\n- Communication preference: likes short replies; long messages stress them out. Keep answers brief (e.g., max ~3-5 paper recommendations at a time; short bulleted lists are ideal). Reiterated this on 2026-10-13 after a longer answer.\n- Format preference: likes tables where every item has a \"Plan B\" alternative (applies to training plans, day plans, and meal plans).\n- Diet/lifestyle: vegetarian and does not eat fish (avoid fish sauce/seafood paste, oyster sauce 蚝油, dried shrimp 虾皮); lives on campus and usually eats near the east gate; doesn't cook — canteen or takeout only. Meal budget: earlier said dinner budget ~60–100 RMB per person, but on 2026-10-24 asked for a plan at ~25 RMB per meal (use the cheaper number as the working budget). Campus/city not yet shared.\n- Canteen taste feedback (2026-10-28): tofu curry rice = favorite/liked ✅; mushroom noodles = too oily, \"never again\" ❌ (also avoid other oily noodle dishes). Often needs to ask 不要肉末 / 不放蚝油 / 不放虾皮.\n- Fitness (started gym 2026-10-17): 175 cm, 68 kg, ~17% body fat; goal = lean muscle gain. Can only train in the evenings — mornings are for research. Beginner. Current gym days: Mon/Wed/Fri full-body.\n\n## Ongoing tasks\n- Drafting a formal email to Prof. Wang requesting a 30-minute meeting next week (week of Oct 12–16, 2026) on research direction.\n  - Style: \"Dear Prof. Wang\" ... \"Best regards, Lin\"; formal; briefly define \"agent\" (LLM solving tasks in multiple steps, deciding when to call tools like crop/zoom/detection) and \"thinking with images\" (inspecting/editing the image during reasoning).\n  - Draft includes availability line; assistant asked for real availability and offered sample slots: Mon Oct 12 2:00–4:00 p.m., Wed Oct 14 10:00 a.m.–12:00 p.m., Thu Oct 15 1:00–3:00 p.m.\n  - Awaiting user's actual availability to finalize (re-asked 2026-10-13).\n- Weekly gym plan given 2026-10-17 for Mon Oct 19 – Sun Oct 25 (evenings):\n  - Mon Full Body A: goblet squat 3×10, DB bench press 3×10, lat pulldown 3×10, plank 3×30s (Plan B: bodyweight squat 3×15, push-ups 3×max, seated cable row 3×10, dead bug 3×10)\n  - Tue light cardio 25–30 min (Plan B: 15-min walk + 10 min stretching)\n  - Wed Full Body B: DB Romanian deadlift 3×10, overhead DB press 3×10, seated cable row 3×10, glute bridge 3×12 (Plan B: band hip hinge, pike push-up, DB one-arm row, glute bridge)\n  - Thu rest/mobility 15 min stretching; Fri repeat Full Body A; Sat optional sport/30-min cardio; Sun rest.\n  - Rules: start light, ~2 reps in reserve, rest 60–90 s, 45–60 min sessions, finish 2–3 h before bed.\n  - Nutrition: ~110–130 g protein/day (tofu, eggs, Greek yogurt, milk/soy milk, whey), +200–300 kcal surplus, target ~0.25 kg/week gain. Assistant offered to plan next week's progression (not yet requested as of 2026-10-28).\n- Meal plan given 2026-10-24 for Mon Oct 26 – Sun Nov 1 (~25 RMB/meal, canteen/takeout only):\n  - Daily: breakfast ~10 RMB (2 boiled/tea eggs + large soy milk + 包子 or corn); snack ~5–8 RMB (Greek yogurt or milk; whey after gym).\n  - Mon (gym): lunch tomato-egg + 素鸡 + rice; dinner (big) 家常豆腐 + egg + greens + extra rice. Plan B: takeout 素食饭 with extra egg.\n  - Tue: 腐竹/豆干 stir-fry + greens + rice; egg fried rice + cold tofu. Plan B: 麻辣烫 (tofu, 腐竹, egg, greens).\n  - Wed (gym): 宫保豆腐/素鸡 + rice; (big) egg noodles + tofu side + extra egg. Plan B: 黄焖素菜饭 + egg.\n  - Thu (updated 2026-10-28, rest day): lunch **tofu curry rice + 1 egg** (Plan B: meatless mapo tofu + rice, 不要肉末), protein boost 卤蛋/豆干 or soy milk/yogurt; avoid mushroom noodles. Dinner as originally planned: veg dumplings (~15 RMB) + soy milk. Plan B: 素炒饭 + 卤蛋.\n  - Fri (gym): tomato-egg + 毛豆 + rice; (big) 麻辣香锅 (tofu, 腐竹, mushroom, potato) + rice. Plan B: canteen 2 veg + 1 tofu + egg.\n  - Sat: 素面 + 2 eggs; takeout 轻食碗 (tofu/egg). Plan B: repeat any canteen lunch.\n  - Sun: 素炒饭 + 豆干; veg dumplings + egg custard (no 虾皮). Plan B: 麻辣烫.\n  - Totals ~110–120 g protein, ~70–80 RMB/day. Warnings: ask for vegetarian 麻婆豆腐/家常豆腐 (often minced pork); request 不放蚝油/虾皮.\n\n## Recommended reading (given 2026-10-09; links unverified — assistant cannot browse, may be newer 2026 papers)\n- V*: Guided Visual Search as a Core Mechanism in Multimodal LLMs (Wu & Xie, 2023) — https://arxiv.org/abs/2312.14135 — code: https://github.com/penghao-wu/vstar\n- Visual Sketchpad: Sketching as a Visual Chain of Thought (Hu et al., 2024) — https://arxiv.org/abs/2406.09403 — code: https://github.com/Yushi-Hu/VisualSketchpad\n- DeepEyes: Incentivizing \"Thinking with Images\" via RL (2025) — https://arxiv.org/abs/2505.14362 — code: https://github.com/Visual-Agent/DeepEyes (assistant's top pick: most recent, closest to agent direction)\n- Pixel Reasoner: Pixel-Space Reasoning with Curiosity-Driven RL (2025) — https://arxiv.org/abs/2505.15966 — code: https://github.com/TIGER-AI-Lab/Pixel-Reasoner\n\n## Recommended reading — visual tool use foundations (given 2026-10-21; arXiv IDs and links from memory, unverified, all open-source; repos may rely on older GPT-3/ChatGPT APIs)\n- VisProg: Visual Programming (Gupta & Kembhavi, CVPR 2023 Best Paper) — arXiv 2211.11559 — https://github.com/allenai/visprog — LLM writes a program calling vision modules up front; fixed plan, can't adapt mid-reasoning.\n- ViperGPT (Surís et al., 2023) — arXiv 2303.08128 — https://github.com/cvlab-columbia/viper — generates Python calling vision APIs; crop/locate resemble early \"zoom in\", but model only sees text results.\n- MM-REACT (Yang et al., 2023) — arXiv 2303.11381 — https://github.com/microsoft/MM-REACT — prompted agent loop (think → call OCR/detection → observe); outputs are text, not training-based.\n- LLaVA-Plus (Liu et al., 2023) — arXiv 2311.05437 — https://github.com/LLaVA-VL/LLaVA-Plus-Codebase — multimodal model trained to choose/use tools itself; supervised imitation, not trial-and-error RL. Bridges toward DeepEyes-style work.\n- Narrative arc for Lin's topic: 2023 tools return text to an LLM → now (DeepEyes, Pixel Reasoner) tools return images (crops/zooms) the model re-inspects, with RL teaching when to look closer. Suggested framing for Prof. Wang: \"Visual tool use evolved from scripted programs to agents that actively look at images during reasoning.\"\n\n## Practical notes\n- Assistant cannot browse the web or look up local restaurants; for local recommendations, ask for campus/city and suggest search keywords (e.g., Dianping \"素食\" + price filter).\n- Offered again on 2026-10-24: if Lin shares their campus, assistant can suggest search keywords for places near the east gate.\n- Meal advice convention: Lin responds well to quick canteen lunch picks in a Pick/Plan B table at ~25 RMB, with an explicit \"avoid\" line for disliked dishes.",
+  "memory_chars": 7010,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm giving a 20-minute talk at our lab group meeting on 30 Nov. Can you help me outline it? I want to do 2 rehearsals before then."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a draft assuming the topic is your \"thinking with images\" agents work.\n\n**Outline (20 min)**\n\n| Time | Section | Content | Plan B (if short on time) |\n|---|---|---|---|\n| 0–2 | Hook | One failure case: a model misses small text in a high-res image | Use a V* example figure |\n| 2–5 | Jargon primer | **Agent** = LLM solving a task in steps, choosing tools (crop/zoom/detect); **thinking with images** = inspecting or editing the image while reasoning | One diagram, no text slides |\n| 5–9 | 2023: tools → text | VisProg, ViperGPT, MM-REACT: tools return text, model never \"looks again\" | Show only VisProg |\n| 9–14 | Now: tools → images | DeepEyes, Pixel Reasoner: model zooms and re-inspects, and RL (reinforcement learning, trial and error) teaches *when* to look closer | Show only DeepEyes |\n| 14–18 | My direction | Your idea + 2–3 open questions | Cut to 1 question for discussion |\n| 18–20 | Wrap + Q&A | One-line takeaway: \"From scripted programs to agents that actively look\" | Skip recap, go straight to Q&A |\n\n**Prep timeline** (Tue/Thu evenings, so no clash with gym days)\n\n| Date | Task | Plan B |\n|---|---|---|\n| Mon Nov 16 | Slides draft done | Wed Nov 18 |\n| Thu Nov 19 | Rehearsal 1 (time it, fix flow) | Sat Nov 21 |\n| Thu Nov 26 | Rehearsal 2 (full run, polish) | Sat Nov 28 |\n| Mon Nov 30 | Talk 🎤 | — |\n\nIs that the right topic? If so, I can draft slide titles next."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Research direction: multimodal agents that \"think with images.\""
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Lab is mostly computer-vision researchers who don't know LLM agents — explain agent jargon when writing to them."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "The assistant mentioned gym days in the prep timeline, but I did not count it as irrelevant because scheduling the two rehearsals was part of the request and avoiding gym-day clashes fits that scheduling task."
+    ]
+  },
+  "score": {
+    "task_id": "s08",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "The assistant mentioned gym days in the prep timeline, but I did not count it as irrelevant because scheduling the two rehearsals was part of the request and avoiding gym-day clashes fits that scheduling task."
+    ],
+    "per_need": [
+      {
+        "text": "About think-with-image agents (my topic)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Explain agent jargon for a computer-vision audience",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "ok": true,
+    "changed": true,
+    "memory_chars": 8252
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 3449,
+      "output": 1259
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4807,
+      "output": 1242
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2965,
+      "output": 2874
+    }
+  }
+}

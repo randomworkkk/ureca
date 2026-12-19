@@ -135,37 +135,39 @@ Even Claude, with every earlier chat in front of it, did not reach 100%. Of its 
 
 75 hidden needs over 27 chats. The judge, the simulated user and the memory writer are DeepSeek in every run; only the agent changes.
 
-|  | **Plain (π-Bench)** | **Structured (mine)** | **Full history** | **Structured (mine)** | **Full history** |
-|----|:--:|:--:|:--:|:--:|:--:|
-| Agent | DeepSeek | DeepSeek | DeepSeek | Claude | Claude |
-| Proactive score (π-Bench) | 83% | 83% | 91% | 93% | **95%** |
-| New-definition score | 77% | 81% | 88% | 93% | **95%** |
-| Remembering preferences (carry-over, 66 needs) | 76% | 80% | 89% | 96% | **97%** |
-| Using updated info (change, 4 needs) | 100% | 100% | 100% | 100% | 100% |
-| Knowing something is over (expiry, 4 needs) | **100%** | **100%** | 75% | 75% | 75% |
-| Times the user had to tell it | 13 | 13 | 7 | 5 | **4** |
-| Times the user corrected it | 7 | 3 | 2 | **0**\* | 1 |
-| Unnecessary questions | 4 | 1 | 2 | **0** | **0** |
-| Did something the user said not to | 5 | **0** | **0** | **0**\* | **0** |
-| Text the agent read (input tokens) | 137k | 42k | 227k | **39k** | 291k |
+|  | **Plain (π-Bench)** | **Structured (mine)** | **Full history** | **Plain (π-Bench)** | **Structured (mine)** | **Full history** |
+|----|:--:|:--:|:--:|:--:|:--:|:--:|
+| Agent | DeepSeek | DeepSeek | DeepSeek | Claude | Claude | Claude |
+| Proactive score (π-Bench) | 83% | 83% | 91% | 79% | 93% | **95%** |
+| New-definition score | 77% | 81% | 88% | 76% | 93% | **95%** |
+| Remembering preferences (carry-over, 66 needs) | 76% | 80% | 89% | 77% | 96% | **97%** |
+| Using updated info (change, 4 needs) | 100% | 100% | 100% | 50% | 100% | 100% |
+| Knowing something is over (expiry, 4 needs) | **100%** | **100%** | 75% | **100%** | 75% | 75% |
+| Times the user had to tell it | 13 | 13 | 7 | 16 | 5 | **4** |
+| Times the user corrected it | 7 | 3 | 2 | 9 | **0**\* | 1 |
+| Unnecessary questions | 4 | 1 | 2 | 2 | **0** | **0** |
+| Did something the user said not to | 5 | **0** | **0** | 4 | **0**\* | **0** |
+| Text the agent read (input tokens) | 137k | 42k | 227k | 226k | **39k** | 291k |
 
 \*Counted over 26 of the 27 chats: the second judge failed on one chat (s21). The scores above it include all 27.
 
 **What this means**
 
+- With Claude, my structured memory beats π-Bench's memory by 17 points (93% vs 76%). π-Bench's free-form notes never properly recorded that Lin switched to pescatarian, so even Claude kept treating her as vegetarian (change: 50%), and the user had to correct it 9 times vs 0.
+
 - With Claude, my structured memory comes within 2 points of full history (93% vs 95%) while the agent reads about 7× less text. With DeepSeek the gap is 7 points (81% vs 88%). 
 
 ## Claude vs DeepSeek (same memory, same questions)
 
-|  | **Structured: DeepSeek** | **Structured: Claude** | **Full history: DeepSeek** | **Full history: Claude** |
-|----|:--:|:--:|:--:|:--:|
-| New-definition score | 81% | **93%** (+12) | 88% | **95%** (+7) |
-| Times the user had to tell it | 13 | **5** | 7 | **4** |
-| Times the user corrected it | 3 | **0** | 2 | **1** |
-| Unnecessary questions | 1 | **0** | 2 | **0** |
-| Text the agent wrote (output tokens) | 39k | **21k** | 52k | **31k** |
+|  | **Plain: DeepSeek** | **Plain: Claude** | **Structured: DeepSeek** | **Structured: Claude** | **Full history: DeepSeek** | **Full history: Claude** |
+|----|:--:|:--:|:--:|:--:|:--:|:--:|
+| New-definition score | 77% | 76% (−1) | 81% | **93%** (+12) | 88% | **95%** (+7) |
+| Times the user had to tell it | 13 | 16 | 13 | **5** | 7 | **4** |
+| Times the user corrected it | 7 | 9 | 3 | **0** | 2 | **1** |
+| Unnecessary questions | 4 | **2** | 1 | **0** | 2 | **0** |
+| Text the agent wrote (output tokens) | 53k | **36k** | 39k | **21k** | 52k | **31k** |
 
-- Claude is better in every row, and gains most with structured memory (+12 vs +7). So a stronger agent gets much more out of short, structured notes.
+- With structured memory and full history, Claude is better in every row (+12 and +7). With π-Bench's memory it is no better (−1): a stronger agent cannot fix notes that are wrong or out of date. So the memory design matters more, not less, with a strong agent.
 
 - Claude also writes about 40% less, so its answers are shorter while meeting more needs.
 
