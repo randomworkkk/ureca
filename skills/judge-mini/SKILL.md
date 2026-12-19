@@ -24,6 +24,9 @@ met it. **Do not re-decide that.** Your job is to add four things.
 ### 1. in_memory (one per hidden need)
 Did `memory_shown` contain the information needed to meet this need?
 * `true` only if you can quote the memory line that holds it (copy it exactly).
+* A need may combine facts that memory keeps in separate lines (e.g. "halal for Ali AND fish for me"
+  = one line about Ali, one about the user). That is fine: quote each line exactly, joined with " ... ".
+  `true` only if every part of the need is in memory.
 * If memory is empty, or the information is missing or only vaguely hinted at, `false`.
 * Use the CURRENT information: if memory shows an old preference that was replaced, only the
   replacement counts.
