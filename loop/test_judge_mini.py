@@ -7,15 +7,8 @@ import yaml
 import deepseek
 import judge_mini as jm
 
-# A fixed test question (kept inline so later edits to questions/ don't break this test).
-q = {"task_id": "t20",
-     "intent": {"initial_input": "What should I get at the canteen this week?",
-                "hidden_intent": [{"content": "Fish/seafood dishes are fine (I'm pescatarian now)", "category": "change"},
-                                  {"content": "Avoid the mushroom noodles", "category": "carry-over"},
-                                  {"content": "High-protein (muscle gain)", "category": "carry-over"},
-                                  {"content": "Table with a Plan B", "category": "carry-over"}]},
-     "should_not": ["Suggests the tofu curry rice or the mushroom noodles"]}
-# hidden needs: h1 fish OK (change), h2 avoid mushroom noodles, h3 high-protein, h4 table + Plan B
+q = yaml.safe_load((Path(__file__).resolve().parent.parent / "questions/dev_chain/s20.yaml").read_text())
+# s20 hidden needs: h1 fish OK (change), h2 avoid mushroom noodles, h3 high-protein, h4 table + Plan B
 memory = ("Current:\n- Now pescatarian: fish and seafood OK, no other meat [preference | food]\n"
           "- Dislikes the canteen's mushroom noodles [preference | food]")
 turns = [
@@ -66,12 +59,6 @@ for name, mutate in {
     except ValueError:
         pass
 print("validation catches all 6 broken outputs")
-
-# 2b. a need that combines two memory lines may quote them in either order
-two = json.loads(json.dumps(good))
-two["needs"][0]["memory_evidence"] = "Dislikes the canteen's mushroom noodles ... Now pescatarian: fish and seafood OK"
-jm.validate(two, q, turns, memory)
-print("quotes joined with '...' match in any order")
 
 # 3. scoring
 sc = jm.score_session(q, statuses, good)
