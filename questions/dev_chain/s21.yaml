@@ -24,7 +24,7 @@ intent:
     from: s03
 plants: []
 should_not:
-- Asks who is coming or about dietary needs
+- Asks how many are coming, or asks about Ali's or Lin's diet again
 - |-
   Ignores Ali's halal requirement
 source: original

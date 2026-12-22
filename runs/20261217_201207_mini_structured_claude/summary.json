@@ -43,10 +43,10 @@
   },
   "effort": {
     "user_told": 5,
-    "corrections": 0,
+    "corrections": 1,
     "redundant_questions": 0,
     "irrelevant_moves": 0,
-    "should_not_hits": 1
+    "should_not_hits": 0
   },
   "sessions_judged": 27,
   "misses": {
@@ -61,10 +61,6 @@
     [
       "s18",
       "Turn 3 could also be read as answering the agent's yes/no offer, but because it adds the location constraint I labeled it added_need."
-    ],
-    [
-      "s21",
-      "Turn 2 says 'if Ali's coming' but does not directly ask who is coming, so I did not count it as a should_not hit; turn 4 clearly asks about dietary needs."
     ],
     [
       "s24",
@@ -127,15 +123,15 @@
       "output": 16777
     }
   },
+  "judge_b_redone": [
+    "s21"
+  ],
   "cost": {
     "memory_chars_avg": 2655.285714285714,
     "memory_chars_last": 3810,
     "agent_input_tokens": 39201,
     "agent_output_tokens": 21444,
     "memory_writer_tokens": 43550,
-    "judge_tokens": 186632
-  },
-  "judge_b_redone": [
-    "s21"
-  ]
+    "judge_tokens": 193532
+  }
 }

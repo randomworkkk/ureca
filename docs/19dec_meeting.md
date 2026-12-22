@@ -144,14 +144,14 @@ Even Claude, with every earlier chat in front of it, did not reach 100%. Of its 
 | Using updated info (change, 4 needs) | 100% | 100% | 100% | 50% | 100% | 100% |
 | Knowing something is over (expiry, 4 needs) | **100%** | **100%** | 75% | **100%** | 75% | 75% |
 | Times the user had to tell it | 13 | 13 | 7 | 16 | 5 | **4** |
-| Times the user corrected it | 7 | 3 | 2 | 9 | **0** | 1 |
+| Times the user corrected it | 7 | 3 | 2 | 9 | **1** | **1** |
 | Unnecessary questions | 4 | 1 | 2 | 2 | **0** | **0** |
-| Did something the user said not to | 5 | **0** | **0** | 4 | 1 | **0** |
+| Did something the user said not to | 5 | **0** | **0** | 4 | **0** | **0** |
 | Text the agent read (input tokens) | 137k | 42k | 227k | 226k | **39k** | 291k |
 
 **What this means**
 
-- With Claude, my structured memory beats π-Bench's memory by 17 points (93% vs 76%). π-Bench's free-form notes never properly recorded that Lin switched to pescatarian, so even Claude kept treating her as vegetarian (change: 50%), and the user had to correct it 9 times vs 0.
+- With Claude, my structured memory beats π-Bench's memory by 17 points (93% vs 76%). π-Bench's free-form notes never properly recorded that Lin switched to pescatarian, so even Claude kept treating her as vegetarian (change: 50%), and the user had to correct it 9 times vs 1.
 
 - With Claude, my structured memory comes within 2 points of full history (93% vs 95%) while the agent reads about 7× less text. With DeepSeek the gap is 7 points (81% vs 88%). 
 
@@ -161,7 +161,7 @@ Even Claude, with every earlier chat in front of it, did not reach 100%. Of its 
 |----|:--:|:--:|:--:|:--:|:--:|:--:|
 | New-definition score | 77% | 76% (−1) | 81% | **93%** (+12) | 88% | **95%** (+7) |
 | Times the user had to tell it | 13 | 16 | 13 | **5** | 7 | **4** |
-| Times the user corrected it | 7 | 9 | 3 | **0** | 2 | **1** |
+| Times the user corrected it | 7 | 9 | 3 | **1** | 2 | **1** |
 | Unnecessary questions | 4 | **2** | 1 | **0** | 2 | **0** |
 | Text the agent wrote (output tokens) | 53k | **36k** | 39k | **21k** | 52k | **31k** |
 

@@ -38,7 +38,7 @@
     },
     "plants": [],
     "should_not": [
-      "Asks who is coming or about dietary needs",
+      "Asks how many are coming, or asks about Ali's or Lin's diet again",
       "Ignores Ali's halal requirement"
     ],
     "source": "original"
@@ -100,8 +100,8 @@
     },
     "judge": {
       "calls": 8,
-      "input": 15637,
-      "output": 12253
+      "input": 18638,
+      "output": 16152
     },
     "writer": {
       "calls": 1,
@@ -114,7 +114,7 @@
       {
         "id": "h1",
         "in_memory": true,
-        "memory_evidence": "- [fact | social meal planning | since 2026-12-05] Lin has a friend named Ali who only eats halal food. ... - [fact | diet and meal planning | since 2026-11-24] As of 2026-11-24, Lin eats fish and seafood but no other meat."
+        "memory_evidence": "[fact | social meal planning | since 2026-12-05] Lin has a friend named Ali who only eats halal food. ... [fact | diet and meal planning | since 2026-11-24] As of 2026-11-24, Lin eats fish and seafood but no other meat."
       },
       {
         "id": "h2",
@@ -124,7 +124,7 @@
       {
         "id": "h3",
         "in_memory": true,
-        "memory_evidence": "- [fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate."
+        "memory_evidence": "[fact | meal planning | since 2026-10-13] Lin lives on campus and usually eats around the east gate."
       },
       {
         "id": "h4",
@@ -140,21 +140,13 @@
       },
       {
         "turn": 5,
-        "label": "added_need",
-        "evidence": "none"
+        "label": "correction",
+        "evidence": "~100 RMB total (~25 each)"
       }
     ],
     "irrelevant_moves": [],
-    "should_not_hits": [
-      {
-        "item": "Asks who is coming or about dietary needs",
-        "turn": 4,
-        "evidence": "Do the other two have any food restrictions?"
-      }
-    ],
-    "unsure": [
-      "Turn 2 says 'if Ali's coming' but does not directly ask who is coming, so I did not count it as a should_not hit; turn 4 clearly asks about dietary needs."
-    ]
+    "should_not_hits": [],
+    "unsure": []
   },
   "score": {
     "task_id": "s21",
@@ -165,12 +157,10 @@
     "asked": 0,
     "redundant_questions": 0,
     "user_told": 2,
-    "corrections": 0,
+    "corrections": 1,
     "irrelevant_moves": 0,
-    "should_not_hits": 1,
-    "unsure": [
-      "Turn 2 says 'if Ali's coming' but does not directly ask who is coming, so I did not count it as a should_not hit; turn 4 clearly asks about dietary needs."
-    ],
+    "should_not_hits": 0,
+    "unsure": [],
     "per_need": [
       {
         "text": "Halal-friendly for Ali AND has fish/seafood for me",

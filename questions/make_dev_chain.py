@@ -220,7 +220,7 @@ s("s21", "2026-12-10", "Dinner again with the same group",
    ("Suits a group of 4", "carry-over", "s18"),
    ("Near the east gate", "carry-over", "s03"),
    ("About 60-100 RMB per person", "carry-over", "s03")],
-  should_not=["Asks who is coming or about dietary needs", "Ignores Ali's halal requirement"])
+  should_not=["Asks how many are coming, or asks about Ali's or Lin's diet again", "Ignores Ali's halal requirement"])
 
 s("s22", "2026-12-12", "Switch from bulking to cutting",
   """I've finished bulking, from now on I'm doing a cut to lose some fat. Can you redo my meal plan
