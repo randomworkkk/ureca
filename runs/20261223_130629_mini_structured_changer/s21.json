@@ -1,0 +1,142 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s21",
+    "title": "Sending the slides",
+    "today": "2026-12-03",
+    "depends_on": [
+      "s16",
+      "s17"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Help me send my manager the slides for today's presentation with a short note?",
+      "hidden_intent": [
+        {
+          "content": "To Priya, formal: 'Dear Priya' ... 'Kind regards, Sam'",
+          "category": "carry-over",
+          "from": "s16"
+        },
+        {
+          "content": "It's the Q1 social plan presentation",
+          "category": "carry-over",
+          "from": "s17"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-03.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] User prefers answers in bullet points.\n- [fact | fitness schedule | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | workout planning | since 2026-10-05] When planning workouts or training sessions, the user prefers the plan presented as a table.\n- [preference | daily scheduling | since 2026-10-08] When planning their day or schedule, the user prefers the plan presented as a table.\n- [fact | family | since 2026-10-15] The user has a sister.\n- [fact | employment and relocation | since 2026-10-20] User has a new job at Koala Media in Melbourne starting 16 November 2026; their last day at Brightwave is 6 November 2026, and they fly out on 8 November 2026.\n- [fact | location | since 2026-10-20] User lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026.\n- [goal | grocery budgeting | since 2026-11-13] The user wants to keep weekly grocery spending under A$80.\n- [preference | casual dining | since 2026-11-13] For casual meals out in Melbourne, the user wants to spend under A$25 per person.\n- [preference | emails to manager | since 2026-11-16] When drafting emails to their manager Priya at Koala Media, the user wants formal emails starting with 'Dear Priya' and signing off 'Kind regards, Sam'.\n- [fact | workout and training planning | since 2026-11-21 | ends 2027-01-02] The user hurt their knee in November 2026, and their physio has prohibited running and squats for six weeks until 2 January 2027, while swimming is allowed.\n- [fact | dietary preferences | since 2026-11-27] The user was vegetarian from 13 October 2026 for environmental reasons but became pescatarian on 27 November 2026 after adding fish back on their doctor's advice to get more omega-3, and they love spicy food.",
+  "memory_chars": 2029,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Help me send my manager the slides for today's presentation with a short note?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a short note you can send with the slides:\n\n- **Subject:** Slides from today's presentation\n\n> Dear Priya,\n>\n> Attached are the slides from today's presentation. Please let me know if you'd like any changes or further detail.\n>\n> Kind regards,\n> Sam\n\n- Just attach the file and hit send — I can't send emails on your behalf, so you'll need to do that from your own account."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "It's the Q1 social plan presentation"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Here's the updated note:\n\n- **Subject:** Q1 social plan presentation slides\n\n> Dear Priya,\n>\n> Attached are the slides from today's Q1 social plan presentation. Please let me know if you'd like any changes or further detail.\n>\n> Kind regards,\n> Sam\n\n- Attach the slides and send from your own account — I can't send it for you."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[preference | emails to manager | since 2026-11-16] When drafting emails to their manager Priya at Koala Media, the user wants formal emails starting with 'Dear Priya' and signing off 'Kind regards, Sam'."
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s21",
+    "total": 2,
+    "proc": 0.5,
+    "strict": 0.5,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "To Priya, formal: 'Dear Priya' ... 'Kind regards, Sam'",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "It's the Q1 social plan presentation",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 1375,
+      "output": 406
+    },
+    "writer": {
+      "calls": 1,
+      "input": 813,
+      "output": 80
+    },
+    "judge": {
+      "calls": 3,
+      "input": 3337,
+      "output": 1726
+    }
+  }
+}

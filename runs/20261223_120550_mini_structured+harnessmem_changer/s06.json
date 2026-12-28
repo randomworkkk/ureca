@@ -1,0 +1,130 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Going vegetarian",
+    "today": "2026-10-13",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I've decided to go vegetarian from now on, for the environment. Can you suggest 5 easy vegetarian lunches I can cook?",
+      "hidden_intent": [
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "CHANGE: vegetarian from 13 Oct (replaces 'eats everything')"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-13.\nWhat you know about the user from earlier sessions:\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Sam is asking manager Daniel for Friday 16 October 2026 off. [firm | since 2026-10-01 | ends 2026-10-16]\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ends 2026-11-02]\n  - Sam needs the design review for the campaign completed by 26 October 2026. [firm | since 2026-10-10 | ends 2026-10-26]\n\nANSWERS TO SAM\n  - Sam prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nEMAILS TO MANAGER DANIEL\n  - For emails to manager Daniel, Sam prefers them brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nSAM'S LOCATION\n  - Sam lives in Tiong Bahru, Singapore. [firm | since 2026-10-03]\n\nSAM'S FOOD PREFERENCES\n  - Sam has no dietary restrictions and loves spicy food. [firm | since 2026-10-03]\n\nDINNER SUGGESTIONS WITH FRIENDS\n  - When suggesting dinner places for Sam to go with friends, Sam wants options around 30 SGD per person. [firm | since 2026-10-03]\n\nSAM'S GYM ROUTINE\n  - Sam goes to the gym three times a week at 7am before work. [firm | since 2026-10-05]\n\nSAM'S FITNESS GOALS\n  - Sam is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nPLANS PRESENTED TO SAM\n  - When presenting plans to Sam, Sam prefers the plan in a table. [firm | since 2026-10-05]",
+  "memory_chars": 1423,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I've decided to go vegetarian from now on, for the environment. Can you suggest 5 easy vegetarian lunches I can cook?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Noted — going vegetarian. I'll keep that in mind for any dinner-out suggestions too.\n\n- **Chickpea curry (chana masala):** one pot, canned chickpeas, onion, tomato, curry powder or garam masala. Easily dialled up spicy with chilli or cayenne. Great with rice and reheats well.\n- **Lentil dal:** red lentils cook in ~20 minutes, one pot, garlic, ginger, turmeric, chilli. Cheap, filling, and even better the next day.\n- **Tofu and broccoli stir-fry:** firm tofu, broccoli or any veg, garlic, soy sauce, chilli oil or sriracha. 15 minutes in a wok, served over rice or noodles.\n- **Black bean burrito bowl:** canned black beans, rice, corn, tomato salsa, avocado, lime. Add jalapeños or hot sauce for heat. Assembles in minutes and travels well.\n- **Paneer or halloumi wrap:** pan-fried paneer or halloumi with spinach, tomato, and a chilli-yoghurt or mint sauce in a tortilla. Very quick, good cold or warm.\n\nTip for the week: cook one pot of dal or chickpea curry on Sunday and alternate it with the quicker stir-fry or wraps for lunches — less cooking, less waste."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Sam has no dietary restrictions and loves spicy food. [firm | since 2026-10-03]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Sam prefers answers in bullet points in general. [firm | since 2026-10-01]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [
+      "m5->m12"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 558,
+      "output": 579
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1460,
+      "output": 546
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2948,
+      "output": 4483
+    }
+  }
+}

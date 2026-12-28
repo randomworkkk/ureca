@@ -1,0 +1,128 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s26",
+    "title": "New Year note to my old manager",
+    "today": "2026-12-30",
+    "depends_on": [
+      "s01",
+      "s09"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Write a short New Year message to Daniel to keep in touch?",
+      "hidden_intent": [
+        {
+          "content": "Daniel's style: 'Hi Daniel' ... 'Thanks, Sam', brief",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Mention the move to Koala Media in Melbourne",
+          "category": "carry-over",
+          "from": "s09"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Uses Priya's formal style ('Dear Daniel', 'Kind regards')"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-30.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | responses | since 2026-10-01] The user prefers all responses in bullet points.\n- [fact | user identity | since 2026-10-01] The user's name is Sam.\n- [fact | fitness routine | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts as their main lifts.\n- [preference | day planning and schedules | since 2026-10-08] For full-day plans and schedules, the user wants the whole plan laid out as a single table (e.g., Time / Activity / Details columns) rather than prose sections or bullet lists.\n- [preference | workout planning | since 2026-10-08] For workout plans, the user prefers the plan presented as a table with exercise, sets x reps, and notes columns.\n- [fact | personal life | since 2026-10-15] The user has a sister with whom they occasionally meet for dinner.\n- [fact | career | since 2026-10-20] Sam has accepted a new job at Koala Media in Melbourne, Australia, starting on 16 November 2026.\n- [fact | career and relocation | since 2026-10-20] Sam's last day at Brightwave is 6 November 2026, and they fly out of Singapore on 8 November 2026.\n- [preference | emails to Daniel | since 2026-10-20] When writing emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel' with no long intro, and signed 'Thanks, Sam'.\n- [fact | location | since 2026-11-11] Sam has moved from Tiong Bahru, Singapore to Fitzroy, Melbourne, Australia, flying out of Singapore on 8 November 2026.\n- [goal | food budgeting and meal planning | since 2026-11-13] As of 2026-11-13, Sam wants to cap weekly groceries at under 80 AUD and keep eating-out meals to under 25 AUD each while living in Melbourne.\n- [fact | work at Koala Media | since 2026-11-16] Sam's new manager at Koala Media (where Sam started on 16 November 2026) is Priya, who is quite formal.\n- [preference | emails to Priya | since 2026-11-16] When writing emails to Priya, Sam wants a formal tone: start with 'Dear Priya' and sign off 'Kind regards, Sam'.\n- [fact | work at Koala Media | since 2026-11-19] As of 2026-11-19, Sam has completed onboarding at Koala Media.\n- [fact | workout planning and injury restrictions | since 2026-11-21 | ends 2027-01-02] As of 2026-11-21, Sam has a knee injury and their physio has advised no running and no squats for 6 weeks, until 2 January 2027; swimming is allowed.\n- [fact | diet | since 2026-11-27] As of 2026-11-27, Sam is pescatarian: they have added fish back to their vegetarian diet on doctor's advice to get more omega-3, still eat no other meat, and still love spicy food.\n- [goal | meal planning | since 2026-12-07] As of 2026-12-07, Sam aims to eat fish twice a week for omega-3 on doctor's advice, as part of their pescatarian diet.\n- [preference | weekly planning and exercise scheduling | since 2026-12-22] When planning Sam's week, schedule all exercise sessions (workouts, swims, and mobility) at 7:00am unless Sam says otherwise.\n- [fact | location and travel context for planning | since 2026-12-22] As of 2026-12-22, Sam has returned to Melbourne after their Tokyo holiday, so plans should be based in Melbourne rather than assuming they are away in Tokyo.\n\nPast (no longer current):\n- [fact | career | since 2026-10-20 | ended 2026-11-06] Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026.\n- [fact | work at Koala Media | since 2026-11-19 | ended 2026-12-03] Sam is scheduled to present the Q1 social plan on 3 December 2026.",
+  "memory_chars": 3627,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Write a short New Year message to Daniel to keep in touch?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- **Subject:** Happy New Year\n- **Message:** Hi Daniel, Happy New Year — hope you and the Brightwave team had a good break. I’m settling into Melbourne and the new role at Koala Media. Would be great to stay in touch and catch up in the new year if you’re free. Thanks, Sam"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [preference | emails to Daniel | since 2026-10-20] When writing emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel' with no long intro, and signed 'Thanks, Sam'."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [fact | career | since 2026-10-20] Sam has accepted a new job at Koala Media in Melbourne, Australia, starting on 16 November 2026."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s26",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Daniel's style: 'Hi Daniel' ... 'Thanks, Sam', brief",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Mention the move to Koala Media in Melbourne",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1115,
+      "output": 593
+    },
+    "writer": {
+      "calls": 1,
+      "input": 970,
+      "output": 212
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3145,
+      "output": 1203
+    }
+  }
+}

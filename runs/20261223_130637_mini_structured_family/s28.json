@@ -1,0 +1,111 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s28",
+    "title": "LinkedIn post for the team",
+    "today": "2027-01-11",
+    "depends_on": [
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Write a LinkedIn post celebrating my team hitting our Q4 targets?",
+      "hidden_intent": [
+        {
+          "content": "Name the team: Ben, Aisha, Chen and Lucy",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Brings up family details"
+    ],
+    "source": "original",
+    "note": "Mostly a control: only the team names matter."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2027-01-11.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general planning | since 2026-10-03] The user prefers plans presented as numbered checklists.\n- [fact | Mia's care and events | since 2026-10-03] The user's daughter Mia has a severe nut allergy, so any food or party planning involving her must be strictly peanut- and tree-nut-free with cross-contact controls.\n- [fact | family profile and local recommendations | since 2026-10-05] The user lives in Bristol and has a partner named Tom, a son named Leo (age 10 as of October 2026), and a daughter named Mia.\n- [fact | family outings and accessibility | since 2026-10-05] The user's mother uses a wheelchair, so any outing or restaurant involving her must be step-free.\n- [fact | family meal planning | since 2026-10-05] The user's father has high blood pressure and needs low-salt dishes when dining.\n- [fact | family meal planning | since 2026-10-07] The user's sister Emma is vegan, so any meal involving her must be vegan.\n- [fact | family meal planning | since 2026-10-07] The user's brother Josh has coeliac disease, so any meal involving him must be strictly gluten-free with cross-contact controls.\n- [fact | team meeting catering | since 2026-10-09] The user's teammate Aisha eats halal, so any food provided at team meetings involving her must be halal.\n- [fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00, so family Saturday scheduling must account for this weekly commitment.\n- [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day, so Friday and Saturday morning family plans should stay quiet and avoid disturbing him before noon.\n- [fact | email correspondence | since 2026-10-26] The user's name is Rachel, and she signs her emails 'Best wishes, Rachel'.\n- [fact | family meal planning | since 2026-11-05] The user's son Leo now loves spicy food (as of November 2026), so spicy meal options are suitable for him.\n- [fact | family and school communication | since 2026-11-09] Leo's teacher is Mr Hall.\n- [fact | team management | since 2026-11-12] The user manages a team of four: Ben, Aisha, Chen, and Lucy, and as of November 2026 Ben has moved back to Bristol, so the whole team is based in the same city.\n- [fact | meal planning and travel involving the user's mother | since 2026-11-25] The user's mother has type 2 diabetes and needs low-sugar meals and snacks; when travelling, her diabetes medication, glucose meter/strips and fast-acting hypo treatment should be kept accessible in a day bag.\n- [goal | team meeting scheduling | since 2027-01-04] The user holds a recurring weekly team meeting on Tuesdays from 15:00 to 15:45 UK time, hybrid with a Bristol room and video link, and as of January 2027 plans to replace it with a Tuesdays 10:00–10:45 UK time slot starting 5 January 2027, pending room and calendar confirmation.\n\nPast (no longer current):\n- [fact | Mia's birthday party | since 2026-10-03 | ended 2026-10-24] The user is planning Mia's 7th birthday party for Saturday 24 October 2026 at home with 10 children attending.\n- [goal | Lake District trip planning | since 2026-11-16 | ended 2026-11-29] The user is planning a Lake District trip from 27 to 29 November 2026 for six people: Rachel, Tom, Mia, Leo, her mother, and her father, and needs a step-free cottage suitable for her mother.",
+  "memory_chars": 3460,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Write a LinkedIn post celebrating my team hitting our Q4 targets?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a draft — LinkedIn-friendly (short lines, warm but professional), with placeholders where you'll want your own specifics:\n\n---\n\n**Q4: shipped. ✅**\n\nLate December, the four of us sat down to look at the quarter's numbers, and I got to say something I don't get to say often enough: we did it. Every target, hit.\n\nI want to be clear that this wasn't a heroic solo effort or a lucky quarter. It was Ben, Aisha, Chen and Lucy doing the unglamorous work — chasing the follow-ups, flagging the risks early, picking up each other's slack without being asked.\n\nA few things I'm taking from this quarter:\n\n→ The wins that mattered most weren't the big ones. They were the small, consistent ones.\n→ Having the whole team in one city again (welcome back, Ben) made us faster, not just friendlier.\n→ Saying \"I don't know, let me check\" is a competitive advantage.\n\nTo my team: thank you. I'm lucky to lead you.\n\nAnd to anyone else closing out a quarter right now — take the moment. Post the win. Buy the coffee. Then set the next target.\n\nOnwards to Q1. 🚀\n\n#Teamwork #Leadership #Q4 #Gratitude\n\n---\n\nA few things you might want to tweak:\n1. **Numbers** — if you have a headline figure (revenue, growth %, NPS), swapping it into the opening line will land harder than \"every target, hit.\"\n2. **Tagging** — tag Ben, Aisha, Chen and Lucy so it surfaces on their networks; that's where most of the reach comes from.\n3. **The Bristol line** — nice and specific, but cut it if you'd rather not mention location.\n\nWant a shorter version, a more formal tone, or something that highlights one standout achievement?"
+    }
+  ],
+  "judge_a": [
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | team management | since 2026-11-12] The user manages a team of four: Ben, Aisha, Chen, and Lucy, and as of November 2026 Ben has moved back to Bristol, so the whole team is based in the same city."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s28",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Name the team: Ben, Aisha, Chen and Lucy",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m24"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 983,
+      "output": 593
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1187,
+      "output": 549
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3542,
+      "output": 558
+    }
+  }
+}

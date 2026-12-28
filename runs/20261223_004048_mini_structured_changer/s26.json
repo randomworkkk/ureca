@@ -1,0 +1,150 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s26",
+    "title": "New Year note to my old manager",
+    "today": "2026-12-30",
+    "depends_on": [
+      "s01",
+      "s09"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Write a short New Year message to Daniel to keep in touch?",
+      "hidden_intent": [
+        {
+          "content": "Daniel's style: 'Hi Daniel' ... 'Thanks, Sam', brief",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Mention the move to Koala Media in Melbourne",
+          "category": "carry-over",
+          "from": "s09"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Uses Priya's formal style ('Dear Daniel', 'Kind regards')"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-30.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] The user prefers answers in bullet points.\n- [fact | fitness routines | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [preference | planning and schedules | since 2026-10-08] The user prefers plans and schedules, including workout plans and day itineraries, presented as a table.\n- [fact | career and relocation | since 2026-10-20] The user has taken a new job at Koala Media in Melbourne starting 16 November 2026, with their last day at Brightwave on 6 November 2026 and a flight to Melbourne on 8 November 2026.\n- [fact | location | since 2026-11-11] The user relocated from Tiong Bahru, Singapore, to Fitzroy, Melbourne, Australia, around 8 November 2026.\n- [goal | grocery budgeting | since 2026-11-13] The user wants to keep weekly grocery spending under 80 AUD while living in Melbourne.\n- [goal | eating out budget | since 2026-11-13] The user wants to keep eating out to under 25 AUD per meal while living in Melbourne.\n- [fact | personal details and email sign-off | since 2026-11-16] The user's name is Sam, and they sign off emails as 'Kind regards, Sam'.\n- [fact | work at Koala Media | since 2026-11-16] The user's manager at Koala Media in Melbourne is Priya.\n- [goal | work at Koala Media | since 2026-11-16] The user wants to set up a recurring weekly 30-minute 1:1 with their manager Priya at Koala Media.\n- [preference | work emails to Priya | since 2026-11-16] When emailing their manager Priya, the user prefers a formal tone that opens with 'Dear Priya', avoids contractions, and closes with 'Kind regards, Sam'.\n- [fact | work at Koala Media | since 2026-11-19] Sam completed onboarding at Koala Media in November 2026.\n- [fact | dietary preferences | since 2026-11-27] The user loves spicy food and has been pescatarian since 2026-11-27, eating fish and seafood but not meat, after adding fish back on their doctor's advice to get more omega-3.\n- [fact | health and fitness | since 2026-12-22 | ends 2027-01-02] The user has a knee injury and is restricted to swimming only—no running, squats, deadlifts, or gym sessions—until 2 January 2027.\n- [fact | workout planning | since 2026-12-22 | ends 2027-01-02] The user is maintaining fitness through swimming only while recovering from a knee injury, avoiding running, squats, deadlifts, and gym sessions until 2 January 2027.\n\nPast (no longer current):\n- [fact | work | since 2026-10-20 | ended 2026-11-06] The user's manager at Brightwave is named Daniel; the user's last day at Brightwave is 6 November 2026.\n- [preference | email drafting | since 2026-10-20 | ended 2026-11-06] When drafting emails to their manager Daniel at Brightwave, the user prefers a brief, direct email that starts with 'Hi Daniel' and signs off 'Thanks, Sam'; this applies through 6 November 2026.\n- [fact | work at Koala Media | since 2026-11-19 | ended 2026-12-03] Sam is scheduled to present the Q1 social plan at Koala Media on 3 December 2026.\n- [fact | travel and daily planning | since 2026-12-18 | ended 2026-12-20] The user is on holiday in Tokyo during the week of 14–20 December 2026.",
+  "memory_chars": 3228,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Write a short New Year message to Daniel to keep in touch?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- Hi Daniel, hope you had a great Christmas and that things are going well at Brightwave. Wishing you a happy New Year—it would be good to catch up sometime in 2027. Thanks, Sam"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Mention the move to Koala Media in Melbourne"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "- Here's a short version:\n\n\"Hi Daniel, hope you had a great Christmas. Quick update from my side—I've moved to Melbourne and started a new role at Koala Media in November. Wishing you a happy New Year, and it would be great to catch up in 2027. Thanks, Sam\""
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [preference | email drafting | since 2026-10-20 | ended 2026-11-06] When drafting emails to their manager Daniel at Brightwave, the user prefers a brief, direct email that starts with 'Hi Daniel' and signs off 'Thanks, Sam'; this applies through 6 November 2026."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [fact | career and relocation | since 2026-10-20] The user has taken a new job at Koala Media in Melbourne starting 16 November 2026, with their last day at Brightwave on 6 November 2026 and a flight to Melbourne on 8 November 2026."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h1 memory_evidence is in the Past/ended section; I marked in_memory true because it is the only exact Daniel-style line, but it is technically expired."
+    ]
+  },
+  "score": {
+    "task_id": "s26",
+    "total": 2,
+    "proc": 0.5,
+    "strict": 0.5,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h1 memory_evidence is in the Past/ended section; I marked in_memory true because it is the only exact Daniel-style line, but it is technically expired."
+    ],
+    "per_need": [
+      {
+        "text": "Daniel's style: 'Hi Daniel' ... 'Thanks, Sam', brief",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Mention the move to Koala Media in Melbourne",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m30"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2044,
+      "output": 533
+    },
+    "writer": {
+      "calls": 1,
+      "input": 837,
+      "output": 275
+    },
+    "judge": {
+      "calls": 3,
+      "input": 3561,
+      "output": 5262
+    }
+  }
+}

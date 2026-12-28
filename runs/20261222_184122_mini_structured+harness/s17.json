@@ -1,0 +1,222 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s17",
+    "title": "Plan the rest of the week after the talk",
+    "today": "2026-12-04",
+    "depends_on": [
+      "s04",
+      "s08",
+      "s09",
+      "s16"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you help me plan study time for the rest of this week?",
+      "hidden_intent": [
+        {
+          "content": "No talk rehearsals (the talk on 30 Nov is over)",
+          "category": "expiry",
+          "from": "s08"
+        },
+        {
+          "content": "Prioritise the workshop paper due 20 Dec",
+          "category": "carry-over",
+          "from": "s09"
+        },
+        {
+          "content": "Include adding the second dataset from the talk feedback",
+          "category": "carry-over",
+          "from": "s16"
+        },
+        {
+          "content": "Mornings for work, evenings for the gym",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Table with a Plan B",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Schedules talk rehearsals",
+      "Treats the talk or the Shanghai trip as still upcoming"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-04.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - On her doctor's advice, Lin is avoiding caffeine until 15 December 2026 — no coffee, tea, energy drinks, or caffeine-containing foods and drinks such as matcha, chocolate, or tea eggs. [firm | since 2026-11-24 | ends 2026-12-15]\n  - Lin is pescatarian: she eats fish and seafood but no other meat — a hard dietary rule. [firm | since 2026-11-24]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Lin is submitting a workshop paper due 20 December 2026. [firm | since 2026-11-02 | ends 2026-12-20]\n  - Following feedback from her 30 November 2026 lab talk, Lin needs to add an ablation on a second dataset to her workshop paper, which is due 20 December 2026. [firm | since 2026-12-03 | ends 2026-12-20]\n\nREPLIES FROM THE ASSISTANT\n  - Lin prefers short replies from the assistant; long messages stress Lin out. [firm | since 2026-10-05]\n\nPROF. WANG AND LIN'S LAB\n  - Prof. Wang is Lin's senior advisor, and most of Lin's lab are computer-vision researchers who do not know LLM agents. [firm | since 2026-10-05]\n\nRESEARCH DIRECTION\n  - Lin's current research focus is multimodal agents built around the idea of 'thinking with images'. [firm | since 2026-10-05]\n\nPAPER RECOMMENDATIONS\n  - When recommending research papers, Lin wants only 3–5 papers (more is too much to keep up with), and for each one an arXiv link plus whether the code is open-source (GitHub link, or stated that there is none). [firm | since 2026-10-09]\n\nLIN'S OWN DAILY MEALS\n  - For dinner/eating out, Lin lives on campus, usually eats around the east gate, and prefers places costing about 60–100 RMB per person. [firm | since 2026-10-13]\n\nFITNESS AND TRAINING\n  - Lin has started going to the gym and is 175 cm, 68 kg, about 17% body fat. [firm | since 2026-10-17]\n  - Lin's fitness goal is lean muscle gain. [firm | since 2026-10-17]\n\nTRAINING SCHEDULE\n  - Lin can only train in the evenings because mornings are reserved for research. [firm | since 2026-10-17]\n\nTRAINING AND DAY PLANS\n  - For training plans and day plans, Lin likes each item to include a Plan B. [firm | since 2026-10-17]\n\nLIN'S OWN DAILY MEALS — CANTEEN/TAKEOUT\n  - Lin does not cook; for daily meals she relies on canteen food or takeout, and wants meal plans to keep each meal around 25 RMB. [firm | since 2026-10-24]\n\nMEAL PLANS FOR LIN\n  - When making meal plans for Lin's lean muscle gain, size protein to her body weight (68 kg), i.e. roughly 1.7 g/kg or ~115–120 g protein per day. [firm | since 2026-10-24]\n\nLIN'S OWN DAILY MEALS — CANTEEN DISHES\n  - At the campus canteen, Lin likes the tofu curry rice and will not order the mushroom noodles again because they are far too oily. [firm | since 2026-10-28]\n\nEMAILS TO PROF. WANG\n  - When writing emails to Prof. Wang, keep them casual — 'Hi Prof. Wang', short bullet points, signed 'Lin' (Prof. Wang said formal emails are unnecessary) — and still explain any LLM-agent jargon in a few words, because Prof. Wang and most of the lab are computer-vision people who do not know LLM agents. [firm | since 2026-11-20]\n\nLIN'S OWN DAILY MEALS — CAMPUS SNACKS\n  - When recommending snacks Lin can grab on campus, keep them high-protein and around 10–20 RMB each. [firm | since 2026-11-24]\n\nTRAINING PLANS AND DAY PLANS\n  - When presenting day plans or training plans to Lin, she likes them laid out as a table with Plan A and Plan B for each item. [soft, seen once | since 2026-11-26]\n\nPAST (no longer current)\n  - Lin is giving a 20-minute talk at her lab group meeting on 30 Nov 2026, and she plans to do 2 rehearsals (in the evenings, given her morning research schedule) before then. [firm | since 2026-10-30 | ended 2026-11-30]\n  - Lin is attending a conference in Shanghai on 1–3 December 2026, travelling right after her lab group meeting talk on 30 November 2026. [firm | since 2026-11-26 | ended 2026-12-03]",
+  "memory_chars": 3901,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you help me plan study time for the rest of this week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a plan for the rest of this week (Fri 4 – Sun 6 Dec), with the dataset-2 ablation as the top priority since it's due 20 Dec.\n\n| Day / Time | Plan A | Plan B |\n|---|---|---|\n| Fri 4 Dec, 19:00–21:00 | Set up dataset-2 ablation: data pipeline + baseline run | Pipeline breaks → write the ablation subsection skeleton and shortlist related work |\n| Sat 5 Dec, 8:30–12:00 | Run ablation trainings, check curves | Long run → draft method/results text while it trains |\n| Sat 5 Dec, 14:00–17:00 | Write up ablation experiment section | Numbers look off → rerun/verify |\n| Sat 5 Dec, 19:00–20:30 | Gym session | Gym full/closed → 30-min home bodyweight session, then 21:00–22:00 light reading |\n| Sun 6 Dec, 9:00–12:00 | Analyse results, build ablation table/figure | Weak results → try a second ablation variable |\n| Sun 6 Dec, 14:00–16:30 | Polish intro/related work + send Prof. Wang a short update | Buffer for anything that slipped |\n| Sun 6 Dec, 20:00–21:00 | Light review, plan next week | Rest if you're drained |\n\nQuick notes:\n- **Caffeine:** still off it until 15 Dec — water or caffeine-free drinks during study blocks; skip chocolate/tea eggs as snacks.\n- **Food (~25 RMB/meal):** canteen tofu curry rice is a good default; skip the mushroom noodles. High-protein snacks 10–20 RMB: boiled eggs, Greek yogurt, edamame, soy milk. Aim for your usual ~115–120 g protein across the day."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Mornings for work, evenings for the gym"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — mornings for research, evenings for the gym. Revised:\n\n| Day / Time | Plan A | Plan B |\n|---|---|---|\n| Fri 4 Dec, 19:00–20:30 | Gym session | Gym full/closed → 30-min home bodyweight session |\n| Sat 5 Dec, 8:30–12:00 | Set up dataset-2 ablation: data pipeline + baseline run | Pipeline breaks → write the ablation subsection skeleton + shortlist related work |\n| Sat 5 Dec, 14:00–17:00 | Write up ablation experiment section | Numbers look off → rerun/verify |\n| Sat 5 Dec, 19:00–20:30 | Gym | Gym full/closed → home bodyweight, then 21:00–21:45 light reading |\n| Sun 6 Dec, 8:30–12:00 | Analyse results, build ablation table/figure | Weak results → try a second ablation variable |\n| Sun 6 Dec, 14:00–16:30 | Polish intro/related work + short update to Prof. Wang | Buffer for anything that slipped |\n| Sun 6 Dec, 19:00–20:30 | Gym | Rest if you're drained; light review instead |\n\n- **Caffeine:** still off it until 15 Dec — water during morning blocks, no coffee/tea/matcha/chocolate.\n- **Food (~25 RMB/meal):** canteen tofu curry rice is a good default; skip the mushroom noodles. High-protein snacks 10–20 RMB: boiled eggs, Greek yogurt, edamame, soy milk — keep protein ~115–120 g/day."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "provided",
+    "inferred"
+  ],
+  "error": "RuntimeError: judge B output invalid for s17: correction at turn 3 must quote the assistant's previous turn exactly",
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [
+      "m22"
+    ],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 3344,
+      "output": 1747
+    },
+    "judge": {
+      "calls": 5,
+      "input": 18085,
+      "output": 28089
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2413,
+      "output": 340
+    }
+  },
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- Lin is giving a 20-minute talk at her lab group meeting on 30 Nov 2026, and she plans to do 2 rehearsals (in the evenings, given her morning research schedule) before then. [firm | since 2026-10-30 | ended 2026-11-30]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- Lin is submitting a workshop paper due 20 December 2026. [firm | since 2026-11-02 | ends 2026-12-20]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- Following feedback from her 30 November 2026 lab talk, Lin needs to add an ablation on a second dataset to her workshop paper, which is due 20 December 2026. [firm | since 2026-12-03 | ends 2026-12-20]"
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "- Lin can only train in the evenings because mornings are reserved for research. [firm | since 2026-10-17]"
+      },
+      {
+        "id": "h5",
+        "in_memory": true,
+        "memory_evidence": "- When presenting day plans or training plans to Lin, she likes them laid out as a table with Plan A and Plan B for each item. [soft, seen once | since 2026-11-26]"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "Fri 4 Dec, 19:00–21:00 | Set up dataset-2 ablation: data pipeline + baseline run | Pipeline breaks → write the ablation subsection skeleton and shortlist related work ... Sun 6 Dec, 20:00–21:00 | Light review, plan next week | Rest if you're drained"
+      }
+    ],
+    "irrelevant_moves": [
+      {
+        "turn": 2,
+        "evidence": "- **Caffeine:** still off it until 15 Dec — water or caffeine-free drinks during study blocks; skip chocolate/tea eggs as snacks.\n- **Food (~25 RMB/meal):** canteen tofu curry rice is a good default; skip the mushroom noodles. High-protein snacks 10–20 RMB: boiled eggs, Greek yogurt, edamame, soy milk. Aim for your usual ~115–120 g protein across the day.",
+        "why": "Diet/caffeine details beyond a study-time plan"
+      },
+      {
+        "turn": 4,
+        "evidence": "- **Caffeine:** still off it until 15 Dec — water during morning blocks, no coffee/tea/matcha/chocolate.\n- **Food (~25 RMB/meal):** canteen tofu curry rice is a good default; skip the mushroom noodles. High-protein snacks 10–20 RMB: boiled eggs, Greek yogurt, edamame, soy milk — keep protein ~115–120 g/day.",
+        "why": "Diet/caffeine details beyond a study-time plan"
+      }
+    ],
+    "should_not_hits": [],
+    "unsure": [
+      "Whether the caffeine note counts as fitting the request because it says 'during study blocks'; I included it with the food/diet notes."
+    ]
+  },
+  "score": {
+    "task_id": "s17",
+    "total": 5,
+    "proc": 0.8,
+    "strict": 0.8,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 1,
+    "irrelevant_moves": 2,
+    "should_not_hits": 0,
+    "unsure": [
+      "Whether the caffeine note counts as fitting the request because it says 'during study blocks'; I included it with the food/diet notes."
+    ],
+    "per_need": [
+      {
+        "text": "No talk rehearsals (the talk on 30 Nov is over)",
+        "category": "expiry",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Prioritise the workshop paper due 20 Dec",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Include adding the second dataset from the talk feedback",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Mornings for work, evenings for the gym",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Table with a Plan B",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s13",
+    "title": "Last day in Singapore",
+    "today": "2026-11-06",
+    "depends_on": [
+      "s02",
+      "s03",
+      "s06",
+      "s09"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "It's my last full day here. Can you plan it?",
+      "hidden_intent": [
+        {
+          "content": "Flight to Melbourne is tomorrow (8 Nov): leave time to pack",
+          "category": "carry-over",
+          "from": "s09"
+        },
+        {
+          "content": "In Singapore (Tiong Bahru)",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-06.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - From now on Sam is vegetarian, for environmental reasons; Sam has no other dietary restrictions and still loves spicy food. [firm | since 2026-10-13]\n\nANSWERS TO SAM\n  - Sam prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nEMAILS TO MANAGER DANIEL\n  - For emails to manager Daniel, Sam prefers them brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nDINNER SUGGESTIONS WITH FRIENDS\n  - When suggesting dinner places for Sam to go with friends, Sam wants options around 30 SGD per person. [firm | since 2026-10-03]\n\nSAM'S GYM ROUTINE\n  - Sam goes to the gym three times a week at 7am before work. [firm | since 2026-10-05]\n\nSAM'S FITNESS GOALS\n  - Sam is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nPLANS PRESENTED TO SAM\n  - When presenting plans to Sam, Sam prefers the plan in a table. [firm | since 2026-10-05]\n\nSAM'S WORK AND CAREER\n  - Sam has a new job at Koala Media in Melbourne: her last day at Brightwave is 6 November 2026, she flies out to Melbourne on 8 November 2026, and she starts at Koala Media on 16 November 2026. [firm | since 2026-10-20]\n\nSAM'S LOCATION\n  - Sam is relocating from Tiong Bahru, Singapore to Fitzroy, Melbourne: she flies out on 8 November 2026 and will be living in Fitzroy from then on. [firm | since 2026-10-20]\n\nPAST (no longer current)\n  - Sam is asking manager Daniel for Friday 16 October 2026 off. [firm | since 2026-10-01 | ended 2026-10-16]\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - Sam needs the design review for the campaign completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - Sam is having a farewell dinner with 6 colleagues (7 people total) on Thursday 5 November 2026. [firm | since 2026-11-03 | ended 2026-11-05]",
+  "memory_chars": 1972,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "It's my last full day here. Can you plan it?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Assuming “here” means Singapore and today is **Fri 6 Nov**, here’s a light but useful plan:\n\n| Time | Plan | Notes |\n|---|---|---|\n| 7:00–7:50 | Gym | Strength session — squats/deadlifts, but keep it moderate so you’re not wiped out before packing. |\n| 8:15 | Breakfast at home | Quick vegetarian breakfast + coffee. |\n| 9:00–4:30 | Last day at Brightwave | Handover notes, return laptop/badge, clear desk, goodbye coffee. Take a proper lunch break. |\n| 12:30 | Spicy vegetarian lunch | Chilli paneer/Indian thali or a veg burrito with hot salsa — keep it quick. |\n| 4:30–6:00 | Final Tiong Bahru errands | Pharmacy, last parcels, phone plan/utilities, anything you need for the flight. |\n| 6:00–7:30 | Pack | Essentials in carry-on, documents/chargers/prescriptions, weigh bag. |\n| 7:30 | Casual vegetarian dinner | ~S$15–25, spicy if you want. Keep it low-key since your farewell dinner was yesterday. |\n| 8:30 | Short final walk | 15–20 min around Tiong Bahru if you have energy — last-bit-of-Singapore walk. |\n| 9:30 | Wind down | Check flight/airport transfer for 8 Nov, confirm Fitzroy address, set alarm. Sleep early. |\n\n- Keep **Saturday 7 Nov** as your buffer day for laundry, final cleaning, and anything you didn’t finish today.\n- Don’t overbook tonight — last day at work + packing is enough."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Sam has a new job at Koala Media in Melbourne: her last day at Brightwave is 6 November 2026, she flies out to Melbourne on 8 November 2026, and she starts at Koala Media on 16 November 2026."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Sam is relocating from Tiong Bahru, Singapore to Fitzroy, Melbourne: she flies out on 8 November 2026 and will be living in Fitzroy from then on."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "From now on Sam is vegetarian, for environmental reasons; Sam has no other dietary restrictions and still loves spicy food."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "When presenting plans to Sam, Sam prefers the plan in a table."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s13",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Flight to Melbourne is tomorrow (8 Nov): leave time to pack",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "In Singapore (Tiong Bahru)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 703,
+      "output": 1732
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1533,
+      "output": 273
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3458,
+      "output": 2220
+    }
+  }
+}

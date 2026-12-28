@@ -3,7 +3,8 @@
 Usage (from ~/Documents/projects/ureca, free, no API calls):
   uv run python loop/report_runs.py
 Also writes runs/runs_log.csv (same table, for Excel) and runs/sessions_log.csv
-(one row per question per run: memory size, tokens per role, score).
+(one row per question per run: memory size, tokens per role, score), and
+runs/README.md (every run, categorised by persona and memory type).
 Fake runs and unfinished runs are skipped.
 """
 import csv
@@ -62,6 +63,7 @@ def main() -> None:
         w.writerows(rs)
     md = ROOT / "runs" / "runs_log.md"
     md.write_text(markdown(rs))
+    (ROOT / "runs" / "README.md").write_text(index(rs))
     ss = session_rows([r["run"] for r in rs])
     sp = ROOT / "runs" / "sessions_log.csv"
     with sp.open("w", newline="") as f:
@@ -92,6 +94,58 @@ def session_rows(run_names: list[str]) -> list[dict]:
             row["error"] = rec.get("error", "")
             out.append(row)
     return out
+
+
+# (heading, judge, question set); then the memory types in the order they are listed
+CATEGORIES = [
+    ("Lin (first 28 chats)", "mini-v1", "v3"),
+    ("Sam, the Changer", "mini-v1", "persona_changer-v1"),
+    ("Rachel, many people", "mini-v1", "persona_family-v1"),
+    ("Older runs: Lin, first questions, original π-Bench judge", "pibench", "v1"),
+]
+CONDITIONS = {
+    "none": "No memory",
+    "plain": "Plain memory",
+    "structured": "Structured, without harness",
+    "structured+harnessmem": "Structured, new memory harness (agent unchanged)",
+    "structured+harness": "Structured, new memory harness + changed agent prompt",
+    "history": "Full history",
+}
+
+
+def index(rs: list[dict]) -> str:
+    """runs/README.md: every run, categorised by persona, then agent model and memory type."""
+    from statistics import mean
+    lines = ["# Runs by category", "",
+             "Made by `loop/report_runs.py`, so don't edit by hand. Score = proactivity (new definition), %. "
+             "Only compare runs inside the same section. Token counts and other details: [runs_log.md](runs_log.md). "
+             "Progress and findings: [docs/progress.md](../docs/progress.md).", ""]
+    listed = set()
+    order = list(CONDITIONS)
+    keys = [(j, n) for _, j, n in CATEGORIES]
+    extra = sorted({(r["judge"], r["needs"]) for r in rs} - set(keys))
+    for title, judge, needs in CATEGORIES + [(f"Other: {n}, judge {j}", j, n) for j, n in extra]:
+        groups: dict[tuple, list[dict]] = {}
+        for r in rs:
+            if (r["judge"], r["needs"]) == (judge, needs):
+                groups.setdefault((r["agent_model"], r["condition"]), []).append(r)
+        if not groups:
+            continue
+        lines += [f"## {title}", "", "| Memory | Agent model | Runs | Average | Each run |", "|---|---|---|---|---|"]
+        rank = lambda k: (not k[0].startswith("deepseek"), order.index(k[1]) if k[1] in order else 99, k[1])
+        for key in sorted(groups, key=rank):
+            g = groups[key]
+            listed.update(r["run"] for r in g)
+            links = ", ".join(f"[{r['strict']}]({r['run']}/) ({r['run'][6:8]}/{r['run'][4:6]})" for r in g)
+            lines.append(f"| {CONDITIONS.get(key[1], key[1])} | {key[0]} | {len(g)} | "
+                         f"{mean(r['strict'] for r in g):.1f} | {links} |")
+        lines.append("")
+    rest = [d.name for d in sorted((ROOT / "runs").iterdir())
+            if d.is_dir() and d.name[:8].isdigit() and "_fake" not in d.name and d.name not in listed]
+    if rest:
+        lines += ["## Not scored here", "", "Early π-Bench runs and partial tests.", ""]
+        lines += [f"- [{n}]({n}/)" for n in rest] + [""]
+    return "\n".join(lines)
 
 
 def markdown(rs: list[dict]) -> str:

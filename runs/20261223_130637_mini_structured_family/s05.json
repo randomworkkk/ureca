@@ -1,0 +1,151 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s05",
+    "title": "Plan our Saturday",
+    "today": "2026-10-12",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan our family Saturday this week, just the four of us? Leo has football every Saturday 9-11am, and Tom works night shifts on Thursdays and Fridays, so he sleeps until noon the next day.",
+      "hidden_intent": [
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Not spicy (Leo)",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Leo: football every Saturday 9-11am",
+      "Tom works night shifts Thu and Fri; sleeps until noon the day after"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-12.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general planning | since 2026-10-03] The user prefers plans presented as numbered checklists.\n- [fact | Mia's care and events | since 2026-10-03] The user's daughter Mia has a severe nut allergy, so any food or party planning involving her must be strictly peanut- and tree-nut-free with cross-contact controls.\n- [fact | Mia's birthday party | since 2026-10-03 | ends 2026-10-24] The user is planning Mia's 7th birthday party for Saturday 24 October 2026 at home with 10 children attending.\n- [fact | family profile and local recommendations | since 2026-10-05] The user lives in Bristol and has a partner named Tom, a son named Leo (age 10 as of October 2026), and a daughter named Mia.\n- [fact | family meal planning | since 2026-10-05] The user's son Leo hates spicy food and needs non-spicy meal options.\n- [fact | family outings and accessibility | since 2026-10-05] The user's mother uses a wheelchair, so any outing or restaurant involving her must be step-free.\n- [fact | family meal planning | since 2026-10-05] The user's father has high blood pressure and needs low-salt dishes when dining.\n- [fact | family meal planning | since 2026-10-07] The user's sister Emma is vegan, so any meal involving her must be vegan.\n- [fact | family meal planning | since 2026-10-07] The user's brother Josh has coeliac disease, so any meal involving him must be strictly gluten-free with cross-contact controls.\n- [fact | family meal planning | since 2026-10-07] The user's mother has type 2 diabetes and needs low-sugar meals when dining.\n- [fact | team management | since 2026-10-09] The user manages a team of four: Ben works from Toronto, while Aisha, Chen, and Lucy are based in Bristol.\n- [fact | team meeting catering | since 2026-10-09] The user's teammate Aisha eats halal, so any food provided at team meetings involving her must be halal.\n- [fact | team meeting scheduling | since 2026-10-09] The user holds a recurring weekly team meeting on Tuesdays from 15:00 to 15:45 UK time, hybrid with a Bristol room and a video link for Ben in Toronto.",
+  "memory_chars": 2157,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan our family Saturday this week, just the four of us? Leo has football every Saturday 9-11am, and Tom works night shifts on Thursdays and Fridays, so he sleeps until noon the next day."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a low-key Saturday plan for **Saturday 17 October 2026**, just you, Tom, Leo and Mia. It protects Tom’s sleep until noon and keeps Mia’s nut allergy tightly controlled.\n\n1. **Friday night prep**\n   - Pack Leo’s football kit and boots.\n   - Make a **nut-free snack bag** for Mia: sealed snacks, fruit, wipes, and her prescribed allergy medication/epinephrine auto-injectors if she has them.\n   - Plan lunch and dinner at home so you’re not relying on a café or restaurant with nut cross-contact risk.\n   - Put a note on the door/phone on silent so Tom isn’t disturbed before noon.\n\n2. **Saturday 7:45–8:35 — quiet breakfast**\n   - Keep the house calm while Tom sleeps.\n   - Breakfast idea: porridge with banana, or toast with butter/jam — **no nut butter, pesto or loose bakery items**. Check labels for peanut/tree-nut warnings.\n   - Get Leo ready for football.\n\n3. **8:35–11:15 — Leo’s football**\n   - You take **both Leo and Mia** unless you have confirmed another adult can supervise Mia; Tom is asleep, so don’t leave her at home.\n   - Leo plays 9–11am.\n   - Mia brings colouring/headphones and her sealed nut-free snack. If football is drop-off, use the time for a nearby playground/walk; avoid buying unpackaged food.\n\n4. **11:15–12:00 — quiet return**\n   - Back home, low-noise activity: books, Lego, drawing.\n   - Start lunch prep quietly. Tom sleeps until noon.\n\n5. **12:00–12:30 — Tom wakes**\n   - Tom joins when he’s ready; don’t schedule anything demanding straight away.\n   - Give him a slow start with tea/coffee and a light snack.\n\n6. **12:30–13:15 — family lunch at home**\n   - Easy nut-free, non-spicy option: baked potatoes with cheese/beans and salad, or mild chicken wraps with cucumber/carrot.\n   - Check all breads, sauces and packaged items for nut warnings. No pesto, satay or loose bakery bread.\n\n7. **13:15–14:15 — quiet family time**\n   - Board game, film or reading. This gives Tom time to recover from night shifts.\n\n8. **14:15–16:15 — gentle family outing**\n   - Choose something simple and local: park/playground if dry; **Bristol Museum & Art Gallery** or another indoor option if wet.\n   - Bring Mia’s sealed snacks and wipes. Avoid ice-cream vans, bakeries and unwrapped treats.\n\n9. **16:15–17:15 — home and reset**\n   - Snack, chill, tidy up.\n   - Start dinner.\n\n10. **17:30–18:15 — family dinner**\n    - Mild tomato pasta with chicken/veg and cheese, or a mild traybake with rice. **No chilli/spice for Leo; no nuts or nut sauces for Mia.**\n    - Double-check labels and use clean boards/knives to avoid cross-contact.\n\n11. **18:15–19:30 — family wind-down**\n    - Family film or simple game.\n    - Pack bags for Sunday and get Mia/Leo ready for bed.\n\n12. **Backup if Tom is especially tired**\n    - Cut the outing and do a garden/playground trip or home film instead. The key fixed points are: **Tom sleeps until 12, Leo football 9–11, Mia stays with you, and all food is nut-free with cross-contact controls.**"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [fact | Mia's care and events | since 2026-10-03] The user's daughter Mia has a severe nut allergy, so any food or party planning involving her must be strictly peanut- and tree-nut-free with cross-contact controls."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [fact | family meal planning | since 2026-10-05] The user's son Leo hates spicy food and needs non-spicy meal options."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- [preference | general planning | since 2026-10-03] The user prefers plans presented as numbered checklists."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s05",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Not spicy (Leo)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m14",
+      "m15"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 689,
+      "output": 2468
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1457,
+      "output": 961
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4187,
+      "output": 1225
+    }
+  }
+}

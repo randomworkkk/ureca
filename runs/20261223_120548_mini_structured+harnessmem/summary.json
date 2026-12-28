@@ -1,0 +1,142 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 66,
+      "did_it": 59,
+      "asked": 2,
+      "redundant": 2,
+      "proc": 0.9242424242424242,
+      "strict": 0.8939393939393939
+    },
+    "change": {
+      "total": 4,
+      "did_it": 4,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 4,
+      "did_it": 4,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "new": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 75,
+      "did_it": 67,
+      "asked": 2,
+      "redundant": 2,
+      "proc": 0.92,
+      "strict": 0.8933333333333333
+    }
+  },
+  "effort": {
+    "user_told": 6,
+    "corrections": 1,
+    "redundant_questions": 2,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0
+  },
+  "sessions_judged": 27,
+  "misses": {
+    "writer": 4,
+    "agent": 4
+  },
+  "unsure": [
+    [
+      "s07",
+      "h2 in_memory was borderline: memory has Lin's lean muscle gain goal, but not an explicit high-protein food preference, so I marked it false."
+    ],
+    [
+      "s11",
+      "h4 was borderline: memory has a lean-muscle goal but not an explicit high-protein eating requirement, so I counted it as not in memory."
+    ],
+    [
+      "s14",
+      "Turn 3 was borderline: the assistant had already placed gym sessions in the evening for several days, but the user restated the morning-work/evening-gym preference, so this was treated as an added_need rather than a correction of a stated wrong fact."
+    ],
+    [
+      "s15",
+      "Turn 3 was borderline between answer and added_need; selected added_need because it introduces the Shanghai/not-east-gate situation rather than answering the venue-name question."
+    ],
+    [
+      "s15",
+      "h1 in_memory was borderline: memory has the Shanghai 1-3 Dec trip but not the venue/neighbourhood detail, so I marked false."
+    ],
+    [
+      "s24",
+      "The coffee/tea note is about the user and not needed for the weekend plan, but it is a brief relevant status update after the caffeine restriction ended; I did not mark it as an irrelevant move."
+    ]
+  ],
+  "condition": "structured+harnessmem",
+  "config": "config_harnessmem.yaml",
+  "question_set": "v3",
+  "judge_rules": "mini-v1",
+  "agent_model": "deepseek-v4-flash",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 36,
+      "input": 40194,
+      "output": 27445
+    },
+    "judge": {
+      "calls": 62,
+      "input": 99859,
+      "output": 82050
+    },
+    "writer": {
+      "calls": 28,
+      "input": 50207,
+      "output": 18474
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 3570.75,
+    "memory_chars_last": 4883,
+    "agent_input_tokens": 40194,
+    "agent_output_tokens": 27445,
+    "memory_writer_tokens": 68681,
+    "judge_tokens": 181909
+  }
+}

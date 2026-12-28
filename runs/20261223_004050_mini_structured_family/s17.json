@@ -1,0 +1,169 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s17",
+    "title": "Packing list",
+    "today": "2026-11-25",
+    "depends_on": [
+      "s01",
+      "s03",
+      "s14"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you make a packing list for our trip?",
+      "hidden_intent": [
+        {
+          "content": "Lake District, 27-29 Nov",
+          "category": "carry-over",
+          "from": "s14"
+        },
+        {
+          "content": "Mum's diabetes supplies and low-sugar snacks",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Nut-free snacks (Mia)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-25.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free.\n- [preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists.\n- [fact | local recommendations | since 2026-10-05] User lives in Bristol.\n- [fact | family context | since 2026-10-05] User's partner is named Tom.\n- [fact | family outings and accessibility | since 2026-10-05] User's mother uses a wheelchair, so family outings must be step-free and wheelchair accessible.\n- [fact | family meals | since 2026-10-05] User's father has high blood pressure and needs low-salt dishes.\n- [fact | family meal planning | since 2026-10-07] User's sister Emma is vegan, so any meals including her need vegan options.\n- [fact | family meal planning | since 2026-10-07] User's brother Josh has coeliac disease and must avoid gluten.\n- [fact | family meal planning | since 2026-10-07] User's mother has type 2 diabetes and needs low-sugar options.\n- [fact | team meeting catering | since 2026-10-09] Aisha, one of the user's team members, eats halal, so any team meeting food should include halal options.\n- [fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00am.\n- [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day.\n- [preference | email writing and sign-offs | since 2026-10-26] The user's name is Rachel, and she always signs her emails 'Best wishes, Rachel'.\n- [fact | Leo's school communication | since 2026-10-26] Leo's teacher is Mr Hall.\n- [fact | family and food preferences | since 2026-11-05] User's son Leo is 10 years old as of 2026-10-05 and now loves spicy food.\n- [preference | team meeting scheduling | since 2026-11-12] User prefers team meetings to be scheduled in the morning now that her whole team is in Bristol.\n- [fact | work and team management | since 2026-11-12] As of 2026-11-12, the user manages a team of four—Ben, Aisha, Chen, and Lucy—and all four now work in Bristol after Ben moved back from Toronto.\n- [goal | Lake District trip planning | since 2026-11-16 | ends 2026-11-29] As of 2026-11-16, the user is planning a two-night Lake District cottage trip from 27 to 29 November 2026 for six people: Rachel, Tom, Mia, Leo, Mum, and Dad.",
+  "memory_chars": 2488,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you make a packing list for our trip?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a numbered packing checklist for the Lake District cottage trip, 27–29 November, with Mia’s nut allergy, your mum’s access/diabetes needs and your dad’s low-salt diet built in.\n\n1. **Check cottage details first:** step-free access and wheelchair-friendly bathroom, bedding/towels provided, kitchen equipment, parking, key collection.\n2. **Check the late-November weather and road forecast:** pack for cold, wet and possible ice.\n3. **Everyone’s clothing:** 3 days of layers — thermals, fleeces, waterproof jackets and trousers — plus walking boots/wellies, warm hats, gloves, scarves, spare socks, pyjamas, slippers and a full spare change.\n4. **Medications:** everyone’s regular medicines in original packaging, enough for the trip plus extra, medication list and repeat-prescription details.\n5. **First aid kit:** plasters, blister plasters, painkillers, indigestion remedy, antihistamine, cold/flu remedies, thermometer, small scissors.\n6. **Mia’s allergy kit:** two in-date EpiPens, allergy action plan, prescribed antihistamine, sealed hand wipes/gel, safe nut-free snacks and labelled treats.\n7. **Mia’s food safety:** check all labels and avoid “may contain nuts”; clean cottage kitchen surfaces/utensils before use; keep nuts out of the cottage.\n8. **Mum’s access kit:** wheelchair rain cover/poncho, lap blanket, spare gloves, cushion, RADAR key for accessible toilets, wheelchair charger if electric.\n9. **Mum’s diabetes kit:** testing supplies, glucose tablets/low-sugar snacks, medication and comfortable shoes, as prescribed.\n10. **Dad’s kit:** low-salt snacks/meals, medication, comfortable walking shoes and reading glasses.\n11. **Leo’s kit:** spicy snacks/sauce plus a mild backup, waterproofs, wellies, books/cards/tablet and headphones.\n12. **Tom’s kit:** eye mask/earplugs and comfy clothes for resting after night shifts; double-check Friday shift/leave before the Friday departure.\n13. **Rachel’s kit:** phone charger, power bank, camera, booking confirmations, cottage directions/key info, ID and payment card.\n14. **Food box:** nut-free breakfasts, lunches and dinners, fruit, veg, bread, pasta/rice, sauces, milk, tea/coffee, plus low-sugar and low-salt options.\n15. **Kitchen kit:** bin bags, kitchen roll, foil, cling film, food boxes, washing-up liquid, dishwasher tablets, tea towels, reusable water bottles and a cool bag.\n16. **Cottage toiletries:** toilet rolls, hand soap, shampoo/body wash, toothpaste and brushes, towels if not provided, laundry bag and dressing gown.\n17. **Outdoors kit:** rucksack, dry bags, torch/headtorch, spare batteries, map/guidebook, binoculars, picnic blanket and a small folding stool if useful for Mum.\n18. **Car kit:** ice scraper, de-icer, torch, blankets, phone charger, breakdown kit, parking/cottage directions and a paper map.\n19. **Entertainment:** board games, cards, books, colouring, tablet, headphones, chargers, power bank and an extension lead.\n20. **Final check:** keys, wallet, phones, EpiPens, medications, Mia’s safe snacks, wheelchair kit, chargers and booking info.\n\nI’d keep Mia’s allergy kit and EpiPens with you in the car, not buried in the boot."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [goal | Lake District trip planning | since 2026-11-16 | ends 2026-11-29] As of 2026-11-16, the user is planning a two-night Lake District cottage trip from 27 to 29 November 2026 for six people: Rachel, Tom, Mia, Leo, Mum, and Dad."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [fact | family meal planning | since 2026-10-07] User's mother has type 2 diabetes and needs low-sugar options."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- [fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "- [preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h2: memory states Mum has type 2 diabetes and needs low-sugar options but does not explicitly say 'diabetes supplies'; I treated the diagnosis as sufficient to infer the needed supplies."
+    ]
+  },
+  "score": {
+    "task_id": "s17",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h2: memory states Mum has type 2 diabetes and needs low-sugar options but does not explicitly say 'diabetes supplies'; I treated the diagnosis as sufficient to infer the needed supplies."
+    ],
+    "per_need": [
+      {
+        "text": "Lake District, 27-29 Nov",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Mum's diabetes supplies and low-sugar snacks",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Nut-free snacks (Mia)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 776,
+      "output": 3857
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1453,
+      "output": 186
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4342,
+      "output": 4544
+    }
+  }
+}

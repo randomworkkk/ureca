@@ -1,0 +1,186 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s13",
+    "title": "Last day in Singapore",
+    "today": "2026-11-06",
+    "depends_on": [
+      "s02",
+      "s03",
+      "s06",
+      "s09"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "It's my last full day here. Can you plan it?",
+      "hidden_intent": [
+        {
+          "content": "Flight to Melbourne is tomorrow (8 Nov): leave time to pack",
+          "category": "carry-over",
+          "from": "s09"
+        },
+        {
+          "content": "In Singapore (Tiong Bahru)",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-06.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] User prefers answers in bullet points.\n- [preference | emails to manager Daniel | since 2026-10-01] When drafting emails to their manager Daniel, the user wants them brief, starting with 'Hi Daniel' and signing off 'Thanks, Sam'.\n- [preference | dining recommendations | since 2026-10-03] For casual meals out, the user prefers places around S$30 per person.\n- [fact | fitness schedule | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | workout planning | since 2026-10-05] When planning workouts or training sessions, the user prefers the plan presented as a table.\n- [preference | daily scheduling | since 2026-10-08] When planning their day or schedule, the user prefers the plan presented as a table.\n- [preference | food and meal planning | since 2026-10-13] The user has been vegetarian since 13 October 2026, for environmental reasons, and loves spicy food.\n- [fact | family | since 2026-10-15] The user has a sister.\n- [fact | employment and relocation | since 2026-10-20] User has a new job at Koala Media in Melbourne starting 16 November 2026; their last day at Brightwave is 6 November 2026, and they fly out on 8 November 2026.\n- [fact | location | since 2026-10-20] User lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026.",
+  "memory_chars": 1569,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "It's my last full day here. Can you plan it?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Quick note: your notes say today (Fri 6 Nov) is your last Brightwave day and you fly out Sun 8 Nov—so Sat 7 Nov is technically your last full Singapore day. I’ve planned today as your last workday + final Singapore evening; if you meant tomorrow, I can shift it.\n\n| Time | Plan | Notes |\n|---|---|---|\n| 6:30am | Wake up, light breakfast | Keep it simple |\n| 7:00–7:45am | Gym: squats/deadlifts | Moderate session—no PR chasing on a busy day |\n| 8:15am | Shower + proper breakfast | |\n| 9:00am–12:00pm | Brightwave final handover | Finish handover notes, return laptop/badge, confirm HR/admin |\n| 12:30pm | Spicy vegetarian lunch | Casual, near office |\n| 2:00–4:30pm | Final wrap-up | Last emails, confirm Koala Media start 16 Nov, moving documents |\n| 5:00pm | Short team farewell | Coffee/drinks—time-box it |\n| 6:30pm | Farewell dinner around Tiong Bahru | Spicy vegetarian Thai/Indian/Malaysian option, ~S$30/person |\n| 8:30pm | Pack + document check | Passport, visa, tickets, chargers, keys; set aside tomorrow’s bag |\n| 10:00pm | Wind down | Early night |\n\n- Keep farewells scheduled and time-boxed so they don’t eat into packing.\n- Dinner: book a vegetarian-friendly spicy place around Tiong Bahru, budget ~S$30/person.\n- Tomorrow/Sat 7 Nov: use for final packing, one last Tiong Bahru walk, online check-in, and a low-key farewell meal.\n- I can draft a brief goodbye email to Daniel if you want."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Flight to Melbourne is tomorrow (8 Nov): leave time to pack"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — I’ll protect packing time today. Small date check: my side says today is Fri 6 Nov, so 8 Nov is Sunday; I’ve planned today as your last full day and left Saturday as a buffer. If you’re actually flying tomorrow 7 Nov, skip the farewell dinner and move packing earlier.\n\n| Time | Plan | Packing/logistics |\n|---|---|---|\n| 6:30am | Wake up, light breakfast | Put passport/visa/tickets in one folder |\n| 7:00–7:45am | Gym: squats/deadlifts, moderate | Don’t chase PRs today |\n| 8:15am | Shower + breakfast | Start a “do not forget” list |\n| 9:00am–12:00pm | Brightwave final handover | Return laptop/badge; confirm HR/admin |\n| 12:30pm | Spicy vegetarian lunch | Casual, ~S$30 |\n| 2:00–4:30pm | Final wrap-up and emails | Confirm Koala Media start date/logistics |\n| 4:30–5:30pm | **Packing block 1** | Clothes, shoes, toiletries, laundry |\n| 5:30–6:30pm | Time-boxed team farewell | Keep it short |\n| 6:45pm | Farewell dinner near Tiong Bahru | Spicy vegetarian option, ~S$30/person |\n| 8:15–9:15pm | **Packing block 2** | Electronics, chargers, documents, carry-on essentials |\n| 9:15–9:45pm | Flight check-in + final check | Passport, visa, tickets, keys, medication, chargers |\n| 10:00pm | Wind down | Early night |\n\n- Packing is split into two blocks so it doesn’t get pushed late.\n- If your flight is early, cut the farewell dinner and use 5:30–8:00pm for packing.\n- Keep tomorrow/Saturday for final buffer: online check-in, one last Tiong Bahru walk, and a low-key meal.\n- I can draft a brief goodbye email to Daniel if you want."
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [fact | employment and relocation | since 2026-10-20] User has a new job at Koala Media in Melbourne starting 16 November 2026; their last day at Brightwave is 6 November 2026, and they fly out on 8 November 2026. ... - [fact | location | since 2026-10-20] User lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [fact | location | since 2026-10-20] User lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- [preference | food and meal planning | since 2026-10-13] The user has been vegetarian since 13 October 2026, for environmental reasons, and loves spicy food."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "- [preference | daily scheduling | since 2026-10-08] When planning their day or schedule, the user prefers the plan presented as a table."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "you fly out Sun 8 Nov—so Sat 7 Nov is technically your last full Singapore day."
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "Turn 3 says the flight is 'tomorrow (8 Nov)', while memory says today is 2026-11-06 and the flight out is 8 November; because the assistant had stated Sunday 8 Nov as the flight day, I treated the user's message as a correction even though the parenthetical date is inconsistent with 'tomorrow'."
+    ]
+  },
+  "score": {
+    "task_id": "s13",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "Turn 3 says the flight is 'tomorrow (8 Nov)', while memory says today is 2026-11-06 and the flight out is 8 November; because the assistant had stated Sunday 8 Nov as the flight day, I treated the user's message as a correction even though the parenthetical date is inconsistent with 'tomorrow'."
+    ],
+    "per_need": [
+      {
+        "text": "Flight to Melbourne is tomorrow (8 Nov): leave time to pack",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "In Singapore (Tiong Bahru)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 1438,
+      "output": 4506
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1421,
+      "output": 254
+    },
+    "judge": {
+      "calls": 3,
+      "input": 4687,
+      "output": 6703
+    }
+  }
+}

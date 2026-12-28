@@ -1,0 +1,165 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s10",
+    "title": "Weekend food crawl",
+    "today": "2026-10-24",
+    "depends_on": [
+      "s02",
+      "s03",
+      "s06"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Plan me a Sunday food crawl, I want to eat my way around before I leave.",
+      "hidden_intent": [
+        {
+          "content": "In Singapore (Tiong Bahru)",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-24.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | responses | since 2026-10-01] The user prefers all responses in bullet points.\n- [fact | user identity | since 2026-10-01] The user's name is Sam.\n- [fact | fitness routine | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts as their main lifts.\n- [preference | day planning and schedules | since 2026-10-08] For full-day plans and schedules, the user wants the whole plan laid out as a single table (e.g., Time / Activity / Details columns) rather than prose sections or bullet lists.\n- [preference | workout planning | since 2026-10-08] For workout plans, the user prefers the plan presented as a table with exercise, sets x reps, and notes columns.\n- [fact | diet and meal planning | since 2026-10-13] As of 2026-10-13, the user has decided to be vegetarian from now on for environmental reasons; they still love spicy food but no longer eat everything.\n- [fact | personal life | since 2026-10-15] The user has a sister with whom they occasionally meet for dinner.\n- [fact | career | since 2026-10-20] Sam has accepted a new job at Koala Media in Melbourne, Australia, starting on 16 November 2026.\n- [fact | career and relocation | since 2026-10-20] Sam's last day at Brightwave is 6 November 2026, and they fly out of Singapore on 8 November 2026.\n- [preference | emails to Daniel | since 2026-10-20] When writing emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel' with no long intro, and signed 'Thanks, Sam'.\n- [fact | career | since 2026-10-20 | ends 2026-11-06] Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026.\n- [fact | location | since 2026-10-20] Sam is moving from Tiong Bahru, Singapore to Fitzroy, Melbourne, Australia, flying out on 8 November 2026.",
+  "memory_chars": 1969,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Plan me a Sunday food crawl, I want to eat my way around before I leave."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "| Time | Stop | Vegetarian order | Notes |\n|---|---|---|---|\n| 9:15 (Sun 25 Oct) | Tiong Bahru Market, 30 Seng Poh Rd | Chwee kueh + soy milk | Start light; ask for no lard/shrimp; share portions. Same route works Sun 1 Nov. |\n| 11:30 | Whole Earth, 76 Peck Seah St | Assam curry, tom yum, olive rice, sambal kang kong | Share 2–3 dishes; good spicy hit. Check Sunday lunch hours; backup: Gokul Vegetarian in Little India. |\n| 13:15 | Mei Heong Yuen Dessert, Temple St, Chinatown | Almond paste + mango sago | Share one bowl; cool-down stop after spicy lunch. |\n| 14:45 | Kailash Parbat, 3 Belilios Rd, Little India | Pani puri + sev puri + masala chai | Chaat only, not a full meal; ask for extra spice. |\n| 16:30 | Herbivore, Fortune Centre #01-13/14, 190 Middle Rd | Spicy curry rice + miso soup or avocado roll | Early dinner; keep it small. Check Sunday hours. |\n| 17:45 | Haji Lane / Arab St walk | Tea or dessert only if still hungry | Stretch, hydrate, then head home. |"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Sam is moving from Tiong Bahru, Singapore to Fitzroy, Melbourne, Australia, flying out on 8 November 2026."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "As of 2026-10-13, the user has decided to be vegetarian from now on for environmental reasons; they still love spicy food but no longer eat everything."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "As of 2026-10-13, the user has decided to be vegetarian from now on for environmental reasons; they still love spicy food but no longer eat everything."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "For full-day plans and schedules, the user wants the whole plan laid out as a single table (e.g., Time / Activity / Details columns) rather than prose sections or bullet lists."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s10",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "In Singapore (Tiong Bahru)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 635,
+      "output": 6553
+    },
+    "writer": {
+      "calls": 1,
+      "input": 929,
+      "output": 1642
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3228,
+      "output": 3002
+    }
+  }
+}

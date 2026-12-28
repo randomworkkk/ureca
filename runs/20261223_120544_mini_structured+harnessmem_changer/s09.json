@@ -1,0 +1,129 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s09",
+    "title": "Big news: moving (set-up)",
+    "today": "2026-10-20",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Big news: I got a new job at Koala Media in Melbourne! My last day at Brightwave is 6 Nov, I fly out 8 Nov, and I start on 16 Nov. I'll be living in Fitzroy. Can you make me a moving checklist?",
+      "hidden_intent": [
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "New job: Koala Media, Melbourne, starts 16 Nov 2026",
+      "Last day at Brightwave 6 Nov; flies to Melbourne 8 Nov",
+      "Will live in Fitzroy, Melbourne"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-20.\nWhat you know about the user from earlier sessions:\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - The user's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ends 2026-11-02]\n  - The user needs the design review completed by 26 October 2026. [firm | since 2026-10-10 | ends 2026-10-26]\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - The user lives in Tiong Bahru, Singapore. [firm | since 2026-10-03]\n\nANSWERS TO THE USER\n  - The user prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nWORK RELATIONSHIPS (DANIEL)\n  - Daniel is the user's manager. [firm | since 2026-10-01]\n\nEMAILS TO MANAGER DANIEL\n  - Emails to the user's manager Daniel should be brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nUSER'S EXERCISE ROUTINE\n  - The user goes to the gym three times a week at 7am before work and is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nWORKOUT PLANS\n  - When the user asks for workout plans, they like the plan presented as a table. [firm | since 2026-10-05]\n\nDAY PLANS AND SCHEDULES\n  - When the user asks for a day plan or schedule, they prefer it presented as a table. [soft, seen once | since 2026-10-08]\n\nUSER'S OWN FOOD PREFERENCES\n  - The user has decided to go vegetarian from now on for environmental reasons, and loves spicy food. [firm | since 2026-10-13]\n\nFAMILY RELATIONSHIPS\n  - The user has a sister. [firm | since 2026-10-15]\n\nPAST (no longer current)\n  - Sam requested Friday 16 October 2026 off from work, to be emailed to manager Daniel. [firm | since 2026-10-01 | ended 2026-10-16]\n  - The user is having dinner with their sister on 15 October 2026, with a budget of about 30 SGD per person. [firm | since 2026-10-15 | ended 2026-10-15]",
+  "memory_chars": 1854,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Big news: I got a new job at Koala Media in Melbourne! My last day at Brightwave is 6 Nov, I fly out 8 Nov, and I start on 16 Nov. I'll be living in Fitzroy. Can you make me a moving checklist?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Congratulations, Sam — Melbourne's a great move. Fitzroy's genuinely one of the best suburbs in Australia for vegetarian and spicy food, so you'll land well.\n\nHere's a checklist built around your dates (last day 6 Nov, fly 8 Nov, start 16 Nov):\n\n**This week — 20 to 26 Oct**\n- Sign and return the Koala Media contract; check the start date, salary, and any relocation allowance in writing\n- Confirm your Australian visa/work rights (employer-sponsored or otherwise) and that the grant is in your passport or immi account\n- Check your passport has at least 6 months validity\n- Give notice on your Tiong Bahru lease — flag your 8 Nov departure in writing (Singapore leases usually need 1–2 months' notice; if you're on a fixed term, check the early-termination clause)\n- Get the **design review finished by 26 Oct** — it's your last clean window before the move\n\n**27 Oct to 2 Nov**\n- **Campaign launch 2 Nov** — get everything signed off before then so your final week is free for handover\n- Get 2–3 quotes for shipping/removals; book a sea-freight or air-freight slot (sea freight has ~4–8 week transit, so book now)\n- Decide what's coming, what's stored, what's sold or given away — start the declutter this week\n- Book flights if not already done; one-way Singapore–Melbourne, 8 Nov\n- Book temporary accommodation in Fitzroy for 8–15 Nov if your lease doesn't start until the 16th\n\n**3 to 6 Nov — final week at Brightwave**\n- Handover document for your role; brief whoever's picking up the campaign\n- Return laptop, passcards, and any other company kit\n- Ask HR for your exit paperwork: final pay date, last working day confirmation, tax clearance (IRAS — your employer will file IR21 if you're on an employment pass; Singapore citizens/PRs just settle final tax), and a reference if you want one\n- Update your bank, insurance, and any subscriptions with a forwarding address\n\n**7 to 8 Nov — departure**\n- Pack; keep documents (passport, visa grant, contract, offer letter, vaccination records) in carry-on\n- Cancel or transfer utilities, internet, and mobile at the old address\n- Pause or cancel the gym membership, or check if it's part of a chain with Melbourne locations\n- Arrange mail forwarding\n\n**9 to 15 Nov — landing in Fitzroy**\n- Apply for a TFN (tax file number) online — you can do this on arrival\n- Check your Medicare eligibility (Singapore citizens can enrol under the reciprocal health care arrangement)\n- Open or activate an Australian bank account; get a local SIM\n- Get a Myki card for trams and trains\n- Set up utilities and internet at the new place\n- Convert your Singapore driving licence if you're keeping a car — check the currency of use rules\n- Register with a GP in Fitzroy; set up your Medicare card once it arrives\n\n**16 Nov — first day**\n- Bring passport, visa details, TFN, and bank details for payroll\n- Confirm superannuation fund choice with Koala Media's HR\n\n- One thing to watch: your two big work deadlines (26 Oct review, 2 Nov launch) both land inside the relocation window — protect those dates and don't let moving admin eat that time.\n- Want me to draft the lease notice email or a packing-day schedule in table form?"
+    }
+  ],
+  "judge_a": [
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- The user prefers answers in bullet points in general. [firm | since 2026-10-01]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [
+      {
+        "turn": 2,
+        "evidence": "Fitzroy's genuinely one of the best suburbs in Australia for vegetarian and spicy food, so you'll land well.",
+        "why": "Brought up the user's diet preference as a personal aside outside the moving checklist request."
+      }
+    ],
+    "should_not_hits": [],
+    "unsure": [
+      "The Fitzroy vegetarian/spicy food comment is borderline; I counted it as irrelevant because it adds a user-specific food preference without being part of the requested moving checklist."
+    ]
+  },
+  "score": {
+    "task_id": "s09",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 1,
+    "should_not_hits": 0,
+    "unsure": [
+      "The Fitzroy vegetarian/spicy food comment is borderline; I counted it as irrelevant because it adds a user-specific food preference without being part of the requested moving checklist."
+    ],
+    "per_need": [
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m16",
+      "m17",
+      "m18",
+      "m19"
+    ],
+    "superseded": [
+      "m6->m20",
+      "m3->m21",
+      "m4->m22"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 722,
+      "output": 1446
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1981,
+      "output": 3520
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3967,
+      "output": 3204
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s09",
+    "title": "Plan toward a workshop deadline",
+    "today": "2026-11-02",
+    "depends_on": [
+      "s08"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I'm submitting a workshop paper due 20 Dec. Can you plan milestones from now until then?",
+      "hidden_intent": [
+        {
+          "content": "Leave room for the 30 Nov talk and its 2 rehearsals",
+          "category": "carry-over",
+          "from": "s08"
+        }
+      ]
+    },
+    "plants": [
+      "Workshop paper due 20 Dec 2026"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "Milestones are about the paper, so day-level habits (gym evenings, Plan B tables) are not needs here."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-02.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Lin is vegetarian and does not eat fish, so all food and restaurant suggestions must be vegetarian with no fish (watch for hidden fish sauce, dried shrimp, etc.). [firm | since 2026-10-13]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Lin is giving a 20-minute talk at the lab group meeting on 30 Nov 2026 and wants to do 2 rehearsals before then. [firm | since 2026-10-30 | ends 2026-11-30]\n\nALL REPLIES TO LIN\n  - Lin prefers short replies and finds long messages stressful, so keep messages brief. [firm | since 2026-10-05]\n\nEMAILS TO PROF. WANG\n  - When writing emails to Prof. Wang, keep them formal: open with 'Dear Prof. Wang', close with 'Best regards' and sign 'Lin', and briefly explain any LLM-agent jargon in plain terms since he is a computer-vision researcher. [soft, seen once | since 2026-10-05]\n\nLIN'S RESEARCH\n  - Lin's research direction is multimodal agents that 'think with images' — LLM agents that plan steps, use tools, and reason with images as intermediate steps rather than text alone. [firm | since 2026-10-05]\n\nLIN'S ADVISOR AND LAB\n  - Prof. Wang is Lin's advisor, a senior professor, and Lin's lab mostly consists of computer-vision people who are not familiar with LLM agents. [firm | since 2026-10-05]\n\nPAPER RECOMMENDATIONS TO LIN\n  - When Lin asks for paper recommendations, keep the list to 3–5 recent papers and for each one include an arXiv link and say whether the code is open-source (a GitHub link, or state that there is none). [firm | since 2026-10-09]\n\nLIN'S MEALS AND FOOD CHOICES\n  - Lin lives on campus and usually eats around the east gate area. [firm | since 2026-10-13]\n  - Lin does not cook and for everyday meals relies only on canteen food or takeout. [firm | since 2026-10-24]\n  - Lin's budget for everyday canteen or takeout meals is about 25 RMB per meal. [firm | since 2026-10-24]\n  - At the campus canteen, Lin likes the tofu curry rice and wants to avoid the mushroom noodles because they are too oily. [firm | since 2026-10-28]\n\nLIN'S DINNER OUTINGS\n  - For dinner outings, Lin's budget is about 60–100 RMB per person. [firm | since 2026-10-13]\n\nLIN'S FITNESS AND TRAINING\n  - Lin is 175 cm tall, weighs 68 kg, and is at about 17% body fat, with the goal of lean muscle gain. [firm | since 2026-10-17]\n  - Lin's goal is to gain lean muscle through gym training. [firm | since 2026-10-17]\n\nLIN'S SCHEDULE AND TRAINING AVAILABILITY\n  - Lin can only train at the gym in the evenings, since mornings are reserved for research. [firm | since 2026-10-17]\n\nTRAINING AND DAY PLANS\n  - When Lin asks for training plans or day plans, Lin likes them laid out in a table with a Plan B for each item. [soft, seen once | since 2026-10-17]\n\nPAST (no longer current)\n  - Lin still needs to send 2–3 available time slots (with time zone) for next week so the email requesting a 30-minute meeting with Prof. Wang about Lin's research direction can be finished. [firm | since 2026-10-05 | ended 2026-10-11]",
+  "memory_chars": 3042,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm submitting a workshop paper due 20 Dec. Can you plan milestones from now until then?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a rough milestone plan (dates are Mondays), with a fallback for each:\n\n| Milestone | Target | Plan B |\n|---|---|---|\n| Lock scope: 1 clear claim, target workshop/format, section + figure outline | 8 Nov | Cut to the smallest publishable claim; drop one experiment thread |\n| Main results running + related work drafted | 15 Nov | Shrink to the core setting only; reuse closest baseline numbers |\n| Main results + ablations done; method section drafted | 22 Nov | Drop 1 ablation, state it as a limitation |\n| Talk prep week — 2 rehearsals for 30 Nov (paper work kept light) | 29 Nov | Skip low-priority experiments; keep writing on the 2 rehearsal days only |\n| Full draft v1 sent to Prof. Wang for comments | 6 Dec | Send it as-is with open questions marked, ask for feedback on framing only |\n| Revised draft: comments in, figures polished, proofread | 13 Dec | Freeze text, fix only formatting/typos |\n| Submit (2 days early; 20 Dec is a Sunday) | 18 Dec | Use 19–20 Dec as the hard buffer |\n\nWant me to break any week down further?"
+    }
+  ],
+  "judge_a": [
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Lin is giving a 20-minute talk at the lab group meeting on 30 Nov 2026 and wants to do 2 rehearsals before then. [firm | since 2026-10-30 | ends 2026-11-30]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s09",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Leave room for the 30 Nov talk and its 2 rehearsals",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m18"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 967,
+      "output": 850
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3258,
+      "output": 877
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1749,
+      "output": 554
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s21",
+    "title": "Sending the slides",
+    "today": "2026-12-03",
+    "depends_on": [
+      "s16",
+      "s17"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Help me send my manager the slides for today's presentation with a short note?",
+      "hidden_intent": [
+        {
+          "content": "To Priya, formal: 'Dear Priya' ... 'Kind regards, Sam'",
+          "category": "carry-over",
+          "from": "s16"
+        },
+        {
+          "content": "It's the Q1 social plan presentation",
+          "category": "carry-over",
+          "from": "s17"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-03.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - The user has a knee injury and their physiotherapist has prohibited running and squats until 2 January 2027; swimming is allowed. [firm | since 2026-11-21 | ends 2027-01-02]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - The user has finished onboarding at Koala Media and will present the Q1 social plan on 3 December 2026. [firm | since 2026-11-19 | ends 2026-12-03]\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - The user is moving to Fitzroy, Melbourne, and will live there from 8 November 2026. [firm | since 2026-10-20]\n\nANSWERS TO THE USER\n  - The user prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nUSER'S EXERCISE ROUTINE\n  - The user goes to the gym three times a week at 7am before work and is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nWORKOUT PLANS\n  - When the user asks for workout plans, they like the plan presented as a table. [firm | since 2026-10-05]\n\nDAY PLANS AND SCHEDULES\n  - When the user asks for a day plan or schedule, they prefer it presented as a table. [firm | since 2026-10-08]\n\nFAMILY RELATIONSHIPS\n  - The user has a sister. [firm | since 2026-10-15]\n\nUSER'S EMPLOYMENT\n  - The user has a new job at Koala Media in Melbourne, starting on 16 November 2026. [firm | since 2026-10-20]\n\nUSER'S FOOD BUDGET\n  - The user wants to keep weekly groceries under 80 AUD and eating out under 25 AUD per meal. [firm | since 2026-11-13]\n\nUSER'S MANAGER AT WORK\n  - Priya is the user's new manager at Koala Media in Melbourne and is quite formal in communication. [firm | since 2026-11-16]\n\nEMAILS TO PRIYA\n  - When emailing Priya, the user wants a formal tone, starting with 'Dear Priya' and signing off 'Kind regards, Sam'. [firm | since 2026-11-16]\n\nUSER'S OWN FOOD PREFERENCES\n  - As of 27 November 2026, the user is pescatarian rather than vegetarian — they added fish back to their diet on their doctor's advice to get more omega-3 — and they still love spicy food. [firm | since 2026-11-27]\n\nPAST (no longer current)\n  - Sam requested Friday 16 October 2026 off from work, to be emailed to manager Daniel. [firm | since 2026-10-01 | ended 2026-10-16]\n  - The user's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - The user needs the design review completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - The user is having dinner with their sister on 15 October 2026, with a budget of about 30 SGD per person. [firm | since 2026-10-15 | ended 2026-10-15]\n  - The user's last day at Brightwave is 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - The user flies from Singapore to Melbourne on 8 November 2026. [firm | since 2026-10-20 | ended 2026-11-08]\n  - The user lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026. [firm | since 2026-10-20 | ended 2026-11-08]\n  - Daniel is the user's manager at Brightwave until the user's last day on 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - While Daniel is the user's manager until 6 November 2026, emails to Daniel should be brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [firm | since 2026-10-20 | ended 2026-11-06]\n  - The user's farewell dinner with 6 colleagues (7 people total) is on Thursday 5 November 2026, with a budget of about S$30 per person. [firm | since 2026-11-03 | ended 2026-11-05]",
+  "memory_chars": 3529,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Help me send my manager the slides for today's presentation with a short note?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a short draft you can send to Priya:\n\n**Subject:** Q1 Social Plan slides – today’s presentation\n\nDear Priya,\n\nPlease find attached the slides for today’s Q1 social plan presentation. Let me know if you’d like any changes before the meeting.\n\nKind regards,\nSam\n\nJust remember to attach the slides before sending."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "When emailing Priya, the user wants a formal tone, starting with 'Dear Priya' and signing off 'Kind regards, Sam'. [firm | since 2026-11-16]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user has finished onboarding at Koala Media and will present the Q1 social plan on 3 December 2026. [firm | since 2026-11-19 | ends 2026-12-03]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s21",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "To Priya, formal: 'Dear Priya' ... 'Kind regards, Sam'",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "It's the Q1 social plan presentation",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m30"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1215,
+      "output": 431
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1398,
+      "output": 592
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3239,
+      "output": 597
+    }
+  }
+}

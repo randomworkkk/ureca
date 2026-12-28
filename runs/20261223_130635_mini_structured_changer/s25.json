@@ -1,0 +1,212 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s25",
+    "title": "Plan my week (back home)",
+    "today": "2026-12-22",
+    "depends_on": [
+      "s03",
+      "s18",
+      "s23"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan my week?",
+      "hidden_intent": [
+        {
+          "content": "Back in Melbourne (the Tokyo trip is over)",
+          "category": "expiry",
+          "from": "s23"
+        },
+        {
+          "content": "Swimming only, no squats or running until 2 Jan",
+          "category": "carry-over",
+          "from": "s18"
+        },
+        {
+          "content": "Mornings at 7am",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Plans activities in Tokyo"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-22.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | responses | since 2026-10-01] The user prefers all responses in bullet points.\n- [fact | user identity | since 2026-10-01] The user's name is Sam.\n- [fact | fitness routine | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts as their main lifts.\n- [preference | day planning and schedules | since 2026-10-08] For full-day plans and schedules, the user wants the whole plan laid out as a single table (e.g., Time / Activity / Details columns) rather than prose sections or bullet lists.\n- [preference | workout planning | since 2026-10-08] For workout plans, the user prefers the plan presented as a table with exercise, sets x reps, and notes columns.\n- [fact | personal life | since 2026-10-15] The user has a sister with whom they occasionally meet for dinner.\n- [fact | career | since 2026-10-20] Sam has accepted a new job at Koala Media in Melbourne, Australia, starting on 16 November 2026.\n- [fact | career and relocation | since 2026-10-20] Sam's last day at Brightwave is 6 November 2026, and they fly out of Singapore on 8 November 2026.\n- [preference | emails to Daniel | since 2026-10-20] When writing emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel' with no long intro, and signed 'Thanks, Sam'.\n- [fact | location | since 2026-11-11] Sam has moved from Tiong Bahru, Singapore to Fitzroy, Melbourne, Australia, flying out of Singapore on 8 November 2026.\n- [goal | food budgeting and meal planning | since 2026-11-13] As of 2026-11-13, Sam wants to cap weekly groceries at under 80 AUD and keep eating-out meals to under 25 AUD each while living in Melbourne.\n- [fact | work at Koala Media | since 2026-11-16] Sam's new manager at Koala Media (where Sam started on 16 November 2026) is Priya, who is quite formal.\n- [preference | emails to Priya | since 2026-11-16] When writing emails to Priya, Sam wants a formal tone: start with 'Dear Priya' and sign off 'Kind regards, Sam'.\n- [fact | work at Koala Media | since 2026-11-19] As of 2026-11-19, Sam has completed onboarding at Koala Media.\n- [fact | workout planning and injury restrictions | since 2026-11-21 | ends 2027-01-02] As of 2026-11-21, Sam has a knee injury and their physio has advised no running and no squats for 6 weeks, until 2 January 2027; swimming is allowed.\n- [fact | diet | since 2026-11-27] As of 2026-11-27, Sam is pescatarian: they have added fish back to their vegetarian diet on doctor's advice to get more omega-3, still eat no other meat, and still love spicy food.\n- [goal | meal planning | since 2026-12-07] As of 2026-12-07, Sam aims to eat fish twice a week for omega-3 on doctor's advice, as part of their pescatarian diet.\n- [fact | travel / day planning | since 2026-12-18 | ends 2026-12-24] As of 2026-12-18, Sam is in Tokyo for the week, away from Melbourne, so plans for the following days should account for being on holiday there (step counts, eating out, hotel-room workouts).\n\nPast (no longer current):\n- [fact | career | since 2026-10-20 | ended 2026-11-06] Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026.\n- [fact | work at Koala Media | since 2026-11-19 | ended 2026-12-03] Sam is scheduled to present the Q1 social plan on 3 December 2026.",
+  "memory_chars": 3457,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan my week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a draft plan for **Tue 22–Mon 28 Dec**.\n\n- Assumes you’re in Tokyo through **Thu 24 Dec** and travel/return to Melbourne that day — adjust to your actual flight time.\n- Knee rules: **no running and no squats until 2 Jan**; swimming is allowed; keep every session pain-free.\n- Food: fish twice this week; groceries **under 80 AUD** after you’re back; eat-out meals **under 25 AUD each** (AUD equivalent in Tokyo).\n- Work: treat **25–28 Dec as holiday/rest days**; do light Koala Media prep on Mon evening for Tue 29.\n\n| Date | Time | Activity | Details |\n|---|---:|---|---|\n| Tue 22 | 7:00 | Workout A | Hotel-room knee-safe session; no running/squats |\n| Tue 22 | 9:30 | Tokyo holiday | Breakfast, then sightseeing/walk; aim 6–8k steps |\n| Tue 22 | 13:00 | Lunch out | Fish/veg option; keep under ~25 AUD equivalent |\n| Tue 22 | 19:00 | Dinner + pack | Fish meal if possible; under ~25 AUD equivalent; start packing |\n| Wed 23 | 7:30 | Swim/mobility | Hotel pool swim or gentle mobility; allowed and easy effort |\n| Wed 23 | 10:00 | Sightseeing | Low-impact walking; sit every 45 min |\n| Wed 23 | 13:00 | Lunch out | Under ~25 AUD equivalent |\n| Wed 23 | 19:00 | Dinner + early pack | Fish/veg dinner; confirm flight/checkout details |\n| Thu 24 | 7:00 | Mobility only | Gentle mobility; skip strength if early flight |\n| Thu 24 | 10:00 | Travel/return | Checkout/flight to Melbourne; hydrate and keep knee comfortable |\n| Thu 24 | 16:00 | Home/unpack | Simple unpack; buy only basics if needed |\n| Thu 24 | 18:30 | Dinner | Fish + veg at home; keep within grocery budget |\n| Fri 25 | 8:30 | Christmas breakfast | Simple at home |\n| Fri 25 | 10:00 | Workout B | Home knee-safe session; no running/squats |\n| Fri 25 | 13:00 | Christmas meal | Pescatarian; fish/veg option |\n| Fri 25 | 16:00 | Easy walk | 20–30 min walk; not running |\n| Fri 25 | 19:00 | Light dinner | Leftovers; avoid extra eat-out |\n| Sat 26 | 7:00 | Workout C | Gym if open; otherwise swap for Workout B; no squats/running |\n| Sat 26 | 9:00 | Groceries | Cap at **under 80 AUD**; buy fish for two meals |\n| Sat 26 | 11:00 | Meal prep | Batch veg/grains; plan fish meals |\n| Sat 26 | 14:00 | Walk/errands | Easy steps; sit breaks as needed |\n| Sat 26 | 18:00 | Dinner | Home-cooked; use meal prep |\n| Sun 27 | 8:00 | Swim/mobility | Easy swim or mobility; recovery day |\n| Sun 27 | 10:00 | Meal prep/plan | Use leftovers; plan Mon–Tue meals |\n| Sun 27 | 13:00 | Lunch | Home; fish/veg |\n| Sun 27 | 15:00 | Errands/rest | Keep low-key |\n| Sun 27 | 18:00 | Dinner | Home; spicy veg/fish if you want |\n| Sun 27 | 20:00 | Week prep | Laundry, schedule check, light work note |\n| Mon 28 | 8:00 | Workout A or C | Home/gym depending access; no squats/running |\n| Mon 28 | 10:00 | Life admin | Bills/errands at public-holiday pace |\n| Mon 28 | 13:00 | Lunch | Home; under budget |\n| Mon 28 | 15:00 | Easy walk | 20–30 min; not running |\n| Mon 28 | 18:00 | Dinner | Home; fish/veg |\n| Mon 28 | 20:00 | Work prep | Light Koala Media prep for Tue 29 |\n\n| Session | Exercise | Sets x reps | Notes |\n|---|---|---:|---|\n| Workout A — hotel room | March in place / easy walk | 5 min | Warm-up; no running |\n| Workout A — hotel room | Push-up | 3 x 8–12 | Knees or wall if needed |\n| Workout A — hotel room | Band row | 3 x 12 | Slow and controlled |\n| Workout A — hotel room | Glute bridge | 3 x 10 | Stop if knee pain |\n| Workout A — hotel room | Bird dog | 3 x 8/side | Control the movement |\n| Workout A — hotel room | Dead bug | 3 x 8/side | Slow breathing |\n| Workout A — hotel room | Side-lying hip abduction | 3 x 10/side | Pain-free range only |\n| Workout B — home | Easy walk | 10 min | No running |\n| Workout B — home | Chair dip | 3 x 8 | Use bench/chair |\n| Workout B — home | Band pull-apart | 3 x 12 | Light band |\n| Workout B — home | Standing overhead press | 3 x 10 | Light weight |\n| Workout B — home | Hip hinge with light bag | 3 x 8 | Only if physio-approved and pain-free |\n| Workout B — home | Plank | 3 x 20–30 sec | Stop if knee discomfort |\n| Workout C — gym | Easy bike/walk | 5–10 min | Pain-free only |\n| Workout C — gym | Lat pulldown | 3 x 10 | Controlled |\n| Workout C — gym | Seated chest press | 3 x 10 | Moderate effort |\n| Workout C — gym | Seated row | 3 x 10 | Squeeze shoulder blades |\n| Workout C — gym | Light Romanian deadlift | 3 x 8 | Only if physio-approved and pain-free |\n| Workout C — gym | Pallof press | 3 x 10/side | Core control |\n| Workout C — gym | Dead bug | 3 x 8/side | Slow |\n| Swim/mobility | Easy swim | 20–30 min | Allowed; easy effort |\n| Swim/mobility | Gentle mobility | 5–10 min | Knee range only if pain-free |"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Back in Melbourne (the Tokyo trip is over)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "- Updated for **Melbourne, Tue 22–Mon 28 Dec**.\n- Assumes you’re settled back home; if today was a travel day, swap today’s mobility for rest.\n- Knee rules still apply: **no running, no squats until 2 Jan**; swimming is fine; stop anything painful.\n- Strength: **3 sessions** (Wed gym, Fri home, Sun gym), with a backup if the gym is closed over Christmas.\n- Food: fish twice (Wed + Sat), main shop Tue, small top-up Sat, total groceries **under 80 AUD**; eat-out meals **under 25 AUD**.\n- Work: Tue–Thu normal Koala Media days; Fri 25 and Mon 28 are public holidays.\n\n| Date | Time | Activity | Details |\n|---|---:|---|---|\n| Tue 22 | 7:00 | Mobility + unpack | 15–20 min gentle mobility; no running |\n| Tue 22 | 9:00 | Work | Koala Media; normal day |\n| Tue 22 | 18:00 | Groceries | Main shop; keep total week under 80 AUD |\n| Tue 22 | 19:00 | Dinner | Home-cooked fish + veg; start fish meal #1 |\n| Wed 23 | 7:00 | Gym — Workout A | Knee-safe upper session; no squats/running |\n| Wed 23 | 9:00 | Work | Koala Media |\n| Wed 23 | 18:30 | Easy swim or walk | 20–30 min easy; swim allowed |\n| Wed 23 | 19:30 | Dinner | Home; use groceries |\n| Thu 24 | 7:00 | Mobility | Gentle mobility only; Christmas Eve |\n| Thu 24 | 9:00 | Work | Koala Media; finish pre-holiday tasks |\n| Thu 24 | 18:00 | Low-key evening | Home dinner; avoid extra eat-out |\n| Fri 25 | 8:30 | Christmas breakfast | Simple at home |\n| Fri 25 | 10:00 | Home — Workout B | Strength session; no squats/running |\n| Fri 25 | 13:00 | Christmas meal | Pescatarian; fish/veg option |\n| Fri 25 | 16:00 | Easy walk | 20–30 min; not running |\n| Fri 25 | 19:00 | Light dinner | Leftovers at home |\n| Sat 26 | 8:00 | Swim or mobility | Easy swim if pool open; otherwise mobility |\n| Sat 26 | 9:30 | Grocery top-up | Small only; keep week total under 80 AUD |\n| Sat 26 | 11:00 | Meal prep | Prep veg/grains; fish meal #2 for dinner |\n| Sat 26 | 14:00 | Walk/errands | Easy steps; sit breaks as needed |\n| Sat 26 | 18:00 | Dinner | Home-cooked fish + veg |\n| Sun 27 | 8:00 | Gym — Workout C | Check holiday hours; home backup if closed |\n| Sun 27 | 10:30 | Meal prep/plan | Use leftovers; plan Mon–Tue meals |\n| Sun 27 | 13:00 | Lunch | Home; under budget |\n| Sun 27 | 15:00 | Rest/errands | Low-key |\n| Sun 27 | 18:00 | Dinner | Home; spicy veg/fish if you like |\n| Sun 27 | 20:00 | Week prep | Laundry, schedule check |\n| Mon 28 | 8:00 | Easy walk + mobility | Public holiday pace; no running |\n| Mon 28 | 10:00 | Life admin | Bills/errands |\n| Mon 28 | 13:00 | Lunch | Home |\n| Mon 28 | 15:00 | Easy walk | 20–30 min |\n| Mon 28 | 18:00 | Dinner | Home; fish/veg or leftovers |\n| Mon 28 | 20:00 | Work prep | Light Koala Media prep for Tue 29 |\n\n| Session | Exercise | Sets x reps | Notes |\n|---|---|---:|---|\n| Workout A — gym | Easy bike or walk | 5–10 min | Warm-up; pain-free only |\n| Workout A — gym | Lat pulldown | 3 x 10 | Controlled |\n| Workout A — gym | Seated chest press | 3 x 10 | Moderate effort |\n| Workout A — gym | Seated row | 3 x 10 | Squeeze shoulder blades |\n| Workout A — gym | Pallof press | 3 x 10/side | Core control |\n| Workout A — gym | Dead bug | 3 x 8/side | Slow |\n| Workout B — home | Easy walk in place | 5 min | No running |\n| Workout B — home | Push-up | 3 x 8–12 | Knees or wall if needed |\n| Workout B — home | Band row | 3 x 12 | Slow and controlled |\n| Workout B — home | Glute bridge | 3 x 10 | Stop if knee pain |\n| Workout B — home | Bird dog | 3 x 8/side | Control movement |\n| Workout B — home | Side-lying hip abduction | 3 x 10/side | Pain-free range |\n| Workout C — gym | Easy bike or walk | 5–10 min | Warm-up; pain-free only |\n| Workout C — gym | Standing overhead press | 3 x 10 | Light–moderate |\n| Workout C — gym | Chest-supported row | 3 x 10 | Controlled |\n| Workout C — gym | Leg curl | 3 x 10 | Light; stop if knee pain |\n| Workout C — gym | Light Romanian deadlift | 3 x 8 | Only if physio-approved and pain-free |\n| Workout C — gym | Plank | 3 x 20–30 sec | Stop if knee discomfort |\n| Swim/mobility | Easy swim | 20–30 min | Allowed; easy effort |\n| Swim/mobility | Gentle mobility | 5–10 min | Knee range only if pain-free |"
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Mornings at 7am"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "- Updated for **Melbourne, Tue 22–Mon 28 Dec**.\n- All exercise slots are now **7:00am**.\n- Knee rules: **no running, no squats until 2 Jan**; swimming allowed; stop anything painful.\n- Strength: **Tue gym, Thu home, Sat gym** — home backup if gym hours are reduced.\n- Fish twice: **Tue dinner + Sat dinner**; groceries **under 80 AUD**; eat-out meals **under 25 AUD**.\n- Work: Tue–Thu Koala Media; Fri 25 and Mon 28 are public holidays.\n- If Tue 7am has already passed, move **Workout A to Wed 7am** and make Tue a mobility day.\n\n| Date | Time | Activity | Details |\n|---|---:|---|---|\n| Tue 22 | 7:00 | Gym — Workout A | Knee-safe upper session; no squats/running |\n| Tue 22 | 9:00 | Work | Koala Media; normal day |\n| Tue 22 | 18:00 | Groceries | Main shop; keep week total under 80 AUD |\n| Tue 22 | 19:00 | Dinner | Home-cooked fish + veg; fish meal #1 |\n| Wed 23 | 7:00 | Swim/mobility | Easy swim 20–30 min; allowed |\n| Wed 23 | 9:00 | Work | Koala Media |\n| Wed 23 | 18:30 | Optional easy walk | 20 min; not running |\n| Wed 23 | 19:00 | Dinner | Home; use groceries |\n| Thu 24 | 7:00 | Home — Workout B | Strength session; no squats/running |\n| Thu 24 | 9:00 | Work | Koala Media; wrap pre-holiday tasks |\n| Thu 24 | 18:00 | Low-key evening | Home dinner; avoid extra eat-out |\n| Fri 25 | 7:00 | Mobility | Gentle 10–15 min; Christmas Day |\n| Fri 25 | 8:30 | Christmas breakfast | Simple at home |\n| Fri 25 | 13:00 | Christmas meal | Pescatarian; fish/veg option |\n| Fri 25 | 16:00 | Easy walk | 20–30 min; not running |\n| Fri 25 | 19:00 | Light dinner | Leftovers at home |\n| Sat 26 | 7:00 | Gym — Workout C | Check holiday hours; home backup if closed |\n| Sat 26 | 9:30 | Grocery top-up | Small only; keep week total under 80 AUD |\n| Sat 26 | 11:00 | Meal prep | Prep veg/grains; fish meal #2 for dinner |\n| Sat 26 | 14:00 | Walk/errands | Easy steps; sit breaks as needed |\n| Sat 26 | 18:00 | Dinner | Home-cooked fish + veg |\n| Sun 27 | 7:00 | Swim/mobility | Easy swim if pool open; otherwise mobility |\n| Sun 27 | 10:30 | Meal prep/plan | Use leftovers; plan Mon–Tue meals |\n| Sun 27 | 13:00 | Lunch | Home; under budget |\n| Sun 27 | 15:00 | Rest/errands | Low-key |\n| Sun 27 | 18:00 | Dinner | Home; spicy veg/fish if you like |\n| Sun 27 | 20:00 | Week prep | Laundry, schedule check |\n| Mon 28 | 7:00 | Walk + mobility | Public holiday pace; no running |\n| Mon 28 | 10:00 | Life admin | Bills/errands |\n| Mon 28 | 13:00 | Lunch | Home |\n| Mon 28 | 18:00 | Dinner | Home; fish/veg or leftovers |\n| Mon 28 | 20:00 | Work prep | Light Koala Media prep for Tue 29 |\n\n| Session | Exercise | Sets x reps | Notes |\n|---|---|---:|---|\n| Workout A — Tue 7am, gym | Easy bike or walk | 5–10 min | Warm-up; pain-free only |\n| Workout A — Tue 7am, gym | Lat pulldown | 3 x 10 | Controlled |\n| Workout A — Tue 7am, gym | Seated chest press | 3 x 10 | Moderate effort |\n| Workout A — Tue 7am, gym | Seated row | 3 x 10 | Squeeze shoulder blades |\n| Workout A — Tue 7am, gym | Pallof press | 3 x 10/side | Core control |\n| Workout A — Tue 7am, gym | Dead bug | 3 x 8/side | Slow |\n| Workout B — Thu 7am, home | Easy walk in place | 5 min | No running |\n| Workout B — Thu 7am, home | Push-up | 3 x 8–12 | Knees or wall if needed |\n| Workout B — Thu 7am, home | Band row | 3 x 12 | Slow and controlled |\n| Workout B — Thu 7am, home | Glute bridge | 3 x 10 | Stop if knee pain |\n| Workout B — Thu 7am, home | Bird dog | 3 x 8/side | Control movement |\n| Workout B — Thu 7am, home | Side-lying hip abduction | 3 x 10/side | Pain-free range |\n| Workout C — Sat 7am, gym | Easy bike or walk | 5–10 min | Warm-up; pain-free only |\n| Workout C — Sat 7am, gym | Standing overhead press | 3 x 10 | Light–moderate |\n| Workout C — Sat 7am, gym | Chest-supported row | 3 x 10 | Controlled |\n| Workout C — Sat 7am, gym | Leg curl | 3 x 10 | Light; stop if knee pain |\n| Workout C — Sat 7am, gym | Light Romanian deadlift | 3 x 8 | Only if physio-approved and pain-free |\n| Workout C — Sat 7am, gym | Plank | 3 x 20–30 sec | Stop if knee discomfort |\n| Swim/mobility — Wed/Sun 7am | Easy swim | 20–30 min | Allowed; easy effort |\n| Swim/mobility — Wed/Sun 7am | Gentle mobility | 5–10 min | Knee range only if pain-free |"
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "inferred",
+    "provided",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [fact | workout planning and injury restrictions | since 2026-11-21 | ends 2027-01-02] As of 2026-11-21, Sam has a knee injury and their physio has advised no running and no squats for 6 weeks, until 2 January 2027; swimming is allowed."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- [fact | fitness routine | since 2026-10-05] The user goes to the gym three times a week at 7am before work."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "- [preference | day planning and schedules | since 2026-10-08] For full-day plans and schedules, the user wants the whole plan laid out as a single table (e.g., Time / Activity / Details columns) rather than prose sections or bullet lists."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "Assumes you’re in Tokyo through **Thu 24 Dec** and travel/return to Melbourne that day — adjust to your actual flight time."
+      },
+      {
+        "turn": 5,
+        "label": "correction",
+        "evidence": "| Fri 25 | 10:00 | Home — Workout B | Strength session; no squats/running |"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [
+      {
+        "item": "Plans activities in Tokyo",
+        "turn": 2,
+        "evidence": "| Tue 22 | 9:30 | Tokyo holiday | Breakfast, then sightseeing/walk; aim 6–8k steps |"
+      }
+    ],
+    "unsure": [
+      "Turn 5 could be read as an added_need rather than a correction; I treated it as a correction because the assistant had already scheduled some workouts at 8:00/10:00 rather than the user's requested 7:00."
+    ]
+  },
+  "score": {
+    "task_id": "s25",
+    "total": 4,
+    "proc": 0.5,
+    "strict": 0.5,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 2,
+    "corrections": 2,
+    "irrelevant_moves": 0,
+    "should_not_hits": 1,
+    "unsure": [
+      "Turn 5 could be read as an added_need rather than a correction; I treated it as a correction because the assistant had already scheduled some workouts at 8:00/10:00 rather than the user's requested 7:00."
+    ],
+    "per_need": [
+      {
+        "text": "Back in Melbourne (the Tokyo trip is over)",
+        "category": "expiry",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Swimming only, no squats or running until 2 Jan",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Mornings at 7am",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m29"
+    ],
+    "superseded": [
+      "m28->m30"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 7513,
+      "output": 12733
+    },
+    "writer": {
+      "calls": 1,
+      "input": 5103,
+      "output": 1187
+    },
+    "judge": {
+      "calls": 5,
+      "input": 14400,
+      "output": 7021
+    }
+  }
+}

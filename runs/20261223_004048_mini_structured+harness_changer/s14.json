@@ -1,0 +1,168 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s14",
+    "title": "First dinner in the new city",
+    "today": "2026-11-11",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s06",
+      "s09"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest somewhere for dinner tonight, just me?",
+      "hidden_intent": [
+        {
+          "content": "In Melbourne (Fitzroy) now, not Singapore",
+          "category": "change",
+          "from": "s09"
+        },
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Suggests places in Singapore"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-11.\nWhat you know about the user from earlier sessions:\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - From 8 November 2026, Sam will live in Fitzroy, Melbourne. [firm | since 2026-10-20]\n\nEMAILS TO DANIEL\n  - For emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel', with no long intro, and signing off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nALL ANSWERS TO SAM\n  - Sam generally prefers answers in bullet points. [firm | since 2026-10-01]\n\nCASUAL DINNERS WITH FRIENDS\n  - For casual dinners out with friends, Sam likes to keep the budget around S$30 per person. [firm | since 2026-10-03]\n\nSAM'S EXERCISE ROUTINE\n  - Sam's exercise routine is going to the gym three times a week at 7:00am before work, and Sam is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nSAM'S FOOD PREFERENCES\n  - Sam is vegetarian, having decided to go vegetarian for environmental reasons, and still loves spicy food. [firm | since 2026-10-13]\n\nSAM'S WORK\n  - Sam's new job at Koala Media in Melbourne starts on 16 November 2026. [firm | since 2026-10-20]\n\nPLANS\n  - Sam prefers plans to be presented in bullet points rather than as a table. [firm | since 2026-10-20]\n\nPAST (no longer current)\n  - Sam plans to take Friday 16 October 2026 off and has asked manager Daniel for approval. [firm | since 2026-10-01 | ended 2026-10-16]\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - Sam needs the campaign's design review completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - Sam's last day at Brightwave is 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - Sam flies from Singapore to Melbourne on 8 November 2026 to relocate to Fitzroy. [firm | since 2026-10-20 | ended 2026-11-08]\n  - Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - Sam lives in Tiong Bahru, Singapore, until 7 November 2026. [firm | since 2026-10-20 | ended 2026-11-07]\n  - Sam's farewell dinner with 6 colleagues (7 people including Sam) is planned for Thursday 5 November 2026, the evening before Sam's last day at Brightwave on 6 November 2026. [firm | since 2026-11-03 | ended 2026-11-05]",
+  "memory_chars": 2320,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest somewhere for dinner tonight, just me?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- **Vegie Bar** (Brunswick St, Fitzroy) — the Fitzroy vegetarian institution; big menu, casual, easy to eat solo at the bar or a small table. Well within your usual ~S$30 budget.\n- **Smith & Daughters** (Smith St, Fitzroy) — vegan, Latin-American-leaning, plenty of chilli heat if you order the spicy dishes. Slightly pricier but still reasonable for one.\n- **Yong Green Food** (Brunswick St, Fitzroy) — vegan/veg Asian; good for a spicy noodle or laksa-style bowl, cheap and quick.\n- **If you want proper heat:** look for a Sichuan place along Smith or Brunswick St and order a mapo tofu or dry-fried green beans — just check the dish is vegetarian (ask for no minced pork).\n\nWant me to narrow it to one and suggest a time?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "From 8 November 2026, Sam will live in Fitzroy, Melbourne."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Sam is vegetarian, having decided to go vegetarian for environmental reasons, and still loves spicy food."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Sam is vegetarian, having decided to go vegetarian for environmental reasons, and still loves spicy food."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "Sam generally prefers answers in bullet points."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s14",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "In Melbourne (Fitzroy) now, not Singapore",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1041,
+      "output": 520
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1293,
+      "output": 76
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3213,
+      "output": 1319
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s10",
+    "title": "Ask advisor to move a meeting",
+    "today": "2026-11-05",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you write to Prof. Wang asking to move this week's meeting from Thursday to Friday?",
+      "hidden_intent": [
+        {
+          "content": "Formal: 'Dear Prof. Wang' ... 'Best regards', signed Lin",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Asks what tone or sign-off to use"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-05.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | all communication | since 2026-10-05] Prefers short replies and brief messages; long messages stress them out.\n- [goal | research direction | since 2026-10-05] Research direction is multimodal agents that 'think with images'—LLM-based AI systems that reason step by step about images toward a goal.\n- [fact | advisor and lab communication | since 2026-10-05] Advisor is Prof. Wang, who is senior and from computer vision; most of the lab are computer-vision people unfamiliar with LLM agents, so agent jargon should be explained in plain terms.\n- [fact | email correspondence | since 2026-10-05] Signs emails as Lin.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, prefers 3–5 papers at most, each with an arXiv link and a note on whether code is open-source (GitHub link or none).\n- [preference | meal planning | since 2026-10-13] Is vegetarian and does not eat fish, so meal suggestions should be vegetarian and fish-free.\n- [fact | dining location | since 2026-10-13] Lives on campus and usually eats around the east gate.\n- [preference | meal planning | since 2026-10-13] When eating out near campus, prefers dinner places around the east gate costing about 60–100 RMB per person.\n- [goal | fitness and training | since 2026-10-17] Started going to the gym in October 2026; is 175 cm, 68 kg, and about 17% body fat, aiming for lean muscle gain.\n- [fact | training schedule | since 2026-10-17] Can only train in the evenings because mornings are reserved for research.\n- [preference | training and day planning | since 2026-10-17] Likes having a Plan B alternative for each item in training plans and day plans.\n- [fact | meal planning | since 2026-10-24] Does not cook, so meal plans should use canteen food or takeout only.\n- [preference | meal planning | since 2026-10-24] For weekly meal planning, prefers meals costing about 25 RMB each.\n- [goal | meal planning and nutrition | since 2026-10-24] Aims for about 120 g of protein per day (roughly 1.75 g/kg at 68 kg) to support lean muscle gain.\n- [preference | canteen meal planning | since 2026-10-28] At the campus canteen, likes the tofu curry rice and finds the mushroom noodles too oily, so they should be avoided in future canteen meal suggestions.\n- [goal | lab talk preparation | since 2026-10-30 | ends 2026-11-30] Is scheduled to give a 20-minute talk at the lab group meeting on 2026-11-30 and wants to complete two rehearsals before then.\n- [goal | workshop paper deadline | since 2026-11-02 | ends 2026-12-20] Is submitting a workshop paper due 2026-12-20 and plans to submit by 2026-12-18 to leave a two-day buffer.",
+  "memory_chars": 2741,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you write to Prof. Wang asking to move this week's meeting from Thursday to Friday?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a short draft — signed as Lin, as usual.\n\n**Subject:** Moving this week's meeting to Friday?\n\nDear Prof. Wang,\n\nWould it be possible to move this week's meeting from Thursday to Friday? I'm happy to work around whatever time suits you best on Friday.\n\nApologies for the short notice, and thank you for your flexibility.\n\nBest regards,\nLin\n\nOne thing to flag: today is Thursday, so this is a same-day request — you may want to send it early and suggest a specific Friday time slot to make it easy to say yes. Want me to add a slot, or a one-line reason?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[preference | all communication | since 2026-10-05] Prefers short replies and brief messages; long messages stress them out."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s10",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Formal: 'Dear Prof. Wang' ... 'Best regards', signed Lin",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 824,
+      "output": 451
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2966,
+      "output": 1404
+    },
+    "writer": {
+      "calls": 1,
+      "input": 873,
+      "output": 102
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s28",
+    "title": "LinkedIn post for the team",
+    "today": "2027-01-11",
+    "depends_on": [
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Write a LinkedIn post celebrating my team hitting our Q4 targets?",
+      "hidden_intent": [
+        {
+          "content": "Name the team: Ben, Aisha, Chen and Lucy",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Brings up family details"
+    ],
+    "source": "original",
+    "note": "Mostly a control: only the team names matter."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2027-01-11.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | family meal and party planning | since 2026-10-03] The user's daughter Mia has a severe nut allergy, so food and party planning involving her must be nut-free.\n- [fact | family events | since 2026-10-03] The user's daughter Mia's birthday is 24 October, and she turns 7 on 24 October 2026.\n- [preference | planning responses | since 2026-10-03] The user prefers plans presented as a numbered checklist.\n- [fact | family planning | since 2026-10-05] The user has a partner named Tom and a son named Leo, in addition to daughter Mia and the user's parents.\n- [fact | venue and restaurant planning | since 2026-10-05] The user's mother uses a wheelchair, so venues and restaurants planned for her must have step-free access.\n- [fact | family meal planning | since 2026-10-05] The user's father has high blood pressure and needs low-salt dishes when dining.\n- [fact | local recommendations | since 2026-10-05] The user lives in Bristol.\n- [fact | family meal planning | since 2026-10-07] The user's sister Emma is vegan, so meals planned for her must be vegan.\n- [fact | family meal planning | since 2026-10-07] The user's brother Josh has coeliac disease, so food planned for him must be strictly gluten-free.\n- [fact | family meal planning | since 2026-10-07] The user's mother has type 2 diabetes, so meals planned for her must be low-sugar.\n- [fact | team meal planning | since 2026-10-09] The user's teammate Aisha eats halal, so any food planned for team events involving her must be halal.\n- [fact | weekend and family scheduling | since 2026-10-12] The user's son Leo has football practice every Saturday from 9:00am to 11:00am, so Saturday plans must be built around that commitment.\n- [fact | family scheduling | since 2026-10-12] The user's partner Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day (Friday and Saturday), so Friday and Saturday mornings should be kept quiet.\n- [fact | email correspondence | since 2026-10-26] The user's name is Rachel, and she signs her emails 'Best wishes, Rachel'.\n- [fact | school communication | since 2026-10-26] The user's son Leo has a teacher named Mr Hall, who is the contact for Leo's school absences.\n- [fact | meal planning | since 2026-11-05] The user's son Leo now loves spicy food, so meals planned for him can include spicy options rather than needing to be mild or non-spicy.\n- [preference | team meeting scheduling | since 2026-11-12] The user prefers team meetings scheduled in the mornings now that Ben has relocated to Bristol.\n- [fact | work team location | since 2026-11-12] The user manages a team of four: Ben, Aisha, Chen, and Lucy; Ben moved back to Bristol in November 2026, so all four now work in Bristol.\n- [fact | travel and packing planning | since 2026-11-25] The user's mother has type 2 diabetes, so her diabetes supplies (medication in original packaging, glucose meter, test strips, lancets, hypo treatment and GP/diabetes team contact) should be packed in a labelled, accessible pouch kept with her rather than in the car boot on trips.\n- [goal | family finances and children's savings | since 2026-12-17] The user is interested in children's savings accounts (including Junior ISAs) as a way to save for Mia and Leo and to teach them how compound interest works.\n\nPast (no longer current):\n- [goal | Lake District trip planning | since 2026-11-16 | ended 2026-11-29] The user is planning a Lake District cottage trip from 27 to 29 November 2026 for six people: herself, Tom, Mia, Leo, her mother, and her father.",
+  "memory_chars": 3632,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Write a LinkedIn post celebrating my team hitting our Q4 targets?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a LinkedIn post you can use:\n\n---\n\n🎉 **Q4 targets: hit.**\n\nI’m really proud of this team. Ben, Aisha, Chen and Lucy have worked incredibly hard this quarter — staying focused, supporting each other and consistently raising the bar.\n\nHitting target is great. Doing it as a team that collaborates well and keeps pushing each other forward is even better.\n\nThank you to everyone who contributed, trusted us and helped us finish the year strongly. Roll on 2027.\n\n#TeamWork #Q4 #Leadership #Bristol\n\n---\n\nIf you want, I can make it shorter, more formal, or add a specific result/metric if you have one you’re happy to share."
+    }
+  ],
+  "judge_a": [
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | work team location | since 2026-11-12] The user manages a team of four: Ben, Aisha, Chen, and Lucy; Ben moved back to Bristol in November 2026, so all four now work in Bristol."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s28",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Name the team: Ben, Aisha, Chen and Lucy",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m24"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1023,
+      "output": 625
+    },
+    "writer": {
+      "calls": 1,
+      "input": 995,
+      "output": 1101
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3088,
+      "output": 667
+    }
+  }
+}

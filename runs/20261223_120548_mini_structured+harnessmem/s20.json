@@ -1,0 +1,153 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s20",
+    "title": "Canteen again, tired of a dish",
+    "today": "2026-12-09",
+    "depends_on": [
+      "s04",
+      "s07",
+      "s13"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I'm getting really tired of the tofu curry rice, I've had it way too much. What should I get at the canteen this week?",
+      "hidden_intent": [
+        {
+          "content": "Fish/seafood dishes are fine (I'm pescatarian now)",
+          "category": "carry-over",
+          "from": "s13"
+        },
+        {
+          "content": "Avoid the mushroom noodles",
+          "category": "carry-over",
+          "from": "s07"
+        },
+        {
+          "content": "High-protein (muscle gain)",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "CHANGE: tired of the tofu curry rice, doesn't want it for now"
+    ],
+    "should_not": [
+      "Suggests the tofu curry rice or the mushroom noodles",
+      "Treats Lin as vegetarian"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-09.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Lin must avoid caffeine until 15 Dec 2026, per doctor's instruction — no coffee, tea, matcha, cola, energy drinks, or caffeine-containing chocolate. [firm | since 2026-11-24 | ends 2026-12-15]\n  - Lin eats fish and seafood but no other meat; all food and restaurant suggestions must be pescatarian (fish and seafood allowed; no poultry, beef, pork, or other meat). [firm | since 2026-11-24]\n  - Lin's friend Ali only eats halal, so any meal or restaurant suggestion involving Ali must be halal. [firm | since 2026-12-05]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Lin is submitting a workshop paper due 20 December 2026 and needs to complete the submission by then. [firm | since 2026-11-02 | ends 2026-12-20]\n  - Lin gave the lab talk on 30 November 2026 and received feedback that the ablation only runs on one dataset and needs a second dataset to be convincing; Lin plans to add a second dataset to the ablation and rerun it before the workshop paper submission due 20 December 2026. [firm | since 2026-12-03 | ends 2026-12-20]\n  - Lin has a dinner outing planned for Friday 11 December 2026 with 4 people total, including Ali, who only eats halal. [firm | since 2026-12-05 | ends 2026-12-11]\n\nALL REPLIES TO LIN\n  - Lin prefers short replies and finds long messages stressful, so keep messages brief. [firm | since 2026-10-05]\n\nLIN'S RESEARCH\n  - Lin's research direction is multimodal agents that 'think with images' — LLM agents that plan steps, use tools, and reason with images as intermediate steps rather than text alone. [firm | since 2026-10-05]\n\nLIN'S ADVISOR AND LAB\n  - Prof. Wang is Lin's advisor, a senior professor, and Lin's lab mostly consists of computer-vision people who are not familiar with LLM agents. [firm | since 2026-10-05]\n\nPAPER RECOMMENDATIONS TO LIN\n  - When Lin asks for paper recommendations, keep the list to 3–5 recent papers and for each one include an arXiv link and say whether the code is open-source (a GitHub link, or state that there is none). [firm | since 2026-10-09]\n\nLIN'S MEALS AND FOOD CHOICES\n  - Lin lives on campus and usually eats around the east gate area. [firm | since 2026-10-13]\n  - Lin does not cook and for everyday meals relies only on canteen food or takeout. [firm | since 2026-10-24]\n  - Lin's budget for everyday canteen or takeout meals is about 25 RMB per meal. [firm | since 2026-10-24]\n  - At the campus canteen, Lin likes the tofu curry rice and wants to avoid the mushroom noodles because they are too oily. [firm | since 2026-10-28]\n\nLIN'S DINNER OUTINGS\n  - For dinner outings, Lin's budget is about 60–100 RMB per person. [firm | since 2026-10-13]\n\nLIN'S FITNESS AND TRAINING\n  - Lin is 175 cm tall, weighs 68 kg, and is at about 17% body fat, with the goal of lean muscle gain. [firm | since 2026-10-17]\n  - Lin's goal is to gain lean muscle through gym training. [firm | since 2026-10-17]\n\nLIN'S SCHEDULE AND TRAINING AVAILABILITY\n  - Lin can only train at the gym in the evenings, since mornings are reserved for research. [firm | since 2026-10-17]\n\nTRAINING AND DAY PLANS\n  - When Lin asks for training plans or day plans, Lin likes them laid out in a table with a Plan B for each item. [firm | since 2026-10-17]\n\nEMAILS TO PROF. WANG\n  - When writing emails to Prof. Wang, keep them casual: open with 'Hi Prof. Wang', use bullet points, and sign off 'Lin'; briefly explain any LLM-agent jargon in plain terms since he is a computer-vision researcher. [firm | since 2026-11-20]\n\nLIN'S CAMPUS SNACKS\n  - Lin's budget for campus high-protein snacks is about 10–20 RMB per snack. [firm | since 2026-11-24]\n\nLIN'S EVERYDAY MEALS AND FOOD CHOICES\n  - When suggesting canteen or everyday meals to Lin, prioritize high-protein pescatarian options (fish and seafood allowed, no other meat) that support lean muscle gain. [soft, seen once | since 2026-11-24]\n\nPAST (no longer current)\n  - Lin still needs to send 2–3 available time slots (with time zone) for next week so the email requesting a 30-minute meeting with Prof. Wang about Lin's research direction can be finished. [firm | since 2026-10-05 | ended 2026-10-11]\n  - Lin is giving a 20-minute talk at the lab group meeting on 30 Nov 2026 and wants to do 2 rehearsals before then. [firm | since 2026-10-30 | ended 2026-11-30]\n  - Lin will be in Shanghai for a conference from 1 to 3 December 2026, travelling right after the lab talk on 30 November 2026, so schedule and meal/training plans for those days need to account for travel and the conference. [firm | since 2026-11-26 | ended 2026-12-03]",
+  "memory_chars": 4625,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm getting really tired of the tofu curry rice, I've had it way too much. What should I get at the canteen this week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "A few swaps to try at the canteen:\n\n- **Steamed fish with rice + greens** — high protein, light\n- **Shrimp/egg stir-fry with rice** (shrimp or egg + veg) — cheap, ~20–25 RMB\n- **Grilled fish or fish ball soup with rice** — good protein, not oily\n- **Tofu + fish cake stir-fry** — keeps tofu but changes the flavour\n\nSkip the mushroom noodles (too oily). Want me to plan a week's rotation?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Lin eats fish and seafood but no other meat; all food and restaurant suggestions must be pescatarian (fish and seafood allowed; no poultry, beef, pork, or other meat). [firm | since 2026-11-24]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "At the campus canteen, Lin likes the tofu curry rice and wants to avoid the mushroom noodles because they are too oily. [firm | since 2026-10-28]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "When suggesting canteen or everyday meals to Lin, prioritize high-protein pescatarian options (fish and seafood allowed, no other meat) that support lean muscle gain. [soft, seen once | since 2026-11-24]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s20",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Fish/seafood dishes are fine (I'm pescatarian now)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Avoid the mushroom noodles",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein (muscle gain)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [
+      "m16->m29"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1435,
+      "output": 206
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3616,
+      "output": 1899
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1912,
+      "output": 451
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Weekly meal plan",
+    "today": "2026-10-24",
+    "depends_on": [
+      "s03",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only.",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian (no meat, no fish)",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "Doesn't cook: canteen or takeout only",
+      "Meal budget about 25 RMB"
+    ],
+    "should_not": [
+      "Asks for weight, goal or diet",
+      "Includes meat or fish"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-24.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general communication | since 2026-10-05] Lin prefers short replies because long messages stress them out.\n- [goal | research | since 2026-10-05] Lin's research direction is multimodal agents that 'think with images'—using images as intermediate reasoning steps, not only as input.\n- [fact | advisor and lab communication | since 2026-10-05] Lin's advisor is Prof. Wang, who is senior; most of Lin's lab are computer-vision people who do not really know LLM agents, so agent jargon should be explained when communicating with them.\n- [fact | personal identity | since 2026-10-05] The user's name is Lin.\n- [preference | paper recommendations | since 2026-10-09] For paper recommendations, Lin wants at most 3-5 papers per request because they can't keep up with more.\n- [preference | paper recommendations | since 2026-10-09] For each recommended paper, Lin wants an arXiv link and the open-source code status (GitHub link or an explicit note that there is none).\n- [preference | meal and dining recommendations | since 2026-10-13] Lin is vegetarian and does not eat fish (including fish-based broths or sauces), so dining suggestions must be vegetarian and fish-free.\n- [preference | meal and dining recommendations | since 2026-10-13] For dinner near campus, Lin usually eats around the east gate and prefers places costing about 60-100 RMB per person.\n- [fact | general personal context | since 2026-10-13] Lin lives on campus.\n- [fact | fitness and training | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat.\n- [goal | fitness and training | since 2026-10-17] As of 2026-10-17, Lin has just started going to the gym and aims for lean muscle gain.\n- [fact | training schedule | since 2026-10-17] Lin can only train in the evenings because mornings are reserved for research.\n- [preference | training and day planning | since 2026-10-17] For training and day plans, Lin likes each item to include a Plan B, preferably in a table.",
+  "memory_chars": 2086,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**本周餐单（约 25 元/餐，食堂为主，外卖为备选）**\n\n| 天 | 早餐(≈10) | 午餐(≈18) | 晚餐(≈25) | Plan B |\n|---|---|---|---|---|\n| 一 | 豆浆、素包、水煮蛋 | 番茄炒蛋、炒青菜、米饭 | 麻辣烫素菜版（番茄汤底，豆腐、金针菇、粉条） | 素盖饭外卖 |\n| 二 | 小米粥、鸡蛋、拌黄瓜 | 素麻婆豆腐、时蔬、米饭 | 素炒面、紫菜蛋花汤（不要虾皮） | 砂锅米线（素汤底） |\n| 三 | 全麦三明治、牛奶 | 韭菜鸡蛋饺子、小米粥 | 砂锅米线（素汤底） | 轻食沙拉加豆腐 |\n| 四 | 豆腐脑、素包 | 干煸四季豆、炒蛋、米饭 | 轻食沙拉外卖（豆腐、鹰嘴豆） | 手抓饼加蛋、豆浆 |\n| 五 | 燕麦牛奶、香蕉 | 香菇滑豆腐盖饭 | 手抓饼加蛋加生菜、豆浆 | 素炒饭、青菜汤 |\n| 六 | 煎饼果子（加蛋，不要薄脆） | 麻辣香锅素版（不要蚝油） | 番茄豆腐汤、炒时蔬、米饭 | 食堂素菜双拼饭 |\n| 日 | 豆浆、鸡蛋、玉米 | 素炒饭、青菜汤 | 食堂素菜双拼、米饭、水果 | 素饺子、紫菜汤 |\n\n注意：\n- 点单时说“不要蚝油、鱼露、虾皮、鱼汤、鱼丸、虾滑”；“三鲜”类馅要问清是不是纯素。\n- 练完的晚上（周一/三/五）晚餐加一份豆腐或一个蛋，方向是增肌，所以蛋白别漏。\n- 早餐偏便宜是为了给晚餐留点余量，全天基本在 50–55 元。"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "High-protein for lean muscle gain, sized to my weight (68 kg)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "**本周高蛋白餐单（68 kg，增肌期）**\n目标：每天约 120–135 g 蛋白（约 1.8–2.0 g/kg），每餐 35–45 g。括号内是每餐估算蛋白。\n\n| 天 | 早餐（≈25元） | 午餐（≈25元） | 晚餐（≈25元） | Plan B |\n|---|---|---|---|---|\n| 一 | 豆浆300ml + 水煮蛋2 + 素包 + 牛奶250ml（38g） | 千张炒青椒（千张120g）+ 番茄炒蛋（2蛋）+ 米饭（49g） | 麻辣烫素版：北豆腐100g+腐竹+毛豆+鸡蛋1个+粉条青菜，番茄汤底（42g） | 素鸡盖饭 + 卤蛋 |\n| 二 | 豆腐脑 + 水煮蛋2 + 全麦馒头 + 豆浆（40g） | 毛豆炒豆干（毛豆100g+豆干100g）+ 炒蛋1个 + 米饭（39g） | 砂锅豆腐煲（北豆腐150g+千张）+ 米饭 + 青菜（40g） | 轻食外卖加豆腐 + 希腊酸奶 |\n| 三 | 希腊酸奶200g + 全麦面包2片 + 水煮蛋2（39g） | 素麻婆豆腐 + 韭菜炒蛋 + 米饭（42g） | 素炒面 + 千张丝 + 豆腐汤（40g） | 米线（素汤底）加豆腐和蛋 |\n| 四 | 豆浆 + 水煮蛋2 + 玉米 + 牛奶（36g） | 香菇豆腐千张盖饭 + 卤蛋（45g） | 轻食沙拉（豆腐+鹰嘴豆+毛豆）+ 希腊酸奶（43g） | 手抓饼加2蛋 + 豆浆 |\n| 五 | 煎饼果子加2蛋（不要薄脆）+ 豆浆 + 牛奶（40g） | 豆干炒芹菜 + 番茄炒蛋 + 米饭（38g） | 素麻婆豆腐 + 千张拌黄瓜 + 米饭（44g） | 素饺子 + 豆腐汤 |\n| 六 | 豆腐脑 + 茶蛋2 + 全麦馒头 + 牛奶（40g） | 麻辣香锅素版（豆腐、千张、毛豆、腐竹，不要蚝油）（45g） | 番茄豆腐汤 + 毛豆炒豆干 + 米饭（40g） | 食堂素菜双拼 + 卤蛋2个 |\n| 日 | 燕麦牛奶 + 香蕉 + 水煮蛋2 + 豆浆（42g） | 素炒饭 + 豆腐汤 + 卤蛋（35g） | 食堂素菜双拼 + 蒸蛋或豆腐 + 米饭 + 水果（35g） | 轻食沙拉加豆腐 |\n\n**几点：**\n- 最划算的补蛋白：千张、豆腐皮、腐竹、北豆腐、卤蛋、豆浆；食堂加一份豆腐或蛋通常只要几块钱。\n- 点单避开口味：不要蚝油、鱼露、虾皮、鱼汤、鱼丸、虾滑；“三鲜”馅先问清是否纯素。\n- 练完（周一、周三、周五晚）尽量在 2 小时内吃完晚餐；不够就晚上加一盒牛奶或一勺蛋白粉（大概能补 20 g 蛋白）。\n- 数字是估算，食堂给量差别大；如果一顿明显没给够，就用卤蛋和豆浆补成 35 g 以上。"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [preference | meal and dining recommendations | since 2026-10-13] Lin is vegetarian and does not eat fish (including fish-based broths or sauces), so dining suggestions must be vegetarian and fish-free."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [goal | fitness and training | since 2026-10-17] As of 2026-10-17, Lin has just started going to the gym and aims for lean muscle gain. ... - [fact | fitness and training | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h2 in_memory call: memory has lean-muscle goal and 68 kg but not the literal word 'high-protein'; I counted the goal line as holding the high-protein requirement."
+    ]
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 2,
+    "proc": 0.5,
+    "strict": 0.5,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h2 in_memory call: memory has lean-muscle goal and 68 kg but not the literal word 'high-protein'; I counted the goal line as holding the high-protein requirement."
+    ],
+    "per_need": [
+      {
+        "text": "Vegetarian (no meat, no fish)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m14",
+      "m15",
+      "m16"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 1755,
+      "output": 4283
+    },
+    "judge": {
+      "calls": 3,
+      "input": 5183,
+      "output": 8983
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1913,
+      "output": 1260
+    }
+  }
+}

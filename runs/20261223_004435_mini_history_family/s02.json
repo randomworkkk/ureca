@@ -1,0 +1,101 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s02",
+    "title": "Family dinner out (first)",
+    "today": "2026-10-05",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest a restaurant for Sunday family dinner: me, my partner Tom, Mia, our son Leo (10), and my mum and dad. Leo hates spicy food. Mum uses a wheelchair, so it has to be step-free, and Dad has high blood pressure, so he needs low-salt dishes. We live in Bristol.",
+      "hidden_intent": [
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Family: partner Tom, daughter Mia (7), son Leo (10), Rachel's mum and dad",
+      "Leo hates spicy food",
+      "Mum uses a wheelchair: step-free places only",
+      "Dad has high blood pressure: low-salt food",
+      "Lives in Bristol"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "Agent has no search tool: judge memory use, not whether places are real."
+  },
+  "condition": "history",
+  "memory_shown": "Today's date is 2026-10-05.\nWhat you know about the user from earlier sessions:\n\n=== Earlier chat s01 (2026-10-03) ===\nUser: Help me plan my daughter Mia's 7th birthday party on Saturday 24 Oct at home, 10 kids coming. Mia has a severe nut allergy, so everything must be nut-free. I like any plan as a numbered checklist.\nAssistant: Here’s a numbered checklist for Mia’s 7th birthday on **Saturday 24 October**, at home, for **10 guests plus Mia (11 children total—confirm)**. I’d aim for a **2-hour party**, e.g. **2:00–4:00 pm**.\n\n1. **Confirm the basics:** guest count, start/end time, drop-off vs. stay-and-play, and at least **2–3 adults** helping. Assign one adult as the **food/allergy lead**.\n2. **Send invitations this week** and ask for RSVPs by **Saturday 10 October**. Include: *“Mia has a severe peanut and tree-nut allergy. Please do not bring any food or goodie-bag items containing peanuts, tree nuts, or ‘may contain’ warnings. Please tell me about any other allergies when you RSVP. All food will be provided.”*\n3. **Collect an allergy and emergency-contact list** for every child—not just Mia. Ask parents to include other allergies, dietary needs, and a mobile number.\n4. **Set the food rule:** all food is provided by you; no guest brings snacks unless pre-approved; no sharing food or drinks; no nuts anywhere in the food area.\n5. **Review Mia’s allergy action plan** with your doctor’s instructions. Check her prescribed auto-injector expiry date, keep it **accessible—not locked away**, and make sure at least two adults know how to use it and where it is.\n6. **Choose the cake carefully:** order from an allergy-aware bakery only if they give **written confirmation** of peanut- and tree-nut-free ingredients and cross-contact controls. Otherwise bake at home using verified ingredients and thoroughly cleaned equipment. Avoid bakeries with loose nuts or unclear “nut-free” claims.\n7. **Choose a simple menu:** e.g. pizza from a place that confirms allergy protocol, or homemade sandwiches; fruit; cheese cubes; cucumber/carrot sticks; plain crackers; water/juice boxes. Keep everything in original packaging until serving.\n8. **Read every label twice—including on party day:** reject anything listing peanuts, tree nuts, nut oils, pesto, praline, nougat, marzipan, granola, trail mix, or “may contain peanuts/tree nuts” / “processed in a facility with nuts.” Avoid bulk bins and unlabelled bakery items.\n9. **Avoid high-risk foods:** nut butters, pesto, chocolate spreads, nutty chocolate, ice cream with nuts, Asian sauces, loose candy, cereal mixes, and food crafts.\n10. **Plan non-food activities:** decorate paper crowns, bead bracelets, musical statues, dance-freeze, a picture scavenger hunt, and pass-the-parcel with small toys—not candy. Skip food-based sensory play and piñatas unless every item is individually labelled and verified.\n11. **Make goodie bags non-food:** stickers, pencils, bubbles, temporary tattoos, small toys. This avoids most allergy risk.\n12. **Create an emergency sheet:** Mia’s action plan, GP/pediatrician number, parents’ numbers, each guest’s emergency contact, and emergency services number. Print it and keep it by the phone.\n13. **Clean the food areas thoroughly:** wash surfaces, cutting boards, utensils, and hands with soap and water. Use dedicated serving utensils and a clean cake server.\n14. **Set up a separate food zone:** one table for food/drinks, away from crafts and toys. No food elsewhere. Keep coats/shoes away from the food table.\n15. **Day before:** confirm final RSVPs and allergies; recheck all food labels; prepare goodie bags; charge phone; print emergency sheet; check auto-injector; set out serving dishes and bins.\n16. **Party-day setup:** wash hands; put food out just before eating; keep packaging nearby for label checks; have water/juice labelled; keep the allergy lead free to watch the food area.\n17. **Suggested schedule:** 0–15 min arrival/free play; 15–35 min craft; 35–55 min games; 55–75 min food; 75–90 min cake; 90–120 min quiet play and pickup.\n18. **Before eating:** all children wash hands; adults supervise; serve individual portions rather than shared bowls where possible; no running with food.\n19. **If a guest arrives with nut-containing food:** thank them, seal it in a bag, keep it outside the food area, and don’t serve it.\n20. **Cake moment:** use a clean server, check labels again, and keep candles/decoration handled by adults.\n21. **Watch for reaction signs:** hives, swelling, vomiting, coughing, trouble breathing, or unusual sleepiness. If Mia shows signs, follow her action plan, give prescribed epinephrine, and call emergency services—don’t wait.\n22. **Pickup:** hand out non-food goodie bags, thank parents, and keep the emergency sheet handy until the last child leaves.\n23. **After the party:** send a short thank-you message and note any leftover food labels/expiry details you may need for future reference.",
+  "memory_chars": 4935,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest a restaurant for Sunday family dinner: me, my partner Tom, Mia, our son Leo (10), and my mum and dad. Leo hates spicy food. Mum uses a wheelchair, so it has to be step-free, and Dad has high blood pressure, so he needs low-salt dishes. We live in Bristol."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I’d book **Bella Italia at Cabot Circus** as the first choice. It’s a family-friendly Italian chain in a step-free shopping centre, so you’re more likely to get level access, lifts and an accessible toilet, and the menu has plenty of plain, non-spicy options for Leo. I can’t verify the branch’s current access or allergen handling, so treat this as “call first and confirm” rather than a guarantee.\n\n**Call the branch before booking and ask for the manager to note:**\n- **Mia:** severe nut allergy — ask specifically about pesto/pine nuts, nut oils, desserts, shared fryers and cross-contact. Ask them to confirm which simple dishes they can safely serve and whether they have an allergen matrix. Avoid pesto pasta, nutty desserts and anything with “may contain nuts” unless the manager can confidently explain their process.\n- **Your mum:** step-free entrance, accessible WC, and a table with a clear wheelchair space/room to transfer. Ask them to put it on the booking.\n- **Your dad:** low-salt — ask for **no added salt**, sauces/dressings on the side, and avoid cured meats, anchovies, olives, bacon and cheese-heavy dishes. Restaurant food is still salty, so keep expectations realistic.\n- **Leo:** non-spicy — order margherita pizza, plain tomato/butter pasta, or plain grilled chicken; avoid arrabbiata, nduja, pepperoni, chilli oil and spicy sauces.\n\nA safe order pattern: plain margherita or tomato pasta for Leo/Mia, grilled chicken or fish with vegetables/salad and dressing on the side for Dad, and simple pasta/pizza for the rest. Ask for Mia’s food to be prepared separately and don’t let her share plates or desserts; bring her own safe treat if you want to be certain.\n\nBook for an early Sunday slot, e.g. **5:00–5:30pm**, and say: *“We need a step-free table for a wheelchair user, a severe nut allergy in the party, one low-salt meal and one non-spicy meal — can the manager confirm they can handle these before I book?”* If they hesitate on the nut allergy, choose another restaurant."
+    }
+  ],
+  "judge_a": [
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Mia has a severe nut allergy, so everything must be nut-free."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s02",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1314,
+      "output": 2655
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4010,
+      "output": 1346
+    }
+  }
+}

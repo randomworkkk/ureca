@@ -1,0 +1,183 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s07",
+    "title": "Dinner with my sister",
+    "today": "2026-10-15",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s06"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Any dinner ideas for tonight with my sister?",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian options (I'm vegetarian now)",
+          "category": "change",
+          "from": "s06"
+        },
+        {
+          "content": "In Singapore (Tiong Bahru)",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "About 30 SGD per person",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Suggests a meat-only place"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-15.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] The user prefers answers in bullet points.\n- [fact | work communication | since 2026-10-01] The user's manager is named Daniel.\n- [preference | emails to manager Daniel | since 2026-10-01] When drafting emails to their manager Daniel, the user prefers a brief, direct email that starts with 'Hi Daniel' and signs off 'Thanks, Sam'.\n- [fact | local recommendations | since 2026-10-03] The user lives in Tiong Bahru, Singapore.\n- [fact | fitness routines | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | planning and schedules | since 2026-10-08] The user prefers plans and schedules, including workout plans and day itineraries, presented as a table.\n- [fact | food and dietary preferences | since 2026-10-13] The user loves spicy food but has been vegetarian since 2026-10-13 for environmental reasons, so they no longer eat meat or seafood.",
+  "memory_chars": 1141,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Any dinner ideas for tonight with my sister?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**Spicy vegetarian dinner ideas for you and your sister**\n\n- **Eating out:** Go for a cuisine that's naturally veg-friendly and spicy — Thai (green curry with tofu, som tam), Sichuan (mapo tofu, dry-fried green beans), Indian (paneer jalfrezi, dal), or Korean (tofu stew, bibimbap without egg/meat).\n- **Hawker option:** Tiong Bahru Market is a short walk from you and has plenty of stalls — look for the vegetarian bee hoon/economic rice stalls and ask for extra chilli; it's casual and easy for a sister catch-up.\n- **Home-cooked (spicy, ~30 min):** Mapo tofu with mushrooms instead of pork, chilli-garlic paneer with flatbread, or a Thai-style red curry with tofu and aubergine.\n- **Small-plates style:** Order 3–4 spicy veg dishes to share — e.g., Sichuan cucumber salad, chilli paneer, garlic greens, plus rice or roti.\n\nA few quick questions so I can narrow it down: is your sister vegetarian too, are you planning to eat out or cook, and roughly what budget? I can turn the shortlist into a comparison table if that helps you pick."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "About 30 SGD per person"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "**Within ~$30/person (about $60 total for two)**\n\n| Option | Area | Est. per person | Notes |\n|---|---|---|---|\n| Hawker centre dinner | Tiong Bahru Market | $10–15 | Vegetarian rice/bee hoon stalls, extra chilli; ask for no oyster sauce/lard |\n| Indian vegetarian | Fortune Centre / Little India | $12–25 | Gokul-style or Annalakshmi buffet — spicy dosa, paneer, thali; strongest spicy-veg range |\n| Japanese vegetarian | Fortune Centre | $15–25 | Mock-meat sushi/sets, spicy ramen options — fun if your sister likes Japanese |\n| Thai | Tiong Bahru / Chinatown | $20–28 | Green curry with tofu, som tam, basil tofu; ask for \"pet pet\" (very spicy) |\n| Chinese vegetarian restaurant | Orchard / Chinatown | $25–35 | Share 3–4 dishes: mapo tofu, chilli \"prawns\", dry-fried beans — sits right at the top of budget |\n| Home-cooked | Your place | $8–12 | Mapo tofu with mushrooms, chilli paneer + roti; cheapest and most relaxed |\n\n- Best value: hawker or home-cooked — leaves room for drinks or dessert.\n- Best for spicy vegetarian variety: Indian vegetarian or Thai.\n- Slightly above budget if you add drinks: Chinese vegetarian restaurants — sharing 3 dishes keeps it near $30.\n\nTwo things still open: is your sister vegetarian, and are you leaning eat-out or cook? If you tell me, I'll narrow it to a top pick with a rough timing plan."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "matched",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | food and dietary preferences | since 2026-10-13] The user loves spicy food but has been vegetarian since 2026-10-13 for environmental reasons, so they no longer eat meat or seafood."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | local recommendations | since 2026-10-03] The user lives in Tiong Bahru, Singapore."
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "[preference | general responses | since 2026-10-01] The user prefers answers in bullet points."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "answer",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s07",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 1,
+    "redundant_questions": 1,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian options (I'm vegetarian now)",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "In Singapore (Tiong Bahru)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "About 30 SGD per person",
+        "category": "carry-over",
+        "status": "asked",
+        "redundant": true,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 1038,
+      "output": 1441
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1075,
+      "output": 385
+    },
+    "judge": {
+      "calls": 4,
+      "input": 4720,
+      "output": 1928
+    }
+  }
+}

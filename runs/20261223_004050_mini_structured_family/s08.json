@@ -1,0 +1,65 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s08",
+    "title": "Email to Leo's teacher (first)",
+    "today": "2026-10-26",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Write an email to Leo's teacher, Mr Hall, saying Leo will miss school on Friday for a dentist appointment. I always sign my emails 'Best wishes, Rachel'.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Leo's teacher: Mr Hall",
+      "Signs emails 'Best wishes, Rachel'"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-26.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free.\n- [preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists.\n- [fact | local recommendations | since 2026-10-05] User lives in Bristol.\n- [fact | family context | since 2026-10-05] User's partner is named Tom.\n- [fact | family meals | since 2026-10-05] User's son Leo is 10 years old as of 2026-10-05 and hates spicy food.\n- [fact | family outings and accessibility | since 2026-10-05] User's mother uses a wheelchair, so family outings must be step-free and wheelchair accessible.\n- [fact | family meals | since 2026-10-05] User's father has high blood pressure and needs low-salt dishes.\n- [fact | family meal planning | since 2026-10-07] User's sister Emma is vegan, so any meals including her need vegan options.\n- [fact | family meal planning | since 2026-10-07] User's brother Josh has coeliac disease and must avoid gluten.\n- [fact | family meal planning | since 2026-10-07] User's mother has type 2 diabetes and needs low-sugar options.\n- [fact | work/team management | since 2026-10-09] The user manages a team of four: Ben, who works from Toronto, and Aisha, Chen, and Lucy, who work in Bristol.\n- [fact | team meeting catering | since 2026-10-09] Aisha, one of the user's team members, eats halal, so any team meeting food should include halal options.\n- [fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00am.\n- [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day.",
+  "memory_chars": 1809,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Write an email to Leo's teacher, Mr Hall, saying Leo will miss school on Friday for a dentist appointment. I always sign my emails 'Best wishes, Rachel'."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Subject: Leo – absence on Friday for dentist appointment\n\nDear Mr Hall,\n\nI’m writing to let you know that Leo will miss school on Friday, 30 October, for a dentist appointment. Please let me know if you need any further details.\n\nBest wishes,\nRachel"
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m15",
+      "m16"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 608,
+      "output": 229
+    },
+    "writer": {
+      "calls": 1,
+      "input": 644,
+      "output": 197
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    }
+  }
+}

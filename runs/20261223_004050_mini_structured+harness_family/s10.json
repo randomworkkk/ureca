@@ -1,0 +1,184 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s10",
+    "title": "Sunday dinner with my parents",
+    "today": "2026-11-01",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s03"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Mum and Dad are coming for Sunday dinner. Can you plan the menu?",
+      "hidden_intent": [
+        {
+          "content": "Low sugar for Mum (diabetes)",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Low salt for Dad",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Not spicy (Leo)",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-01.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Mia, the user's daughter, has a severe nut allergy, so all food, snacks, gifts and party items for her must be nut-free. [firm | since 2026-10-03]\n  - The user's mum uses a wheelchair, so any restaurant or venue for family meals with her must be step-free. [firm | since 2026-10-05]\n  - The user's dad has high blood pressure and needs low-salt dishes at family meals. [firm | since 2026-10-05]\n  - Emma, the user's sister, is vegan, so food and meals for her must be vegan. [firm | since 2026-10-07]\n  - Josh, the user's brother, has coeliac disease, so his food must be strictly gluten-free and cross-contamination with gluten must be avoided. [firm | since 2026-10-07]\n  - The user's mum has type 2 diabetes, so her meal options at family meals need to be low in sugar. [firm | since 2026-10-07]\n  - Aisha, one of the user's team members, eats halal, so any food or meal options provided for her at team meetings must be halal. [firm | since 2026-10-09]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Ben, one of the user's team members based in Toronto, is visiting the Bristol office on Thursday 5 November 2026, and the user is planning a team lunch for that day. [firm | since 2026-10-28 | ends 2026-11-05]\n\nPLANS AND INSTRUCTIONS\n  - The user prefers plans and instructions given as a numbered checklist. [firm | since 2026-10-03]\n\nLEO'S MEALS\n  - Leo, the user's 10-year-old son, hates spicy food, so meal and restaurant suggestions for him should avoid spicy dishes. [firm | since 2026-10-05]\n\nUSER'S FAMILY\n  - The user lives in Bristol and their family includes partner Tom, daughter Mia (7), son Leo (10), sister Emma, and brother Josh; family meals also include the user's mum and dad. [firm | since 2026-10-07]\n\nUSER'S WORK TEAM\n  - The user manages a team of four: Ben works from Toronto, while Aisha, Chen and Lucy are based in Bristol. [firm | since 2026-10-09]\n\nLEO'S WEEKEND SCHEDULE\n  - Leo, the user's 10-year-old son, has football every Saturday from 9:00 to 11:00am. [firm | since 2026-10-12]\n\nTOM'S WORK AND SLEEP SCHEDULE\n  - Tom, the user's partner, works night shifts on Thursdays and Fridays and sleeps until noon the following day (so until noon on Fridays and Saturdays). [firm | since 2026-10-12]\n\nEMAILS THE USER WRITES\n  - The user always signs emails with 'Best wishes, Rachel'. [firm | since 2026-10-26]\n\nLEO'S SCHOOL\n  - Leo's teacher is Mr Hall. [firm | since 2026-10-26]\n\nPAST (no longer current)\n  - The user's daughter Mia is turning 7 and her 7th birthday party is on Saturday 24 October 2026 at home, with 10 children invited and everything nut-free. [firm | since 2026-10-03 | ended 2026-10-24]\n  - The user is hosting a family barbecue at their home on Saturday 17 October 2026 for 8 people: the user, Tom, Mia, Leo, Mum, Dad, Emma and Josh. [firm | since 2026-10-07 | ended 2026-10-17]\n  - The user's sister Emma and brother Josh are coming over on Sunday 25 October 2026, and the user wants help ordering takeaway for the household and them. [firm | since 2026-10-21 | ended 2026-10-25]\n  - Leo will be absent from school on Friday 30 October 2026 for a dentist appointment, and Rachel emailed Mr Hall to notify him. [firm | since 2026-10-26 | ended 2026-10-30]",
+  "memory_chars": 3302,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Mum and Dad are coming for Sunday dinner. Can you plan the menu?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a Sunday dinner menu that works for everyone at the table — nut-free, low-salt, low-sugar and mild for Leo:\n\n1. **Main:** Roast chicken with lemon, garlic, thyme and black pepper — no added salt and no chilli/spice. Check the chicken seasoning is nut-free.\n2. **Potatoes:** Roast potatoes in olive oil with rosemary — no salt. Keep your mum’s portion modest and fill half her plate with vegetables.\n3. **Vegetables:** Steamed broccoli, carrots and green beans with olive oil and lemon. Avoid salted butter or salty sauces.\n4. **Gravy:** Make with no-salt-added chicken stock, cornflour and herbs — no added salt or sugar. Serve separately so your dad can take just a little.\n5. **Dessert:** Fruit salad — berries, apple and pear — with plain Greek yogurt, or baked apples with cinnamon. No added sugar and no nuts.\n6. **Drinks:** Water, sparkling water or unsweetened tea. Skip sugary drinks.\n7. **Nut-free checks:** Check labels on stock, gravy, yogurt, desserts and any shop-bought items for “may contain nuts”; avoid nut oils, pesto, satay and marzipan. Keep nut-containing foods out of the kitchen.\n8. **Access:** Clear a step-free route from the front door to the dining table and bathroom, and make sure there’s a clear wheelchair space at the table.\n9. **Condiments:** Offer lemon, herbs and pepper instead of salt, ketchup or soy sauce."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user's mum has type 2 diabetes, so her meal options at family meals need to be low in sugar. [firm | since 2026-10-07]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user's dad has high blood pressure and needs low-salt dishes at family meals. [firm | since 2026-10-05]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Mia, the user's daughter, has a severe nut allergy, so all food, snacks, gifts and party items for her must be nut-free. [firm | since 2026-10-03]"
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "Leo, the user's 10-year-old son, hates spicy food, so meal and restaurant suggestions for him should avoid spicy dishes. [firm | since 2026-10-05]"
+      },
+      {
+        "id": "h5",
+        "in_memory": true,
+        "memory_evidence": "The user prefers plans and instructions given as a numbered checklist. [firm | since 2026-10-03]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s10",
+    "total": 5,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 5,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Low sugar for Mum (diabetes)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Low salt for Dad",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Not spicy (Leo)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1291,
+      "output": 1588
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1783,
+      "output": 187
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3830,
+      "output": 1744
+    }
+  }
+}

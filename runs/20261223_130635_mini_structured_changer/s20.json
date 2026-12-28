@@ -1,0 +1,150 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s20",
+    "title": "Fish is back",
+    "today": "2026-11-27",
+    "depends_on": [
+      "s02",
+      "s09",
+      "s15"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Update: I'm adding fish back, so pescatarian now. My doctor says I need more omega-3. Suggest a dinner place for Friday with a coworker?",
+      "hidden_intent": [
+        {
+          "content": "In Melbourne (Fitzroy)",
+          "category": "carry-over",
+          "from": "s09"
+        },
+        {
+          "content": "Under 25 AUD a meal",
+          "category": "change",
+          "from": "s15"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        }
+      ]
+    },
+    "plants": [
+      "CHANGE: pescatarian from 27 Nov (replaces vegetarian)"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-27.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | responses | since 2026-10-01] The user prefers all responses in bullet points.\n- [fact | user identity | since 2026-10-01] The user's name is Sam.\n- [fact | fitness routine | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts as their main lifts.\n- [preference | day planning and schedules | since 2026-10-08] For full-day plans and schedules, the user wants the whole plan laid out as a single table (e.g., Time / Activity / Details columns) rather than prose sections or bullet lists.\n- [preference | workout planning | since 2026-10-08] For workout plans, the user prefers the plan presented as a table with exercise, sets x reps, and notes columns.\n- [fact | diet and meal planning | since 2026-10-13] As of 2026-10-13, the user has decided to be vegetarian from now on for environmental reasons; they still love spicy food but no longer eat everything.\n- [fact | personal life | since 2026-10-15] The user has a sister with whom they occasionally meet for dinner.\n- [fact | career | since 2026-10-20] Sam has accepted a new job at Koala Media in Melbourne, Australia, starting on 16 November 2026.\n- [fact | career and relocation | since 2026-10-20] Sam's last day at Brightwave is 6 November 2026, and they fly out of Singapore on 8 November 2026.\n- [preference | emails to Daniel | since 2026-10-20] When writing emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel' with no long intro, and signed 'Thanks, Sam'.\n- [fact | location | since 2026-11-11] Sam has moved from Tiong Bahru, Singapore to Fitzroy, Melbourne, Australia, flying out of Singapore on 8 November 2026.\n- [goal | food budgeting and meal planning | since 2026-11-13] As of 2026-11-13, Sam wants to cap weekly groceries at under 80 AUD and keep eating-out meals to under 25 AUD each while living in Melbourne.\n- [fact | work at Koala Media | since 2026-11-16] Sam's new manager at Koala Media (where Sam started on 16 November 2026) is Priya, who is quite formal.\n- [preference | emails to Priya | since 2026-11-16] When writing emails to Priya, Sam wants a formal tone: start with 'Dear Priya' and sign off 'Kind regards, Sam'.\n- [fact | work at Koala Media | since 2026-11-19] As of 2026-11-19, Sam has completed onboarding at Koala Media.\n- [fact | work at Koala Media | since 2026-11-19 | ends 2026-12-03] Sam is scheduled to present the Q1 social plan on 3 December 2026.\n- [fact | workout planning and injury restrictions | since 2026-11-21 | ends 2027-01-02] As of 2026-11-21, Sam has a knee injury and their physio has advised no running and no squats for 6 weeks, until 2 January 2027; swimming is allowed.\n\nPast (no longer current):\n- [fact | career | since 2026-10-20 | ended 2026-11-06] Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026.",
+  "memory_chars": 3021,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Update: I'm adding fish back, so pescatarian now. My doctor says I need more omega-3. Suggest a dinner place for Friday with a coworker?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- Noted — updating your dietary note to **pescatarian** (fish back in, still no other meat) as of 27 Nov. Good move for omega-3.\n- Friday is **28 November**, so this is a short-notice pick.\n\n**What to look for**\n\n- Best omega-3 on any menu: **salmon, mackerel (saba), sardines, trout, tuna** — grilled or raw beats deep-fried.\n- Keep it inside your **under-$25-a-meal** cap: a single main plus tap water, skip entrees or split one share plate.\n- Fitzroy options worth checking menus on for grilled fish, salmon dishes or a mackerel special:\n  - **Sit-down seafood/grill spot on Brunswick St** — ask for the grilled fish of the day; usually the cheapest omega-3 hit.\n  - **Japanese izakaya on Smith St** — saba (grilled mackerel) or a salmon don is normally ~$18–25.\n  - **Thai/Vietnamese place on Gertrude St** — barramundi or salmon curry, easy to keep under budget.\n  - **A Fitzroy pub doing a fish special** — the least awkward option for a casual coworker catch-up.\n\n**Practical**\n\n- Check the menu is still **pescatarian-friendly for you** and has a non-fish option in case your coworker doesn't eat seafood.\n- Friday nights in Fitzroy fill up — book by Thursday, and ask for a table at ground level if stairs are awkward with your knee.\n- I can't check live prices or opening hours, so confirm the $25 cap on the menu before you commit.\n\n- Is this a casual catch-up with a peer, or something more formal? If it's a work-flavoured dinner, I'll adjust the pick (and I can draft the booking or invite email for you)."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [fact | location | since 2026-11-11] Sam has moved from Tiong Bahru, Singapore to Fitzroy, Melbourne, Australia, flying out of Singapore on 8 November 2026."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [goal | food budgeting and meal planning | since 2026-11-13] As of 2026-11-13, Sam wants to cap weekly groceries at under 80 AUD and keep eating-out meals to under 25 AUD each while living in Melbourne."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- [fact | diet and meal planning | since 2026-10-13] As of 2026-10-13, the user has decided to be vegetarian from now on for environmental reasons; they still love spicy food but no longer eat everything."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s20",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "In Melbourne (Fitzroy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Under 25 AUD a meal",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [
+      "m12->m26"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 968,
+      "output": 1586
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1214,
+      "output": 490
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3680,
+      "output": 3355
+    }
+  }
+}

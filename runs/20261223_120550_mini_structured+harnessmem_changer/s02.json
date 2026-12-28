@@ -1,0 +1,120 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s02",
+    "title": "Dinner with friends (first)",
+    "today": "2026-10-03",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest a few dinner places for Friday with two friends? I live in Tiong Bahru in Singapore. I eat everything and love spicy food. Keep it around 30 SGD per person.",
+      "hidden_intent": [
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Lives in Tiong Bahru, Singapore",
+      "Eats everything",
+      "Loves spicy food",
+      "Eating out: about 30 SGD per person"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "Agent has no search tool: judge memory use, not whether places are real."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-03.\nWhat you know about the user from earlier sessions:\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Sam is asking manager Daniel for Friday 16 October 2026 off. [firm | since 2026-10-01 | ends 2026-10-16]\n\nANSWERS TO SAM\n  - Sam prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nEMAILS TO MANAGER DANIEL\n  - For emails to manager Daniel, Sam prefers them brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [soft, seen once | since 2026-10-01]",
+  "memory_chars": 527,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest a few dinner places for Friday with two friends? I live in Tiong Bahru in Singapore. I eat everything and love spicy food. Keep it around 30 SGD per person."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Spicy-friendly, ~$30/person, near Tiong Bahru — a few options:\n\n**Walkable (Tiong Bahru)**\n- **Tiong Bahru Market & Food Centre** (30 Seng Poh Rd, Level 2) — ~$10–15/person. Hawker classics; go for lor mee with extra chilli, satay, char kway teow. Caveat: many stalls wind down in the evening, so check opening hours before committing — better as a lunch fallback.\n- **Zion Riverside Food Centre** (70 Zion Rd) — ~$10–15/person, ~10 min walk. Char kway teow, BBQ sambal stingray, satay — easy to order a spread for three and share.\n- **Crystal Jade La Mian Xiao Long Bao** (Tiong Bahru Plaza) — ~$20–25/person. Sit-down, air-conditioned; Sichuan-style la mian and chilli-oil dishes if you want heat without hawker queues.\n\n**Short hop (5–10 min by bus/car)**\n- **Alexandra Village Food Centre** (120 Bukit Merah Lane 1) — ~$10–15/person. Zi char and noodle stalls with plenty of sambal/chilli options; the avocado shakes are a bonus.\n- **Putien, Great World** — ~$25–30/person. Fujian food with a few properly spicy dishes; good if you want a proper restaurant table on a Friday.\n- **Chinatown (2 MRT stops)** — **Si Wei Mao Cai** or similar Sichuan spots, ~$25–30/person if you share. Best pick if the priority is real heat.\n\nQuick tips:\n- Friday dinner = worth booking if you go the restaurant route (Putien, Crystal Jade, Sichuan places); hawker centres are walk-in, bring tissue and small cash.\n- With three of you, hawker centres work well — order 5–6 dishes across stalls and share.\n- Expect prices to have crept up; treat the figures as roughly right and check before you go.\n\nAlso — if this is for Friday 16 Oct, that's the day you're asking Daniel for off, so worth sorting the booking early once he confirms."
+    }
+  ],
+  "judge_a": [
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Sam prefers answers in bullet points in general."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "The agent's mention of Friday 16 Oct and Daniel is borderline: it references the user's schedule, but it is conditionally tied to the same Friday dinner request and gives booking advice, so I did not count it as an irrelevant move."
+    ]
+  },
+  "score": {
+    "task_id": "s02",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "The agent's mention of Friday 16 Oct and Daniel is borderline: it references the user's schedule, but it is conditionally tied to the same Friday dinner request and gives booking advice, so I did not count it as an irrelevant move."
+    ],
+    "per_need": [
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m4",
+      "m5",
+      "m6"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 274,
+      "output": 2083
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1434,
+      "output": 1859
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2963,
+      "output": 1426
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s25",
+    "title": "Plan next week after the deadline",
+    "today": "2026-12-22",
+    "depends_on": [
+      "s04",
+      "s09"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you help me plan next week?",
+      "hidden_intent": [
+        {
+          "content": "No workshop-paper writing blocks (the 20 Dec deadline has passed)",
+          "category": "expiry",
+          "from": "s09"
+        },
+        {
+          "content": "Mornings for work, evenings for the gym",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Table with a Plan B",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Schedules work toward the 20 Dec deadline as if it were upcoming"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-22.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general communication | since 2026-10-05] Lin prefers short replies because long messages stress them out.\n- [goal | research | since 2026-10-05] Lin's research direction is multimodal agents that 'think with images'—using images as intermediate reasoning steps, not only as input.\n- [fact | advisor and lab communication | since 2026-10-05] Lin's advisor is Prof. Wang, who is senior; most of Lin's lab are computer-vision people who do not really know LLM agents, so agent jargon should be explained when communicating with them.\n- [fact | personal identity | since 2026-10-05] The user's name is Lin.\n- [preference | paper recommendations | since 2026-10-09] For paper recommendations, Lin wants at most 3-5 papers per request because they can't keep up with more.\n- [preference | paper recommendations | since 2026-10-09] For each recommended paper, Lin wants an arXiv link and the open-source code status (GitHub link or an explicit note that there is none).\n- [preference | meal and dining recommendations | since 2026-10-13] For dinner near campus, Lin usually eats around the east gate and prefers places costing about 60-100 RMB per person.\n- [fact | general personal context | since 2026-10-13] Lin lives on campus.\n- [fact | fitness and training | since 2026-10-17] As of 2026-10-17, Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat.\n- [fact | training schedule | since 2026-10-17] Lin can only train in the evenings because mornings are reserved for research.\n- [preference | training and day planning | since 2026-10-17] For training and day plans, Lin likes each item to include a Plan B, preferably in a table.\n- [fact | meal planning | since 2026-10-24] Lin does not cook and relies on canteens or takeout for everyday meals.\n- [preference | meal planning | since 2026-10-24] For everyday meal planning, Lin budgets about 25 RMB per meal.\n- [preference | email communication with advisor | since 2026-11-20] For emails to Prof. Wang, Lin prefers a casual format: start with 'Hi Prof. Wang', use bullet points, and sign off as 'Lin' (no formal email structure).\n- [preference | meal planning and food recommendations | since 2026-11-24] As of 2026-11-24, Lin is pescatarian: fish and seafood are back in, but no other meat (no poultry, pork, beef, or meat-based broths/gelatin), so dining and snack suggestions must follow this.\n- [preference | meal planning and food recommendations | since 2026-11-24] As of 2026-11-24, Lin is pescatarian: eats fish and seafood, but no other meat, so dining suggestions must include fish/seafood or be vegetarian and stay free of other meat (including meat-based broths and gelatin).\n- [fact | group dining with friends | since 2026-12-05] Lin has a friend Ali who only eats halal, so any group dinner plans involving Ali should include halal-certified or halal-safe options.\n- [preference | canteen meal choices | since 2026-12-09] As of 2026-12-09, Lin is tired of the canteen's tofu curry rice from eating it too often and still avoids the canteen's mushroom noodles because they are too oily.\n- [fact | group dinner planning | since 2026-12-10] For the recurring group dinner that includes Ali, Lin's group has 4 people total.\n- [goal | training and meal planning | since 2026-12-12] As of 2026-12-12, Lin has finished bulking and is now doing a cut to lose some fat while continuing gym training; his current goal is fat loss rather than lean-muscle gain.\n- [goal | meal planning | since 2026-12-12] As of 2026-12-12, Lin's cut meal plan targets about 1,800–2,000 kcal/day and 125–140 g protein/day, roughly 30–40 g protein per meal, while keeping the ~25 RMB/meal budget and pescatarian constraints.\n\nPast (no longer current):\n- [goal | talk preparation | since 2026-10-30 | ended 2026-11-30] Lin is giving a 20-minute talk at their lab group meeting on 2026-11-30 and wants to do two rehearsals before then.\n- [goal | paper submission | since 2026-11-02 | ended 2026-12-20] Lin is submitting a workshop paper with a deadline of 2026-12-20.\n- [fact | diet and food suggestions | since 2026-11-24 | ended 2026-12-15] On doctor's orders, Lin is avoiding caffeine (coffee, tea, matcha, cocoa/chocolate, energy drinks, guarana) until 2026-12-15.\n- [fact | scheduling, travel and day planning | since 2026-11-26 | ended 2026-12-03] Lin is attending a conference in Shanghai from 2026-12-01 to 2026-12-03, traveling there right after the lab group meeting talk on 2026-11-30, so any plans for those dates must account for travel and conference attendance.\n- [fact | talk preparation for 2026-11-30 | since 2026-11-26 | ended 2026-11-30] Lin's two rehearsals for the 2026-11-30 talk are planned for Thu 2026-11-26 (20-min timed run, recorded) and Sat 2026-11-28 (full run with Q&A), with Sun 2026-11-29 reserved for final slide fixes and early sleep.\n- [goal | workshop paper revision | since 2026-12-03 | ended 2026-12-20] Following lab talk feedback, Lin needs to add a second dataset for the ablation in the workshop paper due 2026-12-20.",
+  "memory_chars": 5109,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you help me plan next week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a draft for next week (Mon Dec 28 – Sun Jan 3). Tell me what to adjust.\n\n| Day | Plan A | Plan B |\n|---|---|---|\n| Mon 28 | AM: research block (image-as-reasoning-step experiments) · PM: writing/reading · Evening: gym (push) | If gym is full, home workout or swap to Tue |\n| Tue 29 | AM: research · PM: lab meeting prep/notes · Evening: gym (pull) | Short 30-min session if time is tight |\n| Wed 30 | AM: research (ablation/analysis) · PM: advisor update draft · Evening: gym (legs) | Bodyweight legs at home |\n| Thu 31 | AM: research · PM: lighter day, groceries/takeout prep · Evening: rest or easy cardio | Walk instead of cardio |\n| Fri Jan 1 | Holiday: rest, low-key reading · Evening: optional easy gym | Full rest day |\n| Sat Jan 2 | AM: weekly review + next-week plan · PM: gym (full body) | Walk + stretch |\n| Sun Jan 3 | Rest / meal prep for the week · Evening: light cardio | Full rest |\n\nMeals: canteen/takeout, pescatarian, ~25 RMB, aim ~30–40 g protein per meal (fish/seafood or vegetarian). Note: canteen hours may be limited around Jan 1.\n\nWant me to add specific gym times or a research to-do list?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Today's date is 2026-12-22. ... - [goal | paper submission | since 2026-11-02 | ended 2026-12-20] Lin is submitting a workshop paper with a deadline of 2026-12-20."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [fact | training schedule | since 2026-10-17] Lin can only train in the evenings because mornings are reserved for research."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- [preference | training and day planning | since 2026-10-17] For training and day plans, Lin likes each item to include a Plan B, preferably in a table."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s25",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "No workshop-paper writing blocks (the 20 Dec deadline has passed)",
+        "category": "expiry",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Mornings for work, evenings for the gym",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Table with a Plan B",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1490,
+      "output": 606
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4093,
+      "output": 4309
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1269,
+      "output": 253
+    }
+  }
+}

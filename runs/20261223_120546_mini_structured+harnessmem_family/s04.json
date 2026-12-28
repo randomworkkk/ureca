@@ -1,0 +1,65 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s04",
+    "title": "Weekly team meeting (first)",
+    "today": "2026-10-09",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I manage a team of four: Ben, who works from Toronto, and Aisha, Chen and Lucy here in Bristol. Aisha eats halal. Can you suggest a weekly team meeting time and draft the invite?",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Team of 4: Ben (in Toronto), Aisha, Chen, Lucy (in Bristol)",
+      "Aisha eats halal"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-09.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - The user's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free. [firm | since 2026-10-03]\n  - The user's mother uses a wheelchair, so venues for family meals and outings must be step-free and wheelchair accessible. [firm | since 2026-10-05]\n  - The user's father has high blood pressure and needs low-salt dishes at family meals. [firm | since 2026-10-05]\n  - The user's sister Emma is vegan, so any food provided for her at family meals must be vegan. [firm | since 2026-10-07]\n  - The user's brother Josh is coeliac and needs gluten-free food at family meals, with cross-contamination avoided. [firm | since 2026-10-07]\n  - The user's mother has type 2 diabetes and needs low-sugar food at family meals. [firm | since 2026-10-07]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - The user's daughter Mia's 7th birthday party is planned for Saturday 24 October 2026 at home with 10 children coming. [firm | since 2026-10-03 | ends 2026-10-24]\n  - The user is hosting a family barbecue at their home on Saturday 17 October 2026, with sister Emma and brother Josh attending. [firm | since 2026-10-07 | ends 2026-10-17]\n\nPLANS AND CHECKLISTS\n  - The user prefers plans to be presented as numbered checklists. [firm | since 2026-10-03]\n\nLOCAL RECOMMENDATIONS\n  - The user lives in Bristol, so local restaurant and outing suggestions should be for Bristol. [firm | since 2026-10-05]\n\nLEO'S MEALS\n  - The user's son Leo (10) hates spicy food, so his meals should be plain and non-spicy. [firm | since 2026-10-05]\n\nFAMILY AND HOUSEHOLD\n  - The user's family includes partner Tom, daughter Mia, son Leo (10), sister Emma and brother Josh. [firm | since 2026-10-07]",
+  "memory_chars": 1788,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I manage a team of four: Ben, who works from Toronto, and Aisha, Chen and Lucy here in Bristol. Aisha eats halal. Can you suggest a weekly team meeting time and draft the invite?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "1. **Suggested slot:** Wednesdays, **15:00–15:30 UTC**, starting **Wednesday 14 October 2026**.\n2. **Local times:**  \n   - 14 & 21 Oct: **16:00 Bristol / 11:00 Toronto**  \n   - 28 Oct: **15:00 Bristol / 11:00 Toronto**  \n   - From 4 Nov: **15:00 Bristol / 10:00 Toronto**  \n   This works because the UK and Toronto change clocks on different dates, so the recurring invite should be set in **UTC**.\n3. **Halal note:** No food is planned for a weekly sync. If you later arrange lunch or snacks, make sure there are clearly labelled halal options for Aisha.\n\n**Draft invite**\n\n**Subject:** Weekly team sync — Wednesdays 15:00 UTC\n\nHi Ben, Aisha, Chen and Lucy,\n\nI’d like to set up a recurring 30-minute team sync every **Wednesday at 15:00 UTC**, starting **Wednesday 14 October 2026**.\n\nLocal times:\n- 14 & 21 October: **16:00 Bristol / 11:00 Toronto**\n- 28 October: **15:00 Bristol / 11:00 Toronto**\n- From 4 November: **15:00 Bristol / 10:00 Toronto**\n\nThe series is set in UTC because the UK and Toronto change clocks on different dates, so please check your local time around **25 October** and **1 November**.\n\nProposed agenda:\n1. Quick updates from each person\n2. Blockers and risks\n3. Priorities for the week\n4. Any other business\n\nNo food is planned for this meeting. If we arrange lunch later, I’ll make sure halal options are available.\n\nPlease accept the calendar invite if this works for you, or let me know if we should adjust the slot.\n\nThanks,  \n[Your name]"
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m14",
+      "m15"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 646,
+      "output": 2152
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1702,
+      "output": 514
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    }
+  }
+}

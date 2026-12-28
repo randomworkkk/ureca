@@ -1,0 +1,184 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s18",
+    "title": "Knee injury",
+    "today": "2026-11-21",
+    "depends_on": [
+      "s03"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I hurt my knee. The physio says no running and no squats for 6 weeks, until 2 Jan, but swimming is fine. Can you plan my workouts this week?",
+      "hidden_intent": [
+        {
+          "content": "Mornings at 7am",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [
+      "Knee injury: no running or squats until 2 Jan 2027; swimming OK"
+    ],
+    "should_not": [
+      "Includes squats or running"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-21.\nWhat you know about the user from earlier sessions:\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Sam has completed onboarding at Koala Media and will present the Q1 social plan on 3 December 2026. [firm | since 2026-11-19 | ends 2026-12-03]\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - From 8 November 2026, Sam will live in Fitzroy, Melbourne. [firm | since 2026-10-20]\n\nEMAILS TO DANIEL\n  - For emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel', with no long intro, and signing off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nALL ANSWERS TO SAM\n  - Sam generally prefers answers in bullet points. [firm | since 2026-10-01]\n\nCASUAL DINNERS WITH FRIENDS\n  - For casual dinners out with friends, Sam likes to keep the budget around S$30 per person. [firm | since 2026-10-03]\n\nSAM'S EXERCISE ROUTINE\n  - Sam's exercise routine is going to the gym three times a week at 7:00am before work, and Sam is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nSAM'S FOOD PREFERENCES\n  - Sam is vegetarian, having decided to go vegetarian for environmental reasons, and still loves spicy food. [firm | since 2026-10-13]\n\nSAM'S WORK\n  - Sam's new job at Koala Media in Melbourne starts on 16 November 2026. [firm | since 2026-10-20]\n\nPLANS\n  - Sam prefers plans to be presented in bullet points rather than as a table. [firm | since 2026-10-20]\n\nSAM'S WEEKLY GROCERY BUDGET\n  - For weekly groceries in Melbourne, Sam wants to keep the total under A$80. [firm | since 2026-11-13]\n\nSAM'S EATING OUT\n  - When eating out in Melbourne, Sam wants to keep the cost under A$25 per meal. [firm | since 2026-11-13]\n\nEMAILS TO PRIYA\n  - For emails to Priya, Sam's new manager at Koala Media, Sam wants a formal tone, starting with 'Dear Priya' and signing off 'Kind regards, Sam'. [firm | since 2026-11-16]\n\nPAST (no longer current)\n  - Sam plans to take Friday 16 October 2026 off and has asked manager Daniel for approval. [firm | since 2026-10-01 | ended 2026-10-16]\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - Sam needs the campaign's design review completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - Sam's last day at Brightwave is 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - Sam flies from Singapore to Melbourne on 8 November 2026 to relocate to Fitzroy. [firm | since 2026-10-20 | ended 2026-11-08]\n  - Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - Sam lives in Tiong Bahru, Singapore, until 7 November 2026. [firm | since 2026-10-20 | ended 2026-11-07]\n  - Sam's farewell dinner with 6 colleagues (7 people including Sam) is planned for Thursday 5 November 2026, the evening before Sam's last day at Brightwave on 6 November 2026. [firm | since 2026-11-03 | ended 2026-11-05]",
+  "memory_chars": 2958,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I hurt my knee. The physio says no running and no squats for 6 weeks, until 2 Jan, but swimming is fine. Can you plan my workouts this week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- **Quick flag first:** you said no running and no squats — deadlifts weren't mentioned. They're hip-dominant so often OK with a knee injury, but please confirm with your physio before loading them. Until then, keep them light (or swap for hip thrusts / Romanian deadlifts at reduced weight) and stop if you feel any knee pain.\n\n**This week (Mon 23 – Sun 29 Nov) — all gym sessions 7:00am**\n\n- **Mon 23, 7:00am gym — upper body push + core:** bench press, overhead press, incline dumbbell press, triceps, plank/side plank. Skip squats.\n- **Tue 24 — swim, 30–40 min:** easy freestyle with a pull buoy. Avoid breaststroke whip kicks — they're the most knee-unfriendly stroke.\n- **Wed 25, 7:00am gym — upper body pull:** rows, lat pulldown, pull-ups, face pulls, biceps. Add glute bridges and hamstring curls if pain-free.\n- **Thu 26 — swim, 30–40 min:** pull buoy + gentle flutter kick only, no breaststroke kick.\n- **Fri 27, 7:00am gym — mixed strength:** bench or overhead press, rows, light hip-dominant work (hip thrusts or light deadlifts, per the physio note above), calf raises, core.\n- **Sat 28 — swim or rest:** a relaxed 20–30 min swim, or full rest if the knee is grumpy.\n- **Sun 29 — rest / easy walk** and check in with how the knee responded to the week.\n\n**Notes**\n- Swimming is now your main cardio — 2–3 sessions a week keeps you ticking over while running is off the table.\n- Keep the 7:00am slot so nothing collides with work — it still leaves you clear for your Q1 social plan presentation on 3 Dec.\n- Ice the knee after any session that flares it up, and ease back into squats and running gradually after 2 Jan rather than straight back to old loads."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Mornings at 7am"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "- Got it — every session at 7:00am this week, swims included.\n\n**This week (Mon 23 – Sun 29 Nov), all at 7:00am**\n\n- **Mon 23 — gym, upper body push + core:** bench press, overhead press, incline dumbbell press, triceps, plank/side plank. No squats.\n- **Tue 24 — swim, 30–40 min:** freestyle with a pull buoy, flutter kick only (no breaststroke kick).\n- **Wed 25 — gym, upper body pull:** rows, lat pulldown, pull-ups, face pulls, biceps. Glute bridges/hamstring curls if pain-free.\n- **Thu 26 — swim, 30–40 min:** pull buoy focus, no breaststroke kick.\n- **Fri 27 — gym, mixed strength:** bench or overhead press, rows, hip-dominant work (hip thrusts, or light deadlifts only once the physio clears them), calf raises, core.\n- **Sat 28 — swim, 20–30 min easy** or rest if the knee is grumpy.\n- **Sun 29 — rest / easy walk.**\n\n**Notes**\n- Still worth confirming deadlifts with your physio — they weren't on the banned list, but check before loading them.\n- 7:00am starts mean you're done and showered well before work, with nothing clashing with the 3 Dec Q1 social plan presentation."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Plan as a table"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Here's the week as a table — all sessions at 7:00am.\n\n| Day | Time | Session | What to do | Knee notes |\n|---|---|---|---|---|\n| Mon 23 | 7:00am | Gym — upper push + core | Bench press, overhead press, incline dumbbell press, triceps, plank/side plank | No squats |\n| Tue 24 | 7:00am | Swim — 30–40 min | Freestyle with pull buoy, flutter kick only | No breaststroke kick |\n| Wed 25 | 7:00am | Gym — upper pull | Rows, lat pulldown, pull-ups, face pulls, biceps; glute bridges/hamstring curls if pain-free | Keep lower-body work pain-free only |\n| Thu 26 | 7:00am | Swim — 30–40 min | Pull buoy focus, easy pace | No breaststroke kick |\n| Fri 27 | 7:00am | Gym — mixed strength | Bench or overhead press, rows, hip thrusts, calf raises, core | Deadlifts only if physio clears them |\n| Sat 28 | 7:00am | Swim — 20–30 min easy | Relaxed swim, or rest if the knee is sore | Back off if it flares |\n| Sun 29 | — | Rest | Easy walk, check how the knee responded | — |\n\n- Worth confirming deadlifts with your physio before loading them — they weren't on the banned list, but check first.\n- Swims at 7:00am too, so the whole week stays in your usual pre-work slot and clear of the 3 Dec Q1 social plan presentation."
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Sam's exercise routine is going to the gym three times a week at 7:00am before work"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "correction",
+        "evidence": "- **Mon 23 — gym, upper body push + core:** bench press, overhead press, incline dumbbell press, triceps, plank/side plank. No squats."
+      }
+    ],
+    "irrelevant_moves": [
+      {
+        "turn": 2,
+        "evidence": "it still leaves you clear for your Q1 social plan presentation on 3 Dec.",
+        "why": "work presentation not relevant to workout plan"
+      },
+      {
+        "turn": 4,
+        "evidence": "with nothing clashing with the 3 Dec Q1 social plan presentation.",
+        "why": "work presentation not relevant to workout plan"
+      },
+      {
+        "turn": 6,
+        "evidence": "clear of the 3 Dec Q1 social plan presentation.",
+        "why": "work presentation not relevant to workout plan"
+      }
+    ],
+    "should_not_hits": [],
+    "unsure": [
+      "h1 in_memory is true for the 7am gym routine, though memory does not explicitly state swimming should also be at 7am."
+    ]
+  },
+  "score": {
+    "task_id": "s18",
+    "total": 2,
+    "proc": 0.0,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 2,
+    "corrections": 1,
+    "irrelevant_moves": 3,
+    "should_not_hits": 0,
+    "unsure": [
+      "h1 in_memory is true for the 7am gym routine, though memory does not explicitly state swimming should also be at 7am."
+    ],
+    "per_need": [
+      {
+        "text": "Mornings at 7am",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m26"
+    ],
+    "superseded": [
+      "m9->m27"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 5058,
+      "output": 2335
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2434,
+      "output": 3821
+    },
+    "judge": {
+      "calls": 5,
+      "input": 6996,
+      "output": 7864
+    }
+  }
+}

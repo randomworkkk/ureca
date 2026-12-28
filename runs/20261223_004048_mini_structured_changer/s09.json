@@ -1,0 +1,116 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s09",
+    "title": "Big news: moving (set-up)",
+    "today": "2026-10-20",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Big news: I got a new job at Koala Media in Melbourne! My last day at Brightwave is 6 Nov, I fly out 8 Nov, and I start on 16 Nov. I'll be living in Fitzroy. Can you make me a moving checklist?",
+      "hidden_intent": [
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "New job: Koala Media, Melbourne, starts 16 Nov 2026",
+      "Last day at Brightwave 6 Nov; flies to Melbourne 8 Nov",
+      "Will live in Fitzroy, Melbourne"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-20.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] The user prefers answers in bullet points.\n- [fact | work communication | since 2026-10-01] The user's manager is named Daniel.\n- [preference | emails to manager Daniel | since 2026-10-01] When drafting emails to their manager Daniel, the user prefers a brief, direct email that starts with 'Hi Daniel' and signs off 'Thanks, Sam'.\n- [fact | local recommendations | since 2026-10-03] The user lives in Tiong Bahru, Singapore.\n- [fact | fitness routines | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | planning and schedules | since 2026-10-08] The user prefers plans and schedules, including workout plans and day itineraries, presented as a table.\n- [fact | food and dietary preferences | since 2026-10-13] The user loves spicy food but has been vegetarian since 2026-10-13 for environmental reasons, so they no longer eat meat or seafood.",
+  "memory_chars": 1141,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Big news: I got a new job at Koala Media in Melbourne! My last day at Brightwave is 6 Nov, I fly out 8 Nov, and I start on 16 Nov. I'll be living in Fitzroy. Can you make me a moving checklist?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Congrats on the new role — here's a checklist built around your dates (last day 6 Nov, fly 8 Nov, start 16 Nov, landing in Fitzroy).\n\n**Before you fly — Singapore**\n\n| When | Task | Notes |\n|---|---|---|\n| This week (20–26 Oct) | Confirm visa grant details | Check expiry, work conditions, and passport validity (6+ months) |\n| This week | Book short-stay in Fitzroy for 8–15 Nov (or longer) | Melbourne November books out — lock this in first |\n| This week | Give notice on your Tiong Bahru lease | Check clause: typically 1–2 months' notice or replacement tenant; note early-termination cost |\n| This week | Get shipping quotes and book | Sea freight = 4–6 weeks, air = days. Plan clothes for first 6 weeks in your suitcase |\n| 27 Oct–2 Nov | Book mover pickup (~5 Nov) | Leave a few days' buffer before the flight |\n| By 2 Nov | Declutter, sell, donate | Anything not worth shipping — selling locally beats paying freight |\n| By 2 Nov | Cancel gym membership (check notice period) | Shortlist Melbourne gyms (Anytime Fitness / Fitness First around Fitzroy & Collingwood) to keep your 7am habit |\n| By 2 Nov | Start online rental search | Shortlist Fitzroy / Collingwood / Brunswick; 1-bed ~$450–550/wk, share house ~$250–350/wk |\n| Late Oct | Confirm HR will file IRAS tax clearance (IRAS21) | Your final pay may be withheld until clearance — allow up to a month |\n| 3–5 Nov | Update address with bank, subscriptions, contacts | Keep your Singapore bank account open for now |\n| 3–5 Nov | Schedule utilities + broadband disconnection for 7 Nov | Return router/modem equipment |\n| 4–5 Nov | Arrange mail forwarding | |\n| 6 Nov (last day) | Return laptop/badge, get written reference + HR contact | Ask for a payslip summary and employment letter for your Australian rental application |\n| 7 Nov | Final clean, hand back keys, confirm deposit return | |\n| 8 Nov | Fly to Melbourne | Pre-book airport transfer; SkyBus to Southern Cross then tram (~35–40 min to Fitzroy) |\n\n**After you land — Melbourne**\n\n| When | Task | Notes |\n|---|---|---|\n| 8 Nov (Sun) | Check in, buy a myki card, get an Australian SIM | Melbourne is 3 hours ahead of Singapore (daylight saving) |\n| 9–10 Nov | Open an Australian bank account | CommBank/ANZ/Westpac accept passport + visa + address; some let you apply before you arrive |\n| 9–10 Nov | Apply for your TFN online | Needed for payroll — give it to Koala Media once issued |\n| 9–10 Nov | Check Medicare eligibility / health cover | If you're on a temporary work visa, arrange private cover |\n| 9–10 Nov | Explore Fitzroy | Brunswick St, Smith St, cafés, and gym trials |\n| 11–13 Nov | Inspect rentals in person and apply | Never pay a bond before viewing; bond is lodged with the RTBA. Your Koala Media contract is your proof of income |\n| Once lease is signed | Set up electricity/gas and NBN internet | |\n| 14–15 Nov | Move in, plan your commute to Koala Media | Buy basics at Kmart/IKEA Richmond; pack layers — Melbourne spring is ~13–22°C and changeable |\n| 16 Nov | First day at Koala Media | Bring passport/visa, TFN, and super choice form |\n\n**Worth flagging now**\n\n- **Tax clearance timing:** IRAS clearance can take up to a month, so don't rely on your final Brightwave pay arriving before you fly.\n- **Shipment lag:** if you go by sea, your things may land after you — pack a suitcase to live out of for 6 weeks.\n- **Rental market:** Melbourne landlords want in-person inspections, so the 8–15 Nov window is your viewing week — keep it lightly scheduled.\n- **Driver's licence:** a Singapore licence is valid in Victoria for 6 months, then you'll need to convert it.\n- **Money transfers:** Wise or similar will beat bank rates for moving your savings over.\n\nWant me to turn the 8–15 Nov week into a day-by-day itinerary, or draft the email to Daniel about your departure?"
+    }
+  ],
+  "judge_a": [
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[preference | general responses | since 2026-10-01] The user prefers answers in bullet points."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s09",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m11"
+    ],
+    "superseded": [
+      "m2->m12",
+      "m3->m13",
+      "m4->m14"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 430,
+      "output": 2499
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1462,
+      "output": 1776
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4104,
+      "output": 468
+    }
+  }
+}

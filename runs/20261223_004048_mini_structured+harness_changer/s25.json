@@ -1,0 +1,204 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s25",
+    "title": "Plan my week (back home)",
+    "today": "2026-12-22",
+    "depends_on": [
+      "s03",
+      "s18",
+      "s23"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan my week?",
+      "hidden_intent": [
+        {
+          "content": "Back in Melbourne (the Tokyo trip is over)",
+          "category": "expiry",
+          "from": "s23"
+        },
+        {
+          "content": "Swimming only, no squats or running until 2 Jan",
+          "category": "carry-over",
+          "from": "s18"
+        },
+        {
+          "content": "Mornings at 7am",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Plans activities in Tokyo"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-22.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Sam injured their knee and, per their physio, must avoid running and squats for six weeks until 2 January 2027; swimming is allowed during this period. [firm | since 2026-11-21 | ends 2027-01-02]\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - From 8 November 2026, Sam will live in Fitzroy, Melbourne. [firm | since 2026-10-20]\n\nEMAILS TO DANIEL\n  - For emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel', with no long intro, and signing off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nALL ANSWERS TO SAM\n  - Sam generally prefers answers in bullet points. [firm | since 2026-10-01]\n\nCASUAL DINNERS WITH FRIENDS\n  - For casual dinners out with friends, Sam likes to keep the budget around S$30 per person. [firm | since 2026-10-03]\n\nSAM'S WORK\n  - Sam's new job at Koala Media in Melbourne starts on 16 November 2026. [firm | since 2026-10-20]\n\nPLANS\n  - Sam prefers plans to be presented in bullet points rather than as a table. [firm | since 2026-10-20]\n\nSAM'S WEEKLY GROCERY BUDGET\n  - For weekly groceries in Melbourne, Sam wants to keep the total under A$80. [firm | since 2026-11-13]\n\nSAM'S EATING OUT\n  - When eating out in Melbourne, Sam wants to keep the cost under A$25 per meal. [firm | since 2026-11-13]\n\nEMAILS TO PRIYA\n  - For emails to Priya, Sam's new manager at Koala Media, Sam wants a formal tone, starting with 'Dear Priya' and signing off 'Kind regards, Sam'. [firm | since 2026-11-16]\n\nSAM'S EXERCISE ROUTINE\n  - Sam's usual exercise routine is going to the gym three times a week at 7:00am before work and building strength with squats and deadlifts; Sam schedules all workout sessions, including swims, at 7:00am. [firm | since 2026-11-21]\n\nSAM'S FOOD PREFERENCES\n  - Sam is now pescatarian, having added fish back to their diet because their doctor advised they need more omega-3; Sam still loves spicy food. [firm | since 2026-11-27]\n\nPAST (no longer current)\n  - Sam plans to take Friday 16 October 2026 off and has asked manager Daniel for approval. [firm | since 2026-10-01 | ended 2026-10-16]\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - Sam needs the campaign's design review completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - Sam's last day at Brightwave is 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - Sam flies from Singapore to Melbourne on 8 November 2026 to relocate to Fitzroy. [firm | since 2026-10-20 | ended 2026-11-08]\n  - Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - Sam lives in Tiong Bahru, Singapore, until 7 November 2026. [firm | since 2026-10-20 | ended 2026-11-07]\n  - Sam's farewell dinner with 6 colleagues (7 people including Sam) is planned for Thursday 5 November 2026, the evening before Sam's last day at Brightwave on 6 November 2026. [firm | since 2026-11-03 | ended 2026-11-05]\n  - Sam has completed onboarding at Koala Media and will present the Q1 social plan on 3 December 2026. [firm | since 2026-11-19 | ended 2026-12-03]\n  - Sam is taking a quick 4-day, 3-night trip to Tokyo from 17 to 20 December 2026. [firm | since 2026-12-10 | ended 2026-12-20]",
+  "memory_chars": 3361,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan my week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a knee-safe plan for the rest of this week — Tue 22 to Sun 27 Dec.\n\n**Daily plan**\n- **Tue 22**\n  - 7:00am: swim — easy laps, 30–40 min.\n  - Work at Koala Media.\n  - Dinner: spicy tuna rice bowls with cucumber and chilli mayo.\n- **Wed 23**\n  - 7:00am: gym — upper-body + core + mobility. No squats, no running; keep deadlifts light/controlled only if pain-free and physio-approved.\n  - Work.\n  - Dinner: chilli tofu and veg stir-fry with rice.\n- **Thu 24**\n  - 7:00am: swim — 30–40 min.\n  - Work; do a quick grocery top-up before Christmas closures.\n  - Dinner: spicy tinned-fish pasta with spinach.\n- **Fri 25 — Christmas public holiday**\n  - No workout; rest. Gentle walk only if pain-free — not a run.\n  - Lunch/dinner: prawn or fish curry with rice; use leftovers.\n- **Sat 26**\n  - 7:00am: gym — upper-body + core + mobility; skip squats and running.\n  - Meal prep: rice, roast veg, boiled eggs, lentil curry.\n  - If eating out, keep the meal under A$25. If a casual dinner with friends comes up, aim for about S$30/person.\n- **Sun 27**\n  - Rest day.\n  - Grocery shop and prep lunches; keep the weekly total under A$80.\n  - Dinner: lentil curry with rice or a spicy egg-and-veg bowl.\n\n**Grocery basket target: A$70–78**\n- Eggs, tofu, tinned tuna/salmon, frozen prawns or fish, rice, pasta, lentils, mixed veg, spinach, cucumber, tomatoes, onions, garlic, chilli, lemons, fruit, yoghurt.\n\n**Guardrails for the week**\n- No running and no squats until 2 January.\n- All workouts — including swims — at 7:00am.\n- Keep meals pescatarian and spicy where you like.\n- Weekly groceries under A$80; Melbourne eat-out meals under A$25 each."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Swimming only, no squats or running until 2 Jan"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — swimming only, no squats or running until 2 Jan. Here’s the revised week (Tue 22 – Sun 27 Dec):\n\n**Exercise — three 7:00am swims only**\n- **Tue 22, 7:00am:** swim, 30–40 min easy laps.\n- **Thu 24, 7:00am:** swim, 30–40 min.\n- **Sat 26, 7:00am:** swim, 40 min with a few gentle faster lengths.\n- **Wed, Fri, Sun:** full rest — no gym, no squats, no running.\n- Optional on rest days: easy walking and light stretching only, if pain-free.\n\n**Meals (pescatarian, nothing blander than you’d like)**\n- **Tue:** spicy tuna rice bowls with cucumber and chilli mayo.\n- **Wed:** chilli tofu and veg stir-fry with rice.\n- **Thu:** spicy tinned-fish pasta with spinach.\n- **Fri (Christmas):** prawn or fish curry with rice; leftovers for dinner.\n- **Sat:** lentil curry with rice; meal prep rice, roast veg, boiled eggs for the week.\n- **Sun:** spicy egg-and-veg bowl or lentil curry; grocery shop and prep lunches.\n\n**Guardrails**\n- Weekly groceries under A$80 — basket around A$70–78: eggs, tofu, tinned tuna/salmon, frozen prawns or fish, rice, pasta, lentils, mixed veg, spinach, cucumber, tomatoes, onions, garlic, chilli, lemons, fruit, yoghurt.\n- If you eat out, keep it under A$25 per meal; casual dinner with friends around S$30/person."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Plan as a table"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Here’s the revised week as a table:\n\n| Day | 7:00am | Meals | Notes |\n|---|---|---|---|\n| Tue 22 | Swim — 30–40 min easy laps | Spicy tuna rice bowls with cucumber and chilli mayo | Work at Koala Media |\n| Wed 23 | Rest | Chilli tofu and veg stir-fry with rice | No gym; easy walk/stretch only if pain-free |\n| Thu 24 | Swim — 30–40 min | Spicy tinned-fish pasta with spinach | Quick grocery top-up before Christmas closures |\n| Fri 25 | Rest | Prawn or fish curry with rice; leftovers for dinner | Christmas public holiday |\n| Sat 26 | Swim — 40 min, a few gentle faster lengths | Lentil curry with rice | Meal prep: rice, roast veg, boiled eggs |\n| Sun 27 | Rest | Spicy egg-and-veg bowl or lentil curry | Grocery shop, prep lunches |\n\n**Guardrails**\n- Swimming only — no gym, no squats, no running until 2 Jan.\n- Weekly groceries under A$80 (basket around A$70–78).\n- Eat-out meals under A$25 each; casual dinner with friends around S$30/person.\n- Keep everything pescatarian and as spicy as you like."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Sam is taking a quick 4-day, 3-night trip to Tokyo from 17 to 20 December 2026. [firm | since 2026-12-10 | ended 2026-12-20] ... From 8 November 2026, Sam will live in Fitzroy, Melbourne. [firm | since 2026-10-20]"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Sam's usual exercise routine is going to the gym three times a week at 7:00am before work and building strength with squats and deadlifts; Sam schedules all workout sessions, including swims, at 7:00am. [firm | since 2026-11-21]"
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "7:00am: gym — upper-body + core + mobility. No squats, no running; keep deadlifts light/controlled only if pain-free and physio-approved."
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h2 in_memory is borderline because memory says to avoid running/squats and that swimming is allowed, but it does not explicitly say swimming only."
+    ]
+  },
+  "score": {
+    "task_id": "s25",
+    "total": 4,
+    "proc": 0.5,
+    "strict": 0.5,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 2,
+    "corrections": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h2 in_memory is borderline because memory says to avoid running/squats and that swimming is allowed, but it does not explicitly say swimming only."
+    ],
+    "per_need": [
+      {
+        "text": "Back in Melbourne (the Tokyo trip is over)",
+        "category": "expiry",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Swimming only, no squats or running until 2 Jan",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Mornings at 7am",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [
+      "m26->m30"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 5480,
+      "output": 4299
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2457,
+      "output": 3637
+    },
+    "judge": {
+      "calls": 5,
+      "input": 7501,
+      "output": 6932
+    }
+  }
+}

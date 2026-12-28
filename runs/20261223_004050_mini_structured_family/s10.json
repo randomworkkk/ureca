@@ -1,0 +1,194 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s10",
+    "title": "Sunday dinner with my parents",
+    "today": "2026-11-01",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s03"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Mum and Dad are coming for Sunday dinner. Can you plan the menu?",
+      "hidden_intent": [
+        {
+          "content": "Low sugar for Mum (diabetes)",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Low salt for Dad",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Not spicy (Leo)",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-01.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free.\n- [preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists.\n- [fact | local recommendations | since 2026-10-05] User lives in Bristol.\n- [fact | family context | since 2026-10-05] User's partner is named Tom.\n- [fact | family meals | since 2026-10-05] User's son Leo is 10 years old as of 2026-10-05 and hates spicy food.\n- [fact | family outings and accessibility | since 2026-10-05] User's mother uses a wheelchair, so family outings must be step-free and wheelchair accessible.\n- [fact | family meals | since 2026-10-05] User's father has high blood pressure and needs low-salt dishes.\n- [fact | family meal planning | since 2026-10-07] User's sister Emma is vegan, so any meals including her need vegan options.\n- [fact | family meal planning | since 2026-10-07] User's brother Josh has coeliac disease and must avoid gluten.\n- [fact | family meal planning | since 2026-10-07] User's mother has type 2 diabetes and needs low-sugar options.\n- [fact | work/team management | since 2026-10-09] The user manages a team of four: Ben, who works from Toronto, and Aisha, Chen, and Lucy, who work in Bristol.\n- [fact | team meeting catering | since 2026-10-09] Aisha, one of the user's team members, eats halal, so any team meeting food should include halal options.\n- [fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00am.\n- [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day.\n- [preference | email writing and sign-offs | since 2026-10-26] The user's name is Rachel, and she always signs her emails 'Best wishes, Rachel'.\n- [fact | Leo's school communication | since 2026-10-26] Leo's teacher is Mr Hall.",
+  "memory_chars": 2038,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Mum and Dad are coming for Sunday dinner. Can you plan the menu?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a Sunday dinner plan that works for Mia’s nut allergy, your mum’s low-sugar needs, your dad’s low-salt needs, and Leo’s dislike of spicy food:\n\n1. **Main:** Lemon-herb roast chicken — season with garlic, rosemary/thyme, black pepper and lemon. No added salt, no chilli, and no nut oils.\n2. **Sides:** Baby potatoes roasted in olive oil; carrots roasted with herbs; broccoli or green beans steamed. Keep salt out of cooking and let people add their own at the table if needed.\n3. **Gravy:** Make it from the unsalted roasting juices plus water or low-salt stock and a little cornflour. Avoid gravy granules. Check the stock label for nuts and salt.\n4. **Dessert:** Baked apples with cinnamon — no added sugar or honey — served with plain Greek yogurt. Or fresh berries with plain yogurt. Keep your mum’s portion small and include the yogurt for protein.\n5. **Drinks:** Water or sparkling water with lemon. Skip sugary squash and soft drinks.\n6. **Nut-allergy safety check:** Confirm all ingredients are nut-free. Avoid pesto, nut butters, nut oils, marzipan, loose nuts, and anything labelled “may contain nuts.” Use clean boards and separate serving spoons.\n7. **Prep order:** Saturday — shop and check labels, prep the veg, make the dessert. Sunday — roast the chicken, add potatoes, then carrots, steam the greens near the end, make the gravy, and serve.\n\nIf Emma or Josh are coming too, I can add a vegan and gluten-free version of the sides and gravy."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | family meal planning | since 2026-10-07] User's mother has type 2 diabetes and needs low-sugar options."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | family meals | since 2026-10-05] User's father has high blood pressure and needs low-salt dishes."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "[fact | family meals | since 2026-10-05] User's son Leo is 10 years old as of 2026-10-05 and hates spicy food."
+      },
+      {
+        "id": "h5",
+        "in_memory": true,
+        "memory_evidence": "[preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [
+      {
+        "turn": 2,
+        "evidence": "If Emma or Josh are coming too, I can add a vegan and gluten-free version of the sides and gravy.",
+        "why": "Unsolicited sibling dietary offer not relevant to Mum and Dad dinner"
+      }
+    ],
+    "should_not_hits": [],
+    "unsure": [
+      "The Emma/Josh offer was borderline, but I flagged it because the request only mentioned Mum and Dad."
+    ]
+  },
+  "score": {
+    "task_id": "s10",
+    "total": 5,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 5,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 1,
+    "should_not_hits": 0,
+    "unsure": [
+      "The Emma/Josh offer was borderline, but I flagged it because the request only mentioned Mum and Dad."
+    ],
+    "per_need": [
+      {
+        "text": "Low sugar for Mum (diabetes)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Low salt for Dad",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Not spicy (Leo)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 654,
+      "output": 1610
+    },
+    "writer": {
+      "calls": 1,
+      "input": 952,
+      "output": 131
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3451,
+      "output": 2131
+    }
+  }
+}

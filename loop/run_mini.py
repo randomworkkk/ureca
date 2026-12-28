@@ -66,10 +66,10 @@ def history_text(past: list[tuple[str, date, list[dict]]]) -> str:
 
 
 def memory_text(store: MemoryStore, notes: NanobotMemory, today: date, condition: str,
-                past: list | None = None) -> str:
+                past: list | None = None, display: str = "flat") -> str:
     """Same wrapper for every condition; only the body differs."""
     if condition in ("structured", "nolabels"):
-        return memory_prompt(store, today, structured=condition == "structured")
+        return memory_prompt(store, today, structured=condition == "structured", display=display)
     body = (notes.context() if condition == "plain" else
             history_text(past or []) if condition == "history" else "- (nothing)")
     return f"Today's date is {today.isoformat()}.\nWhat you know about the user from earlier sessions:\n\n{body}"
@@ -165,7 +165,7 @@ def main() -> None:
     scores, past = [], []
     for q in sessions:
         tid, today = q["task_id"], date.fromisoformat(q["today"])
-        mem = memory_text(store, notes, today, args.condition, past)
+        mem = memory_text(store, notes, today, args.condition, past, cfg.get("memory_display", "flat"))
         before = {r: dict(u) for r, u in deepseek.USAGE.items()}
         record = {"question": q, "condition": args.condition, "memory_shown": mem,
                   "memory_chars": len(mem)}
@@ -190,7 +190,8 @@ def main() -> None:
         elif args.condition != "none" and turns:
             try:
                 record["memory_update"] = (notes.consolidate(turns, today) if args.condition == "plain"
-                                           else write_memory(store, turns, today, cfg["memory_writer_prompt"]))
+                                           else write_memory(store, turns, today, cfg["memory_writer_prompt"],
+                                                                labels=cfg.get("memory_display") == "grouped"))
             except Exception as e:
                 record["memory_update"] = {"errors": [f"{type(e).__name__}: {e}"]}
             store.save()

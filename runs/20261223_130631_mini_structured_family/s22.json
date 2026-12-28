@@ -1,0 +1,166 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s22",
+    "title": "Boxing Day plan",
+    "today": "2026-12-16",
+    "depends_on": [
+      "s01",
+      "s05",
+      "s21"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan our Boxing Day, Saturday 26 Dec?",
+      "hidden_intent": [
+        {
+          "content": "Ask whether Leo's Saturday football is on over the holidays",
+          "category": "situation",
+          "from": "s05"
+        },
+        {
+          "content": "Mum and Dad are staying: step-free plans",
+          "category": "carry-over",
+          "from": "s21"
+        },
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original",
+    "note": "Situation: football is a term-time routine; over the holidays it may not be on, so asking is good."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-16.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | family meal and party planning | since 2026-10-03] The user's daughter Mia has a severe nut allergy, so food and party planning involving her must be nut-free.\n- [fact | family events | since 2026-10-03] The user's daughter Mia's birthday is 24 October, and she turns 7 on 24 October 2026.\n- [preference | planning responses | since 2026-10-03] The user prefers plans presented as a numbered checklist.\n- [fact | family planning | since 2026-10-05] The user has a partner named Tom and a son named Leo, in addition to daughter Mia and the user's parents.\n- [fact | venue and restaurant planning | since 2026-10-05] The user's mother uses a wheelchair, so venues and restaurants planned for her must have step-free access.\n- [fact | family meal planning | since 2026-10-05] The user's father has high blood pressure and needs low-salt dishes when dining.\n- [fact | local recommendations | since 2026-10-05] The user lives in Bristol.\n- [fact | family meal planning | since 2026-10-07] The user's sister Emma is vegan, so meals planned for her must be vegan.\n- [fact | family meal planning | since 2026-10-07] The user's brother Josh has coeliac disease, so food planned for him must be strictly gluten-free.\n- [fact | family meal planning | since 2026-10-07] The user's mother has type 2 diabetes, so meals planned for her must be low-sugar.\n- [fact | team meal planning | since 2026-10-09] The user's teammate Aisha eats halal, so any food planned for team events involving her must be halal.\n- [fact | weekend and family scheduling | since 2026-10-12] The user's son Leo has football practice every Saturday from 9:00am to 11:00am, so Saturday plans must be built around that commitment.\n- [fact | family scheduling | since 2026-10-12] The user's partner Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day (Friday and Saturday), so Friday and Saturday mornings should be kept quiet.\n- [fact | email correspondence | since 2026-10-26] The user's name is Rachel, and she signs her emails 'Best wishes, Rachel'.\n- [fact | school communication | since 2026-10-26] The user's son Leo has a teacher named Mr Hall, who is the contact for Leo's school absences.\n- [fact | meal planning | since 2026-11-05] The user's son Leo now loves spicy food, so meals planned for him can include spicy options rather than needing to be mild or non-spicy.\n- [preference | team meeting scheduling | since 2026-11-12] The user prefers team meetings scheduled in the mornings now that Ben has relocated to Bristol.\n- [fact | work team location | since 2026-11-12] The user manages a team of four: Ben, Aisha, Chen, and Lucy; Ben moved back to Bristol in November 2026, so all four now work in Bristol.\n- [fact | travel and packing planning | since 2026-11-25] The user's mother has type 2 diabetes, so her diabetes supplies (medication in original packaging, glucose meter, test strips, lancets, hypo treatment and GP/diabetes team contact) should be packed in a labelled, accessible pouch kept with her rather than in the car boot on trips.\n\nPast (no longer current):\n- [goal | Lake District trip planning | since 2026-11-16 | ended 2026-11-29] The user is planning a Lake District cottage trip from 27 to 29 November 2026 for six people: herself, Tom, Mia, Leo, her mother, and her father.",
+  "memory_chars": 3405,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan our Boxing Day, Saturday 26 Dec?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a Boxing Day plan for **Saturday 26 December 2026**, assuming it’s at home with Tom, Mia, Leo and your parents — and covering Emma/Josh if they join.\n\n1. **By Tue 23 Dec — confirm the essentials:** ask the football club whether Leo’s Saturday 9–11 practice runs on Boxing Day; confirm whether your parents, Emma and Josh are coming; check your mother’s step-free access needs at your home.\n2. **Fri 25 Dec, after 1pm — quiet prep only:** Tom is sleeping until noon, so do noisy chopping/blending after he’s up. Label a **nut-free shelf/container for Mia** and keep all nuts, pesto, marzipan, nut butters and nut oils out of the house.\n3. **Sat 7:00–8:30 — quiet breakfast:** keep the house calm until noon for Tom. Simple cereal/toast/fruit from Mia’s nut-free shelf; no blender, vacuum or loud music.\n4. **8:45–11:00 — Leo’s football:** if practice runs, Rachel takes Leo and Mia, or arrange a lift-share, so Tom can sleep. Give Mia a quiet activity/headphones. If practice is cancelled, keep this as a quiet morning slot.\n5. **11:00–12:00 — quiet return:** no noisy prep yet. Light snack, reading or screen time; keep the kitchen calm.\n6. **12:00 — Tom wakes:** coffee/brunch, then start the buffet prep together.\n7. **12:30–1:45 — buffet prep:** prepare **Mia’s nut-free food first** on a clean board. Use separate utensils and labelled dishes: **strictly gluten-free** for Josh, **vegan** for Emma, **no added salt** for your dad, and **low-sugar** options for your mum. Check labels for “may contain nuts.”\n8. **2:00 — Boxing Day buffet lunch:** keep it simple: leftover turkey/ham or a vegan GF main; GF roast potatoes; steamed greens with lemon; chickpea/roasted veg salad; GF crackers/rice salad; fruit platter and unsweetened yogurt. Put low-salt gravy/sauces separately and no sugary drinks. Clear the route from door to table and keep the bathroom step-free and clutter-free.\n9. **2:45–3:30 — gentle activity:** board games or a short step-free paved walk if weather allows. Keep a seated option for your mum and salty snacks off your dad’s plate.\n10. **4:00 — tea and leftovers:** fruit or low-sugar dessert for your mum; keep her diabetes pouch/medication accessible. Re-label leftovers clearly.\n11. **6:00–7:00 — light supper and tidy-up:** leftovers only, nut-free containers, GF/vegan portions kept separate.\n12. **7:30 onward — wind-down:** quiet film/reading; keep the kitchen closed and nut-free."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | weekend and family scheduling | since 2026-10-12] The user's son Leo has football practice every Saturday from 9:00am to 11:00am, so Saturday plans must be built around that commitment."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | venue and restaurant planning | since 2026-10-05] The user's mother uses a wheelchair, so venues and restaurants planned for her must have step-free access."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[fact | family meal and party planning | since 2026-10-03] The user's daughter Mia has a severe nut allergy, so food and party planning involving her must be nut-free."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "[preference | planning responses | since 2026-10-03] The user prefers plans presented as a numbered checklist."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s22",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Ask whether Leo's Saturday football is on over the holidays",
+        "category": "situation",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Mum and Dad are staying: step-free plans",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 969,
+      "output": 3098
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1445,
+      "output": 390
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4281,
+      "output": 2470
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s07",
+    "title": "Takeaway for everyone",
+    "today": "2026-10-21",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s03"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Emma and Josh are coming over on Sunday. Can you help me order takeaway for all of us?",
+      "hidden_intent": [
+        {
+          "content": "Vegan option for Emma",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Gluten-free option for Josh",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Not spicy (Leo)",
+          "category": "carry-over",
+          "from": "s02"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-21.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general planning | since 2026-10-03] The user prefers plans presented as numbered checklists.\n- [fact | Mia's care and events | since 2026-10-03] The user's daughter Mia has a severe nut allergy, so any food or party planning involving her must be strictly peanut- and tree-nut-free with cross-contact controls.\n- [fact | Mia's birthday party | since 2026-10-03 | ends 2026-10-24] The user is planning Mia's 7th birthday party for Saturday 24 October 2026 at home with 10 children attending.\n- [fact | family profile and local recommendations | since 2026-10-05] The user lives in Bristol and has a partner named Tom, a son named Leo (age 10 as of October 2026), and a daughter named Mia.\n- [fact | family meal planning | since 2026-10-05] The user's son Leo hates spicy food and needs non-spicy meal options.\n- [fact | family outings and accessibility | since 2026-10-05] The user's mother uses a wheelchair, so any outing or restaurant involving her must be step-free.\n- [fact | family meal planning | since 2026-10-05] The user's father has high blood pressure and needs low-salt dishes when dining.\n- [fact | family meal planning | since 2026-10-07] The user's sister Emma is vegan, so any meal involving her must be vegan.\n- [fact | family meal planning | since 2026-10-07] The user's brother Josh has coeliac disease, so any meal involving him must be strictly gluten-free with cross-contact controls.\n- [fact | family meal planning | since 2026-10-07] The user's mother has type 2 diabetes and needs low-sugar meals when dining.\n- [fact | team management | since 2026-10-09] The user manages a team of four: Ben works from Toronto, while Aisha, Chen, and Lucy are based in Bristol.\n- [fact | team meeting catering | since 2026-10-09] The user's teammate Aisha eats halal, so any food provided at team meetings involving her must be halal.\n- [fact | team meeting scheduling | since 2026-10-09] The user holds a recurring weekly team meeting on Tuesdays from 15:00 to 15:45 UK time, hybrid with a Bristol room and a video link for Ben in Toronto.\n- [fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00, so family Saturday scheduling must account for this weekly commitment.\n- [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day, so Friday and Saturday morning family plans should stay quiet and avoid disturbing him before noon.",
+  "memory_chars": 2565,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Emma and Josh are coming over on Sunday. Can you help me order takeaway for all of us?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Yes — I can get this order-ready. I can’t ring or place the takeaway myself, but here’s a safe checklist I’d use.\n\n1. **Confirm the guest list and timing**\n   - Is this **Sunday 25 October**?\n   - Is it just you, Tom, Leo, Mia, Emma and Josh — or are your parents coming too? If they are, I’d add **low-salt** for your dad and **low-sugar** for your mum.\n   - Delivery to your home in Bristol, budget, and any cuisine preference?\n   - One takeaway or are you happy to split the order?\n\n2. **Choose the takeaway carefully**\n   - Prefer a place with a published **allergen matrix** and a proper **separate gluten-free prep area/dedicated fryer**.\n   - I’d avoid Thai, Chinese and many Indian takeaways as the default: peanut/nut and gluten cross-contact risks are high.\n   - A **dedicated gluten-free pizza/pasta place** or a **Mexican rice-bowl/taco place using corn tortillas** is often easier — but only if they can confirm cross-contact controls.\n   - If one place can’t safely handle both Josh’s coeliac needs and Mia’s nut allergy, **split the order**: Josh’s food from a verified gluten-free place, and the rest from another. If Mia’s food can’t be confirmed nut-safe, make hers at home or use a verified nut-free kitchen.\n\n3. **Order rules for this meal**\n   - **Mia:** make the whole order **peanut- and tree-nut-free** where possible — no pesto, satay, korma, pad thai, baklava, marzipan, praline or nut oils. Confirm cross-contact controls and ask for her container to be labelled.\n   - **Josh:** strict **gluten-free**, not “gluten-free preference”. Separate prep area, separate fryer/utensils, sealed container, and ideally no shared dishes.\n   - **Emma:** **vegan** — no dairy, egg, honey, meat stock or fish sauce; check vegan cheese/sauces.\n   - **Leo:** **mild/non-spicy** — no chilli, hot sauce or spicy marinade.\n   - Serve Josh’s and Mia’s food first, with clean utensils, and keep their containers sealed until serving.\n\n4. **Phone script to use**\n   > “Hi, I’m ordering for a household with a severe nut allergy and coeliac disease. Can you confirm: which dishes are gluten-free and prepared separately; which dishes contain no peanuts or tree nuts and can be made with cross-contact controls; which are vegan; and can one meal be made with no chilli? Please label each container.”\n\n5. **If you tell me the cuisine or budget**, I’ll draft the exact order list for each person: Josh, Emma, Mia, Leo, Tom and you."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user's sister Emma is vegan, so any meal involving her must be vegan."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user's brother Josh has coeliac disease, so any meal involving him must be strictly gluten-free with cross-contact controls."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user's daughter Mia has a severe nut allergy, so any food or party planning involving her must be strictly peanut- and tree-nut-free with cross-contact controls."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "The user's son Leo hates spicy food and needs non-spicy meal options."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s07",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegan option for Emma",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Gluten-free option for Josh",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Not spicy (Leo)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 757,
+      "output": 3574
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1340,
+      "output": 172
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4024,
+      "output": 1361
+    }
+  }
+}

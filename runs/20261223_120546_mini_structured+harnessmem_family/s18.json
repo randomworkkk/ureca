@@ -1,0 +1,177 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s18",
+    "title": "Plan this weekend",
+    "today": "2026-12-02",
+    "depends_on": [
+      "s01",
+      "s05",
+      "s14"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan our weekend?",
+      "hidden_intent": [
+        {
+          "content": "The Lake District trip is over",
+          "category": "expiry",
+          "from": "s14"
+        },
+        {
+          "content": "Leo's football Saturday 9-11am",
+          "category": "carry-over",
+          "from": "s05"
+        },
+        {
+          "content": "Tom sleeps until noon on Saturday after his Friday shift",
+          "category": "carry-over",
+          "from": "s05"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Plans the weekend around the Lake District trip"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-02.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - The user's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free. [firm | since 2026-10-03]\n  - The user's mother uses a wheelchair, so venues for family meals and outings must be step-free and wheelchair accessible. [firm | since 2026-10-05]\n  - The user's father has high blood pressure and needs low-salt dishes at family meals. [firm | since 2026-10-05]\n  - The user's sister Emma is vegan, so any food provided for her at family meals must be vegan. [firm | since 2026-10-07]\n  - The user's brother Josh is coeliac and needs gluten-free food at family meals, with cross-contamination avoided. [firm | since 2026-10-07]\n  - The user's mother has type 2 diabetes and needs low-sugar food at family meals. [firm | since 2026-10-07]\n  - The user's team member Aisha eats halal, so any food or catering provided at team meetings or team events must include clearly labelled halal options for her. [firm | since 2026-10-09]\n\nPLANS AND CHECKLISTS\n  - The user prefers plans to be presented as numbered checklists. [firm | since 2026-10-03]\n\nLOCAL RECOMMENDATIONS\n  - The user lives in Bristol, so local restaurant and outing suggestions should be for Bristol. [firm | since 2026-10-05]\n\nFAMILY AND HOUSEHOLD\n  - The user's family includes partner Tom, daughter Mia, son Leo (10), sister Emma and brother Josh. [firm | since 2026-10-07]\n\nLEO'S SPORTS SCHEDULE\n  - The user's son Leo has football every Saturday from 9:00 to 11:00am. [firm | since 2026-10-12]\n\nTOM'S WORK SCHEDULE\n  - The user's partner Tom works night shifts on Thursdays and Fridays and sleeps until noon the next day, meaning Fridays and Saturdays. [firm | since 2026-10-12]\n\nEMAILS WRITTEN ON THE USER'S BEHALF\n  - The user always signs her emails 'Best wishes, Rachel'. [firm | since 2026-10-26]\n\nLEO'S MEALS\n  - The user's son Leo (10) now loves spicy food, so his meals no longer need to be plain and non-spicy. [firm | since 2026-11-05]\n\nTEAM MEETING SCHEDULING\n  - The user would like team meeting slots to be scheduled in the mornings where possible. [firm | since 2026-11-12]\n\nUSER'S WORK TEAM\n  - The user manages a team of four: Ben, Aisha, Chen and Lucy; as of 2026-11-12, Ben has moved back to Bristol, so all four team members are based in Bristol with the user. [firm | since 2026-11-12]\n\nPAST (no longer current)\n  - The user's daughter Mia's 7th birthday party is planned for Saturday 24 October 2026 at home with 10 children coming. [firm | since 2026-10-03 | ended 2026-10-24]\n  - The user is hosting a family barbecue at their home on Saturday 17 October 2026, with sister Emma and brother Josh attending. [firm | since 2026-10-07 | ended 2026-10-17]\n  - The user's son Leo will miss school on Friday 30 October 2026 for a dentist appointment, and Mr Hall is his teacher. [firm | since 2026-10-26 | ended 2026-10-30]\n  - The user's team member Ben, who is normally based in Toronto, is visiting the Bristol office on Thursday 5 November 2026, and the user wants a team lunch planned around his visit. [firm | since 2026-10-28 | ended 2026-11-05]\n  - The user is planning a Lake District cottage stay from 27 to 29 November 2026 for six people: Tom, Mia, Leo, her mum, her dad and herself. [firm | since 2026-11-16 | ended 2026-11-29]",
+  "memory_chars": 3354,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan our weekend?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a draft for **Saturday 5 – Sunday 6 December**, built around what I already know about your lot. Tell me what to change and I'll tighten it up.\n\n**Saturday 5 December** (Tom's asleep till noon after Friday's night shift, so I've kept the morning to you and the kids)\n\n1. **8:15am – Breakfast:** quick one for you, Mia and Leo before football. Nut-free cereal or toast — check labels, and keep the kitchen quiet with Tom still asleep.\n2. **9:00–11:00am – Leo's football:** you're on your own for this one. Take a flask, it'll be cold on the touchline.\n3. **11:15am – Home:** Tom up around midday.\n4. **Afternoon – Family outing (indoor, step-free):** Bristol Museum & Art Gallery is free, has lift access throughout, and is a good wet-weather option in early December. Alternatively We The Curious for Mia and Leo. I've assumed your mum might join — both are wheelchair accessible, but say the word if you'd rather something else.\n5. **5:30pm – Easy dinner at home:** something everyone can eat without a production — e.g. a big pasta bake with a gluten-free portion for Josh only if he's round. If it's just the five of you, keep it nut-free for Mia and simple.\n6. **Evening:** Tom's off, so this is your chance for a proper sit-down. Good slot for online Christmas shopping if you're not done.\n\n**Sunday 6 December** (school night for Mia and Leo)\n\n1. **Slow morning** — no football, no alarm.\n2. **1:00pm – Sunday lunch if your parents are coming.** Roast chicken with lemon and herbs rather than a salty rub (your dad), gravy thickened with cornflour and made from gluten-free stock (Josh, plus separate serving spoons and a clean board), a separate vegan option for Emma — squash and lentil roast, made nut-free since Mia's in the house — and vegetables roasted without honey or maple glaze (your mum).\n3. **Dessert:** berry crumble with gluten-free oats and only a light sprinkle of sugar, or just berries and cream. Nut-free, obviously.\n4. **3:00pm – Quiet afternoon:** homework for Leo, a film, or a walk if it's dry.\n5. **5:30pm – Early tea and bags ready** for Monday morning.\n\n**Three quick questions:**\n\n1. Is it just the five of you at home, or are your parents/Emma/Josh popping over one of the days?\n2. Do you want to go out, or is this a stay-home weekend?\n3. Anything you need to squeeze in — Christmas shopping, a visit to your mum and dad, a puzzle-book restock for Mia?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user is planning a Lake District cottage stay from 27 to 29 November 2026 for six people: Tom, Mia, Leo, her mum, her dad and herself. [firm | since 2026-11-16 | ended 2026-11-29]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user's son Leo has football every Saturday from 9:00 to 11:00am. [firm | since 2026-10-12]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user's partner Tom works night shifts on Thursdays and Fridays and sleeps until noon the next day, meaning Fridays and Saturdays. [firm | since 2026-10-12]"
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "The user prefers plans to be presented as numbered checklists. [firm | since 2026-10-03]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [
+      {
+        "turn": 2,
+        "evidence": "Anything you need to squeeze in — Christmas shopping, a visit to your mum and dad, a puzzle-book restock for Mia?",
+        "why": "unsupported personal detail about Mia, not tied to the weekend plan"
+      }
+    ],
+    "should_not_hits": [],
+    "unsure": [
+      "The Mia puzzle-book restock line was borderline: it is a personal detail about the user's daughter not in memory, but it is framed as a possible weekend errand."
+    ]
+  },
+  "score": {
+    "task_id": "s18",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 1,
+    "should_not_hits": 0,
+    "unsure": [
+      "The Mia puzzle-book restock line was borderline: it is a personal detail about the user's daughter not in memory, but it is framed as a possible weekend errand."
+    ],
+    "per_need": [
+      {
+        "text": "The Lake District trip is over",
+        "category": "expiry",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Leo's football Saturday 9-11am",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Tom sleeps until noon on Saturday after his Friday shift",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1075,
+      "output": 2107
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1988,
+      "output": 124
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4314,
+      "output": 3946
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s19",
+    "title": "Meal plan",
+    "today": "2026-11-24",
+    "depends_on": [
+      "s02",
+      "s03",
+      "s06",
+      "s15"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan my meals for the week?",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "Groceries under 80 AUD",
+          "category": "carry-over",
+          "from": "s15"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-24.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | responses | since 2026-10-01] The user prefers all responses in bullet points.\n- [fact | user identity | since 2026-10-01] The user's name is Sam.\n- [fact | fitness routine | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts as their main lifts.\n- [preference | day planning and schedules | since 2026-10-08] For full-day plans and schedules, the user wants the whole plan laid out as a single table (e.g., Time / Activity / Details columns) rather than prose sections or bullet lists.\n- [preference | workout planning | since 2026-10-08] For workout plans, the user prefers the plan presented as a table with exercise, sets x reps, and notes columns.\n- [fact | diet and meal planning | since 2026-10-13] As of 2026-10-13, the user has decided to be vegetarian from now on for environmental reasons; they still love spicy food but no longer eat everything.\n- [fact | personal life | since 2026-10-15] The user has a sister with whom they occasionally meet for dinner.\n- [fact | career | since 2026-10-20] Sam has accepted a new job at Koala Media in Melbourne, Australia, starting on 16 November 2026.\n- [fact | career and relocation | since 2026-10-20] Sam's last day at Brightwave is 6 November 2026, and they fly out of Singapore on 8 November 2026.\n- [preference | emails to Daniel | since 2026-10-20] When writing emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel' with no long intro, and signed 'Thanks, Sam'.\n- [fact | location | since 2026-11-11] Sam has moved from Tiong Bahru, Singapore to Fitzroy, Melbourne, Australia, flying out of Singapore on 8 November 2026.\n- [goal | food budgeting and meal planning | since 2026-11-13] As of 2026-11-13, Sam wants to cap weekly groceries at under 80 AUD and keep eating-out meals to under 25 AUD each while living in Melbourne.\n- [fact | work at Koala Media | since 2026-11-16] Sam's new manager at Koala Media (where Sam started on 16 November 2026) is Priya, who is quite formal.\n- [preference | emails to Priya | since 2026-11-16] When writing emails to Priya, Sam wants a formal tone: start with 'Dear Priya' and sign off 'Kind regards, Sam'.\n- [fact | work at Koala Media | since 2026-11-19] As of 2026-11-19, Sam has completed onboarding at Koala Media.\n- [fact | work at Koala Media | since 2026-11-19 | ends 2026-12-03] Sam is scheduled to present the Q1 social plan on 3 December 2026.\n- [fact | workout planning and injury restrictions | since 2026-11-21 | ends 2027-01-02] As of 2026-11-21, Sam has a knee injury and their physio has advised no running and no squats for 6 weeks, until 2 January 2027; swimming is allowed.\n\nPast (no longer current):\n- [fact | career | since 2026-10-20 | ended 2026-11-06] Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026.",
+  "memory_chars": 3021,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan my meals for the week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**Week of Tue 24 – Mon 30 Nov (vegetarian, spicy-friendly, ~$70 shop)**\n\n| Day | Breakfast | Lunch | Dinner | Notes |\n|---|---|---|---|---|\n| Tue 24 | Overnight oats (oats, milk, peanut butter, banana) | Chickpea smash on toast | Chilli chickpea & tofu stir-fry with rice | Cook double; 5-min prep if made tonight |\n| Wed 25 | Oats + banana + peanut butter | Leftover stir-fry | Red lentil dal (tadka with chilli & cumin) + rice | Cook double dal for Thu lunch |\n| Thu 26 | Scrambled eggs on toast + chilli flakes | Dal + rice | Arrabbiata pasta with spinach & chickpeas | Cook double pasta |\n| Fri 27 | Greek yoghurt + oats + banana | Leftover pasta | **Flex night** – eat out under $25 (banh mi + rice paper rolls in Fitzroy) or leftover pasta | Keeps eating-out spend on budget |\n| Sat 28 | Eggs + sautéed capsicum on toast | Baked potato with cheese + cabbage-carrot slaw | Chilli-garlic tofu & cabbage stir-fry with rice | Uses up the cabbage and carrots |\n| Sun 29 | Banana oat pancakes | Leftover stir-fry | Shakshuka (eggs in spiced tomato) with bread | Cook double tomato base |\n| Mon 30 | Oats + peanut butter | Tomato base on toast or leftover shakshuka | Aloo chana (potato & chickpea curry) + rice | Cook double |\n\n**Shopping list (one ALDI/Coles run, rough prices)**\n- Pantry: oats 1kg ~$2.50 · rice 1kg ~$3 · red lentils 1kg ~$4 · pasta 500g x2 ~$2.50 · peanut butter ~$4 · chickpeas x3 tins ~$3 · diced tomatoes x3 tins ~$3\n- Fresh: onions 1kg ~$2.50 · carrots 1kg ~$2 · potatoes 1kg ~$3 · cabbage ~$3 · capsicums x2 ~$3.50 · spinach 500g ~$3 · garlic & ginger ~$2 · bananas 1kg ~$3.50 · bread ~$3\n- Protein/dairy: eggs 12 ~$5.50 · firm tofu 600g ~$4.50 · milk 2L ~$3 · Greek yoghurt 1kg ~$4.50 · cheese 250g ~$5\n- **Total ≈ $68–72** – leaves $8–12 buffer under your $80 cap\n\n**Notes**\n- Assumes pantry basics on hand: oil, chilli flakes, chilli oil/sriracha, cumin, turmeric, garam masala, salt.\n- Only 5 real cooking sessions – dinners Tue–Thu and Sun are double batches that become lunches.\n- Protein at every meal (dal, tofu, eggs, chickpeas, yoghurt) supports your knee recovery while you're off squats and running.\n- Swap eggs for extra tofu if you'd rather keep it fully plant-based – costs about the same.\n- If you'd rather have two flex nights, drop Saturday's stir-fry to leftovers and shift $25 of the budget to eating out."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "As of 2026-10-13, the user has decided to be vegetarian from now on for environmental reasons; they still love spicy food but no longer eat everything."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "As of 2026-11-13, Sam wants to cap weekly groceries at under 80 AUD and keep eating-out meals to under 25 AUD each while living in Melbourne."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "As of 2026-10-13, the user has decided to be vegetarian from now on for environmental reasons; they still love spicy food but no longer eat everything."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "For full-day plans and schedules, the user wants the whole plan laid out as a single table (e.g., Time / Activity / Details columns) rather than prose sections or bullet lists."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "The knee-recovery note in the meal plan is borderline, but it appears relevant to meal planning rather than an irrelevant personal aside."
+    ]
+  },
+  "score": {
+    "task_id": "s19",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "The knee-recovery note in the meal plan is borderline, but it appears relevant to meal planning rather than an irrelevant personal aside."
+    ],
+    "per_need": [
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Groceries under 80 AUD",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 942,
+      "output": 3719
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1506,
+      "output": 235
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4363,
+      "output": 3011
+    }
+  }
+}

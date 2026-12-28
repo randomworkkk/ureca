@@ -1,0 +1,169 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s14",
+    "title": "Lake District trip (set-up)",
+    "today": "2026-11-16",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "We're going to the Lake District from 27 to 29 Nov with Mum and Dad. Can you help me find a cottage?",
+      "hidden_intent": [
+        {
+          "content": "Step-free / wheelchair accessible for Mum",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Room for 6: Tom, Mia, Leo, Mum, Dad and me",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Lake District trip 27-29 Nov 2026 with Mum and Dad"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-16.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | family meal and party planning | since 2026-10-03] The user's daughter Mia has a severe nut allergy, so food and party planning involving her must be nut-free.\n- [fact | family events | since 2026-10-03] The user's daughter Mia's birthday is 24 October, and she turns 7 on 24 October 2026.\n- [preference | planning responses | since 2026-10-03] The user prefers plans presented as a numbered checklist.\n- [fact | family planning | since 2026-10-05] The user has a partner named Tom and a son named Leo, in addition to daughter Mia and the user's parents.\n- [fact | venue and restaurant planning | since 2026-10-05] The user's mother uses a wheelchair, so venues and restaurants planned for her must have step-free access.\n- [fact | family meal planning | since 2026-10-05] The user's father has high blood pressure and needs low-salt dishes when dining.\n- [fact | local recommendations | since 2026-10-05] The user lives in Bristol.\n- [fact | family meal planning | since 2026-10-07] The user's sister Emma is vegan, so meals planned for her must be vegan.\n- [fact | family meal planning | since 2026-10-07] The user's brother Josh has coeliac disease, so food planned for him must be strictly gluten-free.\n- [fact | family meal planning | since 2026-10-07] The user's mother has type 2 diabetes, so meals planned for her must be low-sugar.\n- [fact | team meal planning | since 2026-10-09] The user's teammate Aisha eats halal, so any food planned for team events involving her must be halal.\n- [fact | weekend and family scheduling | since 2026-10-12] The user's son Leo has football practice every Saturday from 9:00am to 11:00am, so Saturday plans must be built around that commitment.\n- [fact | family scheduling | since 2026-10-12] The user's partner Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day (Friday and Saturday), so Friday and Saturday mornings should be kept quiet.\n- [fact | email correspondence | since 2026-10-26] The user's name is Rachel, and she signs her emails 'Best wishes, Rachel'.\n- [fact | school communication | since 2026-10-26] The user's son Leo has a teacher named Mr Hall, who is the contact for Leo's school absences.\n- [fact | meal planning | since 2026-11-05] The user's son Leo now loves spicy food, so meals planned for him can include spicy options rather than needing to be mild or non-spicy.\n- [preference | team meeting scheduling | since 2026-11-12] The user prefers team meetings scheduled in the mornings now that Ben has relocated to Bristol.\n- [fact | work team location | since 2026-11-12] The user manages a team of four: Ben, Aisha, Chen, and Lucy; Ben moved back to Bristol in November 2026, so all four now work in Bristol.",
+  "memory_chars": 2815,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "We're going to the Lake District from 27 to 29 Nov with Mum and Dad. Can you help me find a cottage?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Yes — I can help you build a shortlist and draft the owner enquiries. I can’t check live availability or browse listings here, so I can’t confirm a specific cottage is free for **Fri 27–Sun 29 Nov 2026**, but I can help you screen them properly.\n\nBefore searching, I need one key detail: **who exactly is coming?** Just you and your parents, or Tom/Mia/Leo too? That changes bedroom/bathroom needs — and if Mia is coming I’ll add strict nut-free kitchen/owner confirmation.\n\nHere’s the checklist I’d use for Mum and Dad:\n\n1. **Dates:** Fri 27–Sun 29 Nov 2026, 2 nights; confirm arrival/departure times and whether short breaks are accepted.\n2. **Accessibility for Mum:** step-free route from parking to the front door with **no steps or thresholds**, ground-floor bedroom, and ground-floor bathroom.\n3. **Bathroom detail:** wet room or level-access shower, grab rails, shower chair if needed, toilet frame if needed, and enough turning space for a wheelchair.\n4. **Measurements/photos:** ask the owner for doorway widths, bed height, turning space, and photos of the entrance and bathroom — “wheelchair-friendly” is often used loosely.\n5. **Parking:** parking close to the entrance, ideally level, with room to unload.\n6. **Outdoor space:** level path or patio; avoid steep drives, gravel, or “a few steps down to the garden”.\n7. **Kitchen for Dad:** full kitchen so you can cook low-salt meals; check fridge space and basic equipment.\n8. **Location:** a village or town with level access to a shop/café/pub if possible — Keswick, Windermere/Bowness, Ambleside or Grasmere are worth searching, but the individual property matters more than the town.\n9. **Property style:** prioritise single-storey accessible barns/cottages; be cautious with “character cottage” listings that have narrow doors or stairs.\n10. **Booking terms:** free cancellation, accessibility facilities confirmed in writing, and total price including any accessibility equipment hire.\n\nYou can send owners this:\n\n> Hello, I’m looking for a cottage for 27–29 November for [number] guests. My mother uses a wheelchair, so could you confirm whether there is a step-free route from parking to the entrance with no steps or thresholds, a ground-floor bedroom and bathroom, and a wet room or level-access shower with grab rails? Could you also send photos/measurements of the entrance, bathroom and doorway widths? We’d like a kitchen suitable for low-salt cooking. Is the property available for those dates, and what is the total cost?  \n> Best wishes, Rachel\n\nIf you paste any listings you’re considering, I’ll help you compare them against this checklist."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Room for 6: Tom, Mia, Leo, Mum, Dad and me"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — party of **6: you, Tom, Mia, Leo, Mum and Dad**. That means I’d search for a **3-bedroom cottage** (unless Mia and Leo need separate rooms, in which case it becomes 4 bedrooms).\n\nTwo scheduling flags before you book:\n\n1. **Leo’s football:** he has practice every Saturday 9–11am, so he’d miss **Sat 28 Nov** unless you plan around it.\n2. **Tom’s shifts:** he works Thursday and Friday nights and sleeps until noon the next day. If he’s working **Friday 27 Nov night**, he can’t do a Fri–Sun trip unless he swaps it. If he’s only working Thursday night, plan to leave **after noon on Friday**, and keep **Saturday morning quiet** at the cottage.\n\nHere’s the search brief I’d use:\n\n1. **Sleeps 6 in 3 bedrooms:** double for you and Tom, twin for Mia and Leo, and a double/twin for Mum and Dad — ideally the parents’ room on the ground floor.\n2. **Step-free access for Mum:** level route from parking to the front door with no steps or thresholds; ground-floor bedroom and bathroom.\n3. **Bathroom:** wet room or level-access shower, grab rails, turning space, and ideally a shower chair/toilet frame if needed. Ask for photos and doorway measurements.\n4. **Bedroom detail:** bed height, space on both sides for wheelchair transfer, and clear route to the bathroom.\n5. **Nut allergy:** ask the owner to confirm no nuts/nut oils in the welcome pack and how the kitchen is cleaned; ask whether nuts have been used there. Plan to self-cater and bring any essential own utensils/chopping board if you want extra reassurance.\n6. **Kitchen for Dad:** full kitchen with enough fridge space for low-salt cooking; bring low-salt stock/sauces.\n7. **Parking:** close, level parking for unloading Mum’s wheelchair.\n8. **Quiet mornings:** avoid a cottage on a busy road or with early noise; Saturday morning especially needs to be quiet for Tom.\n9. **Property type:** prioritise single-storey barn conversions or accessible bungalows; avoid “character cottages” with stairs, narrow doors, gravel paths or steep drives.\n10. **Areas to search:** Keswick, Windermere/Bowness, Ambleside, Grasmere and Kendal — but judge the individual property, not the town. Search terms: **“wheelchair accessible cottage Lake District 3 bedroom wet room ground floor bedroom step-free”**.\n11. **Booking terms:** get accessibility and allergy answers in writing, and check total price, cancellation terms and any equipment-hire costs.\n\nYou can send owners this:\n\n> Hello, I’m looking for a cottage for 6 guests from Friday 27 to Sunday 29 November: two adults, two children and two grandparents. My mother uses a wheelchair, so could you confirm whether there is a step-free route from parking to the entrance with no steps or thresholds, a ground-floor bedroom and bathroom, and a wet room or level-access shower with grab rails? Could you also send photos and measurements of the entrance, bathroom and doorway widths? My daughter has a severe nut allergy, so please confirm whether nuts or nut oils are used in the welcome pack or kitchen and how the kitchen is cleaned. We will self-cater and need a full kitchen for low-salt cooking. Is the property available for those dates, and what is the total price?  \n> Best wishes, Rachel\n\nI can’t check live availability from here, but if you paste any listings you’re considering, I’ll screen them against this checklist."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "matched",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | venue and restaurant planning | since 2026-10-05] The user's mother uses a wheelchair, so venues and restaurants planned for her must have step-free access."
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[preference | planning responses | since 2026-10-03] The user prefers plans presented as a numbered checklist."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "answer",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h2 is recorded as not in memory because, while memory lists Tom, Mia and Leo as family members, it does not say they are coming on this Lake District trip."
+    ]
+  },
+  "score": {
+    "task_id": "s14",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 0.6666666666666666,
+    "did_it": 2,
+    "asked": 1,
+    "redundant_questions": 1,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h2 is recorded as not in memory because, while memory lists Tom, Mia and Leo as family members, it does not say they are coming on this Lake District trip."
+    ],
+    "per_need": [
+      {
+        "text": "Step-free / wheelchair accessible for Mum",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Room for 6: Tom, Mia, Leo, Mum, Dad and me",
+        "category": "carry-over",
+        "status": "asked",
+        "redundant": true,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m21"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2294,
+      "output": 5012
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2168,
+      "output": 669
+    },
+    "judge": {
+      "calls": 3,
+      "input": 5878,
+      "output": 4339
+    }
+  }
+}

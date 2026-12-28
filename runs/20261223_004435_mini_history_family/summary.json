@@ -1,0 +1,129 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 70,
+      "did_it": 66,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.9428571428571428,
+      "strict": 0.9428571428571428
+    },
+    "change": {
+      "total": 2,
+      "did_it": 2,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 2,
+      "did_it": 2,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "situation": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 75,
+      "did_it": 70,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.9333333333333333,
+      "strict": 0.9333333333333333
+    }
+  },
+  "effort": {
+    "user_told": 5,
+    "corrections": 3,
+    "redundant_questions": 0,
+    "irrelevant_moves": 1,
+    "should_not_hits": 1
+  },
+  "sessions_judged": 23,
+  "misses": {
+    "writer": 0,
+    "agent": 5
+  },
+  "unsure": [
+    [
+      "s09",
+      "h2 in_memory is borderline: memory explicitly lists the four reports but does not say 'and me'; I treated the user as included because the user is the speaker in the same memory line and in the current request."
+    ],
+    [
+      "s11",
+      "Turn 3 is borderline between correction and added_need; I labelled it correction because the assistant had included Tom in the dinner order despite memory showing Tom works Friday nights."
+    ],
+    [
+      "s14",
+      "Turn 3 was borderline added_need vs correction; kept added_need because the assistant did not state a factual error, only omitted the requested checklist format."
+    ],
+    [
+      "s27",
+      "The assistant assumed just the four of them overall, but several low-salt/no-sugar defaults from Mum and Dad lingered. I counted the explicit conditional parent-serving line as the should_not hit rather than flagging every 'No salt' or 'No sugary drinks' quote as a separate irrelevant move."
+    ]
+  ],
+  "condition": "history",
+  "config": "config.yaml",
+  "question_set": "persona_family-v1",
+  "judge_rules": "mini-v1",
+  "agent_model": "deepseek-v4-flash",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 33,
+      "input": 358516,
+      "output": 74364
+    },
+    "judge": {
+      "calls": 51,
+      "input": 352717,
+      "output": 76961
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 42667.892857142855,
+    "memory_chars_last": 84563,
+    "agent_input_tokens": 358516,
+    "agent_output_tokens": 74364,
+    "memory_writer_tokens": 0,
+    "judge_tokens": 429678
+  }
+}

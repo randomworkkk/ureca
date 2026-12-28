@@ -1,0 +1,166 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s22",
+    "title": "Meal plan again",
+    "today": "2026-12-07",
+    "depends_on": [
+      "s02",
+      "s03",
+      "s15",
+      "s20"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you redo my meal plan for the week?",
+      "hidden_intent": [
+        {
+          "content": "Pescatarian (fish is fine now)",
+          "category": "change",
+          "from": "s20"
+        },
+        {
+          "content": "Groceries under 80 AUD",
+          "category": "carry-over",
+          "from": "s15"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-07.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Sam has a knee injury; her physio says she cannot run or do squats for 6 weeks until 2 January 2027, but swimming is fine. [firm | since 2026-11-21 | ends 2027-01-02]\n  - Sam is now pescatarian, having added fish back into her diet on her doctor's advice to get more omega-3; she has no other dietary restrictions and still loves spicy food. [firm | since 2026-11-27]\n\nANSWERS TO SAM\n  - Sam prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nEMAILS TO MANAGER DANIEL\n  - For emails to manager Daniel, Sam prefers them brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nDINNER SUGGESTIONS WITH FRIENDS\n  - When suggesting dinner places for Sam to go with friends, Sam wants options around 30 SGD per person. [firm | since 2026-10-03]\n\nSAM'S GYM ROUTINE\n  - Sam goes to the gym three times a week at 7am before work. [firm | since 2026-10-05]\n\nSAM'S FITNESS GOALS\n  - Sam is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nPLANS PRESENTED TO SAM\n  - When presenting plans to Sam, Sam prefers the plan in a table. [firm | since 2026-10-05]\n\nSAM'S WORK AND CAREER\n  - Sam has a new job at Koala Media in Melbourne: her last day at Brightwave is 6 November 2026, she flies out to Melbourne on 8 November 2026, and she starts at Koala Media on 16 November 2026. [firm | since 2026-10-20]\n  - Priya is Sam's manager at Koala Media, her new workplace in Melbourne. [firm | since 2026-11-16]\n\nSAM'S LOCATION\n  - Sam is relocating from Tiong Bahru, Singapore to Fitzroy, Melbourne: she flies out on 8 November 2026 and will be living in Fitzroy from then on. [firm | since 2026-10-20]\n\nSAM'S WEEKLY GROCERY BUDGET IN MELBOURNE\n  - For weekly groceries in Melbourne, Sam wants to keep the total under 80 AUD. [firm | since 2026-11-13]\n\nEATING OUT MEALS IN MELBOURNE\n  - When eating out in Melbourne, Sam wants to keep meals under 25 AUD per meal. [firm | since 2026-11-13]\n\nEMAILS TO MANAGER PRIYA\n  - For emails to Sam's manager Priya at Koala Media, which is quite formal, Sam wants the email to start with 'Dear Priya' and sign off 'Kind regards, Sam'. [firm | since 2026-11-16]\n\nPAST (no longer current)\n  - Sam is asking manager Daniel for Friday 16 October 2026 off. [firm | since 2026-10-01 | ended 2026-10-16]\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - Sam needs the design review for the campaign completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - Sam is having a farewell dinner with 6 colleagues (7 people total) on Thursday 5 November 2026. [firm | since 2026-11-03 | ended 2026-11-05]",
+  "memory_chars": 2787,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you redo my meal plan for the week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a fresh pescatarian weekly meal plan under your **80 AUD grocery target**. I don’t have your old plan saved, so I’ve rebuilt it from scratch.\n\n- Assumes 1 person; dinners make enough for next-day lunch.\n- Assumes pantry staples like oil, salt, pepper and basic spices are already at home.\n- Includes fish/canned fish 3× for omega-3.\n- Approx grocery total: **~76 AUD**.\n\n| Day | Breakfast | Lunch | Dinner |\n|---|---|---|---|\n| Mon | Oats + banana + yogurt | Lentil rice bowl | Spicy tofu + mixed veg stir-fry with rice |\n| Tue | Eggs on toast | Leftover stir-fry | Tuna, tomato + spinach pasta |\n| Wed | Oats + banana | Chickpea + cabbage rice bowl | Red lentil dhal with rice |\n| Thu | Yogurt + oats | Leftover dhal | Tofu + mushroom rice bowl with spinach |\n| Fri | Eggs on toast | Lentil rice bowl | Sardine tomato pasta |\n| Sat | Oats + banana + yogurt | Sardine toast with tomato/cabbage | Spicy chickpea curry with rice |\n| Sun | Eggs on toast | Leftover curry | Tofu + mixed veg fried rice |\n\n**Grocery list — approx 76 AUD**\n- Oats 1kg — ~3\n- Bananas 7 — ~4\n- Eggs 12 — ~6\n- Bread — ~3\n- Rice 1kg — ~3\n- Pasta 500g ×2 — ~4\n- Canned tuna ×2 — ~5\n- Canned sardines ×2 — ~4\n- Firm tofu ×2 — ~7\n- Red lentils 1kg — ~4\n- Chickpeas ×2 cans — ~3\n- Frozen mixed veg 1kg — ~4\n- Spinach 250g — ~3\n- Canned tomatoes ×2 — ~2\n- Onions 1kg — ~2\n- Carrots 1kg — ~2\n- Cabbage ½ — ~3\n- Capsicum ×2 — ~4\n- Mushrooms 250g — ~4\n- Yogurt 1kg — ~5\n- Garlic — ~1\n\nIf you want, I can also turn this into a **prep-on-Sunday version** or swap meals so you eat out less."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Sam is now pescatarian, having added fish back into her diet on her doctor's advice to get more omega-3; she has no other dietary restrictions and still loves spicy food. [firm | since 2026-11-27]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "For weekly groceries in Melbourne, Sam wants to keep the total under 80 AUD. [firm | since 2026-11-13]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Sam is now pescatarian, having added fish back into her diet on her doctor's advice to get more omega-3; she has no other dietary restrictions and still loves spicy food. [firm | since 2026-11-27]"
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "When presenting plans to Sam, Sam prefers the plan in a table. [firm | since 2026-10-05]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s22",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Pescatarian (fish is fine now)",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Groceries under 80 AUD",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 960,
+      "output": 2797
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1886,
+      "output": 251
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3984,
+      "output": 1335
+    }
+  }
+}

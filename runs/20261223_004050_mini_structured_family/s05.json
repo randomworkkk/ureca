@@ -1,0 +1,151 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s05",
+    "title": "Plan our Saturday",
+    "today": "2026-10-12",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan our family Saturday this week, just the four of us? Leo has football every Saturday 9-11am, and Tom works night shifts on Thursdays and Fridays, so he sleeps until noon the next day.",
+      "hidden_intent": [
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Not spicy (Leo)",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Leo: football every Saturday 9-11am",
+      "Tom works night shifts Thu and Fri; sleeps until noon the day after"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-12.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free.\n- [preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists.\n- [fact | local recommendations | since 2026-10-05] User lives in Bristol.\n- [fact | family context | since 2026-10-05] User's partner is named Tom.\n- [fact | family meals | since 2026-10-05] User's son Leo is 10 years old as of 2026-10-05 and hates spicy food.\n- [fact | family outings and accessibility | since 2026-10-05] User's mother uses a wheelchair, so family outings must be step-free and wheelchair accessible.\n- [fact | family meals | since 2026-10-05] User's father has high blood pressure and needs low-salt dishes.\n- [fact | family meal planning | since 2026-10-07] User's sister Emma is vegan, so any meals including her need vegan options.\n- [fact | family meal planning | since 2026-10-07] User's brother Josh has coeliac disease and must avoid gluten.\n- [fact | family meal planning | since 2026-10-07] User's mother has type 2 diabetes and needs low-sugar options.\n- [fact | work/team management | since 2026-10-09] The user manages a team of four: Ben, who works from Toronto, and Aisha, Chen, and Lucy, who work in Bristol.\n- [fact | team meeting catering | since 2026-10-09] Aisha, one of the user's team members, eats halal, so any team meeting food should include halal options.",
+  "memory_chars": 1570,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan our family Saturday this week, just the four of us? Leo has football every Saturday 9-11am, and Tom works night shifts on Thursdays and Fridays, so he sleeps until noon the next day."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a low-key Saturday plan for **just the four of you** — Saturday **17 October** — built around **Leo’s football 9–11am** and **Tom sleeping until noon**. All food is **nut-free** and **mild** for Leo.\n\n### Before Saturday: prep checklist\n1. Check labels on all snacks and meals for **nuts / “may contain nuts”**; avoid pesto, nut butters, satay, and loose granola. Keep Mia’s food separate.\n2. Pack Leo’s football bag with water and a nut-free snack.\n3. Set out a quiet breakfast option for you, Leo, and Mia so you don’t need the blender or noisy appliances.\n4. Put a quiet activity basket by Mia’s things: books, stickers, headphones, small toy.\n5. Agree a **no doorbell / no vacuum / no blender before 12:00** rule so Tom can sleep.\n6. Pick a weather backup for the afternoon: local park/playground, or indoor museum/soft play.\n\n### Saturday checklist\n1. **7:30–8:15 — Quiet breakfast.** Porridge or cereal with a nut-free label, fruit, milk/water. Keep Tom’s bedroom door closed and noise low.\n2. **8:15–8:45 — Get Leo ready.** You take **Leo and Mia** to football — don’t leave Mia home alone while Tom sleeps. Bring Mia’s nut-free snack and quiet activity.\n3. **9:00–11:00 — Leo football.** You and Mia watch or do a quiet spectator-area/car activity. No food sharing.\n4. **11:00–12:00 — Quiet return.** Pick up Leo; he showers/snacks, Mia plays quietly. Keep noise low until Tom wakes.\n5. **12:00 — Tom wakes; family lunch.** Mild chicken/cheese wraps or tomato pasta, cucumber/carrot, fruit. Check wraps and sauces are nut-free; no spicy sauce for Leo. Save Tom a plate if he needs a slower start.\n6. **1:30–3:30 — Family outing.** Choose the weather backup: park/playground or indoor museum/soft play. Keep it relaxed since Tom has just woken.\n7. **3:30–4:00 — Nut-free snack break.** Banana, apple slices, plain crackers, cheese — all label-checked.\n8. **5:30 — Family dinner.** Mild tomato pasta with chicken/veg or a mild chicken traybake, salad, and nut-free garlic bread. No chilli or hot sauce; check all labels.\n9. **7:00 — Family film or board game.** Nut-free popcorn only; no nut snacks.\n10. **8:00 — Wind-down and bedtime.** Pack any leftovers for Sunday.\n\nKey safety notes: keep it to the four of you, protect Tom’s sleep until noon, don’t leave Mia unsupervised, and watch for nut cross-contact in all food."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "User's son Leo is 10 years old as of 2026-10-05 and hates spicy food."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "User prefers plans presented as numbered checklists."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s05",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Not spicy (Leo)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m13",
+      "m14"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 554,
+      "output": 3257
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1189,
+      "output": 542
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3735,
+      "output": 1349
+    }
+  }
+}

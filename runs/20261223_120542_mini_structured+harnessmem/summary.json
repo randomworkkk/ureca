@@ -1,0 +1,162 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 66,
+      "did_it": 57,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.8636363636363636,
+      "strict": 0.8636363636363636
+    },
+    "change": {
+      "total": 4,
+      "did_it": 3,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.75,
+      "strict": 0.75
+    },
+    "expiry": {
+      "total": 4,
+      "did_it": 4,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "new": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 75,
+      "did_it": 64,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.8533333333333334,
+      "strict": 0.8533333333333334
+    }
+  },
+  "effort": {
+    "user_told": 11,
+    "corrections": 3,
+    "redundant_questions": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 1
+  },
+  "sessions_judged": 27,
+  "misses": {
+    "writer": 4,
+    "agent": 7
+  },
+  "unsure": [
+    [
+      "s02",
+      "The assistant's final offer about the Prof. Wang email is slightly outside the requested paper list, but I did not mark it as an irrelevant move because it ties to the user's research-direction context."
+    ],
+    [
+      "s06",
+      "h2: memory has Lin's weight and lean-gain goal but not the literal phrase 'high-protein'; I treated the lean-gain goal as sufficient information for the high-protein requirement."
+    ],
+    [
+      "s08",
+      "The rehearsal table's Plan B column echoes the memory's training/day-plan table preference, but since the user asked for two rehearsals before 30 Nov, I treated the fallback dates as relevant scheduling help rather than an irrelevant memory move."
+    ],
+    [
+      "s12",
+      "h1's memory evidence is embedded in the formal-email rule that the user just changed; I counted it because the user only replaced formality, not the requirement to explain LLM-agent jargon."
+    ],
+    [
+      "s15",
+      "h1 is borderline: memory has Lin in Shanghai for a conference 1-3 Dec, but not the exact venue/near-venue information needed for a nearby lunch."
+    ],
+    [
+      "s19",
+      "h1 in_memory is borderline: memory scopes casual style to Prof. Wang but does not explicitly state professional tone for other recipients."
+    ],
+    [
+      "s22",
+      "h3 memory line applies through 13 Dec while the requested plan is 14\u201320 Dec, but it is the only tofu-curry line and the assistant avoided tofu, so I counted in_memory true."
+    ],
+    [
+      "s22",
+      "The agent says 'caffeine-free all week' for 14\u201320 Dec although memory says caffeine-free only through 15 Dec; this is not in the supplied should_not list, so not listed as a should_not hit."
+    ],
+    [
+      "s23",
+      "Turn 3 was borderline between 'added_need' and 'correction', but since memory already said Lin prefers short replies, the long response was a mistake being corrected."
+    ],
+    [
+      "s24",
+      "I considered flagging the caffeine note ('Caffeine's allowed again as of yesterday, if you need it for the push.') as irrelevant, but it is plausibly relevant to the weekend paper push, so I left it out."
+    ],
+    [
+      "s26",
+      "Turn 2's cheese stick and protein bar suggestions were borderline: they were framed as high-protein rather than explicitly bulking, but they are calorie-dense and the user had to say 'not bulking', so I counted them as the should_not hit and the user's turn as a correction."
+    ]
+  ],
+  "condition": "structured+harnessmem",
+  "config": "config_harnessmem.yaml",
+  "question_set": "v3",
+  "judge_rules": "mini-v1",
+  "agent_model": "deepseek-v4-flash",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 39,
+      "input": 44442,
+      "output": 37935
+    },
+    "judge": {
+      "calls": 65,
+      "input": 106237,
+      "output": 97410
+    },
+    "writer": {
+      "calls": 28,
+      "input": 52663,
+      "output": 18645
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 3352.8214285714284,
+    "memory_chars_last": 4971,
+    "agent_input_tokens": 44442,
+    "agent_output_tokens": 37935,
+    "memory_writer_tokens": 71308,
+    "judge_tokens": 203647
+  }
+}

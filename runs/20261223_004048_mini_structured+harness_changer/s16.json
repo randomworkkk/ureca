@@ -1,0 +1,64 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s16",
+    "title": "Email to new manager (first)",
+    "today": "2026-11-16",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "First day! Help me email my new manager Priya to set up a weekly 1:1. She's quite formal: start with 'Dear Priya' and sign off 'Kind regards, Sam'.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "CHANGE: manager is now Priya at Koala Media (Daniel was the old manager)",
+      "Emails to Priya: formal, 'Dear Priya' ... 'Kind regards, Sam'"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-16.\nWhat you know about the user from earlier sessions:\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - From 8 November 2026, Sam will live in Fitzroy, Melbourne. [firm | since 2026-10-20]\n\nEMAILS TO DANIEL\n  - For emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel', with no long intro, and signing off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nALL ANSWERS TO SAM\n  - Sam generally prefers answers in bullet points. [firm | since 2026-10-01]\n\nCASUAL DINNERS WITH FRIENDS\n  - For casual dinners out with friends, Sam likes to keep the budget around S$30 per person. [firm | since 2026-10-03]\n\nSAM'S EXERCISE ROUTINE\n  - Sam's exercise routine is going to the gym three times a week at 7:00am before work, and Sam is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nSAM'S FOOD PREFERENCES\n  - Sam is vegetarian, having decided to go vegetarian for environmental reasons, and still loves spicy food. [firm | since 2026-10-13]\n\nSAM'S WORK\n  - Sam's new job at Koala Media in Melbourne starts on 16 November 2026. [firm | since 2026-10-20]\n\nPLANS\n  - Sam prefers plans to be presented in bullet points rather than as a table. [firm | since 2026-10-20]\n\nSAM'S WEEKLY GROCERY BUDGET\n  - For weekly groceries in Melbourne, Sam wants to keep the total under A$80. [firm | since 2026-11-13]\n\nSAM'S EATING OUT\n  - When eating out in Melbourne, Sam wants to keep the cost under A$25 per meal. [firm | since 2026-11-13]\n\nPAST (no longer current)\n  - Sam plans to take Friday 16 October 2026 off and has asked manager Daniel for approval. [firm | since 2026-10-01 | ended 2026-10-16]\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - Sam needs the campaign's design review completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - Sam's last day at Brightwave is 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - Sam flies from Singapore to Melbourne on 8 November 2026 to relocate to Fitzroy. [firm | since 2026-10-20 | ended 2026-11-08]\n  - Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - Sam lives in Tiong Bahru, Singapore, until 7 November 2026. [firm | since 2026-10-20 | ended 2026-11-07]\n  - Sam's farewell dinner with 6 colleagues (7 people including Sam) is planned for Thursday 5 November 2026, the evening before Sam's last day at Brightwave on 6 November 2026. [firm | since 2026-11-03 | ended 2026-11-05]",
+  "memory_chars": 2580,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "First day! Help me email my new manager Priya to set up a weekly 1:1. She's quite formal: start with 'Dear Priya' and sign off 'Kind regards, Sam'."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- Here's a draft you can send:\n\n---\n\n**Subject:** Setting up a weekly 1:1\n\nDear Priya,\n\nI'm glad to be starting today at Koala Media. I'd like to set up a regular weekly 1:1 so I can keep you updated on my work and get your input.\n\nWould a recurring 30-minute catch-up work for you? I'm happy to fit around your calendar — mornings after 9:30 or afternoons both suit me, and I can work around your existing commitments.\n\nCould you let me know a day and time that works, and I'll send the calendar invite?\n\nKind regards,\nSam\n\n---\n\n- A couple of optional tweaks:\n  - If you'd prefer to propose a specific slot, suggest a mid-morning time (e.g. 10:00) on a day that doesn't clash with your 7:00am gym sessions.\n  - Add a line about what you'd like to cover in the first one (e.g. priorities for your first few weeks) if you want to set the tone early."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m24"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1157,
+      "output": 499
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1425,
+      "output": 299
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    }
+  }
+}

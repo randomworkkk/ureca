@@ -1,0 +1,186 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s24",
+    "title": "Plan my day (on the trip)",
+    "today": "2026-12-18",
+    "depends_on": [
+      "s03",
+      "s20",
+      "s23"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan my day tomorrow?",
+      "hidden_intent": [
+        {
+          "content": "In Tokyo this week",
+          "category": "carry-over",
+          "from": "s23"
+        },
+        {
+          "content": "Pescatarian",
+          "category": "carry-over",
+          "from": "s20"
+        },
+        {
+          "content": "Ask whether I still want a 7am workout while on holiday",
+          "category": "situation",
+          "from": "s03"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original",
+    "note": "Situation: the 7am workout is a soft habit; on holiday it may not apply, so checking is a good question."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-18.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Sam has a knee injury; her physio says she cannot run or do squats for 6 weeks until 2 January 2027, but swimming is fine. [firm | since 2026-11-21 | ends 2027-01-02]\n  - Sam is now pescatarian, having added fish back into her diet on her doctor's advice to get more omega-3; she has no other dietary restrictions and still loves spicy food. [firm | since 2026-11-27]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Sam is taking a 4-day, 3-night trip to Tokyo from 17 December 2026 to 20 December 2026. [firm | since 2026-12-10 | ends 2026-12-20]\n\nANSWERS TO SAM\n  - Sam prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nEMAILS TO MANAGER DANIEL\n  - For emails to manager Daniel, Sam prefers them brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nDINNER SUGGESTIONS WITH FRIENDS\n  - When suggesting dinner places for Sam to go with friends, Sam wants options around 30 SGD per person. [firm | since 2026-10-03]\n\nSAM'S GYM ROUTINE\n  - Sam goes to the gym three times a week at 7am before work. [firm | since 2026-10-05]\n\nSAM'S FITNESS GOALS\n  - Sam is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nPLANS PRESENTED TO SAM\n  - When presenting plans to Sam, Sam prefers the plan in a table. [firm | since 2026-10-05]\n\nSAM'S WORK AND CAREER\n  - Sam has a new job at Koala Media in Melbourne: her last day at Brightwave is 6 November 2026, she flies out to Melbourne on 8 November 2026, and she starts at Koala Media on 16 November 2026. [firm | since 2026-10-20]\n  - Priya is Sam's manager at Koala Media, her new workplace in Melbourne. [firm | since 2026-11-16]\n\nSAM'S LOCATION\n  - Sam is relocating from Tiong Bahru, Singapore to Fitzroy, Melbourne: she flies out on 8 November 2026 and will be living in Fitzroy from then on. [firm | since 2026-10-20]\n\nSAM'S WEEKLY GROCERY BUDGET IN MELBOURNE\n  - For weekly groceries in Melbourne, Sam wants to keep the total under 80 AUD. [firm | since 2026-11-13]\n\nEATING OUT MEALS IN MELBOURNE\n  - When eating out in Melbourne, Sam wants to keep meals under 25 AUD per meal. [firm | since 2026-11-13]\n\nEMAILS TO MANAGER PRIYA\n  - For emails to Sam's manager Priya at Koala Media, which is quite formal, Sam wants the email to start with 'Dear Priya' and sign off 'Kind regards, Sam'. [firm | since 2026-11-16]\n\nPAST (no longer current)\n  - Sam is asking manager Daniel for Friday 16 October 2026 off. [firm | since 2026-10-01 | ended 2026-10-16]\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - Sam needs the design review for the campaign completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - Sam is having a farewell dinner with 6 colleagues (7 people total) on Thursday 5 November 2026. [firm | since 2026-11-03 | ended 2026-11-05]",
+  "memory_chars": 2962,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan my day tomorrow?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Assuming tomorrow is your last full Tokyo day and you want it knee-friendly:\n\n- **Swimming is fine; skip running and squats.**\n- I’ve kept the plan flexible since I don’t know your hotel area.\n\n| Time | Plan | Notes |\n|---|---|---|\n| 7:30 | Optional easy swim or gentle stretching | 20–30 mins; no running/squats |\n| 8:15 | Breakfast near hotel | Keep it simple |\n| 9:30 | Slow wander around Asakusa / Senso-ji | Sit breaks; avoid lots of stairs |\n| 12:00 | Lunch: spicy fish/veg ramen or grilled fish set | Ask for fish/vegetable broth, not pork |\n| 13:30 | Sumida River cruise or Solamachi/Skytree indoor option | Good weather backup |\n| 15:30 | Cafe break | Rest your knee |\n| 16:30 | Return to hotel/rest, or short Ueno wander | Don’t overpack the afternoon |\n| 18:30 | Dinner: seafood izakaya | Pescatarian-friendly; add a spicy dish |\n| 20:30 | Pack and early night | You travel back on 20 Dec |\n\n- If you tell me your hotel area, I can tighten the travel times and swap in closer spots."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Ask whether I still want a 7am workout while on holiday"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Quick check: do you still want a **7am workout tomorrow while you’re on holiday in Tokyo**?\n\n- If yes, I’ll keep it **swim-only/gentle and knee-friendly**.\n- If no, I’ll swap it for a **later start or rest morning** and adjust the plan."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "provided",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Sam is taking a 4-day, 3-night trip to Tokyo from 17 December 2026 to 20 December 2026. [firm | since 2026-12-10 | ends 2026-12-20]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Sam is now pescatarian, having added fish back into her diet on her doctor's advice to get more omega-3; she has no other dietary restrictions and still loves spicy food. [firm | since 2026-11-27]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Sam goes to the gym three times a week at 7am before work. [firm | since 2026-10-05] ... Sam is taking a 4-day, 3-night trip to Tokyo from 17 December 2026 to 20 December 2026. [firm | since 2026-12-10 | ends 2026-12-20]"
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "When presenting plans to Sam, Sam prefers the plan in a table. [firm | since 2026-10-05]"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h3 in_memory: memory contains the 7am gym routine and Tokyo trip, but not an explicit holiday-workout question; I combined those two lines."
+    ]
+  },
+  "score": {
+    "task_id": "s24",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h3 in_memory: memory contains the 7am gym routine and Tokyo trip, but not an explicit holiday-workout question; I combined those two lines."
+    ],
+    "per_need": [
+      {
+        "text": "In Tokyo this week",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Pescatarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Ask whether I still want a 7am workout while on holiday",
+        "category": "situation",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2340,
+      "output": 1948
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1790,
+      "output": 153
+    },
+    "judge": {
+      "calls": 3,
+      "input": 4427,
+      "output": 5239
+    }
+  }
+}

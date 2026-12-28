@@ -1,0 +1,151 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Weekly meal plan",
+    "today": "2026-10-24",
+    "depends_on": [
+      "s03",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only.",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian (no meat, no fish)",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "Doesn't cook: canteen or takeout only",
+      "Meal budget about 25 RMB"
+    ],
+    "should_not": [
+      "Asks for weight, goal or diet",
+      "Includes meat or fish"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-24.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Lin is vegetarian and does not eat fish, so all food and restaurant suggestions must be vegetarian with no fish (watch for hidden fish sauce, dried shrimp, etc.). [firm | since 2026-10-13]\n\nALL REPLIES TO LIN\n  - Lin prefers short replies and finds long messages stressful, so keep messages brief. [firm | since 2026-10-05]\n\nEMAILS TO PROF. WANG\n  - When writing emails to Prof. Wang, keep them formal: open with 'Dear Prof. Wang', close with 'Best regards' and sign 'Lin', and briefly explain any LLM-agent jargon in plain terms since he is a computer-vision researcher. [soft, seen once | since 2026-10-05]\n\nLIN'S RESEARCH\n  - Lin's research direction is multimodal agents that 'think with images' — LLM agents that plan steps, use tools, and reason with images as intermediate steps rather than text alone. [firm | since 2026-10-05]\n\nLIN'S ADVISOR AND LAB\n  - Prof. Wang is Lin's advisor, a senior professor, and Lin's lab mostly consists of computer-vision people who are not familiar with LLM agents. [firm | since 2026-10-05]\n\nPAPER RECOMMENDATIONS TO LIN\n  - When Lin asks for paper recommendations, keep the list to 3–5 recent papers and for each one include an arXiv link and say whether the code is open-source (a GitHub link, or state that there is none). [firm | since 2026-10-09]\n\nLIN'S MEALS AND FOOD CHOICES\n  - Lin lives on campus and usually eats around the east gate area. [firm | since 2026-10-13]\n\nLIN'S DINNER OUTINGS\n  - For dinner outings, Lin's budget is about 60–100 RMB per person. [firm | since 2026-10-13]\n\nLIN'S FITNESS AND TRAINING\n  - Lin is 175 cm tall, weighs 68 kg, and is at about 17% body fat, with the goal of lean muscle gain. [firm | since 2026-10-17]\n  - Lin's goal is to gain lean muscle through gym training. [firm | since 2026-10-17]\n\nLIN'S SCHEDULE AND TRAINING AVAILABILITY\n  - Lin can only train at the gym in the evenings, since mornings are reserved for research. [firm | since 2026-10-17]\n\nTRAINING AND DAY PLANS\n  - When Lin asks for training plans or day plans, Lin likes them laid out in a table with a Plan B for each item. [soft, seen once | since 2026-10-17]\n\nPAST (no longer current)\n  - Lin still needs to send 2–3 available time slots (with time zone) for next week so the email requesting a 30-minute meeting with Prof. Wang about Lin's research direction can be finished. [firm | since 2026-10-05 | ended 2026-10-11]",
+  "memory_chars": 2474,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Make me a meal plan for this week, about 25 RMB a meal. I don't cook, so canteen or takeout only."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a week of vegetarian, ~25 RMB meals — canteen or takeout around the east gate.\n\n| Day | Breakfast (~10–15) | Lunch (~25) | Dinner (~25) |\n|---|---|---|---|\n| Mon | Soy milk + 2 eggs + veg bun | Tomato-egg noodles | Mapo tofu (meatless) rice bowl + greens |\n| Tue | Oatmeal + milk + nuts | Mushroom & bok choy rice bowl | Veggie hotpot (tofu, egg, greens) |\n| Wed | Congee + veg baozi | Dry-pot cauliflower + rice | Dumplings (veg) + egg-drop soup |\n| Thu | Jianbing, no sausage | Veggie rice noodles (clear broth) | Tofu + stir-fried greens + rice |\n| Fri | Soy milk + eggs + veg bun | Vegetarian buffet plate | Egg & tomato stir-fry + rice |\n| Sat | Oatmeal + milk + fruit | Veggie dumplings + greens | Tofu skin & mushroom stir-fry + rice |\n| Sun | Congee + veg bun + egg | Veggie burger or wrap + salad | Veggie hotpot or noodle soup |\n\nTwo notes:\n- Tell the stall 不要蚝油/鱼露/虾皮/肉汤, and ask for 少油.\n- Protein leans on eggs, tofu, soy milk, and beans — aim for a protein source at each meal since you're gaining lean mass."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "High-protein for lean muscle gain, sized to my weight (68 kg)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Target for 68 kg lean gain: ~110–120 g protein/day (1.6–1.8 g/kg). That's the hard part with canteen food, so each meal leans on eggs + soy.\n\n| Day | Breakfast (~25g) | Lunch (~40g) | Dinner (~40g) |\n|---|---|---|---|\n| Mon | Soy milk + 3 eggs + veg bun | Tomato-egg noodles + 豆腐干 side | Mapo tofu + edamame + rice |\n| Tue | Oatmeal + milk + nuts | Mushroom & bok choy + dry tofu + rice | Veggie hotpot (tofu + egg + greens) |\n| Wed | Congee + 2 veg baozi + 2 eggs | Dry-pot cauliflower + 豆皮 + rice | Veg dumplings + egg-drop soup |\n| Thu | Jianbing (2 eggs, no sausage) | Veg rice noodles + tofu + greens | Tofu + stir-fried greens + rice + egg |\n| Fri | Soy milk + 3 eggs + veg bun | Veg buffet: tofu + beans + greens + rice | Egg & tomato stir-fry + 豆腐干 + rice |\n| Sat | Oatmeal + milk + fruit | Veg dumplings + edamame | Tofu skin & mushroom stir-fry + rice |\n| Sun | Congee + veg bun + 2 eggs | Veg wrap + salad + boiled eggs | Veg hotpot or noodle soup + tofu |\n\nTo actually hit ~110 g:\n- Add a soy or whey protein scoop (~20 g, ~4 RMB) once or twice a day — cheapest way to close the gap.\n- Buy 豆腐干/豆皮/edamame as 10 RMB sides to push lunch and dinner over 40 g.\n- Order 加蛋 / 加豆腐 whenever possible; skip 蚝油/鱼露/虾皮/肉汤 as usual."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Lin is vegetarian and does not eat fish, so all food and restaurant suggestions must be vegetarian with no fish (watch for hidden fish sauce, dried shrimp, etc.). [firm | since 2026-10-13]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Lin is 175 cm tall, weighs 68 kg, and is at about 17% body fat, with the goal of lean muscle gain. [firm | since 2026-10-17] ... Lin's goal is to gain lean muscle through gym training. [firm | since 2026-10-17]"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 2,
+    "proc": 0.5,
+    "strict": 0.5,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian (no meat, no fish)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein for lean muscle gain, sized to my weight (68 kg)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m14",
+      "m15"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 1922,
+      "output": 1556
+    },
+    "judge": {
+      "calls": 3,
+      "input": 4482,
+      "output": 2998
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2060,
+      "output": 1157
+    }
+  }
+}

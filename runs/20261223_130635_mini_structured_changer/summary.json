@@ -1,0 +1,146 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 64,
+      "did_it": 58,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.90625,
+      "strict": 0.90625
+    },
+    "change": {
+      "total": 5,
+      "did_it": 5,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 2,
+      "did_it": 1,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.5,
+      "strict": 0.5
+    },
+    "situation": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 72,
+      "did_it": 64,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.8888888888888888,
+      "strict": 0.8888888888888888
+    }
+  },
+  "effort": {
+    "user_told": 8,
+    "corrections": 3,
+    "redundant_questions": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 1
+  },
+  "sessions_judged": 25,
+  "misses": {
+    "writer": 5,
+    "agent": 3
+  },
+  "unsure": [
+    [
+      "s04",
+      "h4: memory has a table preference only for workout plans, not for the full Saturday plan, so I marked in_memory false."
+    ],
+    [
+      "s06",
+      "Agent mentioned gym/strength/protein in a lunch request; treated as relevant nutrition tailoring rather than an irrelevant move."
+    ],
+    [
+      "s19",
+      "The knee-recovery note in the meal plan is borderline, but it appears relevant to meal planning rather than an irrelevant personal aside."
+    ],
+    [
+      "s23",
+      "The knee-injury bullet at turn 2 is borderline: it is not food advice, but it is tied to eating in Tokyo (queueing/standing), so I did not count it as irrelevant."
+    ],
+    [
+      "s24",
+      "h3 in_memory is borderline: memory holds the 7am workout habit but not the 'on holiday' context, which came from h1/turn 3."
+    ],
+    [
+      "s24",
+      "Turn 3 'In Tokyo this week' could be seen as a correction of the Melbourne-based plan, but I labelled it added_need because the assistant had no prior information that the user was in Tokyo and did not state a false user fact."
+    ],
+    [
+      "s25",
+      "Turn 5 could be read as an added_need rather than a correction; I treated it as a correction because the assistant had already scheduled some workouts at 8:00/10:00 rather than the user's requested 7:00."
+    ]
+  ],
+  "condition": "structured",
+  "config": "config.yaml",
+  "question_set": "persona_changer-v1",
+  "judge_rules": "mini-v1",
+  "agent_model": "deepseek-v4-flash",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 36,
+      "input": 34426,
+      "output": 63019
+    },
+    "writer": {
+      "calls": 28,
+      "input": 35164,
+      "output": 19355
+    },
+    "judge": {
+      "calls": 61,
+      "input": 109825,
+      "output": 73749
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 2229.6428571428573,
+    "memory_chars_last": 3628,
+    "agent_input_tokens": 34426,
+    "agent_output_tokens": 63019,
+    "memory_writer_tokens": 54519,
+    "judge_tokens": 183574
+  }
+}

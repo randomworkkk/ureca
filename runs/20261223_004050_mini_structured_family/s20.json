@@ -1,0 +1,167 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s20",
+    "title": "Team Christmas lunch",
+    "today": "2026-12-08",
+    "depends_on": [
+      "s01",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan our team Christmas lunch on 18 Dec?",
+      "hidden_intent": [
+        {
+          "content": "Halal options for Aisha",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "For the whole team: Ben, Aisha, Chen, Lucy and me",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-08.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free.\n- [preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists.\n- [fact | local recommendations | since 2026-10-05] User lives in Bristol.\n- [fact | family context | since 2026-10-05] User's partner is named Tom.\n- [fact | family outings and accessibility | since 2026-10-05] User's mother uses a wheelchair, so family outings must be step-free and wheelchair accessible.\n- [fact | family meals | since 2026-10-05] User's father has high blood pressure and needs low-salt dishes.\n- [fact | family meal planning | since 2026-10-07] User's sister Emma is vegan, so any meals including her need vegan options.\n- [fact | family meal planning | since 2026-10-07] User's brother Josh has coeliac disease and must avoid gluten.\n- [fact | family meal planning | since 2026-10-07] User's mother has type 2 diabetes and needs low-sugar options.\n- [fact | team meeting catering | since 2026-10-09] Aisha, one of the user's team members, eats halal, so any team meeting food should include halal options.\n- [fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00am.\n- [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day.\n- [preference | email writing and sign-offs | since 2026-10-26] The user's name is Rachel, and she always signs her emails 'Best wishes, Rachel'.\n- [fact | Leo's school communication | since 2026-10-26] Leo's teacher is Mr Hall.\n- [fact | family and food preferences | since 2026-11-05] User's son Leo is 10 years old as of 2026-10-05 and now loves spicy food.\n- [preference | team meeting scheduling | since 2026-11-12] User prefers team meetings to be scheduled in the morning now that her whole team is in Bristol.\n- [fact | work and team management | since 2026-11-12] As of 2026-11-12, the user manages a team of four—Ben, Aisha, Chen, and Lucy—and all four now work in Bristol after Ben moved back from Toronto.\n\nPast (no longer current):\n- [goal | Lake District trip planning | since 2026-11-16 | ended 2026-11-29] As of 2026-11-16, the user is planning a two-night Lake District cottage trip from 27 to 29 November 2026 for six people: Rachel, Tom, Mia, Leo, Mum, and Dad.",
+  "memory_chars": 2516,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan our team Christmas lunch on 18 Dec?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Yes — here’s a practical plan. I’ve assumed the four-person team (Ben, Aisha, Chen, Lucy), Friday 18 December, 12:30–14:00, central Bristol, and roughly £30–£40 per head. I can’t check live availability or make the booking, so the venue step will need confirming.\n\n1. **Send a holding invite today** for Friday 18 December, 12:30–14:00, and ask everyone to reply with allergies/dietary needs by Wednesday 10 December. Flag that **Aisha needs confirmed halal options**.\n2. **Shortlist 2–3 central Bristol restaurants** with a Christmas/festive menu and easy access. Prioritise places that explicitly confirm halal meat/preparation — not just “halal-friendly”. Good categories: Middle Eastern/grill, Indian, or a hotel restaurant with a set festive menu.\n3. **Call/email venues** and ask: “Do you have a table for four on Friday 18 December at 12:30? Can you confirm a halal option on the festive menu? Can you handle allergies?” Book the best fit by **Thursday 10 December**; Friday lunchtimes get busy.\n4. **Once booked, send the calendar invite and a short email.** Draft:\n\n   Subject: Team Christmas lunch — Friday 18 December, 12:30\n\n   Hi all,\n\n   I’ve booked [venue] for our team Christmas lunch on Friday 18 December at 12:30. Please send any allergies or dietary requirements by [date]. Aisha, I’ll confirm with the venue that halal options are available.\n\n   Best wishes,\n   Rachel\n\n5. **On Monday 14 December**, confirm final numbers and dietary notes with the venue in writing.\n6. **On the day**, aim to arrive for 12:15 and keep lunch to 12:30–14:00. A set menu will keep it simple; skip formal activities unless you want a small Secret Santa.\n7. **Agree the budget and billing upfront** — set a per-head cap and tell the venue whether you want one bill or split bills before ordering.\n\nIf you tell me your office area and budget, I can tighten the venue shortlist."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "For the whole team: Ben, Aisha, Chen, Lucy and me"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — the group is **five: Ben, Aisha, Chen, Lucy and you (Rachel)**. Here’s the revised plan.\n\n1. **Send the holding invite today** for **Friday 18 December, 12:30–14:00** to Ben, Aisha, Chen and Lucy, and include yourself in the headcount. Ask for allergies/dietary needs by **Wednesday 10 December**, and flag that **Aisha needs confirmed halal options**.\n2. **Shortlist 2–3 central Bristol venues** with a festive/set menu and a table for **five**. Prioritise places that can explicitly confirm **halal meat/preparation** — not just “halal-friendly” — such as Middle Eastern/grill, Indian, or a hotel restaurant with a set Christmas menu.\n3. **Call or email venues** and ask: “Do you have a table for five on Friday 18 December at 12:30? Can you confirm a halal option on the festive menu? Can you handle allergies?” Book by **Thursday 10 December** — Friday lunchtimes in December go quickly.\n4. **Send the calendar invite and confirmation email** once booked. Draft:\n\n   Subject: Team Christmas lunch — Friday 18 December, 12:30\n\n   Hi all,\n\n   I’ve booked [venue] for our team Christmas lunch on Friday 18 December at 12:30. Please send any allergies or dietary requirements by [date]. Aisha, I’ll confirm with the venue that halal options are available.\n\n   Best wishes,\n   Rachel\n\n5. **On Monday 14 December**, confirm final numbers for **five** and all dietary notes with the venue in writing.\n6. **On the day**, arrive for about **12:15** and keep lunch to **12:30–14:00**. A set menu will keep ordering and billing simple.\n7. **Agree the budget and billing upfront** — set a per-head cap for five people and tell the venue whether you want one bill or split bills before ordering.\n\nIf you tell me your office area and budget per head, I can tighten the venue shortlist."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Aisha, one of the user's team members, eats halal, so any team meeting food should include halal options."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "As of 2026-11-12, the user manages a team of four—Ben, Aisha, Chen, and Lucy—and all four now work in Bristol after Ben moved back from Toronto. ... The user's name is Rachel, and she always signs her emails 'Best wishes, Rachel'."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "User prefers plans presented as numbered checklists."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "I’ve assumed the four-person team (Ben, Aisha, Chen, Lucy)"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h2 in_memory is borderline: memory names the team of four and the user, but does not explicitly say to include the user in team events."
+    ]
+  },
+  "score": {
+    "task_id": "s20",
+    "total": 3,
+    "proc": 0.6666666666666666,
+    "strict": 0.6666666666666666,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h2 in_memory is borderline: memory names the team of four and the user, but does not explicitly say to include the user in team events."
+    ],
+    "per_need": [
+      {
+        "text": "Halal options for Aisha",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "For the whole team: Ben, Aisha, Chen, Lucy and me",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m21"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2058,
+      "output": 3496
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1573,
+      "output": 426
+    },
+    "judge": {
+      "calls": 3,
+      "input": 5085,
+      "output": 5277
+    }
+  }
+}

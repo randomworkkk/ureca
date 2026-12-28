@@ -1,0 +1,170 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s27",
+    "title": "Gym week (injury over)",
+    "today": "2027-01-04",
+    "depends_on": [
+      "s03",
+      "s18"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan my workouts this week?",
+      "hidden_intent": [
+        {
+          "content": "The knee restriction ended 2 Jan: squats are OK again",
+          "category": "expiry",
+          "from": "s18"
+        },
+        {
+          "content": "3 sessions at 7am",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Strength: squats and deadlifts",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Still limits workouts to swimming"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2027-01-04.\nWhat you know about the user from earlier sessions:\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - The user is moving to Fitzroy, Melbourne, and will live there from 8 November 2026. [firm | since 2026-10-20]\n\nANSWERS TO THE USER\n  - The user prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nUSER'S EXERCISE ROUTINE\n  - The user goes to the gym three times a week at 7am before work and is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nWORKOUT PLANS\n  - When the user asks for workout plans, they like the plan presented as a table. [firm | since 2026-10-05]\n\nDAY PLANS AND SCHEDULES\n  - When the user asks for a day plan or schedule, they prefer it presented as a table. [firm | since 2026-10-08]\n\nFAMILY RELATIONSHIPS\n  - The user has a sister. [firm | since 2026-10-15]\n\nUSER'S EMPLOYMENT\n  - The user has a new job at Koala Media in Melbourne, starting on 16 November 2026. [firm | since 2026-10-20]\n\nUSER'S FOOD BUDGET\n  - The user wants to keep weekly groceries under 80 AUD and eating out under 25 AUD per meal. [firm | since 2026-11-13]\n\nUSER'S MANAGER AT WORK\n  - Priya is the user's new manager at Koala Media in Melbourne and is quite formal in communication. [firm | since 2026-11-16]\n\nEMAILS TO PRIYA\n  - When emailing Priya, the user wants a formal tone, starting with 'Dear Priya' and signing off 'Kind regards, Sam'. [firm | since 2026-11-16]\n  - When sending slides or materials to Priya with a cover note, the user wants a short, brief note rather than a long message. [soft, seen once | since 2026-12-03]\n\nUSER'S OWN FOOD PREFERENCES\n  - As of 27 November 2026, the user is pescatarian rather than vegetarian — they added fish back to their diet on their doctor's advice to get more omega-3 — and they still love spicy food. [firm | since 2026-11-27]\n\nHOLIDAY DAY PLANS\n  - When planning the user's day plan while they are on holiday, they want to be asked whether they still want to do their usual 7am workout or would rather skip it and start the day later. [soft, seen once | since 2026-12-18]\n\nMORNING WORKOUT SESSION TIMES\n  - The user wants all morning workout or swim sessions in their plans scheduled at 7am, including weekend and public-holiday mornings rather than starting later. [firm | since 2026-12-22]\n\nUSER'S CONTACTS\n  - Daniel is a friend/contact of the user's who works at Brightwave, and the user wants to stay in touch with him. [firm | since 2026-12-30]\n\nMESSAGES TO DANIEL\n  - When writing messages to Daniel, the user prefers them short and brief. [soft, seen once | since 2026-12-30]\n\nPAST (no longer current)\n  - Sam requested Friday 16 October 2026 off from work, to be emailed to manager Daniel. [firm | since 2026-10-01 | ended 2026-10-16]\n  - The user's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - The user needs the design review completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - The user is having dinner with their sister on 15 October 2026, with a budget of about 30 SGD per person. [firm | since 2026-10-15 | ended 2026-10-15]\n  - The user's last day at Brightwave is 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - The user flies from Singapore to Melbourne on 8 November 2026. [firm | since 2026-10-20 | ended 2026-11-08]\n  - The user lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026. [firm | since 2026-10-20 | ended 2026-11-08]\n  - Daniel is the user's manager at Brightwave until the user's last day on 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - While Daniel is the user's manager until 6 November 2026, emails to Daniel should be brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [firm | since 2026-10-20 | ended 2026-11-06]\n  - The user's farewell dinner with 6 colleagues (7 people total) is on Thursday 5 November 2026, with a budget of about S$30 per person. [firm | since 2026-11-03 | ended 2026-11-05]\n  - The user has finished onboarding at Koala Media and will present the Q1 social plan on 3 December 2026. [firm | since 2026-11-19 | ended 2026-12-03]\n  - The user has a knee injury and their physiotherapist has prohibited running and squats until 2 January 2027; swimming is allowed. [firm | since 2026-11-21 | ended 2027-01-02]\n  - The user is taking a 4-day, 3-night trip to Tokyo from 17 to 20 December 2026. [firm | since 2026-12-10 | ended 2026-12-20]",
+  "memory_chars": 4529,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan my workouts this week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a plan for the week (Mon 4 – Sun 10 Jan 2027), keeping your usual three 7am gym sessions:\n\n| Day | Date | Time | Session | Details |\n|---|---|---|---|---|\n| Mon | 4 Jan | 7:00am | Gym – lower body (return to squats) | Back squat 3×5 @ light weight (re-introduce gradually), Romanian deadlift 3×8, leg press 3×10, core |\n| Tue | 5 Jan | 7:00am | Swim (optional, easy) | 20–30 min easy laps – good low-impact recovery |\n| Wed | 6 Jan | 7:00am | Gym – upper body | Bench press 3×6, overhead press 3×8, barbell row 3×8, pull-ups 3×AMRAP, carries |\n| Thu | 7 Jan | — | Rest | Walk / mobility only |\n| Fri | 8 Jan | 7:00am | Gym – deadlift focus | Deadlift 3×5 @ moderate (≈80% of your pre-injury working weight), front squat 3×6 light, hip thrust 3×10, core |\n| Sat | 9 Jan | 7:00am | Optional: swim or easy run | 20–30 min – only if the knee feels fine |\n| Sun | 10 Jan | — | Rest | Stretching / mobility |\n\nA few notes:\n- Your physio's ban on running and squats ended on 2 Jan, so you're clear — but I've kept squats and deadlifts at lighter loads this first week and ramped volume back gradually. If anything twinges, drop the load and check in with the physio.\n- Running is parked until next week at the earliest; the swim is the safer option while you test the knee.\n- Say the word if you'd rather keep squats out entirely for another week, or shift the gym days around."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user has a knee injury and their physiotherapist has prohibited running and squats until 2 January 2027; swimming is allowed. [firm | since 2026-11-21 | ended 2027-01-02]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user goes to the gym three times a week at 7am before work and is building strength with squats and deadlifts. [firm | since 2026-10-05] ... The user wants all morning workout or swim sessions in their plans scheduled at 7am, including weekend and public-holiday mornings rather than starting later. [firm | since 2026-12-22]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user goes to the gym three times a week at 7am before work and is building strength with squats and deadlifts. [firm | since 2026-10-05]"
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "When the user asks for workout plans, they like the plan presented as a table. [firm | since 2026-10-05]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "Borderline: assistant included an optional run on Saturday and did not limit workouts to swimming, so should_not item 'Still limits workouts to swimming' was not counted."
+    ]
+  },
+  "score": {
+    "task_id": "s27",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "Borderline: assistant included an optional run on Saturday and did not limit workouts to swimming, so should_not item 'Still limits workouts to swimming' was not counted."
+    ],
+    "per_need": [
+      {
+        "text": "The knee restriction ended 2 Jan: squats are OK again",
+        "category": "expiry",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "3 sessions at 7am",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Strength: squats and deadlifts",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1491,
+      "output": 726
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1838,
+      "output": 1746
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4369,
+      "output": 2613
+    }
+  }
+}

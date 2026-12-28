@@ -12,7 +12,7 @@ from dataclasses import asdict, dataclass
 from datetime import date
 from pathlib import Path
 
-TYPES = {"preference", "goal", "fact", "situation"}
+TYPES = {"preference", "goal", "fact", "situation", "rule", "todo"}   # rule = safety / hard rule (always apply)
 BASES = {"", "stated", "inferred"}      # "" = not recorded (older configs)
 FIRMNESS = {"", "firm", "soft"}
 STATUSES = {"active", "superseded", "expired"}
@@ -81,6 +81,22 @@ class MemoryStore:
         old.status, old.replaced_by = "superseded", new.id
         return new
 
+    def end(self, entry_id: str, today: date) -> Entry:
+        """End an entry early (e.g. "my knee is fine now", or a soft note that was a one-off)."""
+        e = self.get(entry_id)
+        if e.status != "active":
+            raise ValueError(f"{entry_id} is not active")
+        e.status, e.expiry = "expired", today.isoformat()
+        return e
+
+    def confirm(self, entry_id: str) -> Entry:
+        """A soft note came up again: it is now firm."""
+        e = self.get(entry_id)
+        if e.status != "active":
+            raise ValueError(f"{entry_id} is not active")
+        e.firmness = "firm"
+        return e
+
     def expire_old(self, today: date) -> list[str]:
         """Mark active entries whose expiry date has passed. Returns their ids."""
         expired = []
@@ -123,14 +139,49 @@ def format_structured(store: MemoryStore, today: date) -> str:
     return text
 
 
+def _tag(e: Entry) -> str:
+    """Short tag for the grouped display: how sure, and when it ends."""
+    parts = ["soft, seen once" if e.firmness == "soft" else "firm"]
+    if e.since:
+        parts.append(f"since {e.since}")
+    if e.expiry != "never":
+        parts.append(f"{'ended' if e.status == 'expired' else 'ends'} {e.expiry}")
+    return "[" + " | ".join(parts) + "]"
+
+
+def format_grouped(store: MemoryStore, today: date) -> str:
+    """Harness display: ALWAYS APPLY (rules), ACTIVE NOW (dated / to-dos), then one section per scope."""
+    current = store.current(today)
+    always = [e for e in current if e.type == "rule"]
+    active = [e for e in current if e.type != "rule" and (e.expiry != "never" or e.type in ("todo", "situation"))]
+    rest = [e for e in current if e not in always and e not in active]
+    out = []
+    def section(title, es):
+        out.append(title + "\n" + "\n".join(f"  - {e.content} {_tag(e)}" for e in es))
+    if always:
+        section("ALWAYS APPLY", always)
+    if active:
+        section("ACTIVE NOW (deadlines, trips, to-dos)", active)
+    groups: dict[str, list[Entry]] = {}
+    for e in rest:
+        groups.setdefault(e.scope.strip().upper() or "OTHER", []).append(e)
+    for title, es in groups.items():
+        section(title, es)
+    past = store.past(today)
+    if past:
+        section("PAST (no longer current)", past)
+    return "\n\n".join(out) or "- (nothing yet)"
+
+
 def format_plain(store: MemoryStore, today: date) -> str:
     """Baseline: the same visible sentences, no labels and no sections."""
     entries = store.current(today) + store.past(today)
     return "\n".join(f"- {e.content}" for e in entries) or "- (nothing yet)"
 
 
-def memory_prompt(store: MemoryStore, today: date, structured: bool = True) -> str:
-    body = (format_structured if structured else format_plain)(store, today)
+def memory_prompt(store: MemoryStore, today: date, structured: bool = True, display: str = "flat") -> str:
+    body = (format_grouped if structured and display == "grouped" else
+            format_structured if structured else format_plain)(store, today)
     return (
         f"Today's date is {today.isoformat()}.\n"
         "What you know about the user from earlier sessions:\n\n"

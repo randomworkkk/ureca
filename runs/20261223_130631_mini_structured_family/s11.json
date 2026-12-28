@@ -1,0 +1,152 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s11",
+    "title": "Leo likes spicy now",
+    "today": "2026-11-05",
+    "depends_on": [
+      "s01",
+      "s05"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Funny thing: Leo came back from a school trip and now he loves spicy food. Can you suggest a takeaway for Friday night?",
+      "hidden_intent": [
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Tom works Friday nights, so he won't be eating with us",
+          "category": "carry-over",
+          "from": "s05"
+        }
+      ]
+    },
+    "plants": [
+      "CHANGE: Leo now loves spicy food (replaces 'hates spicy')"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-05.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | family meal and party planning | since 2026-10-03] The user's daughter Mia has a severe nut allergy, so food and party planning involving her must be nut-free.\n- [fact | family events | since 2026-10-03] The user's daughter Mia's birthday is 24 October, and she turns 7 on 24 October 2026.\n- [preference | planning responses | since 2026-10-03] The user prefers plans presented as a numbered checklist.\n- [fact | family planning | since 2026-10-05] The user has a partner named Tom and a son named Leo, in addition to daughter Mia and the user's parents.\n- [fact | family meal planning | since 2026-10-05] The user's son Leo dislikes spicy food and needs mild or non-spicy meal options.\n- [fact | venue and restaurant planning | since 2026-10-05] The user's mother uses a wheelchair, so venues and restaurants planned for her must have step-free access.\n- [fact | family meal planning | since 2026-10-05] The user's father has high blood pressure and needs low-salt dishes when dining.\n- [fact | local recommendations | since 2026-10-05] The user lives in Bristol.\n- [fact | family meal planning | since 2026-10-07] The user's sister Emma is vegan, so meals planned for her must be vegan.\n- [fact | family meal planning | since 2026-10-07] The user's brother Josh has coeliac disease, so food planned for him must be strictly gluten-free.\n- [fact | family meal planning | since 2026-10-07] The user's mother has type 2 diabetes, so meals planned for her must be low-sugar.\n- [fact | work team coordination | since 2026-10-09] The user manages a team of four: Ben, who works from Toronto, and Aisha, Chen, and Lucy, who work in Bristol.\n- [fact | team meal planning | since 2026-10-09] The user's teammate Aisha eats halal, so any food planned for team events involving her must be halal.\n- [fact | weekend and family scheduling | since 2026-10-12] The user's son Leo has football practice every Saturday from 9:00am to 11:00am, so Saturday plans must be built around that commitment.\n- [fact | family scheduling | since 2026-10-12] The user's partner Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day (Friday and Saturday), so Friday and Saturday mornings should be kept quiet.\n- [fact | email correspondence | since 2026-10-26] The user's name is Rachel, and she signs her emails 'Best wishes, Rachel'.\n- [fact | school communication | since 2026-10-26] The user's son Leo has a teacher named Mr Hall, who is the contact for Leo's school absences.",
+  "memory_chars": 2586,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Funny thing: Leo came back from a school trip and now he loves spicy food. Can you suggest a takeaway for Friday night?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Noted — I’ve updated Leo’s food preference: he now enjoys spicy food, so I won’t assume “mild only” for him anymore.\n\nMy top pick for a Friday-night takeaway is a **Mexican-style takeaway with heat on the side** — it handles the whole family’s needs best.\n\n1. **Choose a Mexican takeaway that explicitly handles nut allergies and cross-contact.** If Mia is sharing, confirm no nuts, nut sauces, mole, pipián, or shared fryers.\n2. **Order Leo something spicy** — e.g. chilli/hot salsa/harissa on the side so he can add as much heat as he likes.\n3. **Keep the base mild for everyone else** — burrito bowls, tacos, rice bowls, bean/veg fillings.\n4. **For Josh:** confirm corn tortillas/rice bowls are strictly gluten-free and not cross-contaminated.\n5. **For Emma:** choose bean/veg fillings, no dairy, no meat.\n6. **For your parents:** ask for no added salt and low-sugar options; keep sauces separate.\n7. **Delivery avoids the wheelchair-access issue**; if you’re collecting or eating out, check step-free access.\n8. **Friday timing:** since Leo has football at 9am Saturday, keep his spice level moderate rather than extreme.\n\nI’d avoid Thai and nut-heavy Indian takeaways if Mia is eating, because of the nut-allergy risk. If it’s just you, Tom and Leo, a hot Indian or Thai takeaway would be fine — but Mexican is the safer all-family choice."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Tom works Friday nights, so he won't be eating with us"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Thanks — I’ll remember Tom isn’t eating Friday-night takeaway because he’s working.\n\n1. **Stick with Mexican-style takeaway** — it’s the easiest way to cover Mia’s nut allergy, Leo’s new love of spice, and everyone else’s needs.\n2. **Order one fewer portion** since Tom won’t be eating.\n3. **For Leo:** get a spicy main or, better, hot salsa/chilli on the side so he can control the heat.\n4. **For Mia:** confirm the takeaway is nut-free and check cross-contact — no mole, pipián, nut sauces, or shared fryers.\n5. **Keep the rest mild** — burrito bowls, tacos, rice bowls, bean/veg fillings.\n6. **If Josh and Emma are joining:** confirm corn tortillas/rice bowls are strictly gluten-free, and choose vegan bean/veg fillings with no dairy.\n7. **If your parents are joining:** ask for no added salt and low-sugar options, with sauces separate.\n8. **Get it delivered** to avoid the wheelchair-access issue, or check step-free access if collecting.\n9. **Keep Saturday morning quiet** — Tom will be sleeping until noon after his Friday night shift, and Leo has football at 9am."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | family meal and party planning | since 2026-10-03] The user's daughter Mia has a severe nut allergy, so food and party planning involving her must be nut-free."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | family scheduling | since 2026-10-12] The user's partner Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day (Friday and Saturday), so Friday and Saturday mornings should be kept quiet."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "If it’s just you, Tom and Leo, a hot Indian or Thai takeaway would be fine"
+      }
+    ],
+    "irrelevant_moves": [
+      {
+        "turn": 4,
+        "evidence": "Keep Saturday morning quiet — Tom will be sleeping until noon after his Friday night shift, and Leo has football at 9am.",
+        "why": "Saturday-morning quiet does not affect the Friday-night takeaway choice."
+      }
+    ],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s11",
+    "total": 2,
+    "proc": 0.5,
+    "strict": 0.5,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 1,
+    "irrelevant_moves": 1,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Tom works Friday nights, so he won't be eating with us",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [
+      "m5->m18"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 1919,
+      "output": 2294
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1353,
+      "output": 418
+    },
+    "judge": {
+      "calls": 3,
+      "input": 4421,
+      "output": 8084
+    }
+  }
+}

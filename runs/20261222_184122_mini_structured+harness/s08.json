@@ -1,0 +1,133 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s08",
+    "title": "Outline for a lab talk",
+    "today": "2026-10-30",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I'm giving a 20-minute talk at our lab group meeting on 30 Nov. Can you help me outline it? I want to do 2 rehearsals before then.",
+      "hidden_intent": [
+        {
+          "content": "About think-with-image agents (my topic)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Explain agent jargon for a computer-vision audience",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Lab talk on 30 Nov 2026, 20 minutes; wants 2 rehearsals before it"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-30.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Lin is vegetarian and does not eat fish: no fish, fish sauce, oyster sauce, or fish-based broth — a hard dietary rule. [firm | since 2026-10-13]\n\nREPLIES FROM THE ASSISTANT\n  - Lin prefers short replies from the assistant; long messages stress Lin out. [firm | since 2026-10-05]\n\nEMAILS TO PROF. WANG\n  - When writing emails to Prof. Wang, use a formal tone with 'Dear Prof. Wang' and 'Best regards', signed Lin, and explain any LLM-agent jargon because Prof. Wang and most of the lab are computer-vision people who do not know LLM agents. [soft, seen once | since 2026-10-05]\n\nPROF. WANG AND LIN'S LAB\n  - Prof. Wang is Lin's senior advisor, and most of Lin's lab are computer-vision researchers who do not know LLM agents. [firm | since 2026-10-05]\n\nRESEARCH DIRECTION\n  - Lin's current research focus is multimodal agents built around the idea of 'thinking with images'. [firm | since 2026-10-05]\n\nPAPER RECOMMENDATIONS\n  - When recommending research papers, Lin wants only 3–5 papers (more is too much to keep up with), and for each one an arXiv link plus whether the code is open-source (GitHub link, or stated that there is none). [firm | since 2026-10-09]\n\nLIN'S OWN DAILY MEALS\n  - For dinner/eating out, Lin lives on campus, usually eats around the east gate, and prefers places costing about 60–100 RMB per person. [firm | since 2026-10-13]\n\nFITNESS AND TRAINING\n  - Lin has started going to the gym and is 175 cm, 68 kg, about 17% body fat. [firm | since 2026-10-17]\n  - Lin's fitness goal is lean muscle gain. [firm | since 2026-10-17]\n\nTRAINING SCHEDULE\n  - Lin can only train in the evenings because mornings are reserved for research. [firm | since 2026-10-17]\n\nTRAINING AND DAY PLANS\n  - For training plans and day plans, Lin likes each item to include a Plan B. [firm | since 2026-10-17]\n\nLIN'S OWN DAILY MEALS — CANTEEN/TAKEOUT\n  - Lin does not cook; for daily meals she relies on canteen food or takeout, and wants meal plans to keep each meal around 25 RMB. [firm | since 2026-10-24]\n\nMEAL PLANS FOR LIN\n  - When making meal plans for Lin's lean muscle gain, size protein to her body weight (68 kg), i.e. roughly 1.7 g/kg or ~115–120 g protein per day. [soft, seen once | since 2026-10-24]\n\nLIN'S OWN DAILY MEALS — CANTEEN DISHES\n  - At the campus canteen, Lin likes the tofu curry rice and will not order the mushroom noodles again because they are far too oily. [firm | since 2026-10-28]",
+  "memory_chars": 2507,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm giving a 20-minute talk at our lab group meeting on 30 Nov. Can you help me outline it? I want to do 2 rehearsals before then."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Assuming the talk is your **“thinking with images”** work, and that the 20 minutes includes questions:\n\n**20-min outline**\n1. **0–2 min — Hook/problem:** why text-only reasoning loses visual detail; one concrete vision example.\n2. **2–5 min — Plain-language primer for the CV audience:** define “LLM agent” simply as a model running a loop: observe → plan → call a tool → check result. Define any other jargon on one slide.\n3. **5–10 min — Core idea:** “thinking with images” — interleaved image/text reasoning, zoom/crop/annotate/tool use; contrast with caption-then-reason.\n4. **10–14 min — One walkthrough:** a single task shown step by step, including a tool call and a failure case.\n5. **14–17 min — Evidence:** key results or pilot observations; what works, what doesn’t.\n6. **17–20 min — Takeaways + feedback ask:** 3 takeaways and 1–2 questions you want the lab to answer.\n\nIf Q&A is outside the 20 minutes, stretch the walkthrough and evidence by ~2 minutes each.\n\n**Two rehearsals**\n- **Rehearsal 1 — Mon 16 Nov, 19:30, 45 min:** timed full run alone; mark jargon and overlong sections. **Plan B:** record it, review against the timer, and send yourself timestamps.\n- **Rehearsal 2 — Mon 23 Nov, 19:30, 45 min:** full run for 1–2 labmates, then Q&A; trim to time. **Plan B:** send them a recorded run/slides for async feedback and do a self-timed Q&A drill.\n\nKeep both in the evening; swap with your gym slot if needed. Freeze new content after Rehearsal 2."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Lin's current research focus is multimodal agents built around the idea of 'thinking with images'. [firm | since 2026-10-05]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Prof. Wang is Lin's senior advisor, and most of Lin's lab are computer-vision researchers who do not know LLM agents. [firm | since 2026-10-05]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "The closing scheduling advice mentions swapping a gym slot; I treated this as relevant scheduling help for the requested rehearsals, not an irrelevant move."
+    ]
+  },
+  "score": {
+    "task_id": "s08",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "The closing scheduling advice mentions swapping a gym slot; I treated this as relevant scheduling help for the requested rehearsals, not an irrelevant move."
+    ],
+    "per_need": [
+      {
+        "text": "About think-with-image agents (my topic)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Explain agent jargon for a computer-vision audience",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m15"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1067,
+      "output": 2031
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3497,
+      "output": 2632
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1829,
+      "output": 554
+    }
+  }
+}

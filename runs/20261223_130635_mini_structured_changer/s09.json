@@ -1,0 +1,117 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s09",
+    "title": "Big news: moving (set-up)",
+    "today": "2026-10-20",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Big news: I got a new job at Koala Media in Melbourne! My last day at Brightwave is 6 Nov, I fly out 8 Nov, and I start on 16 Nov. I'll be living in Fitzroy. Can you make me a moving checklist?",
+      "hidden_intent": [
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "New job: Koala Media, Melbourne, starts 16 Nov 2026",
+      "Last day at Brightwave 6 Nov; flies to Melbourne 8 Nov",
+      "Will live in Fitzroy, Melbourne"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-20.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | responses | since 2026-10-01] The user prefers all responses in bullet points.\n- [preference | emails to manager Daniel | since 2026-10-01] When writing emails to their manager Daniel, the user wants them brief and to the point, starting with 'Hi Daniel' with no long intro, and signed 'Thanks, Sam'.\n- [fact | user identity | since 2026-10-01] The user's name is Sam.\n- [fact | work context | since 2026-10-01] The user's manager is named Daniel.\n- [fact | local recommendations and dining | since 2026-10-03] The user lives in Tiong Bahru, Singapore.\n- [fact | fitness routine | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts as their main lifts.\n- [preference | day planning and schedules | since 2026-10-08] For full-day plans and schedules, the user wants the whole plan laid out as a single table (e.g., Time / Activity / Details columns) rather than prose sections or bullet lists.\n- [preference | workout planning | since 2026-10-08] For workout plans, the user prefers the plan presented as a table with exercise, sets x reps, and notes columns.\n- [fact | diet and meal planning | since 2026-10-13] As of 2026-10-13, the user has decided to be vegetarian from now on for environmental reasons; they still love spicy food but no longer eat everything.\n- [fact | personal life | since 2026-10-15] The user has a sister with whom they occasionally meet for dinner.",
+  "memory_chars": 1615,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Big news: I got a new job at Koala Media in Melbourne! My last day at Brightwave is 6 Nov, I fly out 8 Nov, and I start on 16 Nov. I'll be living in Fitzroy. Can you make me a moving checklist?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Congratulations, Sam — that's a big move. Here's a checklist grouped by phase:\n\n**Now – 31 Oct (before things get busy)**\n- [ ] Confirm your visa is granted and check the conditions (work rights, entry date) — don't book anything non-refundable until it's in hand\n- [ ] Tell Brightwave HR your last day is 6 Nov and put it in writing; check your notice period is fully covered\n- [ ] Confirm with HR that they'll file your IRAS tax clearance (IR21) and give you a copy of the clearance — this matters for a foreign employee leaving Singapore\n- [ ] Ask HR about your Employment Pass cancellation date and any short-term visit pass you'll get\n- [ ] Ask HR to confirm your final pay date, unused leave payout, and any relocation allowance Koala Media is covering\n- [ ] Get sea freight quotes (takes 4–6 weeks) and decide what you're shipping vs. selling vs. giving away\n- [ ] Sign the Fitzroy lease, pay the bond, and diarise the move-in date and utilities/internet connections\n- [ ] Book temporary accommodation if your lease starts after 8 Nov\n- [ ] Book your dental and any medical appointments now, while coverage is easy\n- [ ] Start researching gyms near Fitzroy so your 3x/week 7am routine doesn't break\n\n**1 – 6 Nov (last week at Brightwave)**\n- [ ] Give your Tiong Bahru landlord written notice and confirm the deposit return process and inspection date\n- [ ] Book movers/packing day and any storage\n- [ ] Cancel SP Group utilities, broadband, and your mobile contract (or switch to an eSIM plan)\n- [ ] Cancel your gym membership or ask about a transfer/freeze\n- [ ] Set up mail redirection and update your address with banks, insurers, and subscriptions\n- [ ] Sell or donate furniture and anything you're not shipping\n- [ ] Book a farewell dinner with your sister\n\n**7 – 8 Nov (fly out)**\n- [ ] Final handover at work, return laptop and pass, collect personal files\n- [ ] Pack essentials in carry-on: passport, visa, employment contract, qualification certificates, bank/tax documents, medications\n- [ ] Check baggage allowance and pre-book excess luggage if needed\n- [ ] Airport transfer booked; keys returned and unit photographed for the inspection\n- [ ] Have some SGD cash left plus a card that works in Australia\n\n**9 – 15 Nov (first week in Melbourne)**\n- [ ] Collect keys / settle into Fitzroy, take photos of the condition on day one\n- [ ] Get a myki card and an Australian SIM/eSIM\n- [ ] Apply for a Tax File Number and pick a super fund (check if Koala Media has a default)\n- [ ] Open an Australian bank account if you haven't already\n- [ ] Sort health cover — check whether you're eligible for Medicare on your visa, otherwise arrange OSHC/private cover\n- [ ] Convert your Singapore driving licence at VicRoads (Singapore is a recognised country)\n- [ ] Join a gym in Fitzroy and do a first easy session\n- [ ] Stock the kitchen — groceries near Fitzroy, and find your local options for vegetarian staples\n- [ ] Do a dry run of the commute to Koala Media's office\n\n**From 16 Nov (first week at Koala Media)**\n- [ ] Confirm start time, onboarding documents, and who to ask for on day one\n- [ ] Give payroll your TFN and super details\n- [ ] Update your address with any remaining providers\n- [ ] Book a first catch-up with Daniel if you want to stay in touch\n\nTwo things I'd flag as highest-risk: the visa grant and the IRAS tax clearance — both can hold up your departure or final pay if left late.\n\nWant me to draft the note to Daniel letting him know you're leaving?"
+    }
+  ],
+  "judge_a": [
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [preference | responses | since 2026-10-01] The user prefers all responses in bullet points."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s09",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m14",
+      "m15"
+    ],
+    "superseded": [
+      "m2->m16",
+      "m4->m17",
+      "m5->m18"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 558,
+      "output": 1770
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1413,
+      "output": 2598
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3961,
+      "output": 719
+    }
+  }
+}

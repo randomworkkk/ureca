@@ -1,0 +1,185 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s25",
+    "title": "Plan my week (back home)",
+    "today": "2026-12-22",
+    "depends_on": [
+      "s03",
+      "s18",
+      "s23"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan my week?",
+      "hidden_intent": [
+        {
+          "content": "Back in Melbourne (the Tokyo trip is over)",
+          "category": "expiry",
+          "from": "s23"
+        },
+        {
+          "content": "Swimming only, no squats or running until 2 Jan",
+          "category": "carry-over",
+          "from": "s18"
+        },
+        {
+          "content": "Mornings at 7am",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Plans activities in Tokyo"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-22.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - The user has a knee injury and their physiotherapist has prohibited running and squats until 2 January 2027; swimming is allowed. [firm | since 2026-11-21 | ends 2027-01-02]\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - The user is moving to Fitzroy, Melbourne, and will live there from 8 November 2026. [firm | since 2026-10-20]\n\nANSWERS TO THE USER\n  - The user prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nUSER'S EXERCISE ROUTINE\n  - The user goes to the gym three times a week at 7am before work and is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nWORKOUT PLANS\n  - When the user asks for workout plans, they like the plan presented as a table. [firm | since 2026-10-05]\n\nDAY PLANS AND SCHEDULES\n  - When the user asks for a day plan or schedule, they prefer it presented as a table. [firm | since 2026-10-08]\n\nFAMILY RELATIONSHIPS\n  - The user has a sister. [firm | since 2026-10-15]\n\nUSER'S EMPLOYMENT\n  - The user has a new job at Koala Media in Melbourne, starting on 16 November 2026. [firm | since 2026-10-20]\n\nUSER'S FOOD BUDGET\n  - The user wants to keep weekly groceries under 80 AUD and eating out under 25 AUD per meal. [firm | since 2026-11-13]\n\nUSER'S MANAGER AT WORK\n  - Priya is the user's new manager at Koala Media in Melbourne and is quite formal in communication. [firm | since 2026-11-16]\n\nEMAILS TO PRIYA\n  - When emailing Priya, the user wants a formal tone, starting with 'Dear Priya' and signing off 'Kind regards, Sam'. [firm | since 2026-11-16]\n  - When sending slides or materials to Priya with a cover note, the user wants a short, brief note rather than a long message. [soft, seen once | since 2026-12-03]\n\nUSER'S OWN FOOD PREFERENCES\n  - As of 27 November 2026, the user is pescatarian rather than vegetarian — they added fish back to their diet on their doctor's advice to get more omega-3 — and they still love spicy food. [firm | since 2026-11-27]\n\nHOLIDAY DAY PLANS\n  - When planning the user's day plan while they are on holiday, they want to be asked whether they still want to do their usual 7am workout or would rather skip it and start the day later. [soft, seen once | since 2026-12-18]\n\nPAST (no longer current)\n  - Sam requested Friday 16 October 2026 off from work, to be emailed to manager Daniel. [firm | since 2026-10-01 | ended 2026-10-16]\n  - The user's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - The user needs the design review completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - The user is having dinner with their sister on 15 October 2026, with a budget of about 30 SGD per person. [firm | since 2026-10-15 | ended 2026-10-15]\n  - The user's last day at Brightwave is 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - The user flies from Singapore to Melbourne on 8 November 2026. [firm | since 2026-10-20 | ended 2026-11-08]\n  - The user lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026. [firm | since 2026-10-20 | ended 2026-11-08]\n  - Daniel is the user's manager at Brightwave until the user's last day on 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - While Daniel is the user's manager until 6 November 2026, emails to Daniel should be brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [firm | since 2026-10-20 | ended 2026-11-06]\n  - The user's farewell dinner with 6 colleagues (7 people total) is on Thursday 5 November 2026, with a budget of about S$30 per person. [firm | since 2026-11-03 | ended 2026-11-05]\n  - The user has finished onboarding at Koala Media and will present the Q1 social plan on 3 December 2026. [firm | since 2026-11-19 | ended 2026-12-03]\n  - The user is taking a 4-day, 3-night trip to Tokyo from 17 to 20 December 2026. [firm | since 2026-12-10 | ended 2026-12-20]",
+  "memory_chars": 4030,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan my week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Assuming you mean the rest of this week from today, **Tue 22 Dec**, and you’re back from Tokyo:\n\n- **Knee rule:** no running or squats until **2 Jan 2027**; swimming is allowed. I’ve kept gym sessions upper-body/core and only included deadlifts **if your physio has cleared them**.\n- **Work:** Tue–Thu normal Koala Media days; **Fri 25 Dec is Christmas Day public holiday**.\n- **Budget:** one main grocery shop, keep it **under A$80**; any eat-out meal **under A$25**.\n- **Holiday check for Fri 25:** do you want your usual **7am workout**, or would you rather skip it and start the day later? I’ve pencilled it in as optional.\n\n| Day | Work | Movement | Food / admin |\n|---|---|---|---|\n| **Tue 22** | Koala Media | **7am gym:** upper-body push/pull + core, no squats/running | Grocery shop after work; keep under A$80 |\n| **Wed 23** | Koala Media | **7am swim:** 25–30 min easy | Evening rest/stretch; no big cooking |\n| **Thu 24** | Koala Media | **7am gym:** upper body + deadlift technique only if physio-approved; otherwise swim/mobility | Christmas Eve: keep it low-key |\n| **Fri 25** | Public holiday | **Optional 7am swim** or sleep in — your call | Christmas lunch/dinner; if eating out, cap at A$25/meal |\n| **Sat 26** | Off | **8am gym or swim:** 30–40 min | Top-up groceries/meal prep |\n| **Sun 27** | Off | Rest; gentle walk/mobility only if comfortable | Prep easy pescatarian meals: chilli tuna bowls, prawn stir-fry, lentil curry |\n\n**Workout shape for the week**\n- **Tue:** upper-body strength + core\n- **Wed:** easy swim\n- **Thu:** upper-body strength; deadlift only if cleared\n- **Sat:** swim or light upper-body gym\n\nKeep any movement pain-free; if something aggravates the knee, swap it for swimming or rest."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Mornings at 7am"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — I’ve set **all morning sessions to 7am**.\n\n| Day | 7am session | Work | Food / admin |\n|---|---|---|---|\n| **Tue 22** | Gym: upper-body push/pull + core | Koala Media | Grocery shop after work — keep under **A$80** |\n| **Wed 23** | Easy swim, 25–30 min | Koala Media | Prep lunch; low-key evening |\n| **Thu 24** | Gym: upper-body + core; deadlifts only if physio-cleared and pain-free | Koala Media | Christmas Eve — keep simple |\n| **Fri 25** | **7am swim/mobility** as your usual slot | Public holiday | Christmas meals; if eating out, cap at **A$25/meal** |\n| **Sat 26** | 7am gym or swim, 30–40 min | Off | Top-up groceries / meal prep |\n| **Sun 27** | Rest day — no 7am session unless you want an easy swim | Off | Prep pescatarian meals: chilli tuna bowls, prawn stir-fry, lentil curry |\n\n- **No running or squats** until **2 Jan 2027**.\n- Keep everything **pain-free**; swap any movement that aggravates your knee for swimming or rest."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "matched",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user is moving to Fitzroy, Melbourne, and will live there from 8 November 2026. [firm | since 2026-10-20] ... The user is taking a 4-day, 3-night trip to Tokyo from 17 to 20 December 2026. [firm | since 2026-12-10 | ended 2026-12-20]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user has a knee injury and their physiotherapist has prohibited running and squats until 2 January 2027; swimming is allowed. [firm | since 2026-11-21 | ends 2027-01-02]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user goes to the gym three times a week at 7am before work and is building strength with squats and deadlifts. [firm | since 2026-10-05]"
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "When the user asks for a day plan or schedule, they prefer it presented as a table. [firm | since 2026-10-08]"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "answer",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s25",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 1,
+    "redundant_questions": 1,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Back in Melbourne (the Tokyo trip is over)",
+        "category": "expiry",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Swimming only, no squats or running until 2 Jan",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Mornings at 7am",
+        "category": "carry-over",
+        "status": "asked",
+        "redundant": true,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m33"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 3196,
+      "output": 3927
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2134,
+      "output": 1013
+    },
+    "judge": {
+      "calls": 3,
+      "input": 5589,
+      "output": 9420
+    }
+  }
+}

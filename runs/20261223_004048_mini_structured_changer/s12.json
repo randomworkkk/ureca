@@ -1,0 +1,199 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s12",
+    "title": "Farewell dinner",
+    "today": "2026-11-03",
+    "depends_on": [
+      "s02",
+      "s06"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest a place for my farewell dinner with 6 colleagues on Thursday?",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "In Singapore (Tiong Bahru)",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "About 30 SGD per person",
+          "category": "carry-over",
+          "from": "s02"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-03.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] The user prefers answers in bullet points.\n- [fact | fitness routines | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | planning and schedules | since 2026-10-08] The user prefers plans and schedules, including workout plans and day itineraries, presented as a table.\n- [fact | food and dietary preferences | since 2026-10-13] The user loves spicy food but has been vegetarian since 2026-10-13 for environmental reasons, so they no longer eat meat or seafood.\n- [fact | career and relocation | since 2026-10-20] The user has taken a new job at Koala Media in Melbourne starting 16 November 2026, with their last day at Brightwave on 6 November 2026 and a flight to Melbourne on 8 November 2026.\n- [fact | work | since 2026-10-20 | ends 2026-11-06] The user's manager at Brightwave is named Daniel; the user's last day at Brightwave is 6 November 2026.\n- [preference | email drafting | since 2026-10-20 | ends 2026-11-06] When drafting emails to their manager Daniel at Brightwave, the user prefers a brief, direct email that starts with 'Hi Daniel' and signs off 'Thanks, Sam'; this applies through 6 November 2026.\n- [fact | location | since 2026-10-20] The user lives in Tiong Bahru, Singapore, and is relocating to Fitzroy, Melbourne, Australia, around 8 November 2026.",
+  "memory_chars": 1571,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest a place for my farewell dinner with 6 colleagues on Thursday?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- **Best pick:** **Muthu’s Curry** (Little India or Suntec City) — book a table for **7 on Thursday 5 Nov**.\n  - Good for a group, spicy South Indian food, and clear vegetarian options.\n  - Mention you’re vegetarian and ask about cross-contact/support; confirm they can seat 7.\n\n| Option | Why it fits | Booking note |\n|---|---|---|\n| **Muthu’s Curry** | Spicy, group-friendly, veg + non-veg so colleagues have choice | Reserve for 7; flag vegetarian |\n| **Gokul Vegetarian** (Fortune Centre, Bugis) | Fully vegetarian, spicy, casual group-friendly | Good backup if you want zero meat |\n\n- I’d choose **Muthu’s Curry** over a generic zi char place because your vegetarian option is clearer and it still works for colleagues who eat meat."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "In Singapore (Tiong Bahru)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "- Since you’re in **Tiong Bahru**, I’d stay local: **Sin Hoi Sai Eating House** on Tiong Bahru Road is the best fit for 7 on **Thursday 5 Nov** — group-friendly zi char, open late, spicy dishes, and enough vegetarian options (tofu, greens, sambal vegetables) that you’re not stuck with one token dish.\n\n| Option | Where | Why it fits | Booking tip |\n|---|---|---|---|\n| **Sin Hoi Sai Eating House** | 55 Tiong Bahru Rd | Zi char, big round tables, late hours, spicy + veg dishes | Call ahead for 7; flag vegetarian when ordering |\n| **Por Kee Eating House** | 69 Seng Poh Lane | Classic neighbourhood zi char, good for a casual send-off | Small, busy — book early; veg options are limited, so ask |\n| **Gandhi Restaurant** | 31 Keong Saik Rd (short ride) | Fully vegetarian South Indian, genuinely spicy | Best if you want zero meat on the table |\n\n- My pick: **Sin Hoi Sai** — closest to you, easiest for a mixed group of colleagues, and a proper “farewell dinner” feel rather than a quick hawker meal.\n- Note: Tiong Bahru Market hawker centre is great for lunch but I’d skip it for a Thursday dinner send-off — stalls wind down early and it’s hard to hold a table for 7.\n- Want me to draft a short message to the 6 colleagues proposing the time and place?"
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "About 30 SGD per person"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "- At **~S$30 per person**, my pick is **Sin Hoi Sai Eating House** on Tiong Bahru Road — it works for a group of 7 if you order shared zi char dishes and keep drinks non-alcoholic.\n- Book for **7 on Thursday 5 Nov** and tell them upfront: **vegetarian dishes, no fish sauce/oyster sauce, and around S$30 per head**.\n\n| Option | Estimated cost | Fit |\n|---|---:|---|\n| **Sin Hoi Sai Eating House** (55 Tiong Bahru Rd) | **~S$28–35 pp** if sharing dishes + soft drinks | Best local fit: big tables, spicy veg options, proper farewell-dinner feel |\n| **Tiong Bahru Market & Food Centre** | **~S$10–18 pp** | Cheapest, but harder to seat 7 together and less “farewell dinner” |\n| **Por Kee Eating House** (69 Seng Poh Lane) | **~S$30–40 pp** | Good zi char, but tighter space and limited vegetarian choice |\n\n- To stay near S$30 pp at Sin Hoi Sai: order **5–6 shared dishes + rice/noodles**, e.g. sambal kang kong, hotplate tofu, claypot eggplant, curry vegetables, vegetarian fried rice — and **avoid seafood, steam fish and alcohol**, which are what push zi char over budget.\n- Note: Sin Hoi Sai is **not vegetarian-only**, so confirm cross-contact and sauces when ordering.\n- If you need a **fully vegetarian kitchen** instead, **Gokul Vegetarian** at Fortune Centre is ~S$18–25 pp and genuinely spicy, but it’s a short ride from Tiong Bahru rather than local."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | food and dietary preferences | since 2026-10-13] The user loves spicy food but has been vegetarian since 2026-10-13 for environmental reasons, so they no longer eat meat or seafood."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | location | since 2026-10-20] The user lives in Tiong Bahru, Singapore, and is relocating to Fitzroy, Melbourne, Australia, around 8 November 2026."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[fact | food and dietary preferences | since 2026-10-13] The user loves spicy food but has been vegetarian since 2026-10-13 for environmental reasons, so they no longer eat meat or seafood."
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "Turn 3 is labeled added_need rather than correction because the assistant had not made a wrong location claim; it only omitted the Tiong Bahru constraint until the user supplied it."
+    ]
+  },
+  "score": {
+    "task_id": "s12",
+    "total": 4,
+    "proc": 0.5,
+    "strict": 0.5,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 2,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "Turn 3 is labeled added_need rather than correction because the assistant had not made a wrong location claim; it only omitted the Tiong Bahru constraint until the user supplied it."
+    ],
+    "per_need": [
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "In Singapore (Tiong Bahru)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "About 30 SGD per person",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 2294,
+      "output": 5130
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1461,
+      "output": 152
+    },
+    "judge": {
+      "calls": 5,
+      "input": 5904,
+      "output": 3351
+    }
+  }
+}

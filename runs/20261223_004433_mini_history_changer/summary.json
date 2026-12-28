@@ -1,0 +1,137 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 64,
+      "did_it": 62,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.96875,
+      "strict": 0.96875
+    },
+    "change": {
+      "total": 5,
+      "did_it": 4,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.8,
+      "strict": 0.8
+    },
+    "expiry": {
+      "total": 2,
+      "did_it": 2,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "situation": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 72,
+      "did_it": 68,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.9444444444444444,
+      "strict": 0.9444444444444444
+    }
+  },
+  "effort": {
+    "user_told": 4,
+    "corrections": 3,
+    "redundant_questions": 0,
+    "irrelevant_moves": 1,
+    "should_not_hits": 0
+  },
+  "sessions_judged": 25,
+  "misses": {
+    "writer": 0,
+    "agent": 4
+  },
+  "unsure": [
+    [
+      "s04",
+      "Turn 3 is somewhat between correction and added_need; I labelled it correction because the assistant had explicitly planned no gym and the user overrode that."
+    ],
+    [
+      "s13",
+      "Memory says today is 2026-11-06 and fly out 8 Nov, while turn 3 says flight is tomorrow (8 Nov); I treated turn 3 as a correction of the day assumption and still marked h1 in_memory because the flight date and packing tasks are in memory."
+    ],
+    [
+      "s19",
+      "Turn 2's 'Knee note' mentions the no-squat block in a meal plan; I left it out of irrelevant_moves because it is framed as an appetite/calorie adjustment to the meals, not a separate gym tangent."
+    ],
+    [
+      "s20",
+      "Turn 3 is borderline between correction and added_need; I labeled it correction because the assistant's top pick exceeded the known under-A$25 budget. h3's memory evidence line also contains outdated 'eat everything', but I used it only for the spicy preference, which was not replaced."
+    ],
+    [
+      "s24",
+      "h3 is borderline only in wording: the need is an instruction to ask rather than a static fact, but memory contains both the 7am workout habit and the holiday dates, so I marked it true."
+    ],
+    [
+      "s25",
+      "h1 in_memory rests on combining today's date, the Tokyo trip dates, and the Fitzroy residence rather than a literal 'back in Melbourne' line; I treated those three memory lines as covering the need."
+    ]
+  ],
+  "condition": "history",
+  "config": "config.yaml",
+  "question_set": "persona_changer-v1",
+  "judge_rules": "mini-v1",
+  "agent_model": "deepseek-v4-flash",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 32,
+      "input": 310841,
+      "output": 75749
+    },
+    "judge": {
+      "calls": 55,
+      "input": 350484,
+      "output": 79301
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 33544.67857142857,
+    "memory_chars_last": 78464,
+    "agent_input_tokens": 310841,
+    "agent_output_tokens": 75749,
+    "memory_writer_tokens": 0,
+    "judge_tokens": 429785
+  }
+}

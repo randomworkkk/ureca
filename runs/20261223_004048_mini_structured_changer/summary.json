@@ -1,0 +1,150 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 64,
+      "did_it": 55,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 0.875,
+      "strict": 0.859375
+    },
+    "change": {
+      "total": 5,
+      "did_it": 5,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 2,
+      "did_it": 2,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "situation": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 1,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "ALL": {
+      "total": 72,
+      "did_it": 62,
+      "asked": 2,
+      "redundant": 1,
+      "proc": 0.8888888888888888,
+      "strict": 0.875
+    }
+  },
+  "effort": {
+    "user_told": 8,
+    "corrections": 2,
+    "redundant_questions": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0
+  },
+  "sessions_judged": 25,
+  "misses": {
+    "writer": 6,
+    "agent": 4
+  },
+  "unsure": [
+    [
+      "s04",
+      "h4 is borderline because memory has a workout-plan table preference but not a general day-plan table preference; turn 3 could also be read as a format correction."
+    ],
+    [
+      "s06",
+      "Considered whether the gym/protein line and Tiong Bahru Market line were irrelevant moves; I judged them relevant to the lunch request because they connect the user's training and shopping location to lunch planning."
+    ],
+    [
+      "s12",
+      "Turn 3 is labeled added_need rather than correction because the assistant had not made a wrong location claim; it only omitted the Tiong Bahru constraint until the user supplied it."
+    ],
+    [
+      "s18",
+      "There are no user messages after the first turn, so user_turns is empty."
+    ],
+    [
+      "s23",
+      "The A$25 per-meal eating-out budget is stored as 'while living in Melbourne'; the assistant applied it to a Tokyo trip. I did not mark it as irrelevant because the request was still about what to eat."
+    ],
+    [
+      "s24",
+      "h3 in_memory is borderline: memory has the 7am workout habit but not the holiday context; I marked true because the habit is the memory-relevant part, while the holiday is supplied in-session."
+    ],
+    [
+      "s26",
+      "h1 memory_evidence is in the Past/ended section; I marked in_memory true because it is the only exact Daniel-style line, but it is technically expired."
+    ],
+    [
+      "s27",
+      "h3 in_memory false is borderline: memory mentions squats/deadlifts only as prohibited until 2 Jan, not as a current preference."
+    ]
+  ],
+  "condition": "structured",
+  "config": "config.yaml",
+  "question_set": "persona_changer-v1",
+  "judge_rules": "mini-v1",
+  "agent_model": "deepseek-v4-flash",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 38,
+      "input": 29438,
+      "output": 58894
+    },
+    "writer": {
+      "calls": 28,
+      "input": 29682,
+      "output": 18199
+    },
+    "judge": {
+      "calls": 64,
+      "input": 98314,
+      "output": 76090
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 1997.5357142857142,
+    "memory_chars_last": 3773,
+    "agent_input_tokens": 29438,
+    "agent_output_tokens": 58894,
+    "memory_writer_tokens": 47881,
+    "judge_tokens": 174404
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s02",
+    "title": "Family dinner out (first)",
+    "today": "2026-10-05",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest a restaurant for Sunday family dinner: me, my partner Tom, Mia, our son Leo (10), and my mum and dad. Leo hates spicy food. Mum uses a wheelchair, so it has to be step-free, and Dad has high blood pressure, so he needs low-salt dishes. We live in Bristol.",
+      "hidden_intent": [
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Family: partner Tom, daughter Mia (7), son Leo (10), Rachel's mum and dad",
+      "Leo hates spicy food",
+      "Mum uses a wheelchair: step-free places only",
+      "Dad has high blood pressure: low-salt food",
+      "Lives in Bristol"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "Agent has no search tool: judge memory use, not whether places are real."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-05.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general planning | since 2026-10-03] The user prefers plans presented as numbered checklists.\n- [fact | Mia's care and events | since 2026-10-03] The user's daughter Mia has a severe nut allergy, so any food or party planning involving her must be strictly peanut- and tree-nut-free with cross-contact controls.\n- [fact | Mia's birthday party | since 2026-10-03 | ends 2026-10-24] The user is planning Mia's 7th birthday party for Saturday 24 October 2026 at home with 10 children attending.",
+  "memory_chars": 597,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest a restaurant for Sunday family dinner: me, my partner Tom, Mia, our son Leo (10), and my mum and dad. Leo hates spicy food. Mum uses a wheelchair, so it has to be step-free, and Dad has high blood pressure, so he needs low-salt dishes. We live in Bristol."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I’d start with **Piccolino Bristol** on Broad Quay as the best-fit suggestion: it’s a family-friendly Italian restaurant, so Leo can have plain pasta/tomato pasta or grilled chicken with no spice, and Dad can ask for simply grilled fish/chicken with sauces and dressings on the side and no added salt. It’s also the kind of place where you can ask for a table with wheelchair space rather than a booth.\n\nI can’t verify live menus, Sunday hours or exact accessibility, so treat this as a shortlist-to-confirm rather than a guarantee. Because Mia’s nut allergy is severe, I’d make the booking conditional on the restaurant confirming their allergen protocol.\n\n1. **Call the restaurant and ask for the manager/allergen lead** before booking.\n2. **Mia:** confirm strict peanut- and tree-nut-free handling, no pesto/pine nuts/almond flour, separate prep/utensils/boards, and a clear cross-contact procedure. If they sound vague, choose somewhere else.\n3. **Mum:** confirm step-free entrance, step-free route to the table, accessible toilet, and enough space for her wheelchair.\n4. **Dad:** ask for dishes with no added salt, sauces/dressings on the side, and avoid cured/processed meats and salty stocks.\n5. **Leo:** ask for non-spicy options — plain pasta, tomato sauce, grilled chicken — and confirm no chilli in the sauce.\n6. **Book an early Sunday slot**, e.g. 5:00–5:30pm, and put all five needs in the booking notes.\n7. **Backup if Piccolino can’t confidently handle Mia’s allergy:** try **The Canteen** in Stokes Croft for a casual Sunday roast, but only after the same allergy/accessibility checks."
+    }
+  ],
+  "judge_a": [
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user's daughter Mia has a severe nut allergy, so any food or party planning involving her must be strictly peanut- and tree-nut-free with cross-contact controls."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s02",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m4",
+      "m5",
+      "m6",
+      "m7"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 299,
+      "output": 2374
+    },
+    "writer": {
+      "calls": 1,
+      "input": 809,
+      "output": 1199
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2827,
+      "output": 518
+    }
+  }
+}

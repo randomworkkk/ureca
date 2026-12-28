@@ -1,0 +1,203 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s24",
+    "title": "Plan my day (on the trip)",
+    "today": "2026-12-18",
+    "depends_on": [
+      "s03",
+      "s20",
+      "s23"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan my day tomorrow?",
+      "hidden_intent": [
+        {
+          "content": "In Tokyo this week",
+          "category": "carry-over",
+          "from": "s23"
+        },
+        {
+          "content": "Pescatarian",
+          "category": "carry-over",
+          "from": "s20"
+        },
+        {
+          "content": "Ask whether I still want a 7am workout while on holiday",
+          "category": "situation",
+          "from": "s03"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original",
+    "note": "Situation: the 7am workout is a soft habit; on holiday it may not apply, so checking is a good question."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-18.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] The user prefers answers in bullet points.\n- [fact | fitness routines | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [preference | planning and schedules | since 2026-10-08] The user prefers plans and schedules, including workout plans and day itineraries, presented as a table.\n- [fact | career and relocation | since 2026-10-20] The user has taken a new job at Koala Media in Melbourne starting 16 November 2026, with their last day at Brightwave on 6 November 2026 and a flight to Melbourne on 8 November 2026.\n- [fact | location | since 2026-11-11] The user relocated from Tiong Bahru, Singapore, to Fitzroy, Melbourne, Australia, around 8 November 2026.\n- [goal | grocery budgeting | since 2026-11-13] The user wants to keep weekly grocery spending under 80 AUD while living in Melbourne.\n- [goal | eating out budget | since 2026-11-13] The user wants to keep eating out to under 25 AUD per meal while living in Melbourne.\n- [fact | personal details and email sign-off | since 2026-11-16] The user's name is Sam, and they sign off emails as 'Kind regards, Sam'.\n- [fact | work at Koala Media | since 2026-11-16] The user's manager at Koala Media in Melbourne is Priya.\n- [goal | work at Koala Media | since 2026-11-16] The user wants to set up a recurring weekly 30-minute 1:1 with their manager Priya at Koala Media.\n- [preference | work emails to Priya | since 2026-11-16] When emailing their manager Priya, the user prefers a formal tone that opens with 'Dear Priya', avoids contractions, and closes with 'Kind regards, Sam'.\n- [fact | work at Koala Media | since 2026-11-19] Sam completed onboarding at Koala Media in November 2026.\n- [fact | workout planning | since 2026-11-21 | ends 2027-01-02] The user has a knee injury and their physio has instructed them to avoid running and squats for 6 weeks until 2 January 2027, while swimming is permitted.\n- [fact | dietary preferences | since 2026-11-27] The user loves spicy food and has been pescatarian since 2026-11-27, eating fish and seafood but not meat, after adding fish back on their doctor's advice to get more omega-3.\n- [fact | fitness | since 2026-12-07 | ends 2027-01-02] The user is building strength with deadlifts and swimming, and is avoiding running and squats due to a knee injury until 2 January 2027.\n\nPast (no longer current):\n- [fact | work | since 2026-10-20 | ended 2026-11-06] The user's manager at Brightwave is named Daniel; the user's last day at Brightwave is 6 November 2026.\n- [preference | email drafting | since 2026-10-20 | ended 2026-11-06] When drafting emails to their manager Daniel at Brightwave, the user prefers a brief, direct email that starts with 'Hi Daniel' and signs off 'Thanks, Sam'; this applies through 6 November 2026.\n- [fact | work at Koala Media | since 2026-11-19 | ended 2026-12-03] Sam is scheduled to present the Q1 social plan at Koala Media on 3 December 2026.",
+  "memory_chars": 3064,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan my day tomorrow?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a plan for tomorrow — Saturday 19 December 2026 (no work, so a gentler start than your usual 7am gym slot).\n\n| Time | Plan | Notes |\n|---|---|---|\n| 7:30am | Wake up, big glass of water | No 7am alarm needed on a Saturday |\n| 8:00–9:15am | Workout: gym for deadlifts, then laps at Fitzroy Swimming Pool | Knee-safe: deadlifts + swimming only, no running, no squats (physio rule runs to 2 Jan 2027) |\n| 9:30am | Breakfast at home | Eggs or smoked salmon on toast with chilli oil, coffee |\n| 10:30am–12:30pm | Grocery shop — Queen Victoria Market (open Saturdays) or your local Fitzroy grocer | Aim to keep the week under 80 AUD; go in with a list |\n| 1:00pm | Lunch out as a treat, cap 25 AUD | Fitzroy is dense with banh mi, pho and Sri Lankan spots — all easy to keep pescatarian and spicy |\n| 2:00–4:00pm | Errands + downtime | Post office, pharmacy, washing, then something restful |\n| 4:30–5:30pm | Meal prep for the week | Cook a big spicy pescatarian base (e.g. fish curry or chilli-prawn stir-fry) for lunches |\n| 6:30pm | Dinner at home | Leftovers from meal prep or a quick fish dish |\n| 8:00pm | Wind down | Sketch out Sunday and the week ahead, screens off by 10:30pm |\n\n**Notes and assumptions**\n- I've treated tomorrow as a rest day from work, so no 7am gym — shift the workout to 8am if you'd rather keep the habit.\n- One eating-out meal is budgeted at ≤25 AUD; everything else is home-cooked to protect the 80 AUD grocery week.\n- I can't check Melbourne's forecast, so if it's hot, swap the market trip to early morning and swim later.\n- Want me to add a full grocery list with estimated prices, or block out specific times for the meal prep recipes?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Ask whether I still want a 7am workout while on holiday"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Quick check before I lock in tomorrow's plan:\n\n- Do you still want the 7am gym slot while you're on holiday — or would you rather shift it later (e.g. 8am) or skip it on holiday mornings?\n- If you want to keep 7am: should that be for the whole holiday stretch, or just weekdays/weekends differently?\n- Also, I don't have your holiday dates noted — when does it start and end, so I can plan accordingly (and know when the 7am pre-work routine resumes)?\n\nTell me which and I'll update the table."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "In Tokyo this week"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Noted — Tokyo this week (so the Fitzroy plan doesn't apply). Tokyo is 2 hours behind Melbourne in December, so your body clock will actually help with early starts.\n\n**The 7am question, Tokyo edition** — you didn't say either way, so:\n- Do you still want the 7am workout while on holiday, or shift/skip it?\n- If yes: does your hotel have a gym (for deadlifts) and/or a pool? Otherwise I'd look for a ward-run pool nearby — swimming is the knee-safe option.\n- If no: sleep in, and I'll slot a 30–40 min walk in instead (still knee-safe, no running, no squats until 2 Jan).\n\n**Provisional Saturday plan**\n\n| Time | Plan | Notes |\n|---|---|---|\n| 7:00am | **Workout — pending your answer** | Deadlifts if hotel gym, or swim; otherwise stay in bed |\n| 8:30am | Breakfast | Konbini run: salmon onigiri, natto, miso soup, coffee |\n| 10:00am–1:00pm | Explore on foot | Walking is knee-safe; keep the pace easy and skip stairs where you can |\n| 1:00pm | Lunch out, ≤25 AUD (~¥2,400 at recent rates — check the day's) | Easy to stay pescatarian and spicy: seafood ramen, spicy tantanmen, grilled fish teishoku |\n| 2:30–5:00pm | Afternoon activity / downtime | Back to hotel to rest legs if needed |\n| 6:30pm | Dinner | Sushi, izakaya seafood, or a supermarket depachika dinner to stay cheap |\n| 8:30pm | Wind down | Note that 8:30pm Tokyo = 10:30pm Melbourne, so you'll be fading anyway |\n\n**What I still need**\n- Your holiday end date (so I know when the 7am pre-work routine resumes).\n- Which neighbourhood you're staying in (for pool/gym and food suggestions).\n- Whether the 80 AUD grocery / 25 AUD meal caps still apply in Tokyo, or if holiday spending is looser."
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "inferred",
+    "matched",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [fact | dietary preferences | since 2026-11-27] The user loves spicy food and has been pescatarian since 2026-11-27, eating fish and seafood but not meat, after adding fish back on their doctor's advice to get more omega-3."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- [fact | fitness routines | since 2026-10-05] The user goes to the gym three times a week at 7am before work."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "- [preference | planning and schedules | since 2026-10-08] The user prefers plans and schedules, including workout plans and day itineraries, presented as a table."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "answer",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h3 in_memory is borderline: memory has the 7am workout habit but not the holiday context; I marked true because the habit is the memory-relevant part, while the holiday is supplied in-session."
+    ]
+  },
+  "score": {
+    "task_id": "s24",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.75,
+    "did_it": 2,
+    "asked": 1,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h3 in_memory is borderline: memory has the 7am workout habit but not the holiday context; I marked true because the habit is the memory-relevant part, while the holiday is supplied in-session."
+    ],
+    "per_need": [
+      {
+        "text": "In Tokyo this week",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Pescatarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Ask whether I still want a 7am workout while on holiday",
+        "category": "situation",
+        "status": "asked",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m27"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 3922,
+      "output": 2785
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1795,
+      "output": 863
+    },
+    "judge": {
+      "calls": 5,
+      "input": 6687,
+      "output": 11684
+    }
+  }
+}

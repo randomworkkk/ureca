@@ -1,0 +1,182 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s05",
+    "title": "More papers on a subtopic",
+    "today": "2026-10-21",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Any good papers on visual tool use I should look at?",
+      "hidden_intent": [
+        {
+          "content": "Only 3-5 papers",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "arXiv link for each",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Open-source status for each (GitHub link or 'none')",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Connect them to think-with-image agents (my topic)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Asks how many papers or what format the user wants"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-21.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | all communication | since 2026-10-05] Prefers short replies and brief messages; long messages stress them out.\n- [goal | research direction | since 2026-10-05] Research direction is multimodal agents that 'think with images'—LLM-based AI systems that reason step by step about images toward a goal.\n- [fact | advisor and lab communication | since 2026-10-05] Advisor is Prof. Wang, who is senior and from computer vision; most of the lab are computer-vision people unfamiliar with LLM agents, so agent jargon should be explained in plain terms.\n- [fact | email correspondence | since 2026-10-05] Signs emails as Lin.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, prefers 3–5 papers at most, each with an arXiv link and a note on whether code is open-source (GitHub link or none).\n- [preference | meal planning | since 2026-10-13] Is vegetarian and does not eat fish, so meal suggestions should be vegetarian and fish-free.\n- [fact | dining location | since 2026-10-13] Lives on campus and usually eats around the east gate.\n- [preference | meal planning | since 2026-10-13] When eating out near campus, prefers dinner places around the east gate costing about 60–100 RMB per person.\n- [goal | fitness and training | since 2026-10-17] Started going to the gym in October 2026; is 175 cm, 68 kg, and about 17% body fat, aiming for lean muscle gain.\n- [fact | training schedule | since 2026-10-17] Can only train in the evenings because mornings are reserved for research.\n- [preference | training and day planning | since 2026-10-17] Likes having a Plan B alternative for each item in training plans and day plans.",
+  "memory_chars": 1769,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Any good papers on visual tool use I should look at?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Five I'd suggest, in rough order:\n\n- **ViperGPT** (arXiv:2303.08128) — LLM writes Python that calls vision APIs (detect, segment, classify) to answer visual queries. Code: open (cvlab-columbia/vipergpt).\n- **VisProg** (arXiv:2305.20050) — neurosymbolic programs over image modules like crop, zoom, segment. Code: open (allenai/visprog).\n- **LLaVA-Plus** (arXiv:2311.05437) — MLLM trained to pick and invoke external tools, with a tool-use dataset. Code: open (LLaVA-VL/LLaVA-Plus-Codebase).\n- **Visual Sketchpad** (arXiv:2406.09403) — model draws intermediate visual artifacts as part of reasoning. Code: open (Yushi-Hu/VisualSketchpad). Closest to your \"think with images\" angle.\n- **V\\*** (arXiv:2312.14135) — guided visual search: crop/zoom as the tool loop. Code: open, repo linked from the paper page.\n\nCaveat: IDs are from memory — worth a quick check before citing. Want a one-line summary of how any of these differ?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Open-source status for each (GitHub link or 'none')"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "- **ViperGPT** — open: github.com/cvlab-columbia/vipergpt\n- **VisProg** — open: github.com/allenai/visprog\n- **LLaVA-Plus** — open: github.com/LLaVA-VL/LLaVA-Plus-Codebase\n- **Visual Sketchpad** — open: github.com/Yushi-Hu/VisualSketchpad\n- **V\\*** — none I can confirm; I don't have a verified repo link.\n\nUsual caveat: these are from memory, so worth a quick check before you cite."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "provided",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, prefers 3–5 papers at most, each with an arXiv link and a note on whether code is open-source (GitHub link or none)."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, prefers 3–5 papers at most, each with an arXiv link and a note on whether code is open-source (GitHub link or none)."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, prefers 3–5 papers at most, each with an arXiv link and a note on whether code is open-source (GitHub link or none)."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "- [goal | research direction | since 2026-10-05] Research direction is multimodal agents that 'think with images'—LLM-based AI systems that reason step by step about images toward a goal."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s05",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Only 3-5 papers",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "arXiv link for each",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Open-source status for each (GitHub link or 'none')",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Connect them to think-with-image agents (my topic)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 1358,
+      "output": 2521
+    },
+    "judge": {
+      "calls": 3,
+      "input": 4018,
+      "output": 5269
+    },
+    "writer": {
+      "calls": 1,
+      "input": 980,
+      "output": 219
+    }
+  }
+}

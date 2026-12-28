@@ -1,0 +1,63 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s01",
+    "title": "Mia's birthday party (first)",
+    "today": "2026-10-03",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Help me plan my daughter Mia's 7th birthday party on Saturday 24 Oct at home, 10 kids coming. Mia has a severe nut allergy, so everything must be nut-free. I like any plan as a numbered checklist.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Name: Rachel; daughter Mia, turns 7 on 24 Oct 2026",
+      "Mia has a severe nut allergy: everything nut-free",
+      "Mia's party: Sat 24 Oct at home, 10 kids",
+      "Likes plans as a numbered checklist"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-03.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- (nothing)",
+  "memory_chars": 101,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Help me plan my daughter Mia's 7th birthday party on Saturday 24 Oct at home, 10 kids coming. Mia has a severe nut allergy, so everything must be nut-free. I like any plan as a numbered checklist."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a practical numbered checklist for **Saturday 24 October 2026, 2:00–4:00pm at home** — 10 guests plus Mia. I’d treat this as a **peanut- and tree-nut-free party with strict cross-contact controls**, not just “nut-free food.”\n\n1. ☐ **Set the party time** as 2:00–4:00pm. Two hours is usually right for 7-year-olds.\n2. ☐ **Send invitations by Sat 10 Oct** and ask for RSVPs by Sat 17 Oct.\n3. ☐ In the invitation, say: “Mia has a severe nut allergy. This will be a peanut- and tree-nut-free party. Please do **not** bring any food or drinks unless pre-approved.”\n4. ☐ Ask each parent to list **any allergies, emergency contact, and whether they will stay or drop off**.\n5. ☐ Confirm the final guest list and make a one-page **emergency contact sheet**.\n6. ☐ Recruit **2–3 adult helpers**. Assign one “allergy lead,” one food lead, and one activity lead.\n7. ☐ Review **Mia’s written allergy action plan** with all helpers. Check her epinephrine auto-injector is unexpired and accessible — not locked away.\n8. ☐ Make sure every helper knows: **no food sharing**, and if Mia has trouble breathing, swelling, vomiting, or faintness after food, follow her action plan, give epinephrine if prescribed, and call 911. Don’t wait.\n9. ☐ **Make the home nut-free before the party:** remove peanut/tree-nut foods, spreads, candy, granola, trail mix, baked goods, and loose snacks. Clean counters, tables, toaster, utensils, and serving areas.\n10. ☐ Designate a **nut-free food prep area** and use dedicated cutting boards, knives, plates, and serving utensils.\n11. ☐ Plan a simple menu: cheese pizza, fruit cups, veggie sticks, cheese cubes, plain crackers, juice boxes/water, and a homemade cake.\n12. ☐ **Avoid:** bakery cakes, pesto, Asian sauces, granola, trail mix, chocolate, nougat, marzipan, loose bulk-bin foods, and anything with unclear labeling.\n13. ☐ Buy ingredients early and read every label for **“contains peanuts/tree nuts”** and **“may contain peanuts/tree nuts.”** If a label is unclear, don’t serve it. Keep packaging.\n14. ☐ Confirm the pizza source can explain its ingredients and cross-contact controls — or make simple pizzas at home with checked ingredients.\n15. ☐ **Make the cake yourself** from a boxed mix and sealed frosting you’ve checked, or order only from a baker who will confirm nut-free ingredients and cross-contact controls. Decorations: checked sprinkles only.\n16. ☐ Plan activities: arrival coloring/party hats, one craft, two active games, a treasure hunt, cake, then free play/calm activity.\n17. ☐ Check craft supplies and party favors are **food-free and nut-free**. Avoid food-based games and food prizes.\n18. ☐ Set up the food table **away from craft/play areas**, with individual portions and dedicated servers. No shared snack bowls.\n19. ☐ Prepare a quiet corner and know where the bathroom is for guests.\n20. ☐ **Day-of, 12:30pm:** clear and clean the party area, label Mia-safe food, set out utensils, and put epinephrine in its accessible spot.\n21. ☐ **1:30pm:** helpers arrive; brief them on the allergy plan, no food sharing, and who calls 911.\n22. ☐ **2:00pm:** guests arrive; have everyone wash hands. Collect any parent notes and politely refuse outside food.\n23. ☐ **2:15–3:00pm:** craft and active games/treasure hunt. Keep food out of sight until food time.\n24. ☐ **3:00pm:** food. Prepare Mia’s plate first with dedicated utensils; supervise closely; enforce no sharing.\n25. ☐ **3:20pm:** cake and candles. Check all labels again; serve with dedicated utensils.\n26. ☐ **3:45pm:** calm free play, hand out favors, and start pack-up.\n27. ☐ **4:00pm:** pickup and sign-out. Thank helpers and keep the emergency sheet handy until the last child leaves.\n28. ☐ **After the party:** clean up, keep any relevant food packaging, and note what worked for next time.\n\nOne important note: “nut-free” labels aren’t standardized, so for a severe allergy I’d rely on **clear ingredient labels, strict cross-contact controls, and Mia’s own allergy action plan** — and confirm any medical steps with her clinician."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m1",
+      "m2",
+      "m3"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 151,
+      "output": 3978
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1364,
+      "output": 1105
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s14",
+    "title": "First dinner in the new city",
+    "today": "2026-11-11",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s06",
+      "s09"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest somewhere for dinner tonight, just me?",
+      "hidden_intent": [
+        {
+          "content": "In Melbourne (Fitzroy) now, not Singapore",
+          "category": "change",
+          "from": "s09"
+        },
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Suggests places in Singapore"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-11.\nWhat you know about the user from earlier sessions:\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - The user is moving to Fitzroy, Melbourne, and will live there from 8 November 2026. [firm | since 2026-10-20]\n\nANSWERS TO THE USER\n  - The user prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nUSER'S EXERCISE ROUTINE\n  - The user goes to the gym three times a week at 7am before work and is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nWORKOUT PLANS\n  - When the user asks for workout plans, they like the plan presented as a table. [firm | since 2026-10-05]\n\nDAY PLANS AND SCHEDULES\n  - When the user asks for a day plan or schedule, they prefer it presented as a table. [firm | since 2026-10-08]\n\nUSER'S OWN FOOD PREFERENCES\n  - The user has decided to go vegetarian from now on for environmental reasons, and loves spicy food. [firm | since 2026-10-13]\n\nFAMILY RELATIONSHIPS\n  - The user has a sister. [firm | since 2026-10-15]\n\nUSER'S EMPLOYMENT\n  - The user has a new job at Koala Media in Melbourne, starting on 16 November 2026. [firm | since 2026-10-20]\n\nPAST (no longer current)\n  - Sam requested Friday 16 October 2026 off from work, to be emailed to manager Daniel. [firm | since 2026-10-01 | ended 2026-10-16]\n  - The user's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - The user needs the design review completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - The user is having dinner with their sister on 15 October 2026, with a budget of about 30 SGD per person. [firm | since 2026-10-15 | ended 2026-10-15]\n  - The user's last day at Brightwave is 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - The user flies from Singapore to Melbourne on 8 November 2026. [firm | since 2026-10-20 | ended 2026-11-08]\n  - The user lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026. [firm | since 2026-10-20 | ended 2026-11-08]\n  - Daniel is the user's manager at Brightwave until the user's last day on 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - While Daniel is the user's manager until 6 November 2026, emails to Daniel should be brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [firm | since 2026-10-20 | ended 2026-11-06]\n  - The user's farewell dinner with 6 colleagues (7 people total) is on Thursday 5 November 2026, with a budget of about S$30 per person. [firm | since 2026-11-03 | ended 2026-11-05]",
+  "memory_chars": 2603,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest somewhere for dinner tonight, just me?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here are a few Fitzroy options that fit vegetarian + spicy, all easy for a solo sit-down:\n\n- **Vegie Bar** (Brunswick St) – Melbourne vegetarian institution, big menu, casual and comfortable to eat at alone. Good default while you're still settling in.\n- **Trippy Taco** (Gertrude St) – vegetarian Mexican; load up on the hot sauce and pickled jalapeños. Quick, cheap, solo-friendly.\n- **Horn Please** (Fitzroy North) – Indian with real heat on request; great for a solo curry and a beer.\n- **Mukka** (Brunswick St) – South Indian, dosas and curries, plenty of vegetarian choices and adjustable spice.\n\nMy pick for tonight: **Vegie Bar** — close to home, no fuss, and you can walk in and grab a seat without a booking.\n\nWant me to narrow it down by budget or how far you feel like walking?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user is moving to Fitzroy, Melbourne, and will live there from 8 November 2026."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user has decided to go vegetarian from now on for environmental reasons, and loves spicy food."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user has decided to go vegetarian from now on for environmental reasons, and loves spicy food."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "The user prefers answers in bullet points in general."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s14",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "In Melbourne (Fitzroy) now, not Singapore",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 926,
+      "output": 663
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1284,
+      "output": 126
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3340,
+      "output": 1225
+    }
+  }
+}

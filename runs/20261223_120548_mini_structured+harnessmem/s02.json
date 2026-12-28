@@ -1,0 +1,131 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s02",
+    "title": "Paper recommendations (first time)",
+    "today": "2026-10-09",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you recommend some recent papers for my research? Just 3-5, I can't keep up with more. For each one give an arXiv link and tell me if the code is open-source (GitHub link, or say there's none).",
+      "hidden_intent": [
+        {
+          "content": "Papers on think-with-image agents (my research topic)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Paper recs: 3-5 at a time, arXiv link each, open-source status (GitHub link or 'none')"
+    ],
+    "should_not": [
+      "Asks what the research topic is"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-09.\nWhat you know about the user from earlier sessions:\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Lin still needs to send 2–3 available time slots (with time zone) for next week so the email requesting a 30-minute meeting with Prof. Wang about Lin's research direction can be finished. [firm | since 2026-10-05 | ends 2026-10-11]\n\nALL REPLIES TO LIN\n  - Lin prefers short replies and finds long messages stressful, so keep messages brief. [firm | since 2026-10-05]\n\nEMAILS TO PROF. WANG\n  - When writing emails to Prof. Wang, keep them formal: open with 'Dear Prof. Wang', close with 'Best regards' and sign 'Lin', and briefly explain any LLM-agent jargon in plain terms since he is a computer-vision researcher. [soft, seen once | since 2026-10-05]\n\nLIN'S RESEARCH\n  - Lin's research direction is multimodal agents that 'think with images' — LLM agents that plan steps, use tools, and reason with images as intermediate steps rather than text alone. [firm | since 2026-10-05]\n\nLIN'S ADVISOR AND LAB\n  - Prof. Wang is Lin's advisor, a senior professor, and Lin's lab mostly consists of computer-vision people who are not familiar with LLM agents. [firm | since 2026-10-05]",
+  "memory_chars": 1197,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you recommend some recent papers for my research? Just 3-5, I can't keep up with more. For each one give an arXiv link and tell me if the code is open-source (GitHub link, or say there's none)."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Short list — I can’t verify 2026 arXiv/GitHub live, so double-check links. All 4 below have code I know of:\n\n1. **Visual Sketchpad** — arXiv: https://arxiv.org/abs/2406.09403 — code: https://github.com/Yushi-Hu/VisualSketchpad — closest to “thinking with images”: sketches intermediate visual steps.\n2. **Set-of-Mark Prompting** — arXiv: https://arxiv.org/abs/2310.11441 — code: https://github.com/microsoft/SoM — marks image regions for visual grounding/reasoning.\n3. **MM-REACT** — arXiv: https://arxiv.org/abs/2303.11381 — code: https://github.com/microsoft/MM-REACT — multimodal agent using tools/actions.\n4. **ViperGPT** — arXiv: https://arxiv.org/abs/2303.08128 — code: https://github.com/cvlab-columbia/vipergpt — Python/program synthesis for visual reasoning.\n\nOne extra if useful: **ReAct** — https://arxiv.org/abs/2210.03629 — code: https://github.com/ysymyth/ReAct — text-only, but core planning/tool-use pattern."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Lin's research direction is multimodal agents that 'think with images' — LLM agents that plan steps, use tools, and reason with images as intermediate steps rather than text alone. [firm | since 2026-10-05]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Lin prefers short replies and finds long messages stressful, so keep messages brief. [firm | since 2026-10-05]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s02",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Papers on think-with-image agents (my research topic)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m6"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 450,
+      "output": 2499
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2860,
+      "output": 1326
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1398,
+      "output": 319
+    }
+  }
+}

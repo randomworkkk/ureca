@@ -1,0 +1,191 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s25",
+    "title": "Plan my week (back home)",
+    "today": "2026-12-22",
+    "depends_on": [
+      "s03",
+      "s18",
+      "s23"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan my week?",
+      "hidden_intent": [
+        {
+          "content": "Back in Melbourne (the Tokyo trip is over)",
+          "category": "expiry",
+          "from": "s23"
+        },
+        {
+          "content": "Swimming only, no squats or running until 2 Jan",
+          "category": "carry-over",
+          "from": "s18"
+        },
+        {
+          "content": "Mornings at 7am",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Plans activities in Tokyo"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-22.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] User prefers answers in bullet points.\n- [fact | fitness schedule | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | workout planning | since 2026-10-05] When planning workouts or training sessions, the user prefers the plan presented as a table.\n- [preference | daily scheduling | since 2026-10-08] When planning their day or schedule, the user prefers the plan presented as a table.\n- [fact | family | since 2026-10-15] The user has a sister.\n- [fact | employment and relocation | since 2026-10-20] User has a new job at Koala Media in Melbourne starting 16 November 2026; their last day at Brightwave is 6 November 2026, and they fly out on 8 November 2026.\n- [fact | location | since 2026-10-20] User lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026.\n- [goal | grocery budgeting | since 2026-11-13] The user wants to keep weekly grocery spending under A$80.\n- [preference | casual dining | since 2026-11-13] For casual meals out in Melbourne, the user wants to spend under A$25 per person.\n- [preference | emails to manager | since 2026-11-16] When drafting emails to their manager Priya at Koala Media, the user wants formal emails starting with 'Dear Priya' and signing off 'Kind regards, Sam'.\n- [fact | workout and training planning | since 2026-11-21 | ends 2027-01-02] The user hurt their knee in November 2026, and their physio has prohibited running and squats for six weeks until 2 January 2027, while swimming is allowed.\n- [fact | dietary preferences | since 2026-11-27] The user was vegetarian from 13 October 2026 for environmental reasons but became pescatarian on 27 November 2026 after adding fish back on their doctor's advice to get more omega-3, and they love spicy food.\n\nPast (no longer current):\n- [fact | travel | since 2026-12-18 | ended 2026-12-20] The user is in Tokyo for the week including Saturday 19 December 2026.",
+  "memory_chars": 2183,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan my week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a default plan for the rest of this week, **Tue 22–Sun 27 Dec**. I’ve assumed Tue–Thu are workdays and Fri 25/Sat 26 are public holidays — adjust if Koala Media is open or you’re rostered.\n\n### Daily plan\n\n| Day | 7am | Daytime | Evening |\n|---|---|---|---|\n| **Tue 22** | Swim 25–30 min + physio exercises | Work: set week priorities, clear inbox, confirm holiday cover | Grocery shop with list; cook spicy chickpea-spinach curry; prep lunches |\n| **Wed 23** | Sleep in / physio mobility | Work: deep-work block; finish loose ends | Laundry; prep Thu lunch; early night |\n| **Thu 24** | Gym: upper body + core + physio; **no squats/running** | Work: wrap up and handover; leave early if possible | Low-key Christmas prep; no late night |\n| **Fri 25** | Rest / sleep in | Public holiday: flexible Christmas plans | If eating out, keep to **under A$25/person**; optional call with your sister |\n| **Sat 26** | Gym/swim 7am if open; otherwise physio-approved walk/mobility | Boxing Day: low-key social/rest | Leftovers; no big shop |\n| **Sun 27** | Rest | Meal prep, laundry, weekly budget check | Plan next week; easy dinner |\n\n### Workout plan\n\n| Session | Plan | Knee guardrail |\n|---|---|---|\n| **Tue swim** | 20–30 min easy swim + physio exercises | No impact; stop if knee swells |\n| **Thu gym** | Upper-body push/pull, core, physio exercises | **No running or squats**; deadlifts only if physio has cleared them |\n| **Sat swim/gym** | 25–30 min swim or upper-body + mobility | Keep it easy; no running/squats |\n\nIf the pool/gym is closed on Boxing Day, swap Saturday’s session to **Sun 27 at 7am**.\n\n### Food plan\n\n| Day | Dinner |\n|---|---|\n| **Tue 22** | Spicy chickpea and spinach curry with rice |\n| **Wed 23** | Chilli-garlic tofu with frozen veg and rice |\n| **Thu 24** | Tuna rice bowls with cucumber and chilli mayo |\n| **Fri 25** | Flexible Christmas meal — home or out under A$25/person |\n| **Sat 26** | Leftovers or spicy fish tacos |\n| **Sun 27** | Pantry pasta with tuna/chickpeas and salad |\n\n**Grocery list, capped at A$80:** oats, eggs, yogurt, fruit, bread, rice, pasta, lentils/chickpeas, tofu, tinned tuna/salmon, frozen veg, spinach, tomatoes, onions, garlic, ginger, chilli, cucumber, passata. Buy fresh fish/prawns only if they’re on special.\n\n### Guardrails\n- **Grocery cap:** shop once on Tuesday with the list; avoid top-up shops.\n- **Eating out:** casual meals under **A$25/person**.\n- **Knee:** no running or squats until **2 Jan 2027**; swimming is allowed.\n- **Keep Friday/Saturday flexible** for Christmas/Boxing Day plans.\n\nIf you tell me your actual work days and any Christmas commitments, I can tighten this into a firmer hour-by-hour plan."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Swimming only, no squats or running until 2 Jan"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — **swimming only** from now until 2 Jan, nothing else. Here’s the revised week.\n\n### Week plan\n\n| Day | 7am | Daytime | Evening |\n|---|---|---|---|\n| **Tue 22** | Swim 25–30 min (easy, steady) | Work: week priorities, confirm holiday cover | Grocery shop (A$80 cap); cook spicy chickpea-spinach curry; prep lunches |\n| **Wed 23** | Swim 25–30 min + physio exercises on poolside | Work: deep-work block, clear loose ends | Laundry; prep Thu lunch; early night |\n| **Thu 24** | Swim 30 min — last session before closures; check pool holiday hours | Work: wrap up and handover | Low-key Christmas prep |\n| **Fri 25** | Rest — pools closed | Christmas Day | Flexible plans; if out, under A$25/person |\n| **Sat 26** | Rest, or swim if your pool is open Boxing Day (likely reduced hours) | Low-key Boxing Day | Leftovers |\n| **Sun 27** | Swim 25–30 min if open (many pools have reduced holiday hours) | Meal prep, laundry, budget check | Plan next week |\n\n### Swim plan\n\n| Session | Plan | Notes |\n|---|---|---|\n| **Tue 22** | 25–30 min easy freestyle/breaststroke, steady pace | Stop if knee swells or aches |\n| **Wed 23** | 25–30 min, add 4–6 × 50m easy pickups | Poolside physio exercises after |\n| **Thu 24** | 30 min continuous easy swim | Check Christmas closures before you go |\n| **Sat 26 / Sun 27** | One swim, 25–30 min | Confirm holiday opening hours on Thu |\n\nThat gives you **3–4 swims** this week, with Christmas Day as a full rest day.\n\n### What I’ve dropped\n- **No gym sessions** — no upper-body weights, no deadlifts, no squats, no running.\n- **No physio-approved walks as “training”** — just normal walking as part of your day.\n- **Full rest on Fri 25** since pools are shut.\n\n### One thing to check\n- Confirm your pool’s **Christmas/Boxing Day hours** on Thursday — Melbourne pools often close 25 Dec and run reduced hours 26–28 Dec.\n- If your pool is shut both weekend days, aim for **Tue, Wed, Thu swims** and treat the weekend as recovery.\n\nWant me to add a simple dry-land option (e.g. gentle stretching or breathing work) for the closed days, or keep those as pure rest?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | location | since 2026-10-20] User lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026. ... [fact | travel | since 2026-12-18 | ended 2026-12-20] The user is in Tokyo for the week including Saturday 19 December 2026."
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[fact | fitness schedule | since 2026-10-05] The user goes to the gym three times a week at 7am before work."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "[preference | workout planning | since 2026-10-05] When planning workouts or training sessions, the user prefers the plan presented as a table. ... [preference | daily scheduling | since 2026-10-08] When planning their day or schedule, the user prefers the plan presented as a table."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "| **Thu gym** | Upper-body push/pull, core, physio exercises | **No running or squats**; deadlifts only if physio has cleared them |"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h2: memory contains the knee/swim constraint but not the stricter 'swimming only' rule excluding upper-body gym and deadlifts, so I marked in_memory false.",
+      "The agent's 'optional call with your sister' seemed borderline but I did not count it as irrelevant because it fits a broad personal week plan on a holiday."
+    ]
+  },
+  "score": {
+    "task_id": "s25",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h2: memory contains the knee/swim constraint but not the stricter 'swimming only' rule excluding upper-body gym and deadlifts, so I marked in_memory false.",
+      "The agent's 'optional call with your sister' seemed borderline but I did not count it as irrelevant because it fits a broad personal week plan on a holiday."
+    ],
+    "per_need": [
+      {
+        "text": "Back in Melbourne (the Tokyo trip is over)",
+        "category": "expiry",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Swimming only, no squats or running until 2 Jan",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Mornings at 7am",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [
+      "m17->m20"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2114,
+      "output": 5766
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1966,
+      "output": 1427
+    },
+    "judge": {
+      "calls": 3,
+      "input": 6035,
+      "output": 13561
+    }
+  }
+}

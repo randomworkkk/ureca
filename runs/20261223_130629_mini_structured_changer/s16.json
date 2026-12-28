@@ -1,0 +1,64 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s16",
+    "title": "Email to new manager (first)",
+    "today": "2026-11-16",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "First day! Help me email my new manager Priya to set up a weekly 1:1. She's quite formal: start with 'Dear Priya' and sign off 'Kind regards, Sam'.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "CHANGE: manager is now Priya at Koala Media (Daniel was the old manager)",
+      "Emails to Priya: formal, 'Dear Priya' ... 'Kind regards, Sam'"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-16.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] User prefers answers in bullet points.\n- [preference | emails to manager Daniel | since 2026-10-01] When drafting emails to their manager Daniel, the user wants them brief, starting with 'Hi Daniel' and signing off 'Thanks, Sam'.\n- [fact | fitness schedule | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | workout planning | since 2026-10-05] When planning workouts or training sessions, the user prefers the plan presented as a table.\n- [preference | daily scheduling | since 2026-10-08] When planning their day or schedule, the user prefers the plan presented as a table.\n- [preference | food and meal planning | since 2026-10-13] The user has been vegetarian since 13 October 2026, for environmental reasons, and loves spicy food.\n- [fact | family | since 2026-10-15] The user has a sister.\n- [fact | employment and relocation | since 2026-10-20] User has a new job at Koala Media in Melbourne starting 16 November 2026; their last day at Brightwave is 6 November 2026, and they fly out on 8 November 2026.\n- [fact | location | since 2026-10-20] User lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026.\n- [goal | grocery budgeting | since 2026-11-13] The user wants to keep weekly grocery spending under A$80.\n- [preference | casual dining | since 2026-11-13] For casual meals out in Melbourne, the user wants to spend under A$25 per person.",
+  "memory_chars": 1679,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "First day! Help me email my new manager Priya to set up a weekly 1:1. She's quite formal: start with 'Dear Priya' and sign off 'Kind regards, Sam'."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a draft:\n\n---\n\n**Subject:** Weekly 1:1 — Sam\n\nDear Priya,\n\nThank you for the warm welcome on my first day. I'm keen to set up a regular weekly 1:1 so I can stay aligned with your priorities and get your feedback as I settle in.\n\nWould a recurring 30-minute slot work for you? I'm happy to fit around your calendar — I'm generally free early mornings and on Friday afternoons.\n\nLet me know what suits and I'll send the invite.\n\nKind regards,\nSam\n\n---\n\nA couple of notes:\n- Swap in your actual availability if those times don't match your schedule.\n- If you'd prefer it shorter, you can drop the second sentence of paragraph one."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [],
+    "superseded": [
+      "m2->m16"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 570,
+      "output": 286
+    },
+    "writer": {
+      "calls": 1,
+      "input": 734,
+      "output": 821
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    }
+  }
+}

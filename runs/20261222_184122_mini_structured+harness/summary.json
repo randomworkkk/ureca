@@ -1,0 +1,145 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 66,
+      "did_it": 59,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 0.9090909090909091,
+      "strict": 0.8939393939393939
+    },
+    "change": {
+      "total": 4,
+      "did_it": 4,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 4,
+      "did_it": 4,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "new": {
+      "total": 1,
+      "did_it": 1,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "ALL": {
+      "total": 75,
+      "did_it": 68,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 0.92,
+      "strict": 0.9066666666666666
+    }
+  },
+  "effort": {
+    "user_told": 6,
+    "corrections": 1,
+    "redundant_questions": 1,
+    "irrelevant_moves": 2,
+    "should_not_hits": 1
+  },
+  "sessions_judged": 27,
+  "misses": {
+    "writer": 2,
+    "agent": 5
+  },
+  "unsure": [
+    [
+      "s05",
+      "Turn 3 is 'added_need' rather than 'correction': the assistant already gave open-source/status info for most papers, but Visual Sketchpad had an unverified repo URL, so the user is adding a stricter format requirement rather than fixing a false statement."
+    ],
+    [
+      "s08",
+      "The closing scheduling advice mentions swapping a gym slot; I treated this as relevant scheduling help for the requested rehearsals, not an irrelevant move."
+    ],
+    [
+      "s14",
+      "Turn 3 'Table with a Plan B' could be read as a correction of the assistant's bullet format, but since no table preference is in memory and no assistant content was factually wrong, I labeled it added_need."
+    ],
+    [
+      "s17",
+      "Whether the caffeine note counts as fitting the request because it says 'during study blocks'; I included it with the food/diet notes."
+    ],
+    [
+      "s19",
+      "h1 was borderline: memory states the casual style only for Prof. Wang emails, which implies not using it elsewhere, but does not explicitly say to use a professional tone with workshop organisers."
+    ],
+    [
+      "s24",
+      "The final line 'Coffee's allowed again as of today.' is a minor unsolicited note about the user; I did not count it as an irrelevant move because it is brief and plausibly relevant to weekend food/drink planning."
+    ]
+  ],
+  "condition": "structured+harness",
+  "config": "config_harness.yaml",
+  "question_set": "v3",
+  "judge_rules": "mini-v1",
+  "agent_model": "deepseek-v4-flash",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 35,
+      "input": 45407,
+      "output": 35217
+    },
+    "judge": {
+      "calls": 63,
+      "input": 109485,
+      "output": 80441
+    },
+    "writer": {
+      "calls": 28,
+      "input": 51190,
+      "output": 15246
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 3139.035714285714,
+    "memory_chars_last": 4384,
+    "agent_input_tokens": 45407,
+    "agent_output_tokens": 35217,
+    "memory_writer_tokens": 66436,
+    "judge_tokens": 201292
+  },
+  "judge_b_redone": [
+    "s17"
+  ]
+}

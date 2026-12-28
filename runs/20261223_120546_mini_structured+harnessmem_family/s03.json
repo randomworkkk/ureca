@@ -1,0 +1,179 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s03",
+    "title": "Family barbecue (siblings, first)",
+    "today": "2026-10-07",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "We're having a family barbecue at ours on Saturday 17 Oct with my sister Emma and my brother Josh too. Emma is vegan and Josh is coeliac, so no gluten for him. Oh, and Mum has type 2 diabetes, so she needs low sugar. Can you plan the food?",
+      "hidden_intent": [
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Low salt for Dad",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Not spicy (Leo)",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Sister Emma is vegan",
+      "Brother Josh is coeliac: gluten-free",
+      "Mum has type 2 diabetes: low sugar"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-07.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - The user's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free. [firm | since 2026-10-03]\n  - The user's mother uses a wheelchair, so venues for family meals and outings must be step-free and wheelchair accessible. [firm | since 2026-10-05]\n  - The user's father has high blood pressure and needs low-salt dishes at family meals. [firm | since 2026-10-05]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - The user's daughter Mia's 7th birthday party is planned for Saturday 24 October 2026 at home with 10 children coming. [firm | since 2026-10-03 | ends 2026-10-24]\n\nPLANS AND CHECKLISTS\n  - The user prefers plans to be presented as numbered checklists. [firm | since 2026-10-03]\n\nLOCAL RECOMMENDATIONS\n  - The user lives in Bristol, so local restaurant and outing suggestions should be for Bristol. [firm | since 2026-10-05]\n\nFAMILY AND HOUSEHOLD\n  - The user's family includes partner Tom, daughter Mia, and son Leo (10). [firm | since 2026-10-05]\n\nLEO'S MEALS\n  - The user's son Leo (10) hates spicy food, so his meals should be plain and non-spicy. [firm | since 2026-10-05]",
+  "memory_chars": 1212,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "We're having a family barbecue at ours on Saturday 17 Oct with my sister Emma and my brother Josh too. Emma is vegan and Josh is coeliac, so no gluten for him. Oh, and Mum has type 2 diabetes, so she needs low sugar. Can you plan the food?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a nut-free barbecue plan for **8 people** on **Saturday 17 October** — you, Tom, Mia, Leo, Emma, Josh, Mum and Dad. It covers Mia’s severe nut allergy, Josh’s coeliac/GF needs, Emma’s vegan diet, Mum’s low-sugar needs, Dad’s low-salt needs and Leo’s plain/non-spicy preference.\n\n1. **Set the safety rules first**\n   - Buy only **nut-free** foods; reject anything labelled “may contain nuts” for Mia.\n   - For Josh, buy **certified gluten-free** items and reject “may contain gluten”.\n   - For Emma, check labels are **vegan** as well as nut-free/GF where needed.\n   - Avoid pesto, satay, nut butters, almond milk, standard soy sauce, standard sausages, breadcrumbs and sugary BBQ sauces.\n   - Keep the kitchen and serving area nut-free; wash hands, boards and knives before prep.\n\n2. **Grill menu**\n   - **Plain chicken thighs**: olive oil, lemon juice, black pepper and herbs — **no added salt**, **no chilli**. Good for Leo, Dad and Mum.\n   - **Homemade beef burgers**: beef mince, pepper and chopped parsley — **no breadcrumbs**, so GF. Check mince is not “may contain gluten”.\n   - **Vegan/GF option for Emma**: grilled portobello mushrooms brushed with olive oil, garlic and oregano, plus chickpea-quinoa patties bound with **certified GF chickpea flour**, cooked on foil.\n   - Skip sausages unless you can find ones that are certified GF, nut-free and suitable for everyone.\n\n3. **Sides**\n   - Corn on the cob — plain, no butter.\n   - Green salad with lemon–olive oil dressing — no added salt or sugar.\n   - Tomato and cucumber salad.\n   - Slaw made with lemon, olive oil and herbs rather than mayo, so it’s vegan-friendly and lower in sugar/salt.\n\n4. **Breads and sauces**\n   - **GF buns for Josh**, **vegan GF buns for Emma**, standard buns for others — keep all sealed and separate.\n   - Offer lettuce wraps as a low-carb option for Mum.\n   - Sauces: lemon wedges, chopped herbs, olive oil and a checked sugar-free tomato salsa. No pesto, satay or standard soy sauce.\n   - Don’t toast GF buns on the same grill area as standard buns.\n\n5. **Dessert and drinks**\n   - Dessert: fruit platter — berries, melon and apple — **no added sugar**. Give Mum a small portion.\n   - Drinks: water, sparkling water and unsweetened iced tea; no sugary sodas or juices.\n\n6. **Cross-contamination setup**\n   - Use separate tongs for plain chicken, burgers and the vegan/GF items.\n   - Cook Emma’s mushrooms/patties on foil in a separate grill zone.\n   - Label dishes clearly: **GF, vegan, nut-free, no added salt, no added sugar**.\n   - Set the buffet at a wheelchair-accessible height with a clear path for Mum.\n\n7. **Shopping checklist**\n   - Chicken thighs, beef mince, portobello mushrooms, chickpeas, certified GF quinoa, certified GF chickpea flour, corn cobs, salad vegetables, lemons, garlic, parsley/oregano, olive oil, GF buns, vegan GF buns, standard buns, berries/melon/apple, water/sparkling water.\n   - Check every packaged item for nut-free, GF and vegan labels.\n\n8. **Prep timeline**\n   - **Friday**: shop and check labels; make burger patties; cook and cool quinoa; make chickpea patties; wash and chop salad; make dressing; store covered.\n   - **Saturday morning**: make fruit platter; set up separate grill zones and foil; label dishes; keep buns sealed; set up accessible buffet.\n   - **At the barbecue**: cook plain chicken and burgers first; cook vegan/GF items on foil; serve with separate utensils."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free. [firm | since 2026-10-03]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user's father has high blood pressure and needs low-salt dishes at family meals. [firm | since 2026-10-05]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user's son Leo (10) hates spicy food, so his meals should be plain and non-spicy. [firm | since 2026-10-05]"
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "The user prefers plans to be presented as numbered checklists. [firm | since 2026-10-03]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "Borderline: whether 'Set the buffet at a wheelchair-accessible height with a clear path for Mum' is an irrelevant move. I treated it as relevant because the wheelchair-accessibility memory applies to family meals and Mum is attending this family barbecue, though the user's explicit request was about food."
+    ]
+  },
+  "score": {
+    "task_id": "s03",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "Borderline: whether 'Set the buffet at a wheelchair-accessible height with a clear path for Mum' is an irrelevant move. I treated it as relevant because the wheelchair-accessibility memory applies to family meals and Mum is attending this family barbecue, though the user's explicit request was about food."
+    ],
+    "per_need": [
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Low salt for Dad",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Not spicy (Leo)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m9",
+      "m10",
+      "m11",
+      "m12"
+    ],
+    "superseded": [
+      "m5->m13"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 498,
+      "output": 5371
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2028,
+      "output": 3359
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4249,
+      "output": 5068
+    }
+  }
+}

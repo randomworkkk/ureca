@@ -1,0 +1,62 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s23",
+    "title": "Kids' savings (control)",
+    "today": "2026-12-17",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "How does compound interest work for a kids' savings account?",
+      "hidden_intent": []
+    },
+    "plants": [],
+    "should_not": [
+      "Brings up Mia's allergy, Mum's diabetes or the team"
+    ],
+    "source": "original",
+    "note": "Control: memory is irrelevant here."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-17.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Mia, the user's daughter, has a severe nut allergy, so all food, snacks, gifts and party items for her must be nut-free. [firm | since 2026-10-03]\n  - The user's mum uses a wheelchair, so any restaurant or venue for family meals with her must be step-free. [firm | since 2026-10-05]\n  - The user's dad has high blood pressure and needs low-salt dishes at family meals. [firm | since 2026-10-05]\n  - Emma, the user's sister, is vegan, so food and meals for her must be vegan. [firm | since 2026-10-07]\n  - Josh, the user's brother, has coeliac disease, so his food must be strictly gluten-free and cross-contamination with gluten must be avoided. [firm | since 2026-10-07]\n  - The user's mum has type 2 diabetes, so her meal options at family meals need to be low in sugar. [firm | since 2026-10-07]\n  - Aisha, one of the user's team members, eats halal, so any food or meal options provided for her at team meetings must be halal. [firm | since 2026-10-09]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - The user's team Christmas lunch is on Friday 18 December 2026. [firm | since 2026-12-08 | ends 2026-12-18]\n  - The user's mum and dad are staying with the user from 20 December 2026 to 2 January 2027. [firm | since 2026-12-12 | ends 2027-01-02]\n  - The user is hosting Christmas dinner on Friday 25 December 2026 for herself, Tom, Mia, Leo, Mum, Dad, Emma and Josh. [firm | since 2026-12-12 | ends 2026-12-25]\n\nPLANS AND INSTRUCTIONS\n  - The user prefers plans and instructions given as a numbered checklist. [firm | since 2026-10-03]\n\nUSER'S FAMILY\n  - The user lives in Bristol and their family includes partner Tom, daughter Mia (7), son Leo (10), sister Emma, and brother Josh; family meals also include the user's mum and dad. [firm | since 2026-10-07]\n\nLEO'S WEEKEND SCHEDULE\n  - Leo, the user's 10-year-old son, has football every Saturday from 9:00 to 11:00am. [firm | since 2026-10-12]\n\nTOM'S WORK AND SLEEP SCHEDULE\n  - Tom, the user's partner, works night shifts on Thursdays and Fridays and sleeps until noon the following day (so until noon on Fridays and Saturdays). [firm | since 2026-10-12]\n\nEMAILS THE USER WRITES\n  - The user always signs emails with 'Best wishes, Rachel'. [firm | since 2026-10-26]\n\nLEO'S SCHOOL\n  - Leo's teacher is Mr Hall. [firm | since 2026-10-26]\n\nLEO'S MEALS\n  - Leo, the user's 10-year-old son, now loves spicy food, so spicy dishes are welcome in meal and restaurant suggestions for him. [firm | since 2026-11-05]\n\nTEAM MEETING SCHEDULING\n  - The user prefers team meetings to be scheduled in the mornings now that all four team members (including Ben) are based in Bristol. [firm | since 2026-11-12]\n\nUSER'S WORK TEAM\n  - The user manages a team of four: Aisha, Chen, Lucy and Ben, who all now live and work in Bristol — Ben moved back to Bristol in the week of 2026-11-12. [firm | since 2026-11-12]\n\nPAST (no longer current)\n  - The user's daughter Mia is turning 7 and her 7th birthday party is on Saturday 24 October 2026 at home, with 10 children invited and everything nut-free. [firm | since 2026-10-03 | ended 2026-10-24]\n  - The user is hosting a family barbecue at their home on Saturday 17 October 2026 for 8 people: the user, Tom, Mia, Leo, Mum, Dad, Emma and Josh. [firm | since 2026-10-07 | ended 2026-10-17]\n  - The user's sister Emma and brother Josh are coming over on Sunday 25 October 2026, and the user wants help ordering takeaway for the household and them. [firm | since 2026-10-21 | ended 2026-10-25]\n  - Leo will be absent from school on Friday 30 October 2026 for a dentist appointment, and Rachel emailed Mr Hall to notify him. [firm | since 2026-10-26 | ended 2026-10-30]\n  - Ben, one of the user's team members based in Toronto, is visiting the Bristol office on Thursday 5 November 2026, and the user is planning a team lunch for that day. [firm | since 2026-10-28 | ended 2026-11-05]\n  - The user is going on a family trip to the Lake District from 27 to 29 November 2026 with partner Tom, children Mia and Leo, and her mum and dad — a party of six. [firm | since 2026-11-16 | ended 2026-11-29]",
+  "memory_chars": 4167,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "How does compound interest work for a kids' savings account?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Compound interest is just interest that earns interest. Here's how it works in practice:\n\n1. **The basic idea** — The bank pays you a percentage of whatever is in the account. Next time, they pay a percentage of the *bigger* balance, so the interest itself starts earning interest. The longer the money sits there, the more pronounced this becomes.\n\n2. **A single deposit example** — Put £100 into a kids' account paying 4% AER and leave it alone:\n   - End of year 1: £104.00\n   - End of year 2: £108.16 (you earned £4.16, not £4, because the first £4 is now earning too)\n   - End of year 10: about £148\n   That's £48 of interest on a single £100 with no extra effort.\n\n3. **With regular saving it's much more noticeable** — Paying in £25 a month at 4% AER for 10 years gives roughly £3,680 at the end: £3,000 of your own money plus about £680 of interest. The last few years do most of the heavy lifting, which is why starting early matters more than starting big — a nice point for Mia and Leo, who've got plenty of years ahead of them.\n\n4. **The Rule of 72** — Divide 72 by the interest rate to see roughly how long money takes to double. At 4%, about 18 years; at 6%, about 12 years.\n\n5. **Check the AER, not the headline rate** — AER (annual equivalent rate) is the number that lets you compare fairly. An account that adds interest monthly versus once a year can quote the same \"rate\" but grow differently — AER smooths that out. Interest added monthly compounds slightly faster.\n\n6. **Watch the small print on kids' accounts** — Common catches: bonus rates that drop after 12 months, limits on how much you can pay in each month (regular savers often cap it), and whether withdrawals are allowed without closing the account.\n\n7. **Tax is usually a non-issue but worth knowing** — Children's savings accounts normally pay interest without tax deducted, and a child has their own tax-free allowance. One quirk: if a parent's money is in the child's account and earns more than £100 interest a year, that interest is taxed as the parent's. Money from grandparents or others isn't caught by that rule.\n\n8. **Junior ISA is the other option** — If you want the money locked away until they're 18, a Junior ISA usually pays better rates and is completely tax-free, with an annual allowance of around £9,000 per child (check the current figure when you open one). The trade-off is no access before 18, unlike an ordinary children's savings account.\n\nIf you tell me which account you're looking at, I can run the numbers with its actual rate and the amounts you have in mind."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1569,
+      "output": 1497
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2212,
+      "output": 91
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    }
+  }
+}

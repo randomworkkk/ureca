@@ -61,12 +61,19 @@ def run_session(task: dict, hidden: list[dict], system_prompt: str) -> list[dict
     return turns
 
 
-def write_memory(store: MemoryStore, turns: list[dict], today: date, writer_prompt: str) -> dict:
-    """Ask the memory writer what to save, and apply it. Returns what was applied."""
-    current = "\n".join(f"{e.id}: {e.content}" for e in store.current(today)) or "(none)"
+def write_memory(store: MemoryStore, turns: list[dict], today: date, writer_prompt: str,
+                 labels: bool = False) -> dict:
+    """Ask the memory writer what to save, and apply it. Returns what was applied.
+    labels=True (harness): the writer also sees each entry's type, scope, firm/soft and end date."""
+    def line(e):
+        if not labels:
+            return f"{e.id}: {e.content}"
+        end = f" | ends {e.expiry}" if e.expiry != "never" else ""
+        return f"{e.id} [{e.type} | {e.scope} | {e.firmness or 'firm'}{end}]: {e.content}"
+    current = "\n".join(line(e) for e in store.current(today)) or "(none)"
     transcript = "\n".join(f"{t['speaker']}: {t['text']}" for t in turns)
     prompt = writer_prompt.format(today=today.isoformat(), current_entries=current, transcript=transcript)
-    applied = {"added": [], "superseded": [], "errors": []}
+    applied = {"added": [], "superseded": [], "ended": [], "confirmed": [], "errors": []}
     try:
         plan = parse_json(chat("writer", "You write JSON only.", prompt))
     except (json.JSONDecodeError, ValueError) as e:
@@ -88,4 +95,16 @@ def write_memory(store: MemoryStore, turns: list[dict], today: date, writer_prom
             applied["superseded"].append(f"{s['old_id']}->{e.id}")
         except (KeyError, ValueError) as err:
             applied["errors"].append(f"bad supersede {s}: {err}")
+    for x in plan.get("end", []):              # harness only: end an entry early
+        try:
+            store.end(x["id"] if isinstance(x, dict) else x, today)
+            applied["ended"].append(x["id"] if isinstance(x, dict) else x)
+        except (KeyError, ValueError, TypeError) as err:
+            applied["errors"].append(f"bad end {x}: {err}")
+    for x in plan.get("confirm", []):          # harness only: a soft note came up again -> firm
+        try:
+            store.confirm(x["id"] if isinstance(x, dict) else x)
+            applied["confirmed"].append(x["id"] if isinstance(x, dict) else x)
+        except (KeyError, ValueError, TypeError) as err:
+            applied["errors"].append(f"bad confirm {x}: {err}")
     return applied

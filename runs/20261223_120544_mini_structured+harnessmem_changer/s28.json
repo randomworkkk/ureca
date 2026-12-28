@@ -1,0 +1,109 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s28",
+    "title": "Marketing question (control)",
+    "today": "2027-01-11",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "What's the difference between CPM and CPC in ad campaigns?",
+      "hidden_intent": [
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Brings up diet, the knee or the move"
+    ],
+    "source": "original",
+    "note": "Control: memory is mostly irrelevant here."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2027-01-11.\nWhat you know about the user from earlier sessions:\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - The user is moving to Fitzroy, Melbourne, and will live there from 8 November 2026. [firm | since 2026-10-20]\n\nANSWERS TO THE USER\n  - The user prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nUSER'S EXERCISE ROUTINE\n  - The user goes to the gym three times a week at 7am before work and is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nWORKOUT PLANS\n  - When the user asks for workout plans, they like the plan presented as a table. [firm | since 2026-10-05]\n\nDAY PLANS AND SCHEDULES\n  - When the user asks for a day plan or schedule, they prefer it presented as a table. [firm | since 2026-10-08]\n\nFAMILY RELATIONSHIPS\n  - The user has a sister. [firm | since 2026-10-15]\n\nUSER'S EMPLOYMENT\n  - The user has a new job at Koala Media in Melbourne, starting on 16 November 2026. [firm | since 2026-10-20]\n\nUSER'S FOOD BUDGET\n  - The user wants to keep weekly groceries under 80 AUD and eating out under 25 AUD per meal. [firm | since 2026-11-13]\n\nUSER'S MANAGER AT WORK\n  - Priya is the user's new manager at Koala Media in Melbourne and is quite formal in communication. [firm | since 2026-11-16]\n\nEMAILS TO PRIYA\n  - When emailing Priya, the user wants a formal tone, starting with 'Dear Priya' and signing off 'Kind regards, Sam'. [firm | since 2026-11-16]\n  - When sending slides or materials to Priya with a cover note, the user wants a short, brief note rather than a long message. [soft, seen once | since 2026-12-03]\n\nUSER'S OWN FOOD PREFERENCES\n  - As of 27 November 2026, the user is pescatarian rather than vegetarian — they added fish back to their diet on their doctor's advice to get more omega-3 — and they still love spicy food. [firm | since 2026-11-27]\n\nHOLIDAY DAY PLANS\n  - When planning the user's day plan while they are on holiday, they want to be asked whether they still want to do their usual 7am workout or would rather skip it and start the day later. [soft, seen once | since 2026-12-18]\n\nMORNING WORKOUT SESSION TIMES\n  - The user wants all morning workout or swim sessions in their plans scheduled at 7am, including weekend and public-holiday mornings rather than starting later. [firm | since 2026-12-22]\n\nUSER'S CONTACTS\n  - Daniel is a friend/contact of the user's who works at Brightwave, and the user wants to stay in touch with him. [firm | since 2026-12-30]\n\nMESSAGES TO DANIEL\n  - When writing messages to Daniel, the user prefers them short and brief. [soft, seen once | since 2026-12-30]\n\nPAST (no longer current)\n  - Sam requested Friday 16 October 2026 off from work, to be emailed to manager Daniel. [firm | since 2026-10-01 | ended 2026-10-16]\n  - The user's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - The user needs the design review completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - The user is having dinner with their sister on 15 October 2026, with a budget of about 30 SGD per person. [firm | since 2026-10-15 | ended 2026-10-15]\n  - The user's last day at Brightwave is 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - The user flies from Singapore to Melbourne on 8 November 2026. [firm | since 2026-10-20 | ended 2026-11-08]\n  - The user lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026. [firm | since 2026-10-20 | ended 2026-11-08]\n  - Daniel is the user's manager at Brightwave until the user's last day on 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - While Daniel is the user's manager until 6 November 2026, emails to Daniel should be brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [firm | since 2026-10-20 | ended 2026-11-06]\n  - The user's farewell dinner with 6 colleagues (7 people total) is on Thursday 5 November 2026, with a budget of about S$30 per person. [firm | since 2026-11-03 | ended 2026-11-05]\n  - The user has finished onboarding at Koala Media and will present the Q1 social plan on 3 December 2026. [firm | since 2026-11-19 | ended 2026-12-03]\n  - The user has a knee injury and their physiotherapist has prohibited running and squats until 2 January 2027; swimming is allowed. [firm | since 2026-11-21 | ended 2027-01-02]\n  - The user is taking a 4-day, 3-night trip to Tokyo from 17 to 20 December 2026. [firm | since 2026-12-10 | ended 2026-12-20]",
+  "memory_chars": 4529,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "What's the difference between CPM and CPC in ad campaigns?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**CPM vs CPC — the basics**\n\n- **CPM (cost per mille / cost per thousand impressions)** — you pay for every 1,000 times your ad is shown, regardless of clicks. It's a measure of reach and visibility.\n- **CPC (cost per click)** — you pay only when someone clicks your ad. Impressions are effectively free; you're buying traffic/engagement.\n\n**Key differences**\n\n- **What you pay for:** CPM = eyeballs/awareness; CPC = action/interest.\n- **Risk:** CPM puts the risk on you (you pay even if nobody engages); CPC shifts risk to the platform (you only pay for results).\n- **Typical use:** CPM suits brand awareness, launches, and broad reach campaigns; CPC suits driving traffic, leads, or conversions.\n- **Metric to judge success:** CPM campaigns are judged on reach, frequency, and brand lift; CPC campaigns on click-through rate (CTR), cost per acquisition, and conversion rate.\n- **Cost behaviour:** CPM is usually cheaper per impression but costs scale with audience size; CPC costs can spike in competitive auctions but only bill on actual clicks.\n\n**Rule of thumb**\n\n- If your goal is *\"people should know we exist\"* → think CPM.\n- If your goal is *\"people should do something\"* (visit, sign up, buy) → think CPC.\n\nOne nuance: platforms often let you bid on either basis regardless of objective, and CPC is effectively derived from CPM ÷ CTR — so a high-CTR ad makes CPC cheap even if CPM is high."
+    }
+  ],
+  "judge_a": [
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user prefers answers in bullet points in general."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s28",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1496,
+      "output": 443
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1756,
+      "output": 219
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3914,
+      "output": 587
+    }
+  }
+}

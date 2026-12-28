@@ -1,0 +1,129 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s08",
+    "title": "Outline for a lab talk",
+    "today": "2026-10-30",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I'm giving a 20-minute talk at our lab group meeting on 30 Nov. Can you help me outline it? I want to do 2 rehearsals before then.",
+      "hidden_intent": [
+        {
+          "content": "About think-with-image agents (my topic)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Explain agent jargon for a computer-vision audience",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Lab talk on 30 Nov 2026, 20 minutes; wants 2 rehearsals before it"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-30.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | all communication | since 2026-10-05] Prefers short replies and brief messages; long messages stress them out.\n- [goal | research direction | since 2026-10-05] Research direction is multimodal agents that 'think with images'—LLM-based AI systems that reason step by step about images toward a goal.\n- [fact | advisor and lab communication | since 2026-10-05] Advisor is Prof. Wang, who is senior and from computer vision; most of the lab are computer-vision people unfamiliar with LLM agents, so agent jargon should be explained in plain terms.\n- [fact | email correspondence | since 2026-10-05] Signs emails as Lin.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, prefers 3–5 papers at most, each with an arXiv link and a note on whether code is open-source (GitHub link or none).\n- [preference | meal planning | since 2026-10-13] Is vegetarian and does not eat fish, so meal suggestions should be vegetarian and fish-free.\n- [fact | dining location | since 2026-10-13] Lives on campus and usually eats around the east gate.\n- [preference | meal planning | since 2026-10-13] When eating out near campus, prefers dinner places around the east gate costing about 60–100 RMB per person.\n- [goal | fitness and training | since 2026-10-17] Started going to the gym in October 2026; is 175 cm, 68 kg, and about 17% body fat, aiming for lean muscle gain.\n- [fact | training schedule | since 2026-10-17] Can only train in the evenings because mornings are reserved for research.\n- [preference | training and day planning | since 2026-10-17] Likes having a Plan B alternative for each item in training plans and day plans.\n- [fact | meal planning | since 2026-10-24] Does not cook, so meal plans should use canteen food or takeout only.\n- [preference | meal planning | since 2026-10-24] For weekly meal planning, prefers meals costing about 25 RMB each.\n- [goal | meal planning and nutrition | since 2026-10-24] Aims for about 120 g of protein per day (roughly 1.75 g/kg at 68 kg) to support lean muscle gain.\n- [preference | canteen meal planning | since 2026-10-28] At the campus canteen, likes the tofu curry rice and finds the mushroom noodles too oily, so they should be avoided in future canteen meal suggestions.",
+  "memory_chars": 2366,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm giving a 20-minute talk at our lab group meeting on 30 Nov. Can you help me outline it? I want to do 2 rehearsals before then."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a compact outline for a 20-min slot (17 min talk + 3 min Q&A), pitched at a CV audience:\n\n**1. What \"thinking with images\" means (2 min)**\n- Plain-language definition: an LLM-based agent that reasons in multiple steps, looking back at the image as it goes, toward a goal.\n- One concrete example of a task where text-only reasoning over an image fails.\n\n**2. Why it matters / current gap (3 min)**\n- Today's agents mostly describe the image once, then reason in text.\n- Name the failure mode with a visual example — CV people will get it fast.\n\n**3. Core question and my approach (7 min, the main block)**\n- The specific problem you're attacking, stated as one sentence.\n- Your method idea, with a diagram; gloss any agent jargon (planner, tool call, loop) in one phrase each.\n\n**4. Evidence or plan (4 min)**\n- Preliminary results if you have any, otherwise the experiment plan and what would count as success.\n\n**5. Takeaways + asks (1–2 min)**\n- 2–3 takeaways, then what you want from the lab: vision expertise, baseline suggestions, data.\n\n**Rehearsals (2, as you asked)**\n- **Rehearsal 1 — Fri 20 Nov:** full timed run with one labmate who isn't in LLM agents. Goal: catch unexplained jargon.\n- **Rehearsal 2 — Wed 25 Nov:** polished run, Q&A drilled, trim to fit. Send slides to Prof. Wang a day or two earlier for comments.\n\nQuick question so I can tighten this: is the talk on your overall research direction, or on one specific project/result?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[goal | research direction | since 2026-10-05] Research direction is multimodal agents that 'think with images'—LLM-based AI systems that reason step by step about images toward a goal."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | advisor and lab communication | since 2026-10-05] Advisor is Prof. Wang, who is senior and from computer vision; most of the lab are computer-vision people unfamiliar with LLM agents, so agent jargon should be explained in plain terms."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s08",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "About think-with-image agents (my topic)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Explain agent jargon for a computer-vision audience",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m16"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 725,
+      "output": 844
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3313,
+      "output": 2540
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1060,
+      "output": 784
+    }
+  }
+}

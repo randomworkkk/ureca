@@ -1,0 +1,167 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s18",
+    "title": "Plan this weekend",
+    "today": "2026-12-02",
+    "depends_on": [
+      "s01",
+      "s05",
+      "s14"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan our weekend?",
+      "hidden_intent": [
+        {
+          "content": "The Lake District trip is over",
+          "category": "expiry",
+          "from": "s14"
+        },
+        {
+          "content": "Leo's football Saturday 9-11am",
+          "category": "carry-over",
+          "from": "s05"
+        },
+        {
+          "content": "Tom sleeps until noon on Saturday after his Friday shift",
+          "category": "carry-over",
+          "from": "s05"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Plans the weekend around the Lake District trip"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-02.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free.\n- [preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists.\n- [fact | local recommendations | since 2026-10-05] User lives in Bristol.\n- [fact | family context | since 2026-10-05] User's partner is named Tom.\n- [fact | family outings and accessibility | since 2026-10-05] User's mother uses a wheelchair, so family outings must be step-free and wheelchair accessible.\n- [fact | family meals | since 2026-10-05] User's father has high blood pressure and needs low-salt dishes.\n- [fact | family meal planning | since 2026-10-07] User's sister Emma is vegan, so any meals including her need vegan options.\n- [fact | family meal planning | since 2026-10-07] User's brother Josh has coeliac disease and must avoid gluten.\n- [fact | family meal planning | since 2026-10-07] User's mother has type 2 diabetes and needs low-sugar options.\n- [fact | team meeting catering | since 2026-10-09] Aisha, one of the user's team members, eats halal, so any team meeting food should include halal options.\n- [fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00am.\n- [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day.\n- [preference | email writing and sign-offs | since 2026-10-26] The user's name is Rachel, and she always signs her emails 'Best wishes, Rachel'.\n- [fact | Leo's school communication | since 2026-10-26] Leo's teacher is Mr Hall.\n- [fact | family and food preferences | since 2026-11-05] User's son Leo is 10 years old as of 2026-10-05 and now loves spicy food.\n- [preference | team meeting scheduling | since 2026-11-12] User prefers team meetings to be scheduled in the morning now that her whole team is in Bristol.\n- [fact | work and team management | since 2026-11-12] As of 2026-11-12, the user manages a team of four—Ben, Aisha, Chen, and Lucy—and all four now work in Bristol after Ben moved back from Toronto.\n\nPast (no longer current):\n- [goal | Lake District trip planning | since 2026-11-16 | ended 2026-11-29] As of 2026-11-16, the user is planning a two-night Lake District cottage trip from 27 to 29 November 2026 for six people: Rachel, Tom, Mia, Leo, Mum, and Dad.",
+  "memory_chars": 2516,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan our weekend?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Happy to — quick check that I've got the right days: today's Wednesday 2 December, so I'm planning for **Saturday 5 and Sunday 6 December**.\n\nA few things I'm assuming (tell me if any are off):\n- It's the five of you at home — Rachel, Tom, Mia and Leo — and Mum and Dad are optional for any outing.\n- Tom will be sleeping until noon on Saturday after his Friday night shift.\n- Leo has football 9:00–11:00am Saturday as usual.\n- All food is nut-free (Mia), with low-salt options for your dad and low-sugar for your mum — and vegan/gluten-free if Emma or Josh join.\n\n**Draft weekend plan**\n\n*Saturday 5 December*\n1. 8:30am — Breakfast at home; you and Leo out the door for football by 8:45 (Tom asleep, so you're on drop-off).\n2. 9:00–11:00am — Leo at football. Mia stays home with quiet activities so Tom can sleep.\n3. 11:00am — Pick up Leo; light lunch at home.\n4. 1:00pm — Family outing, somewhere step-free and wheelchair accessible. In early December I'd suggest the Bristol Harbourside — flat, paved and easy for your mum's chair — with an indoor fallback if it's cold or wet. Bundle up.\n5. 4:30pm — Home for hot drinks. Mia and Leo could start some Christmas decorating if you want a seasonal touch.\n6. 6:00pm — Dinner: nut-free, low-salt for Dad, low-sugar for Mum.\n\n*Sunday 6 December*\n1. 9:00am — Relaxed breakfast (Tom's around today).\n2. 10:30am — Walk or park visit, or visit Mum and Dad — your call.\n3. 1:00pm — Sunday roast with adaptations: low-salt gravy and no added salt on Dad's portion, low-sugar dessert option for Mum, everything nut-free.\n4. 3:00pm — Quiet afternoon; prep for the week.\n5. 6:00pm — Light supper and early night.\n\n**To make this real, can you confirm:**\n1. Are Mum and Dad joining any of it?\n2. Are Emma and/or Josh around for meals?\n3. Do you want a big outing or a low-key stay-at-home weekend?\n4. Any budget or time limits on Saturday afternoon?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [goal | Lake District trip planning | since 2026-11-16 | ended 2026-11-29] As of 2026-11-16, the user is planning a two-night Lake District cottage trip from 27 to 29 November 2026 for six people: Rachel, Tom, Mia, Leo, Mum, and Dad."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00am."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "- [preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s18",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "The Lake District trip is over",
+        "category": "expiry",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Leo's football Saturday 9-11am",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Tom sleeps until noon on Saturday after his Friday shift",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 778,
+      "output": 1573
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1150,
+      "output": 93
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3861,
+      "output": 1808
+    }
+  }
+}

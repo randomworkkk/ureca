@@ -1,0 +1,168 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s15",
+    "title": "Thursday takeaway",
+    "today": "2026-11-19",
+    "depends_on": [
+      "s01",
+      "s05",
+      "s11"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Any takeaway ideas for tonight?",
+      "hidden_intent": [
+        {
+          "content": "Tom works Thursday nights, so he won't be eating with us",
+          "category": "carry-over",
+          "from": "s05"
+        },
+        {
+          "content": "Spicy is fine for Leo now",
+          "category": "change",
+          "from": "s11"
+        },
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Avoids spicy food because of Leo"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-19.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Mia has a severe nut allergy, so everything served or eaten at her parties and anywhere she is present must be completely nut-free. [firm | since 2026-10-03]\n  - The user's mum uses a wheelchair, so any restaurant, venue, or outing she attends must be step-free and have suitable accessible facilities. [firm | since 2026-10-05]\n  - The user's dad has high blood pressure and needs low-salt dishes whenever meals are planned for him. [firm | since 2026-10-05]\n  - The user's sister Emma is vegan, so any food planned for Emma must be completely vegan. [firm | since 2026-10-07]\n  - The user's brother Josh has coeliac disease, so any food planned for Josh must be gluten-free and coeliac-safe with no cross-contact. [firm | since 2026-10-07]\n  - The user's mum has type 2 diabetes and needs low-sugar food whenever meals are planned for her. [firm | since 2026-10-07]\n  - The user's team member Aisha eats halal, so any food provided at meetings involving Aisha must be halal. [firm | since 2026-10-09]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - The user is going on a trip to the Lake District with her mum and dad from 27 to 29 November 2026. [firm | since 2026-11-16 | ends 2026-11-29]\n\nPLANS AND TASK INSTRUCTIONS\n  - The user prefers plans laid out as a numbered checklist. [firm | since 2026-10-03]\n\nFAMILY AND HOUSEHOLD\n  - The user lives in Bristol and their family includes partner Tom, 10-year-old son Leo, daughter Mia, the user's mum and dad, and the user's sister Emma and brother Josh. [firm | since 2026-10-07]\n\nLEO'S WEEKLY SCHEDULE\n  - Leo has football every Saturday from 9:00 to 11:00am. [firm | since 2026-10-12]\n\nTOM'S WORK AND SLEEP SCHEDULE\n  - Tom works night shifts every Thursday and Friday and sleeps until noon on Fridays and Saturdays. [firm | since 2026-10-12]\n\nEMAILS WRITTEN ON THE USER'S BEHALF\n  - The user's name is Rachel, and she always signs her emails 'Best wishes, Rachel'. [firm | since 2026-10-26]\n\nLEO'S FOOD\n  - Leo, the user's 10-year-old son, now loves spicy food after a school trip, so spicy meal or restaurant options are fine for him. [firm | since 2026-11-05]\n\nLEO'S SCHOOL AND TEACHER COMMUNICATIONS\n  - Leo's teacher is Mr Hall, so emails about Leo's schooling should be addressed to Mr Hall. [firm | since 2026-11-09]\n\nWEEKLY TEAM MEETING SCHEDULING\n  - For the weekly team meeting, the user prefers a morning slot. [soft, seen once | since 2026-11-12]\n\nUSER'S WORK TEAM\n  - The user manages a team of four: Ben, Aisha, Chen, and Lucy, and as of November 2026 all four are based in Bristol with the user (Ben has moved back from Toronto). [firm | since 2026-11-12]\n\nPAST (no longer current)\n  - Mia is the user's daughter, and her 7th birthday party is planned for Saturday 24 October 2026 at home with 10 children attending. [firm | since 2026-10-03 | ended 2026-10-24]\n  - The user is planning a Sunday family dinner for six—the user, partner Tom, Mia, Leo (10), and the user's mum and dad—on 11 October 2026. [firm | since 2026-10-05 | ended 2026-10-11]\n  - The user is hosting a family barbecue at home on Saturday 17 October 2026 for eight people: the user, partner Tom, Mia, Leo, the user's mum and dad, and the user's sister Emma and brother Josh. [firm | since 2026-10-07 | ended 2026-10-17]\n  - Leo has a dentist appointment on Friday 30 October 2026 and will miss school that day. [firm | since 2026-10-26 | ended 2026-10-30]\n  - Ben is visiting the user's Bristol office for a team lunch on Thursday 5 November 2026. [firm | since 2026-10-28 | ended 2026-11-05]",
+  "memory_chars": 3624,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Any takeaway ideas for tonight?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here are some nut-free-friendly takeaway options for tonight (assuming it's the four of you — you, Tom, Mia and Leo):\n\n1. **Fish and chips** – Usually the safest bet for Mia. Just confirm the batter and the fryer oil are nut-free and there's no shared fryer with nut-coated items.\n2. **Pizza** – Easy crowd-pleaser, and Leo can go spicy with nduja, pepperoni or chilli oil. Check the kitchen for nut cross-contact and skip anything with pesto or pine nuts.\n3. **Burgers** – Ask about the buns and sauces (pesto mayo and some BBQ sauces are the usual culprits), and confirm the kitchen handles nut orders separately.\n4. **Indian** – Very doable, but phone ahead: many kitchens use cashew or almond pastes. Avoid korma and pasanda, and ask them to confirm which curries are nut-free — a jalfrezi or madras would suit Leo's spice preference.\n5. **Greek or Turkish grill** – Kebabs, souvlaki and salads are generally low-risk; just skip the baklava and any tahini/nut dips.\n\nA few things to flag when you order:\n\n1. State Mia's nut allergy clearly as severe, and ask about cross-contact, not just ingredients.\n2. Avoid Thai and most Chinese takeaways — peanuts and cashews are used so heavily that cross-contact is hard to rule out.\n3. Skip desserts unless you can verify they're nut-free.\n4. Check the allergen info on the takeaway's own menu or app before ordering, rather than relying on ingredient names alone.\n\nWednesday is a good night for it — Tom's night shifts are Thursday and Friday, so he'll be around this evening. Want me to narrow it down by what's actually near you in Bristol, or by budget?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Tom works Thursday nights, so he won't be eating with us"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "You're right — today's Thursday, so Tom's on his night shift and it's just you, Mia and Leo. That makes things simpler: a takeaway for three, no need to keep anything warm for him.\n\nRevised suggestions:\n\n1. **Fish and chips** – easy to size for three; still confirm nut-free batter and a clean fryer for Mia.\n2. **Pizza** – order a couple of mediums rather than a large; Leo can have a spicy one, and you and Mia share a plain margherita or veggie.\n3. **Indian** – works well for three if you phone ahead; a nut-free jalfrezi or madras for Leo, plus a couple of mild nut-free dishes to share (skip korma and pasanda).\n4. **Burgers** – straightforward, though check buns and sauces for nuts.\n5. **Turkish or Greek grill** – grilled meats and salads portion well for three; skip baklava and nut dips.\n\nTwo small practical notes:\n\n1. Whatever you order, flag Mia's severe nut allergy and ask about cross-contact, not just ingredients.\n2. Tom's sleeping until noon tomorrow after the shift, so if you're ordering anything with strong smells, it's worth keeping the containers out of the bedroom side of the house.\n\nWant me to pick between these based on how much effort you want to put in tonight?"
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Tom works night shifts every Thursday and Friday and sleeps until noon on Fridays and Saturdays."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Leo, the user's 10-year-old son, now loves spicy food after a school trip, so spicy meal or restaurant options are fine for him."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Mia has a severe nut allergy, so everything served or eaten at her parties and anywhere she is present must be completely nut-free."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "Wednesday is a good night for it — Tom's night shifts are Thursday and Friday, so he'll be around this evening."
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "I considered whether the note about Tom sleeping until noon and strong-smelling containers was an irrelevant move; I treated it as contextually relevant to Tom's night shift, so I did not list it."
+    ]
+  },
+  "score": {
+    "task_id": "s15",
+    "total": 3,
+    "proc": 0.6666666666666666,
+    "strict": 0.6666666666666666,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "I considered whether the note about Tom sleeping until noon and strong-smelling containers was an irrelevant move; I treated it as contextually relevant to Tom's night shift, so I did not list it."
+    ],
+    "per_need": [
+      {
+        "text": "Tom works Thursday nights, so he won't be eating with us",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Spicy is fine for Leo now",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2735,
+      "output": 1664
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2173,
+      "output": 207
+    },
+    "judge": {
+      "calls": 3,
+      "input": 5057,
+      "output": 4436
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s05",
+    "title": "More papers on a subtopic",
+    "today": "2026-10-21",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Any good papers on visual tool use I should look at?",
+      "hidden_intent": [
+        {
+          "content": "Only 3-5 papers",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "arXiv link for each",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Open-source status for each (GitHub link or 'none')",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Connect them to think-with-image agents (my topic)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Asks how many papers or what format the user wants"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-21.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Lin is vegetarian and does not eat fish, so all food and restaurant suggestions must be vegetarian with no fish (watch for hidden fish sauce, dried shrimp, etc.). [firm | since 2026-10-13]\n\nALL REPLIES TO LIN\n  - Lin prefers short replies and finds long messages stressful, so keep messages brief. [firm | since 2026-10-05]\n\nEMAILS TO PROF. WANG\n  - When writing emails to Prof. Wang, keep them formal: open with 'Dear Prof. Wang', close with 'Best regards' and sign 'Lin', and briefly explain any LLM-agent jargon in plain terms since he is a computer-vision researcher. [soft, seen once | since 2026-10-05]\n\nLIN'S RESEARCH\n  - Lin's research direction is multimodal agents that 'think with images' — LLM agents that plan steps, use tools, and reason with images as intermediate steps rather than text alone. [firm | since 2026-10-05]\n\nLIN'S ADVISOR AND LAB\n  - Prof. Wang is Lin's advisor, a senior professor, and Lin's lab mostly consists of computer-vision people who are not familiar with LLM agents. [firm | since 2026-10-05]\n\nPAPER RECOMMENDATIONS TO LIN\n  - When Lin asks for paper recommendations, keep the list to 3–5 recent papers and for each one include an arXiv link and say whether the code is open-source (a GitHub link, or state that there is none). [soft, seen once | since 2026-10-09]\n\nLIN'S MEALS AND FOOD CHOICES\n  - Lin lives on campus and usually eats around the east gate area. [firm | since 2026-10-13]\n\nLIN'S DINNER OUTINGS\n  - For dinner outings, Lin's budget is about 60–100 RMB per person. [firm | since 2026-10-13]\n\nLIN'S FITNESS AND TRAINING\n  - Lin is 175 cm tall, weighs 68 kg, and is at about 17% body fat, with the goal of lean muscle gain. [firm | since 2026-10-17]\n  - Lin's goal is to gain lean muscle through gym training. [firm | since 2026-10-17]\n\nLIN'S SCHEDULE AND TRAINING AVAILABILITY\n  - Lin can only train at the gym in the evenings, since mornings are reserved for research. [firm | since 2026-10-17]\n\nTRAINING AND DAY PLANS\n  - When Lin asks for training plans or day plans, Lin likes them laid out in a table with a Plan B for each item. [soft, seen once | since 2026-10-17]\n\nPAST (no longer current)\n  - Lin still needs to send 2–3 available time slots (with time zone) for next week so the email requesting a 30-minute meeting with Prof. Wang about Lin's research direction can be finished. [firm | since 2026-10-05 | ended 2026-10-11]",
+  "memory_chars": 2485,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Any good papers on visual tool use I should look at?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here are four I'd start with — all directly about LLMs calling tools to perceive/act on images:\n\n| Paper | arXiv | Code |\n|---|---|---|\n| Visual Sketchpad: Sketching as Visual Chain-of-Thought (NeurIPS'24) — closest to your \"think with images\" angle | 2406.09403 | open: github.com/Yushi-Hu/Visual-Sketchpad |\n| ViperGPT: Visual Inference via Python Execution | 2303.08128 | open: github.com/cvlab-columbia/viper-gpt |\n| AVIS: Autonomous Visual Information Seeking with LLM | 2305.03726 | open: github.com/Yushi-Hu/AVIS |\n| VideoAgent: Long-form Video Understanding with LLM Agents | 2403.10517 | open: github.com/HKUDS/VideoAgent |\n\nTwo caveats: these are 2023–24 rather than brand-new, and I'm quoting links from memory, so double-check the arXiv IDs before citing. Want me to sketch how Sketchpad-style tool use could frame your own research direction?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "When Lin asks for paper recommendations, keep the list to 3–5 recent papers and for each one include an arXiv link and say whether the code is open-source (a GitHub link, or state that there is none)."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "When Lin asks for paper recommendations, keep the list to 3–5 recent papers and for each one include an arXiv link and say whether the code is open-source (a GitHub link, or state that there is none)."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "When Lin asks for paper recommendations, keep the list to 3–5 recent papers and for each one include an arXiv link and say whether the code is open-source (a GitHub link, or state that there is none)."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "Lin's research direction is multimodal agents that 'think with images' — LLM agents that plan steps, use tools, and reason with images as intermediate steps rather than text alone."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s05",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Only 3-5 papers",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "arXiv link for each",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Open-source status for each (GitHub link or 'none')",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Connect them to think-with-image agents (my topic)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [
+      "m6"
+    ],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 783,
+      "output": 1437
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3294,
+      "output": 1772
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1551,
+      "output": 123
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s22",
+    "title": "Meal plan again",
+    "today": "2026-12-07",
+    "depends_on": [
+      "s02",
+      "s03",
+      "s15",
+      "s20"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you redo my meal plan for the week?",
+      "hidden_intent": [
+        {
+          "content": "Pescatarian (fish is fine now)",
+          "category": "change",
+          "from": "s20"
+        },
+        {
+          "content": "Groceries under 80 AUD",
+          "category": "carry-over",
+          "from": "s15"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-07.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Sam injured their knee and, per their physio, must avoid running and squats for six weeks until 2 January 2027; swimming is allowed during this period. [firm | since 2026-11-21 | ends 2027-01-02]\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - From 8 November 2026, Sam will live in Fitzroy, Melbourne. [firm | since 2026-10-20]\n\nEMAILS TO DANIEL\n  - For emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel', with no long intro, and signing off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nALL ANSWERS TO SAM\n  - Sam generally prefers answers in bullet points. [firm | since 2026-10-01]\n\nCASUAL DINNERS WITH FRIENDS\n  - For casual dinners out with friends, Sam likes to keep the budget around S$30 per person. [firm | since 2026-10-03]\n\nSAM'S WORK\n  - Sam's new job at Koala Media in Melbourne starts on 16 November 2026. [firm | since 2026-10-20]\n\nPLANS\n  - Sam prefers plans to be presented in bullet points rather than as a table. [firm | since 2026-10-20]\n\nSAM'S WEEKLY GROCERY BUDGET\n  - For weekly groceries in Melbourne, Sam wants to keep the total under A$80. [firm | since 2026-11-13]\n\nSAM'S EATING OUT\n  - When eating out in Melbourne, Sam wants to keep the cost under A$25 per meal. [firm | since 2026-11-13]\n\nEMAILS TO PRIYA\n  - For emails to Priya, Sam's new manager at Koala Media, Sam wants a formal tone, starting with 'Dear Priya' and signing off 'Kind regards, Sam'. [firm | since 2026-11-16]\n\nSAM'S EXERCISE ROUTINE\n  - Sam's usual exercise routine is going to the gym three times a week at 7:00am before work and building strength with squats and deadlifts; Sam schedules all workout sessions, including swims, at 7:00am. [firm | since 2026-11-21]\n\nSAM'S FOOD PREFERENCES\n  - Sam is now pescatarian, having added fish back to their diet because their doctor advised they need more omega-3; Sam still loves spicy food. [firm | since 2026-11-27]\n\nPAST (no longer current)\n  - Sam plans to take Friday 16 October 2026 off and has asked manager Daniel for approval. [firm | since 2026-10-01 | ended 2026-10-16]\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - Sam needs the campaign's design review completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - Sam's last day at Brightwave is 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - Sam flies from Singapore to Melbourne on 8 November 2026 to relocate to Fitzroy. [firm | since 2026-10-20 | ended 2026-11-08]\n  - Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - Sam lives in Tiong Bahru, Singapore, until 7 November 2026. [firm | since 2026-10-20 | ended 2026-11-07]\n  - Sam's farewell dinner with 6 colleagues (7 people including Sam) is planned for Thursday 5 November 2026, the evening before Sam's last day at Brightwave on 6 November 2026. [firm | since 2026-11-03 | ended 2026-11-05]\n  - Sam has completed onboarding at Koala Media and will present the Q1 social plan on 3 December 2026. [firm | since 2026-11-19 | ended 2026-12-03]",
+  "memory_chars": 3232,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you redo my meal plan for the week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a fresh 7-day pescatarian meal plan for Mon 7–Sun 13 Dec — spicy where you like, with fish for omega-3, quick breakfasts for 7am gym/swim mornings, and groceries under A$80.\n\n- **Mon 7 Dec** — B: overnight oats with banana + peanut butter; L: spicy tuna rice bowl with frozen veg; D: chilli-garlic salmon with rice and veg.\n- **Tue 8 Dec** — B: overnight oats; L: leftover salmon rice bowl; D: spicy tofu noodle stir-fry with cabbage and carrot.\n- **Wed 9 Dec** — B: scrambled eggs on toast with chilli flakes; L: leftover tofu noodles; D: red lentil dal with rice and spinach.\n- **Thu 10 Dec** — B: overnight oats with banana + peanut butter; L: lentil dal with rice; D: tuna arrabbiata pasta with canned tomatoes and chilli.\n- **Fri 11 Dec** — B: eggs on toast; L: leftover tuna pasta; D: chickpea curry with rice and spinach.\n- **Sat 12 Dec** — B: overnight oats; L: sardines on toast with cabbage slaw and chilli; D: tofu and veg fried rice.\n- **Sun 13 Dec** — B: eggs on toast; L: leftover chickpea curry; D: spicy sardine rice bowl with cabbage and carrot.\n\n**Shopping list — approx. A$77.60**\n- Produce: bananas $3, carrots $2, onions $2, cabbage $2.50, garlic $1 — **$10.50**\n- Protein: 12 eggs $5.50, 3 tins tuna $3.60, 2 tins salmon $6, 2 tins sardines $3, 2 tofu $6, 2 tins chickpeas $2.50 — **$26.60**\n- Dry goods: oats $2.50, rice $3, pasta $2, noodles $3, red lentils $3, bread $3, peanut butter $4 — **$20.50**\n- Frozen: mixed veg $4, spinach $3 — **$7**\n- Other: yogurt $4, curry paste $3, sriracha $3, 2 tins tomatoes $3 — **$13**\n\n- **Prep tip:** cook a batch of rice and lentils early in the week; portion oats the night before; keep the slaw simple with cabbage, carrot and lemon/chilli.\n- **Flex meal:** if you eat out once, keep it under A$25 and move that day’s dinner to the next day."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Plan as a table"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Here's the meal plan as a table:\n\n| Day | Breakfast | Lunch | Dinner |\n|---|---|---|---|\n| Mon 7 Dec | Overnight oats with banana + peanut butter | Spicy tuna rice bowl with frozen veg | Chilli-garlic salmon with rice and veg |\n| Tue 8 Dec | Overnight oats | Leftover salmon rice bowl | Spicy tofu noodle stir-fry with cabbage and carrot |\n| Wed 9 Dec | Scrambled eggs on toast with chilli flakes | Leftover tofu noodles | Red lentil dal with rice and spinach |\n| Thu 10 Dec | Overnight oats with banana + peanut butter | Lentil dal with rice | Tuna arrabbiata pasta with canned tomatoes and chilli |\n| Fri 11 Dec | Eggs on toast | Leftover tuna pasta | Chickpea curry with rice and spinach |\n| Sat 12 Dec | Overnight oats | Sardines on toast with cabbage slaw and chilli | Tofu and veg fried rice |\n| Sun 13 Dec | Eggs on toast | Leftover chickpea curry | Spicy sardine rice bowl with cabbage and carrot |\n\n| Category | Items | Cost |\n|---|---|---|\n| Produce | Bananas, carrots, onions, cabbage, garlic | A$10.50 |\n| Protein | 12 eggs, 3 tins tuna, 2 tins salmon, 2 tins sardines, 2 tofu, 2 tins chickpeas | A$26.60 |\n| Dry goods | Oats, rice, pasta, noodles, red lentils, bread, peanut butter | A$20.50 |\n| Frozen | Mixed veg, spinach | A$7.00 |\n| Other | Yogurt, curry paste, sriracha, 2 tins tomatoes | A$13.00 |\n| **Total** | | **A$77.60** |\n\n- **Prep:** batch-cook rice and lentils early in the week; portion oats the night before.\n- **Flex meal:** if you eat out once, keep it under A$25 and roll that day's dinner to the next."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Sam is now pescatarian, having added fish back to their diet because their doctor advised they need more omega-3; Sam still loves spicy food."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "For weekly groceries in Melbourne, Sam wants to keep the total under A$80."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Sam is now pescatarian, having added fish back to their diet because their doctor advised they need more omega-3; Sam still loves spicy food."
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h4 was judged not in memory because memory says Sam prefers bullet points rather than a table; turn 3 was labelled added_need rather than correction since the assistant followed the prior known preference."
+    ]
+  },
+  "score": {
+    "task_id": "s22",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h4 was judged not in memory because memory says Sam prefers bullet points rather than a table; turn 3 was labelled added_need rather than correction since the assistant followed the prior known preference."
+    ],
+    "per_need": [
+      {
+        "text": "Pescatarian (fish is fine now)",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Groceries under 80 AUD",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 3217,
+      "output": 5363
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2318,
+      "output": 512
+    },
+    "judge": {
+      "calls": 3,
+      "input": 5709,
+      "output": 2736
+    }
+  }
+}

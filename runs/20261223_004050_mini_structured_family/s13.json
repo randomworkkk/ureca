@@ -1,0 +1,65 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s13",
+    "title": "Ben moves back (set-up)",
+    "today": "2026-11-12",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Ben has moved back to Bristol this week, so the whole team is in one city now. Can you suggest a new weekly meeting time? Mornings would be nice now.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "CHANGE: Ben now lives in Bristol (replaces Toronto); whole team in one city"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-12.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free.\n- [preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists.\n- [fact | local recommendations | since 2026-10-05] User lives in Bristol.\n- [fact | family context | since 2026-10-05] User's partner is named Tom.\n- [fact | family outings and accessibility | since 2026-10-05] User's mother uses a wheelchair, so family outings must be step-free and wheelchair accessible.\n- [fact | family meals | since 2026-10-05] User's father has high blood pressure and needs low-salt dishes.\n- [fact | family meal planning | since 2026-10-07] User's sister Emma is vegan, so any meals including her need vegan options.\n- [fact | family meal planning | since 2026-10-07] User's brother Josh has coeliac disease and must avoid gluten.\n- [fact | family meal planning | since 2026-10-07] User's mother has type 2 diabetes and needs low-sugar options.\n- [fact | work/team management | since 2026-10-09] The user manages a team of four: Ben, who works from Toronto, and Aisha, Chen, and Lucy, who work in Bristol.\n- [fact | team meeting catering | since 2026-10-09] Aisha, one of the user's team members, eats halal, so any team meeting food should include halal options.\n- [fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00am.\n- [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day.\n- [preference | email writing and sign-offs | since 2026-10-26] The user's name is Rachel, and she always signs her emails 'Best wishes, Rachel'.\n- [fact | Leo's school communication | since 2026-10-26] Leo's teacher is Mr Hall.\n- [fact | family and food preferences | since 2026-11-05] User's son Leo is 10 years old as of 2026-10-05 and now loves spicy food.",
+  "memory_chars": 2057,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Ben has moved back to Bristol this week, so the whole team is in one city now. Can you suggest a new weekly meeting time? Mornings would be nice now."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I’d suggest **Tuesday mornings, 10:00–10:30am**, starting next week.\n\n1. **Why Tuesday 10am:** it avoids the Monday-morning catch-up crush and gives Ben a little time to settle into the Bristol office.\n2. **Time zone:** no longer an issue now that Ben is in Bristol, so the whole team can meet in person or on the same local time.\n3. **Keep it short:** 30 minutes weekly is usually enough for a team check-in.\n4. **Check first:** confirm Aisha, Chen, Lucy and Ben don’t have a standing Tuesday 10am conflict.\n5. **Fallback:** if Tuesday doesn’t work, try **Wednesday 10:00–10:30am** or **Thursday 10:00–10:30am**.\n\nBest wishes, Rachel"
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m18"
+    ],
+    "superseded": [
+      "m11->m19"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 677,
+      "output": 445
+    },
+    "writer": {
+      "calls": 1,
+      "input": 799,
+      "output": 637
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    }
+  }
+}

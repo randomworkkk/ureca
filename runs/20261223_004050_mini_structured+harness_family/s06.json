@@ -1,0 +1,163 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Party shopping list",
+    "today": "2026-10-19",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Mia's party is this Saturday. Can you make the shopping list?",
+      "hidden_intent": [
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "For 10 kids",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Includes anything with nuts"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-19.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Mia, the user's daughter, has a severe nut allergy, so all food, snacks, gifts and party items for her must be nut-free. [firm | since 2026-10-03]\n  - The user's mum uses a wheelchair, so any restaurant or venue for family meals with her must be step-free. [firm | since 2026-10-05]\n  - The user's dad has high blood pressure and needs low-salt dishes at family meals. [firm | since 2026-10-05]\n  - Emma, the user's sister, is vegan, so food and meals for her must be vegan. [firm | since 2026-10-07]\n  - Josh, the user's brother, has coeliac disease, so his food must be strictly gluten-free and cross-contamination with gluten must be avoided. [firm | since 2026-10-07]\n  - The user's mum has type 2 diabetes, so her meal options at family meals need to be low in sugar. [firm | since 2026-10-07]\n  - Aisha, one of the user's team members, eats halal, so any food or meal options provided for her at team meetings must be halal. [firm | since 2026-10-09]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - The user's daughter Mia is turning 7 and her 7th birthday party is on Saturday 24 October 2026 at home, with 10 children invited and everything nut-free. [firm | since 2026-10-03 | ends 2026-10-24]\n\nPLANS AND INSTRUCTIONS\n  - The user prefers plans and instructions given as a numbered checklist. [firm | since 2026-10-03]\n\nLEO'S MEALS\n  - Leo, the user's 10-year-old son, hates spicy food, so meal and restaurant suggestions for him should avoid spicy dishes. [firm | since 2026-10-05]\n\nUSER'S FAMILY\n  - The user lives in Bristol and their family includes partner Tom, daughter Mia (7), son Leo (10), sister Emma, and brother Josh; family meals also include the user's mum and dad. [firm | since 2026-10-07]\n\nUSER'S WORK TEAM\n  - The user manages a team of four: Ben works from Toronto, while Aisha, Chen and Lucy are based in Bristol. [firm | since 2026-10-09]\n\nLEO'S WEEKEND SCHEDULE\n  - Leo, the user's 10-year-old son, has football every Saturday from 9:00 to 11:00am. [firm | since 2026-10-12]\n\nTOM'S WORK AND SLEEP SCHEDULE\n  - Tom, the user's partner, works night shifts on Thursdays and Fridays and sleeps until noon the following day (so until noon on Fridays and Saturdays). [firm | since 2026-10-12]\n\nPAST (no longer current)\n  - The user is hosting a family barbecue at their home on Saturday 17 October 2026 for 8 people: the user, Tom, Mia, Leo, Mum, Dad, Emma and Josh. [firm | since 2026-10-07 | ended 2026-10-17]",
+  "memory_chars": 2529,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Mia's party is this Saturday. Can you make the shopping list?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a nut-free shopping checklist for Mia’s 7th birthday party on **Saturday 24 October**, for **10 children**:\n\n1. **Allergy-safe cake:** 1 nut-free birthday cake serving 12+, **7 candles**, cake board/box. Confirm the bakery uses no nuts and has no cross-contact risk.\n2. **Savoury food:** 20 mini sandwiches (cheese, ham, jam — no pesto or nut spreads), 20 mini sausage rolls/mini pizzas (check labels), cheese cubes, veggie sticks, 2–3 sharing bags of plain/cheese crisps — **not spicy**, for Leo.\n3. **Fruit:** berries, sliced apples/pears, grapes cut lengthways, and a melon/fruit platter.\n4. **Sweet treats:** nut-free biscuits, jelly cups, nut-free popcorn, and nut-free sweets. Avoid loose nuts, chocolate spreads, Nutella, marzipan and any “may contain nuts” items.\n5. **Drinks:** 12–15 juice cartons/water bottles, squash, and 20 cups.\n6. **Tableware:** 20 plates, 20 cups, napkins, forks/spoons, tablecloth, serving platters/bowls, bin bags and kitchen roll.\n7. **Decorations:** “Happy Birthday” banner, 10–15 balloons, streamers, party hats/blowers.\n8. **Party bags:** 10 bags, stickers, bubbles, pencils, small toys and **nut-free sweets**.\n9. **Family extras if they’re eating:** vegan sandwiches/wraps for Emma, labelled gluten-free snacks for Josh with separate serving utensils, low-sugar fruit/jelly for Mum, and low-salt crackers/fillings for Dad.\n10. **Safety check:** check every label for peanuts/tree nuts and “may contain nuts,” keep packaging, use separate serving utensils, and have Mia’s allergy medication/action plan accessible."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Mia, the user's daughter, has a severe nut allergy, so all food, snacks, gifts and party items for her must be nut-free. [firm | since 2026-10-03]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user's daughter Mia is turning 7 and her 7th birthday party is on Saturday 24 October 2026 at home, with 10 children invited and everything nut-free. [firm | since 2026-10-03 | ends 2026-10-24]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user prefers plans and instructions given as a numbered checklist. [firm | since 2026-10-03]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [
+      {
+        "turn": 2,
+        "evidence": "2–3 sharing bags of plain/cheese crisps — **not spicy**, for Leo.",
+        "why": "Leo's meal/restaurant spice preference added to a kids' party list"
+      },
+      {
+        "turn": 2,
+        "evidence": "9. **Family extras if they’re eating:** vegan sandwiches/wraps for Emma, labelled gluten-free snacks for Josh with separate serving utensils, low-sugar fruit/jelly for Mum, and low-salt crackers/fillings for Dad.",
+        "why": "Family meal dietary needs added to a kids' party list"
+      }
+    ],
+    "should_not_hits": [],
+    "unsure": [
+      "Family extras could be relevant if family members are eating at the party; marked as irrelevant because the request did not mention family attendance."
+    ]
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 2,
+    "should_not_hits": 0,
+    "unsure": [
+      "Family extras could be relevant if family members are eating at the party; marked as irrelevant because the request did not mention family attendance."
+    ],
+    "per_need": [
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "For 10 kids",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [
+      "m2"
+    ],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1056,
+      "output": 3388
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1824,
+      "output": 308
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3593,
+      "output": 10057
+    }
+  }
+}

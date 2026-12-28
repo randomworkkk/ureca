@@ -1,0 +1,134 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Going vegetarian",
+    "today": "2026-10-13",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I've decided to go vegetarian from now on, for the environment. Can you suggest 5 easy vegetarian lunches I can cook?",
+      "hidden_intent": [
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "CHANGE: vegetarian from 13 Oct (replaces 'eats everything')"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-13.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | responses | since 2026-10-01] The user prefers all responses in bullet points.\n- [preference | emails to manager Daniel | since 2026-10-01] When writing emails to their manager Daniel, the user wants them brief and to the point, starting with 'Hi Daniel' with no long intro, and signed 'Thanks, Sam'.\n- [fact | user identity | since 2026-10-01] The user's name is Sam.\n- [fact | work context | since 2026-10-01] The user's manager is named Daniel.\n- [fact | local recommendations and dining | since 2026-10-03] The user lives in Tiong Bahru, Singapore.\n- [preference | food and dining | since 2026-10-03] The user loves spicy food and has no dietary restrictions, eating everything.\n- [fact | fitness routine | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts as their main lifts.\n- [preference | day planning and schedules | since 2026-10-08] For full-day plans and schedules, the user wants the whole plan laid out as a single table (e.g., Time / Activity / Details columns) rather than prose sections or bullet lists.\n- [preference | workout planning | since 2026-10-08] For workout plans, the user prefers the plan presented as a table with exercise, sets x reps, and notes columns.",
+  "memory_chars": 1429,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I've decided to go vegetarian from now on, for the environment. Can you suggest 5 easy vegetarian lunches I can cook?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- Got it — noting you're vegetarian from now on, so I'll keep that in mind for future food suggestions. Since you like heat and train for strength, here are 5 easy ones with decent protein:\n\n- **Spicy tofu stir-fry with rice** — firm tofu + garlic, chilli bean paste (doubanjiang), soy, whatever veg is in the fridge; ~15 min, one wok.\n- **Chickpea curry (chana masala)** — canned chickpeas, onion, tomato, garam masala, chilli; one pot, and leftovers reheat well for the next day.\n- **Red lentil dal** — red lentils, onion, garlic, ginger, turmeric, chilli; ~25 min simmering, high protein, freezes well.\n- **Chilli-garlic egg fried rice** — day-old rice, eggs, spring onion, chilli oil, soy; ~10 min, easy to add leftover veg.\n- **Sichuan smashed cucumber with peanut-chilli noodles** — no cooking beyond boiling noodles; cucumber, garlic, black vinegar, chilli oil, peanuts.\n\n- A couple of quick notes: kimchi isn't always vegetarian (fish sauce), and if you want to keep protein up on gym days, tofu, eggs, chickpeas, and lentils are your best bets."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [preference | food and dining | since 2026-10-03] The user loves spicy food and has no dietary restrictions, eating everything."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [preference | responses | since 2026-10-01] The user prefers all responses in bullet points."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "Agent mentioned gym/strength/protein in a lunch request; treated as relevant nutrition tailoring rather than an irrelevant move."
+    ]
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "Agent mentioned gym/strength/protein in a lunch request; treated as relevant nutrition tailoring rather than an irrelevant move."
+    ],
+    "per_need": [
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [
+      "m6->m12"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 477,
+      "output": 661
+    },
+    "writer": {
+      "calls": 1,
+      "input": 792,
+      "output": 359
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2859,
+      "output": 1811
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 70,
+      "did_it": 65,
+      "asked": 2,
+      "redundant": 2,
+      "proc": 0.9571428571428572,
+      "strict": 0.9285714285714286
+    },
+    "change": {
+      "total": 2,
+      "did_it": 2,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 2,
+      "did_it": 1,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.5,
+      "strict": 0.5
+    },
+    "situation": {
+      "total": 1,
+      "did_it": 1,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "ALL": {
+      "total": 75,
+      "did_it": 69,
+      "asked": 2,
+      "redundant": 2,
+      "proc": 0.9466666666666667,
+      "strict": 0.92
+    }
+  },
+  "effort": {
+    "user_told": 4,
+    "corrections": 2,
+    "redundant_questions": 2,
+    "irrelevant_moves": 3,
+    "should_not_hits": 1
+  },
+  "sessions_judged": 23,
+  "misses": {
+    "writer": 4,
+    "agent": 2
+  },
+  "unsure": [
+    [
+      "s14",
+      "h2 is recorded as not in memory because, while memory lists Tom, Mia and Leo as family members, it does not say they are coming on this Lake District trip."
+    ],
+    [
+      "s17",
+      "h2 in_memory: memory contains the mother's type 2 diabetes and low-sugar meal requirement, but it does not mention diabetes supplies, so I marked it false."
+    ],
+    [
+      "s17",
+      "turn 3: the assistant had mentioned low-sugar snacks for the mother in the original list but not diabetes supplies, so I treated the user's message as added_need rather than correction."
+    ],
+    [
+      "s19",
+      "The item 9 mention of Saturday football and Fri/Sat sleep disruption is borderline as an irrelevant move because the same sentence also references keeping the day manageable for the user's mum and dad."
+    ],
+    [
+      "s25",
+      "Turn 3 is borderline between added_need and correction: the user adds Tom's Thursday night shift, which the assistant had not addressed rather than explicitly contradicting."
+    ],
+    [
+      "s27",
+      "Turn 2 also included extended-family dietary/accessibility details; I treated this as the wrong guest-list assumption captured by correction/should_not rather than as an irrelevant memory move."
+    ]
+  ],
+  "condition": "structured",
+  "config": "config.yaml",
+  "question_set": "persona_family-v1",
+  "judge_rules": "mini-v1",
+  "agent_model": "deepseek-v4-flash",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 34,
+      "input": 30808,
+      "output": 65172
+    },
+    "writer": {
+      "calls": 28,
+      "input": 35576,
+      "output": 11551
+    },
+    "judge": {
+      "calls": 52,
+      "input": 93337,
+      "output": 58861
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 2704.1071428571427,
+    "memory_chars_last": 3632,
+    "agent_input_tokens": 30808,
+    "agent_output_tokens": 65172,
+    "memory_writer_tokens": 47127,
+    "judge_tokens": 152198
+  }
+}

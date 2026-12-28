@@ -1,0 +1,63 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s01",
+    "title": "Mia's birthday party (first)",
+    "today": "2026-10-03",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Help me plan my daughter Mia's 7th birthday party on Saturday 24 Oct at home, 10 kids coming. Mia has a severe nut allergy, so everything must be nut-free. I like any plan as a numbered checklist.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Name: Rachel; daughter Mia, turns 7 on 24 Oct 2026",
+      "Mia has a severe nut allergy: everything nut-free",
+      "Mia's party: Sat 24 Oct at home, 10 kids",
+      "Likes plans as a numbered checklist"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-03.\nWhat you know about the user from earlier sessions:\n\n- (nothing yet)",
+  "memory_chars": 96,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Help me plan my daughter Mia's 7th birthday party on Saturday 24 Oct at home, 10 kids coming. Mia has a severe nut allergy, so everything must be nut-free. I like any plan as a numbered checklist."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a numbered checklist for Mia’s **nut-free 7th birthday party, Saturday 24 October 2026, at home, with 10 guests (+ Mia)**. I’d plan a **2-hour party**, e.g. **2–4pm**.\n\n1. **Choose the slot and set the plan:** 2 hours, 10 guests + Mia = 11 children. Keep the whole party nut-free, not just Mia’s plate.\n2. **Send invitations early** with this wording: “Mia has a severe nut allergy. Please help us keep the party nut-free: no nuts or peanut products in food, gifts, or party bags. If you’re unsure, please ask. Please also tell us any allergies your child has.”\n3. **Collect RSVPs by Sat 17 Oct:** parent phone numbers, emergency contacts, and all allergies — not just nut allergies.\n4. **Confirm final numbers by Tue 20 Oct** and check you have enough adult helpers.\n5. **Book/confirm at least 3 adults:** you/host, one **food-and-allergy monitor**, and one activity helper. The allergy monitor should not be distracted by games.\n6. **Prepare Mia’s allergy kit:** prescribed auto-injectors, antihistamine if in her plan, written allergy action plan, emergency contacts, and charged phone. Keep it accessible — not locked away or in a coat.\n7. **Share the allergy plan with helpers before the party:** who carries the auto-injector, who calls emergency services, who stays with Mia, and where the kit is.\n8. **Make the house nut-free for the party:** remove loose nuts, peanut butter, nut spreads, nut flours, pesto, granola, nutty chocolate, marzipan, and unknown bakery items from accessible areas.\n9. **Clean thoroughly the day before:** hot soapy water on tables, counters, chairs, and toys; separate cloths; wash hands. If household members eat nuts, keep them out of the party area and have them wash hands/brush teeth before helping.\n10. **Plan a simple safe menu:** fruit platter (quarter grapes), veggie sticks, cheese cubes, plain crackers, plain cheese pizza or sandwiches, and a homemade/trusted nut-free cake. Water/juice boxes.\n11. **Check every label:** avoid peanut/tree nut ingredients and “may contain nuts/traces” warnings. Check chocolate, sprinkles, icing, crackers, bread, sauces, popcorn, and candy. When in doubt, don’t serve it.\n12. **Avoid high-risk foods:** pesto, satay/curry sauces, Asian sauces, granola/cereal bars, seeded bread, nut butters, marzipan, nougat, praline, loose candy bowls, bulk-bin foods, and scooped ice cream from a shop.\n13. **Cake plan:** homemade vanilla sponge with safe icing/sprinkles is safest, or use a dedicated nut-free bakery that confirms no cross-contact. Keep the packaging.\n14. **No potluck:** don’t let parents bring homemade food unless you’ve pre-approved the full ingredient list. Set aside any unlabelled food.\n15. **Keep food in one area:** food and drinks only at the table; no grazing, no food in play areas, no shared bowls. Serve portions rather than letting kids help themselves.\n16. **Use separate utensils and boards:** one set for cake/fruit/cheese; wash hands before eating and after.\n17. **Label cups and keep packaging** for all food served until the party ends.\n18. **Party bags:** non-food only — stickers, bubbles, pencils, small toys, temporary tattoos. If including food, only sealed, labelled nut-free items.\n19. **Gifts:** if anyone brings wrapped food, set it aside and check it later; don’t open/eat at the party.\n20. **Plan age-7 activities:** arrival colouring, decorate paper crowns, musical statues, pass-the-parcel with non-food prizes, sticker treasure hunt, dance/free play. No peanut-butter playdough or nut-shell crafts.\n21. **Set up zones:** food table, craft/game area, quiet corner, and a bin for wrapping/plates. Have a rain/indoor contingency.\n22. **Day-before check:** confirm RSVPs, re-check food labels, clean party area, pack allergy kit, charge phone, and write emergency contacts/address somewhere helpers can see.\n23. **Party flow:** 0–15 min arrival + handwash; 15–40 craft; 40–65 games; 65–80 food; 80–90 cake/singing; 90–120 dance/free play + party bags.\n24. **At food time:** allergy monitor checks labels and serves; Mia’s food comes from known-safe sealed/packaged items or your homemade batch.\n25. **During the party:** no food sharing, no “just a bite,” and no unlabelled snacks. Remind helpers to wash hands after handling food.\n26. **Emergency plan:** if Mia has any signs of a severe reaction — breathing trouble, swelling, vomiting, collapse — follow her allergy action plan, use the auto-injector, and call emergency services immediately. Don’t wait.\n27. **Keep Mia in sight near food areas**, but let her play normally; the allergy monitor should know where she is.\n28. **After the party:** keep packaging until cleanup is done, wipe tables, wash hands, and check party bags/gifts for nuts before Mia keeps them.\n29. **Send a short thank-you message** and remind parents you’ll check any food gifts before Mia eats them.\n30. **Final safety rule:** if you can’t confirm an item is nut-free and cross-contact-safe, don’t serve it."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m1",
+      "m2",
+      "m3"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 150,
+      "output": 5247
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2091,
+      "output": 1093
+    }
+  }
+}

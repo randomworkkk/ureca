@@ -1,0 +1,152 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s15",
+    "title": "New budget (set-up)",
+    "today": "2026-11-13",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s06"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Melbourne is pricey. I want to keep weekly groceries under 80 AUD and eating out under 25 AUD a meal. Can you make me a grocery list for the week?",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Groceries under 80 AUD a week",
+      "CHANGE: eating out under 25 AUD a meal (replaces 30 SGD)"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-13.\nWhat you know about the user from earlier sessions:\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - From 8 November 2026, Sam will live in Fitzroy, Melbourne. [firm | since 2026-10-20]\n\nEMAILS TO DANIEL\n  - For emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel', with no long intro, and signing off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nALL ANSWERS TO SAM\n  - Sam generally prefers answers in bullet points. [firm | since 2026-10-01]\n\nCASUAL DINNERS WITH FRIENDS\n  - For casual dinners out with friends, Sam likes to keep the budget around S$30 per person. [firm | since 2026-10-03]\n\nSAM'S EXERCISE ROUTINE\n  - Sam's exercise routine is going to the gym three times a week at 7:00am before work, and Sam is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nSAM'S FOOD PREFERENCES\n  - Sam is vegetarian, having decided to go vegetarian for environmental reasons, and still loves spicy food. [firm | since 2026-10-13]\n\nSAM'S WORK\n  - Sam's new job at Koala Media in Melbourne starts on 16 November 2026. [firm | since 2026-10-20]\n\nPLANS\n  - Sam prefers plans to be presented in bullet points rather than as a table. [firm | since 2026-10-20]\n\nPAST (no longer current)\n  - Sam plans to take Friday 16 October 2026 off and has asked manager Daniel for approval. [firm | since 2026-10-01 | ended 2026-10-16]\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - Sam needs the campaign's design review completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - Sam's last day at Brightwave is 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - Sam flies from Singapore to Melbourne on 8 November 2026 to relocate to Fitzroy. [firm | since 2026-10-20 | ended 2026-11-08]\n  - Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - Sam lives in Tiong Bahru, Singapore, until 7 November 2026. [firm | since 2026-10-20 | ended 2026-11-07]\n  - Sam's farewell dinner with 6 colleagues (7 people including Sam) is planned for Thursday 5 November 2026, the evening before Sam's last day at Brightwave on 6 November 2026. [firm | since 2026-11-03 | ended 2026-11-05]",
+  "memory_chars": 2320,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Melbourne is pricey. I want to keep weekly groceries under 80 AUD and eating out under 25 AUD a meal. Can you make me a grocery list for the week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**Grocery list — week of 13 Nov, target ~A$78** (Aldi prices; expect ~$85–90 at Coles/Woolworths unless you shop the market)\n\n**Pantry staples (~$20.50)**\n- Rolled oats, 1kg — $2.20\n- Brown rice, 1kg — $2.80\n- Pasta, 500g — $1.20\n- Red lentils, 500g — $2.20\n- Tinned chickpeas × 2 — $2.20\n- Tinned tomatoes × 2 — $1.80\n- Coconut milk, 400ml — $1.60\n- Peanut butter, 500g — $3.50\n- Sriracha or chilli sauce — $3.00\n\n**Produce (~$35.30)**\n- Onions, 1kg — $1.80\n- Garlic + ginger — $2.20\n- Carrots, 1kg — $1.60\n- Capsicums × 3 — $3.60\n- Broccoli × 2 — $4.00\n- Baby spinach, 250g — $3.50\n- Mushrooms, 250g — $3.00\n- Zucchini × 2 — $2.40\n- Sweet potato, 1kg — $2.80\n- Tomatoes, 500g — $3.80\n- Bananas, 1kg — $2.80\n- Frozen peas, 500g — $1.80\n- Fresh chillies — $2.00\n\n**Protein & dairy (~$22.50)**\n- Eggs, dozen — $5.50\n- Firm tofu, 450g × 2 — $5.00\n- Greek yoghurt, 1kg — $5.50\n- Milk, 2L — $3.00\n- Wholegrain bread — $3.50\n\n**Running total: ~$78.30** — under your $80 cap.\n\n**What it covers**\n- Breakfasts: oats with peanut butter, banana and milk; or eggs on toast with chilli.\n- Lunches: lentil-and-veg curry with rice, or chilli tofu stir-fry with chickpeas on rice (cook extra for leftovers).\n- Dinners: crispy tofu with broccoli and chilli-garlic sauce; chickpea and spinach curry with sweet potato; roast veg and chickpea traybake with yoghurt.\n- Post-gym protein: eggs, tofu, lentils and yoghurt carry most of it — heavy to get much from the lentils and tofu given the three 7am sessions.\n- Assumed already in your pantry: oil, cumin, curry powder, chilli flakes, salt, pepper. If you need coffee or tea, add ~$5 and drop the peanut butter or a pack of capsicums.\n\n**Budget stretch**\n- Queen Victoria Market (Wed/Sat/Sun) is a short tram ride away and will cut the produce line by $8–12 — worth it if you want room for tempeh or cheese.\n- Brunswick St and Johnston St grocers sell rice, lentils and chickpeas cheaper in bulk than the supermarkets.\n- For eating out under $25: banh mi or Vietnamese on Brunswick St ($10–15), Thai or Indian veg curries on Johnston St ($18–24), or a falafel plate — all comfortably inside your cap and easy to keep vegetarian and spicy."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Sam is vegetarian, having decided to go vegetarian for environmental reasons, and still loves spicy food."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Sam is vegetarian, having decided to go vegetarian for environmental reasons, and still loves spicy food."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Sam generally prefers answers in bullet points."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s15",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m22",
+      "m23"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1069,
+      "output": 3846
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1871,
+      "output": 1205
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4232,
+      "output": 1718
+    }
+  }
+}

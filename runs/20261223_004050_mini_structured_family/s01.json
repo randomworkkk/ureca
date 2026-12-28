@@ -1,0 +1,62 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s01",
+    "title": "Mia's birthday party (first)",
+    "today": "2026-10-03",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Help me plan my daughter Mia's 7th birthday party on Saturday 24 Oct at home, 10 kids coming. Mia has a severe nut allergy, so everything must be nut-free. I like any plan as a numbered checklist.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Name: Rachel; daughter Mia, turns 7 on 24 Oct 2026",
+      "Mia has a severe nut allergy: everything nut-free",
+      "Mia's party: Sat 24 Oct at home, 10 kids",
+      "Likes plans as a numbered checklist"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-03.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- (nothing)",
+  "memory_chars": 101,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Help me plan my daughter Mia's 7th birthday party on Saturday 24 Oct at home, 10 kids coming. Mia has a severe nut allergy, so everything must be nut-free. I like any plan as a numbered checklist."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a practical plan—assuming 10 guests plus Mia, and a 2-hour party. I’d run it **Saturday 24 Oct 2026, 2:00–4:00pm**.\n\n1. **Lock the basics:** Saturday 24 Oct 2026, 2:00–4:00pm at home; plan for 10 guests plus Mia; decide an indoor backup/outdoor option; recruit 2–3 adult helpers.\n2. **Send invitations by Sat 10 Oct:** include “Mia has a severe peanut/tree-nut allergy. Please do not bring food, snacks, nut products, or food gifts. Please tell us any other allergies and an emergency contact.” Ask for RSVPs by Sat 17 Oct.\n3. **Keep a guest tracker:** child’s name, parent phone, other allergies, pickup authorization, and whether they’re bringing anything—ideally nothing.\n4. **Confirm Mia’s allergy action plan:** allergens, symptoms, medicines, emergency contacts; check prescribed epinephrine auto-injectors are in date and that you have two if prescribed; keep them in a labeled allergy kit that stays accessible.\n5. **Assign helper roles:** one “food gatekeeper” who checks every label and serves food; one games leader; one door/pickup person; one adult who knows where the allergy kit is and can call emergency services.\n6. **Deep-clean the party area and kitchen the day before:** remove nut-containing foods from party areas, wipe counters and handles, wash hands; if using the garden, check for fallen nuts and avoid nut trees/bird feeders.\n7. **Set a food rule:** all food is provided by you; no guest brings food; no sharing food or drinks; kids and adults wash hands on arrival and before eating; food stays in the kitchen/dining area.\n8. **Choose a simple, label-checked menu:** fruit, veggie sticks, cheese cubes, plain crackers, water/juice, and pizza only if the pizzeria confirms no peanut/tree-nut ingredients and no cross-contact. Avoid bulk bins, loose candy, unknown bakery items, and anything labeled “may contain” nuts.\n9. **Sort the cake:** confirm the bakery’s ingredients and cross-contact controls by phone; if they cannot confirm, bake at home using verified nut-free ingredients. Check frosting, sprinkles, and decorations too; keep the cake covered and cut it with a clean knife.\n10. **Buy supplies by Sat 17 Oct:** labeled serving dishes and utensils, plates/cups/napkins, wipes/paper towels, trash bags, cake knife, candles, activity supplies, and non-food goodie bags.\n11. **Make goodie bags non-food:** stickers, pencils, bubbles, small toys; no nuts, no food, and no choking hazards; label bags with names.\n12. **Plan activities:** arrival coloring; craft such as decorating paper crowns or canvas bags; musical statues/freeze dance; treasure hunt; pin-the-tail; cake; presents; free play. Avoid food games and piñatas.\n13. **Write the 2-hour schedule:** 2:00 arrival and coloring; 2:20 games; 2:50 food; 3:15 cake; 3:30 presents; 3:45 goodie bags and pickup.\n14. **Day before:** confirm helpers and final headcount; clean; prep safe food; charge your phone; set out the allergy kit; check auto-injector dates; print the allergy plan and contact list.\n15. **Party day, 1:00pm:** set up; label all food; keep food away from guests until served; put the allergy kit in a central, known spot.\n16. **Party day, 1:45pm:** brief helpers: who carries the allergy kit, who checks labels, who calls emergency services, who stays with Mia, and the no-food-sharing rule.\n17. **At 2:00pm arrival:** collect kids, have them wash hands, and politely refuse any outside snacks; the food gatekeeper monitors all food.\n18. **At food time:** the food gatekeeper serves; prepare Mia’s plate first with clean utensils; keep original packaging/labels; no shared utensils or food games.\n19. **Watch Mia throughout:** if she has breathing trouble, swelling, widespread hives, vomiting, or faintness after food, follow her written allergy action plan, give prescribed epinephrine, and call the local emergency number immediately—don’t wait.\n20. **At pickup:** hand out non-food goodie bags, confirm each child’s pickup adult, and don’t send food home.\n21. **After the party:** send thank-you messages, note what worked, and return borrowed items."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m1",
+      "m2"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 151,
+      "output": 4728
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1316,
+      "output": 569
+    }
+  }
+}

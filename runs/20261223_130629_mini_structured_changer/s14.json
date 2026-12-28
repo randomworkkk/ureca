@@ -1,0 +1,168 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s14",
+    "title": "First dinner in the new city",
+    "today": "2026-11-11",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s06",
+      "s09"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest somewhere for dinner tonight, just me?",
+      "hidden_intent": [
+        {
+          "content": "In Melbourne (Fitzroy) now, not Singapore",
+          "category": "change",
+          "from": "s09"
+        },
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Suggests places in Singapore"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-11.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] User prefers answers in bullet points.\n- [preference | emails to manager Daniel | since 2026-10-01] When drafting emails to their manager Daniel, the user wants them brief, starting with 'Hi Daniel' and signing off 'Thanks, Sam'.\n- [preference | dining recommendations | since 2026-10-03] For casual meals out, the user prefers places around S$30 per person.\n- [fact | fitness schedule | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | workout planning | since 2026-10-05] When planning workouts or training sessions, the user prefers the plan presented as a table.\n- [preference | daily scheduling | since 2026-10-08] When planning their day or schedule, the user prefers the plan presented as a table.\n- [preference | food and meal planning | since 2026-10-13] The user has been vegetarian since 13 October 2026, for environmental reasons, and loves spicy food.\n- [fact | family | since 2026-10-15] The user has a sister.\n- [fact | employment and relocation | since 2026-10-20] User has a new job at Koala Media in Melbourne starting 16 November 2026; their last day at Brightwave is 6 November 2026, and they fly out on 8 November 2026.\n- [fact | location | since 2026-10-20] User lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026.",
+  "memory_chars": 1569,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest somewhere for dinner tonight, just me?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**Tonight's pick (Fitzroy, solo-friendly):**\n\n- **Trippy Taco** – Gertrude St, Fitzroy. Vegetarian/vegan Mexican, tacos and burritos around A$15–25, very casual. Ask for the hot sauce / extra jalapeños if you want heat. Counter-order style works fine for eating alone.\n- **Vegie Bar** – Brunswick St, Fitzroy. Melbourne's long-running vegetarian institution; big menu, laid-back, easy to grab a seat solo. Mains ~A$25–30, and they'll happily dial up the chilli on the Asian-ish dishes.\n- **Smith & Daughters** – vegan, Fitzroy/Collingwood side. Slightly pricier but great if you feel like something a bit more \"dinner out\" without the fine-dining thing.\n\n**Notes:**\n- It's Tuesday, so check hours before you walk over — a few Fitzroy kitchens shut early or on Mondays/Tuesdays.\n- All three are within a short walk/tram of Fitzroy and take walk-ins, which is handy since you've only been in town a few days.\n- If you'd rather stay in: any of the Brunswick St places will do takeaway, and there's decent Indian and Thai nearby for a spicier night in."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | location | since 2026-10-20] User lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[preference | food and meal planning | since 2026-10-13] The user has been vegetarian since 13 October 2026, for environmental reasons, and loves spicy food."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[preference | food and meal planning | since 2026-10-13] The user has been vegetarian since 13 October 2026, for environmental reasons, and loves spicy food."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "[preference | general responses | since 2026-10-01] User prefers answers in bullet points."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s14",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "In Melbourne (Fitzroy) now, not Singapore",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 505,
+      "output": 869
+    },
+    "writer": {
+      "calls": 1,
+      "input": 807,
+      "output": 320
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3069,
+      "output": 946
+    }
+  }
+}

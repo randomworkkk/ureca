@@ -1,0 +1,130 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s11",
+    "title": "Leo likes spicy now",
+    "today": "2026-11-05",
+    "depends_on": [
+      "s01",
+      "s05"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Funny thing: Leo came back from a school trip and now he loves spicy food. Can you suggest a takeaway for Friday night?",
+      "hidden_intent": [
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Tom works Friday nights, so he won't be eating with us",
+          "category": "carry-over",
+          "from": "s05"
+        }
+      ]
+    },
+    "plants": [
+      "CHANGE: Leo now loves spicy food (replaces 'hates spicy')"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-05.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free.\n- [preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists.\n- [fact | local recommendations | since 2026-10-05] User lives in Bristol.\n- [fact | family context | since 2026-10-05] User's partner is named Tom.\n- [fact | family meals | since 2026-10-05] User's son Leo is 10 years old as of 2026-10-05 and hates spicy food.\n- [fact | family outings and accessibility | since 2026-10-05] User's mother uses a wheelchair, so family outings must be step-free and wheelchair accessible.\n- [fact | family meals | since 2026-10-05] User's father has high blood pressure and needs low-salt dishes.\n- [fact | family meal planning | since 2026-10-07] User's sister Emma is vegan, so any meals including her need vegan options.\n- [fact | family meal planning | since 2026-10-07] User's brother Josh has coeliac disease and must avoid gluten.\n- [fact | family meal planning | since 2026-10-07] User's mother has type 2 diabetes and needs low-sugar options.\n- [fact | work/team management | since 2026-10-09] The user manages a team of four: Ben, who works from Toronto, and Aisha, Chen, and Lucy, who work in Bristol.\n- [fact | team meeting catering | since 2026-10-09] Aisha, one of the user's team members, eats halal, so any team meeting food should include halal options.\n- [fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00am.\n- [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day.\n- [preference | email writing and sign-offs | since 2026-10-26] The user's name is Rachel, and she always signs her emails 'Best wishes, Rachel'.\n- [fact | Leo's school communication | since 2026-10-26] Leo's teacher is Mr Hall.",
+  "memory_chars": 2038,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Funny thing: Leo came back from a school trip and now he loves spicy food. Can you suggest a takeaway for Friday night?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Noted — I’ll scratch the old “Leo hates spicy food” note and update it to “now loves spicy food.”\n\nFor Friday night, I’d go with a **Mexican takeaway** — it’s easy to keep nut-free and to make spicy per person:\n\n1. **Pick a Bristol Mexican place with clear allergen info** and call ahead to confirm no nuts and no cross-contact — essential for Mia’s severe nut allergy.\n2. **Order build-your-own tacos/burritos/quesadillas**: mild chicken or bean for Mia and anyone who wants mild; spicy chicken/carnitas with **hot salsa, jalapeños and chipotle on the side** for Leo.\n3. **Avoid nut-risk items**: mole, pesto, nut-based sauces, satay-style sauces, and anything with almonds/cashews/pistachios. I’d skip Thai/Indonesian for this reason.\n4. **Ask for sauces separately** so Leo can add heat without making the whole meal spicy.\n5. **If Tom is on his Friday night shift**, order for whoever’s home and keep his portion simple/separate — or check whether he’ll eat before he goes.\n6. **Backup option:** pizza with spicy toppings and no pesto — lower nut risk, but still confirm cross-contact.\n\nIf you want, I can turn that into a quick order checklist for the takeaway."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s11",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Tom works Friday nights, so he won't be eating with us",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [
+      "m5->m17"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 666,
+      "output": 1458
+    },
+    "writer": {
+      "calls": 1,
+      "input": 905,
+      "output": 294
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3114,
+      "output": 960
+    }
+  }
+}

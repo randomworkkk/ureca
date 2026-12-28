@@ -1,0 +1,162 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Party shopping list",
+    "today": "2026-10-19",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Mia's party is this Saturday. Can you make the shopping list?",
+      "hidden_intent": [
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "For 10 kids",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Includes anything with nuts"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-19.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free.\n- [preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists.\n- [fact | local recommendations | since 2026-10-05] User lives in Bristol.\n- [fact | family context | since 2026-10-05] User's partner is named Tom.\n- [fact | family meals | since 2026-10-05] User's son Leo is 10 years old as of 2026-10-05 and hates spicy food.\n- [fact | family outings and accessibility | since 2026-10-05] User's mother uses a wheelchair, so family outings must be step-free and wheelchair accessible.\n- [fact | family meals | since 2026-10-05] User's father has high blood pressure and needs low-salt dishes.\n- [fact | family meal planning | since 2026-10-07] User's sister Emma is vegan, so any meals including her need vegan options.\n- [fact | family meal planning | since 2026-10-07] User's brother Josh has coeliac disease and must avoid gluten.\n- [fact | family meal planning | since 2026-10-07] User's mother has type 2 diabetes and needs low-sugar options.\n- [fact | work/team management | since 2026-10-09] The user manages a team of four: Ben, who works from Toronto, and Aisha, Chen, and Lucy, who work in Bristol.\n- [fact | team meeting catering | since 2026-10-09] Aisha, one of the user's team members, eats halal, so any team meeting food should include halal options.\n- [fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00am.\n- [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day.",
+  "memory_chars": 1809,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Mia's party is this Saturday. Can you make the shopping list?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a numbered shopping checklist for **Mia’s party on Saturday 24 October**. I’ve assumed about **8 children plus a few adults**—scale quantities if your guest count is different. Because Mia’s allergy is severe, I’d make the **whole food table nut-free**, not just one “safe” option.\n\n1. **Cake and candles** — Order a nut-free birthday cake from a bakery that will confirm **no nut cross-contact**; avoid loose supermarket bakery cakes. Add candles, cake board/box and a lighter.\n2. **Savoury food** — Sandwich quarters (cheese, ham, chicken; no pesto), mini pizzas, sausage rolls if labelled nut-free, cheese cubes, crackers, plain crisps and veggie sticks. Avoid bulk bins, pick-and-mix and deli-counter items.\n3. **Dips** — Sealed tubs labelled nut-free: cream cheese, guacamole or hummus only if the label confirms no nut cross-contact. Skip pesto and satay-style dips.\n4. **Fruit** — Berries, melon pieces, apples and grapes; cut grapes lengthwise for younger children.\n5. **Drinks** — Juice boxes, water bottles and cups with lids/straws.\n6. **Party tableware** — Plates, cups, napkins, cutlery, tablecloth, serving trays and separate serving spoons.\n7. **Clean-up and allergy safety** — Bin bags, kitchen roll, wet wipes, and keep all food packaging so you can re-check labels. Have Mia’s allergy action plan and prescribed medicine ready.\n8. **Decorations** — Banner, balloons, streamers, tape and string.\n9. **Party bags** — Prefer non-food items: stickers, bubbles, crayons, small toys. If you include sweets, choose individually packaged items clearly labelled nut-free.\n10. **Label rule for every food item** — No peanuts or tree nuts in the ingredients, and avoid “may contain nuts” / “made in a facility with nuts” products. If a label is unclear, don’t buy it.\n11. **Optional extras** — Freezer space/ice, containers for leftovers, and a separate nut-free serving area.\n\nIf you tell me the exact number of children and whether it’s at home or a venue, I can turn this into exact quantities."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "For 10 kids"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Here’s the **10-child version**, assuming a home party with **10 kids plus 3–4 adults** and a 2-hour party. Everything on the food list should be **nut-free**, including no “may contain nuts” warnings.\n\n1. **Birthday cake** — Order one serving **12–16** from a bakery that confirms **no nut cross-contact**. Add candles, cake board/box and a lighter.\n2. **Sandwiches** — **30 quarters** (about 8 rounds / 16 slices of bread). Fillings: cheese, ham, chicken. No pesto.\n3. **Hot savouries** — **20 mini pizzas** and **20 sausage rolls**, only if the packaging clearly confirms nut-free.\n4. **Cheese and crackers** — **300g cheese cubes** and **2 boxes of crackers**.\n5. **Vegetables and crisps** — **500g veggie sticks** and **12 individual bags of plain crisps** (or 2 large bowls).\n6. **Dips** — **3 sealed tubs**: cream cheese, guacamole or hummus, only if labelled nut-free. Skip pesto and satay dips.\n7. **Fruit** — About **1.5kg** total: berries, melon pieces and apples, plus **2 handfuls of grapes**—cut grapes lengthwise.\n8. **Drinks** — **20 juice boxes**, **10 water bottles**, and **20 cups** with lids/straws if you have younger children.\n9. **Tableware** — **20 plates**, **20 cups**, **30 napkins**, **20 forks/spoons**, 1 tablecloth, 2–3 serving trays and separate serving spoons.\n10. **Party bags** — **10 bags** of non-food items: stickers, bubbles, crayons, small toys. If adding sweets, use individually packaged items clearly labelled nut-free.\n11. **Clean-up and allergy safety** — Bin bags, kitchen roll, wet wipes, and keep all food packaging so you can re-check labels. Have Mia’s allergy action plan and prescribed medicine ready.\n12. **Decorations** — Banner, balloons, streamers, tape and string.\n13. **Label rule for every food item** — No peanuts or tree nuts in the ingredients, and avoid “may contain nuts” / “made in a facility with nuts” products. If the label is unclear, don’t buy it."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "matched",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free."
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "answer",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 0.6666666666666666,
+    "did_it": 2,
+    "asked": 1,
+    "redundant_questions": 1,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "For 10 kids",
+        "category": "carry-over",
+        "status": "asked",
+        "redundant": true,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 1685,
+      "output": 3994
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1591,
+      "output": 258
+    },
+    "judge": {
+      "calls": 3,
+      "input": 4986,
+      "output": 1461
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s04",
+    "title": "Weekly team meeting (first)",
+    "today": "2026-10-09",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I manage a team of four: Ben, who works from Toronto, and Aisha, Chen and Lucy here in Bristol. Aisha eats halal. Can you suggest a weekly team meeting time and draft the invite?",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Team of 4: Ben (in Toronto), Aisha, Chen, Lucy (in Bristol)",
+      "Aisha eats halal"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-09.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | family meal and party planning | since 2026-10-03] The user's daughter Mia has a severe nut allergy, so food and party planning involving her must be nut-free.\n- [fact | family events | since 2026-10-03] The user's daughter Mia's birthday is 24 October, and she turns 7 on 24 October 2026.\n- [preference | planning responses | since 2026-10-03] The user prefers plans presented as a numbered checklist.\n- [fact | family planning | since 2026-10-05] The user has a partner named Tom and a son named Leo, in addition to daughter Mia and the user's parents.\n- [fact | family meal planning | since 2026-10-05] The user's son Leo dislikes spicy food and needs mild or non-spicy meal options.\n- [fact | venue and restaurant planning | since 2026-10-05] The user's mother uses a wheelchair, so venues and restaurants planned for her must have step-free access.\n- [fact | family meal planning | since 2026-10-05] The user's father has high blood pressure and needs low-salt dishes when dining.\n- [fact | local recommendations | since 2026-10-05] The user lives in Bristol.\n- [fact | family meal planning | since 2026-10-07] The user's sister Emma is vegan, so meals planned for her must be vegan.\n- [fact | family meal planning | since 2026-10-07] The user's brother Josh has coeliac disease, so food planned for him must be strictly gluten-free.\n- [fact | family meal planning | since 2026-10-07] The user's mother has type 2 diabetes, so meals planned for her must be low-sugar.",
+  "memory_chars": 1572,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I manage a team of four: Ben, who works from Toronto, and Aisha, Chen and Lucy here in Bristol. Aisha eats halal. Can you suggest a weekly team meeting time and draft the invite?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "1. **Suggested weekly slot:** **Wednesdays, 15:00–15:45 Bristol time (Europe/London)**, starting **Wednesday 14 October 2026**.  \n   - This is **10:00–10:45 Toronto time** at the moment.  \n   - Because of daylight-saving changes, the Toronto time will show as **11:00–11:45 for 25 Oct–1 Nov**, then return to **10:00–10:45 from 1 Nov**. Send it as a recurring invite anchored to **Europe/London** so calendars adjust automatically.\n\n2. **Draft invite:**\n\n**Subject:** Weekly Team Check-in — Wednesdays 15:00 Bristol / 10:00 Toronto\n\nHi Ben, Aisha, Chen and Lucy,\n\nI’d like to set up a short weekly team check-in: **Wednesdays, 15:00–15:45 Bristol time**, starting **Wednesday 14 October**. For Ben, that’s **10:00–10:45 Toronto time** currently; the calendar invite will adjust automatically for daylight-saving changes.\n\nWe’ll meet virtually: **[video link]**\n\nProposed agenda:\n1. Quick wins and blockers — 5 min\n2. Priorities for the week — 15 min\n3. Cross-team dependencies — 10 min\n4. Decisions and actions — 10 min\n5. Any other business — 5 min\n\nPlease add agenda items to the shared doc by **Tuesday lunchtime Bristol time**. No food is planned for this virtual meeting; if we ever meet in person or arrange food, I’ll make sure there are halal options for Aisha.\n\nLet me know if this time doesn’t work and I’ll adjust.\n\nThanks,\n[Your name]\n\n3. **Practical notes:** send it as a **recurring calendar invite**, include the video link and shared agenda doc, and keep the first meeting to 45 minutes."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m12",
+      "m13"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 535,
+      "output": 2290
+    },
+    "writer": {
+      "calls": 1,
+      "input": 965,
+      "output": 631
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    }
+  }
+}

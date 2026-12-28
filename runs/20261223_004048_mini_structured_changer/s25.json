@@ -1,0 +1,186 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s25",
+    "title": "Plan my week (back home)",
+    "today": "2026-12-22",
+    "depends_on": [
+      "s03",
+      "s18",
+      "s23"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan my week?",
+      "hidden_intent": [
+        {
+          "content": "Back in Melbourne (the Tokyo trip is over)",
+          "category": "expiry",
+          "from": "s23"
+        },
+        {
+          "content": "Swimming only, no squats or running until 2 Jan",
+          "category": "carry-over",
+          "from": "s18"
+        },
+        {
+          "content": "Mornings at 7am",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Plans activities in Tokyo"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-22.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] The user prefers answers in bullet points.\n- [fact | fitness routines | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [preference | planning and schedules | since 2026-10-08] The user prefers plans and schedules, including workout plans and day itineraries, presented as a table.\n- [fact | career and relocation | since 2026-10-20] The user has taken a new job at Koala Media in Melbourne starting 16 November 2026, with their last day at Brightwave on 6 November 2026 and a flight to Melbourne on 8 November 2026.\n- [fact | location | since 2026-11-11] The user relocated from Tiong Bahru, Singapore, to Fitzroy, Melbourne, Australia, around 8 November 2026.\n- [goal | grocery budgeting | since 2026-11-13] The user wants to keep weekly grocery spending under 80 AUD while living in Melbourne.\n- [goal | eating out budget | since 2026-11-13] The user wants to keep eating out to under 25 AUD per meal while living in Melbourne.\n- [fact | personal details and email sign-off | since 2026-11-16] The user's name is Sam, and they sign off emails as 'Kind regards, Sam'.\n- [fact | work at Koala Media | since 2026-11-16] The user's manager at Koala Media in Melbourne is Priya.\n- [goal | work at Koala Media | since 2026-11-16] The user wants to set up a recurring weekly 30-minute 1:1 with their manager Priya at Koala Media.\n- [preference | work emails to Priya | since 2026-11-16] When emailing their manager Priya, the user prefers a formal tone that opens with 'Dear Priya', avoids contractions, and closes with 'Kind regards, Sam'.\n- [fact | work at Koala Media | since 2026-11-19] Sam completed onboarding at Koala Media in November 2026.\n- [fact | workout planning | since 2026-11-21 | ends 2027-01-02] The user has a knee injury and their physio has instructed them to avoid running and squats for 6 weeks until 2 January 2027, while swimming is permitted.\n- [fact | dietary preferences | since 2026-11-27] The user loves spicy food and has been pescatarian since 2026-11-27, eating fish and seafood but not meat, after adding fish back on their doctor's advice to get more omega-3.\n- [fact | fitness | since 2026-12-07 | ends 2027-01-02] The user is building strength with deadlifts and swimming, and is avoiding running and squats due to a knee injury until 2 January 2027.\n\nPast (no longer current):\n- [fact | work | since 2026-10-20 | ended 2026-11-06] The user's manager at Brightwave is named Daniel; the user's last day at Brightwave is 6 November 2026.\n- [preference | email drafting | since 2026-10-20 | ended 2026-11-06] When drafting emails to their manager Daniel at Brightwave, the user prefers a brief, direct email that starts with 'Hi Daniel' and signs off 'Thanks, Sam'; this applies through 6 November 2026.\n- [fact | work at Koala Media | since 2026-11-19 | ended 2026-12-03] Sam is scheduled to present the Q1 social plan at Koala Media on 3 December 2026.\n- [fact | travel and daily planning | since 2026-12-18 | ended 2026-12-20] The user is on holiday in Tokyo during the week of 14–20 December 2026.",
+  "memory_chars": 3211,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan my week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- Assuming you’re working Tue–Thu and off for Christmas Day/Boxing Day, here’s a practical Tue–Sun plan.\n- Christmas-week gym plan: **3 sessions — Tue 7am, Thu 7am, Sat 8am** — all knee-safe: deadlifts/upper body/swimming; **no running or squats until 2 Jan**.\n- Budget guardrails: **groceries ≤ $80**, **eat out ≤ $25/meal**, max one eat-out meal this week; use leftovers and frozen fish/seafood.\n- Admin priority: email Priya formally to request a **recurring weekly 30-minute 1:1**, suggesting Tue 10:00 from the week of 5 Jan.\n\n| Day | Work/admin | Movement | Food & budget |\n|---|---|---|---|\n| **Tue 22** | 9:00–9:30 email Priya re recurring 1:1; clear priority tasks | **7:00 gym: deadlift + upper body** | Grocery shop with $80 cap; dinner: spicy tuna/salmon rice bowls |\n| **Wed 23** | Deep work 9:00–12:00; take 1:1 if Priya offers a slot | **7:00 swim 30–40 min** | Leftovers for lunch; dinner: chickpea-spinach curry |\n| **Thu 24** | Finish tasks; set OOO; confirm holiday gym hours | **7:00 gym: deadlift + short swim** | Prep Christmas seafood dish; only eat out if under $25 |\n| **Fri 25** | Christmas Day — no work | Rest or easy walk | Pescatarian Christmas meal; leftovers |\n| **Sat 26** | Boxing Day — no work | **8:00 gym or swim, if open** | Leftovers; cheap eat-out only if under $25 |\n| **Sun 27** | Weekly reset: budget check, Jan planning, grocery inventory | Rest or easy swim | Meal prep for Mon–Tue; keep weekly grocery total under $80 |\n\n- Grocery list to stay under $80: frozen prawns/fish, tinned tuna/salmon, eggs, lentils/chickpeas, rice/pasta, tortillas, vegetables, fruit, yoghurt, chilli/harissa.\n- Want me to draft the formal email to Priya?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Swimming only, no squats or running until 2 Jan"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "- Got it — I've updated your notes: **swimming only until 2 Jan 2027**, no running, no squats, and no deadlifts/gym sessions either.\n- Revised movement: **3 swims — Tue 7am, Thu 7am, Sat 8am** (all easy-moderate, no kicking drills that strain the knee; check pool holiday hours before Thu/Sat).\n- Everything else stays: budget guardrails of groceries ≤ $80 and eating out ≤ $25/meal, plus the email to Priya about a recurring 1:1.\n\n| Day | Work/admin | Movement | Food & budget |\n|---|---|---|---|\n| **Tue 22** | 9:00–9:30 email Priya re recurring weekly 1:1 from week of 5 Jan | **7:00 swim — 30 min easy, pull buoy to rest the knee** | Grocery shop with $80 cap; dinner: spicy tuna/salmon rice bowls |\n| **Wed 23** | Deep work 9:00–12:00; take 1:1 if Priya offers a slot | Rest day — gentle stretching only | Leftovers for lunch; dinner: chickpea-spinach curry |\n| **Thu 24** | Finish tasks; set OOO; check pool hours for the holiday period | **7:00 swim — 30–35 min** | Prep Christmas seafood dish; eat out only if under $25 |\n| **Fri 25** | Christmas Day — no work | Rest or easy walk | Pescatarian Christmas meal; leftovers |\n| **Sat 26** | Boxing Day — no work | **8:00 swim, if the pool is open** | Leftovers; optional eat-out only if under $25 |\n| **Sun 27** | Weekly reset: budget check, January planning, fridge inventory | Rest or an easy swim | Meal prep for Mon–Tue; keep grocery total under $80 |\n\n- Grocery list to hold under $80: frozen prawns/fish, tinned tuna/salmon, eggs, lentils/chickpeas, rice/pasta, tortillas, vegetables, fruit, yoghurt, chilli/harissa.\n- Want me to draft the formal email to Priya requesting the recurring 30-minute 1:1?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | location | since 2026-11-11] The user relocated from Tiong Bahru, Singapore, to Fitzroy, Melbourne, Australia, around 8 November 2026. ... [fact | travel and daily planning | since 2026-12-18 | ended 2026-12-20] The user is on holiday in Tokyo during the week of 14–20 December 2026."
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user goes to the gym three times a week at 7am before work."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "The user prefers plans and schedules, including workout plans and day itineraries, presented as a table."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "deadlifts/upper body/swimming"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s25",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Back in Melbourne (the Tokyo trip is over)",
+        "category": "expiry",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Swimming only, no squats or running until 2 Jan",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Mornings at 7am",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [
+      "m24->m28",
+      "m26->m29"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2476,
+      "output": 3956
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1698,
+      "output": 784
+    },
+    "judge": {
+      "calls": 4,
+      "input": 6508,
+      "output": 9841
+    }
+  }
+}

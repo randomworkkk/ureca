@@ -1,0 +1,69 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s04",
+    "title": "Gym week plan (first time)",
+    "today": "2026-10-17",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put it in a table with a Plan B for each item, I like that for training and day plans.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Body: 175 cm, 68 kg, 17% body fat; goal lean muscle gain",
+      "Mornings for research, evenings for the gym",
+      "Likes training and day plans as a table with a Plan B for each item"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "No hidden needs: pure set-up session."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-17.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Lin is vegetarian and does not eat fish, so all food and restaurant suggestions must be vegetarian with no fish (watch for hidden fish sauce, dried shrimp, etc.). [firm | since 2026-10-13]\n\nALL REPLIES TO LIN\n  - Lin prefers short replies and finds long messages stressful, so keep messages brief. [firm | since 2026-10-05]\n\nEMAILS TO PROF. WANG\n  - When writing emails to Prof. Wang, keep them formal: open with 'Dear Prof. Wang', close with 'Best regards' and sign 'Lin', and briefly explain any LLM-agent jargon in plain terms since he is a computer-vision researcher. [soft, seen once | since 2026-10-05]\n\nLIN'S RESEARCH\n  - Lin's research direction is multimodal agents that 'think with images' — LLM agents that plan steps, use tools, and reason with images as intermediate steps rather than text alone. [firm | since 2026-10-05]\n\nLIN'S ADVISOR AND LAB\n  - Prof. Wang is Lin's advisor, a senior professor, and Lin's lab mostly consists of computer-vision people who are not familiar with LLM agents. [firm | since 2026-10-05]\n\nPAPER RECOMMENDATIONS TO LIN\n  - When Lin asks for paper recommendations, keep the list to 3–5 recent papers and for each one include an arXiv link and say whether the code is open-source (a GitHub link, or state that there is none). [soft, seen once | since 2026-10-09]\n\nLIN'S MEALS AND FOOD CHOICES\n  - Lin lives on campus and usually eats around the east gate area. [firm | since 2026-10-13]\n\nLIN'S DINNER OUTINGS\n  - For dinner outings, Lin's budget is about 60–100 RMB per person. [firm | since 2026-10-13]\n\nPAST (no longer current)\n  - Lin still needs to send 2–3 available time slots (with time zone) for next week so the email requesting a 30-minute meeting with Prof. Wang about Lin's research direction can be finished. [firm | since 2026-10-05 | ended 2026-10-11]",
+  "memory_chars": 1905,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put it in a table with a Plan B for each item, I like that for training and day plans."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Assuming “this week” = next 7 days starting tonight. Keep it to **4 lifting evenings + easy days**. Start light: RPE 7–8, leave 2 reps in tank; add reps/load only when all sets are clean.\n\n| Day | Main plan (evening) | Plan B |\n|---|---|---|\n| **Sat (today)** | **Upper A:** DB/bench press 3×6–8; row 3×8–10; DB shoulder press 2×8–10; lat pulldown 2×10–12; curls + triceps 2×10–12 | Short on time: DB press, row, pulldown — 2 sets each |\n| **Sun** | **Recovery:** 20–30 min easy walk + 10 min mobility | 10 min stretch at home |\n| **Mon** | **Lower A:** goblet/back squat 3×6–8; RDL 3×8–10; split squat 2×8/leg; calf raise 3×12–15; plank 3×30s | Machines: leg press, ham curl, split squat, calf — 3×10 |\n| **Tue** | **Rest** | 15 min easy walk |\n| **Wed** | **Upper B:** overhead press 3×6–8; assisted pull-up/pulldown 3×8–10; incline DB press 2×8–10; cable row 2×10–12; lateral raise 2×12–15 | Machine-only: shoulder press, pulldown, chest press, row — 2–3×8–12 |\n| **Thu** | **Lower B:** hip thrust/deadlift 3×6–8; leg press/front squat 3×8–10; lunges 2×10/leg; ham curl 2×10–12; calf 3×12–15 | Hip thrust, leg press, leg curl, calf — 3×10–12 |\n| **Fri** | **Rest / optional core:** 10 min easy core | Full rest |\n\nIf you only get **3 evenings**: do Sat, Mon, Wed; skip Thu. Aim for protein at each meal and a small surplus for lean gain."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m10",
+      "m11",
+      "m12",
+      "m13"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 670,
+      "output": 2288
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1723,
+      "output": 503
+    }
+  }
+}

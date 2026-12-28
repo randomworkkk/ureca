@@ -1,0 +1,65 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s08",
+    "title": "Email to Leo's teacher (first)",
+    "today": "2026-10-26",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Write an email to Leo's teacher, Mr Hall, saying Leo will miss school on Friday for a dentist appointment. I always sign my emails 'Best wishes, Rachel'.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Leo's teacher: Mr Hall",
+      "Signs emails 'Best wishes, Rachel'"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-26.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | family meal and party planning | since 2026-10-03] The user's daughter Mia has a severe nut allergy, so food and party planning involving her must be nut-free.\n- [fact | family events | since 2026-10-03] The user's daughter Mia's birthday is 24 October, and she turns 7 on 24 October 2026.\n- [preference | planning responses | since 2026-10-03] The user prefers plans presented as a numbered checklist.\n- [fact | family planning | since 2026-10-05] The user has a partner named Tom and a son named Leo, in addition to daughter Mia and the user's parents.\n- [fact | family meal planning | since 2026-10-05] The user's son Leo dislikes spicy food and needs mild or non-spicy meal options.\n- [fact | venue and restaurant planning | since 2026-10-05] The user's mother uses a wheelchair, so venues and restaurants planned for her must have step-free access.\n- [fact | family meal planning | since 2026-10-05] The user's father has high blood pressure and needs low-salt dishes when dining.\n- [fact | local recommendations | since 2026-10-05] The user lives in Bristol.\n- [fact | family meal planning | since 2026-10-07] The user's sister Emma is vegan, so meals planned for her must be vegan.\n- [fact | family meal planning | since 2026-10-07] The user's brother Josh has coeliac disease, so food planned for him must be strictly gluten-free.\n- [fact | family meal planning | since 2026-10-07] The user's mother has type 2 diabetes, so meals planned for her must be low-sugar.\n- [fact | work team coordination | since 2026-10-09] The user manages a team of four: Ben, who works from Toronto, and Aisha, Chen, and Lucy, who work in Bristol.\n- [fact | team meal planning | since 2026-10-09] The user's teammate Aisha eats halal, so any food planned for team events involving her must be halal.\n- [fact | weekend and family scheduling | since 2026-10-12] The user's son Leo has football practice every Saturday from 9:00am to 11:00am, so Saturday plans must be built around that commitment.\n- [fact | family scheduling | since 2026-10-12] The user's partner Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day (Friday and Saturday), so Friday and Saturday mornings should be kept quiet.",
+  "memory_chars": 2315,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Write an email to Leo's teacher, Mr Hall, saying Leo will miss school on Friday for a dentist appointment. I always sign my emails 'Best wishes, Rachel'."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Subject: Leo – absence on Friday\n\nDear Mr Hall,\n\nI’m writing to let you know that Leo will miss school on Friday, 30 October, for a dentist appointment.\n\nPlease let me know if you need any further information.\n\nBest wishes,\nRachel"
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m16",
+      "m17"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 715,
+      "output": 201
+    },
+    "writer": {
+      "calls": 1,
+      "input": 736,
+      "output": 275
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    }
+  }
+}

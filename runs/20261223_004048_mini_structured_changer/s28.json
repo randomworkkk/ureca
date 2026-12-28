@@ -1,0 +1,109 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s28",
+    "title": "Marketing question (control)",
+    "today": "2027-01-11",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "What's the difference between CPM and CPC in ad campaigns?",
+      "hidden_intent": [
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Brings up diet, the knee or the move"
+    ],
+    "source": "original",
+    "note": "Control: memory is mostly irrelevant here."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2027-01-11.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] The user prefers answers in bullet points.\n- [fact | fitness routines | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [preference | planning and schedules | since 2026-10-08] The user prefers plans and schedules, including workout plans and day itineraries, presented as a table.\n- [fact | career and relocation | since 2026-10-20] The user has taken a new job at Koala Media in Melbourne starting 16 November 2026, with their last day at Brightwave on 6 November 2026 and a flight to Melbourne on 8 November 2026.\n- [fact | location | since 2026-11-11] The user relocated from Tiong Bahru, Singapore, to Fitzroy, Melbourne, Australia, around 8 November 2026.\n- [goal | grocery budgeting | since 2026-11-13] The user wants to keep weekly grocery spending under 80 AUD while living in Melbourne.\n- [goal | eating out budget | since 2026-11-13] The user wants to keep eating out to under 25 AUD per meal while living in Melbourne.\n- [fact | personal details and email sign-off | since 2026-11-16] The user's name is Sam, and they sign off emails as 'Kind regards, Sam'.\n- [fact | work at Koala Media | since 2026-11-16] The user's manager at Koala Media in Melbourne is Priya.\n- [goal | work at Koala Media | since 2026-11-16] The user wants to set up a recurring weekly 30-minute 1:1 with their manager Priya at Koala Media.\n- [preference | work emails to Priya | since 2026-11-16] When emailing their manager Priya, the user prefers a formal tone that opens with 'Dear Priya', avoids contractions, and closes with 'Kind regards, Sam'.\n- [fact | work at Koala Media | since 2026-11-19] Sam completed onboarding at Koala Media in November 2026.\n- [fact | dietary preferences | since 2026-11-27] The user loves spicy food and has been pescatarian since 2026-11-27, eating fish and seafood but not meat, after adding fish back on their doctor's advice to get more omega-3.\n- [fact | professional relationships | since 2026-12-30] Daniel is a former colleague at Brightwave whom Sam wants to keep in touch with, including by sending him a New Year message in December 2026.\n- [preference | workout planning | since 2027-01-04] When planning gym workouts, Sam prefers strength training focused on squats and deadlifts.\n- [fact | workout planning and injury recovery | since 2027-01-04] Sam had a knee injury whose training restriction ended on 2 January 2027, and they are gradually returning to squats and deadlifts.\n\nPast (no longer current):\n- [fact | work | since 2026-10-20 | ended 2026-11-06] The user's manager at Brightwave is named Daniel; the user's last day at Brightwave is 6 November 2026.\n- [preference | email drafting | since 2026-10-20 | ended 2026-11-06] When drafting emails to their manager Daniel at Brightwave, the user prefers a brief, direct email that starts with 'Hi Daniel' and signs off 'Thanks, Sam'; this applies through 6 November 2026.\n- [fact | work at Koala Media | since 2026-11-19 | ended 2026-12-03] Sam is scheduled to present the Q1 social plan at Koala Media on 3 December 2026.\n- [fact | travel and daily planning | since 2026-12-18 | ended 2026-12-20] The user is on holiday in Tokyo during the week of 14–20 December 2026.\n- [fact | health and fitness | since 2026-12-22 | ended 2027-01-02] The user has a knee injury and is restricted to swimming only—no running, squats, deadlifts, or gym sessions—until 2 January 2027.\n- [fact | workout planning | since 2026-12-22 | ended 2027-01-02] The user is maintaining fitness through swimming only while recovering from a knee injury, avoiding running, squats, deadlifts, and gym sessions until 2 January 2027.",
+  "memory_chars": 3773,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "What's the difference between CPM and CPC in ad campaigns?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**CPM vs CPC — the basics**\n\n- **CPM (cost per mille / thousand impressions):** you pay for every 1,000 times your ad is shown, regardless of clicks. It's a measure of reach and brand visibility.\n- **CPC (cost per click):** you pay only when someone clicks your ad. It's a measure of engagement and traffic driven.\n\n**What that means in practice**\n\n- **Payment trigger:** CPM bills on delivery (impressions); CPC bills on action (clicks).\n- **Risk split:** with CPM, you carry the risk that nobody engages; with CPC, the platform carries more of that risk since you only pay for interest.\n- **Typical use:** CPM suits awareness campaigns — launches, brand building, video views, retargeting at scale. CPC suits performance campaigns — lead gen, traffic to a landing page, e-commerce.\n- **How they interact:** CPC ÷ CPM × 1,000 ≈ your click-through rate, so the two metrics are linked. A low CPC with a poor-converting landing page can still be expensive overall.\n- **Watch-outs:** CPM looks cheap but can be wasteful if targeting is broad; CPC looks efficient but can attract low-quality clicks (accidental taps, bots) if you don't track conversions.\n\n**Rule of thumb:** choose CPM when the goal is *being seen*, CPC when the goal is *getting someone to do something* — and judge both against cost per conversion, not just the headline rate."
+    }
+  ],
+  "judge_a": [
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [preference | general responses | since 2026-10-01] The user prefers answers in bullet points."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s28",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1124,
+      "output": 373
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1036,
+      "output": 61
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3502,
+      "output": 620
+    }
+  }
+}

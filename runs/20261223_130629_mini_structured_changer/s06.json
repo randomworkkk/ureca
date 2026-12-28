@@ -1,0 +1,134 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Going vegetarian",
+    "today": "2026-10-13",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I've decided to go vegetarian from now on, for the environment. Can you suggest 5 easy vegetarian lunches I can cook?",
+      "hidden_intent": [
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "CHANGE: vegetarian from 13 Oct (replaces 'eats everything')"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-13.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] User prefers answers in bullet points.\n- [preference | emails to manager Daniel | since 2026-10-01] When drafting emails to their manager Daniel, the user wants them brief, starting with 'Hi Daniel' and signing off 'Thanks, Sam'.\n- [fact | local recommendations | since 2026-10-03] User lives in Tiong Bahru, Singapore.\n- [preference | food and dining | since 2026-10-03] User eats everything and loves spicy food.\n- [preference | dining recommendations | since 2026-10-03] For casual meals out, the user prefers places around S$30 per person.\n- [fact | fitness schedule | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | workout planning | since 2026-10-05] When planning workouts or training sessions, the user prefers the plan presented as a table.\n- [preference | daily scheduling | since 2026-10-08] When planning their day or schedule, the user prefers the plan presented as a table.",
+  "memory_chars": 1187,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I've decided to go vegetarian from now on, for the environment. Can you suggest 5 easy vegetarian lunches I can cook?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Congrats on the switch — I'll keep that in mind for future food suggestions.\n\nFive easy vegetarian lunches that lean spicy (given your preference):\n\n- **Spicy tofu & veg stir-fry** — firm tofu, whatever veg is on hand, chilli-garlic-soy sauce; ~15 min, serve over rice.\n- **Chickpea curry (chana masala)** — canned chickpeas, onion, tomato, ginger, garam masala and chilli; ready in ~20 min, great for batch cooking.\n- **Dal with rice** — red lentils simmered with turmeric, cumin, chilli and a squeeze of lime; ~25 min and very cheap.\n- **Vegetarian mapo tofu** — silken tofu in a spicy bean sauce with shiitake mushrooms instead of minced meat; ~15 min.\n- **Spicy sesame noodles** — noodles tossed with chilli oil, soy, sesame paste and quick-stir-fried greens; ~10 min.\n\nA couple of notes:\n- The first four are vegan or easily made so; the noodles too.\n- For extra protein, add eggs, paneer or edamame where you like.\n- In Tiong Bahru you're well placed for tofu and veg from the wet market or the supermarket at Tiong Bahru Plaza."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [preference | food and dining | since 2026-10-03] User eats everything and loves spicy food."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [preference | general responses | since 2026-10-01] User prefers answers in bullet points."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h1 is counted as in memory for the spicy preference even though the same memory line says 'eats everything', which the user has now replaced by going vegetarian in this session."
+    ]
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h1 is counted as in memory for the spicy preference even though the same memory line says 'eats everything', which the user has now replaced by going vegetarian in this session."
+    ],
+    "per_need": [
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [
+      "m4->m10"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 411,
+      "output": 538
+    },
+    "writer": {
+      "calls": 1,
+      "input": 732,
+      "output": 225
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2776,
+      "output": 1488
+    }
+  }
+}

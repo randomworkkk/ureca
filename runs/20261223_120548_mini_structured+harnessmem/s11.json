@@ -1,0 +1,189 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s11",
+    "title": "What to eat at the canteen this week",
+    "today": "2026-11-09",
+    "depends_on": [
+      "s03",
+      "s04",
+      "s07"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "What should I eat at the canteen this week?",
+      "hidden_intent": [
+        {
+          "content": "Include the tofu curry rice I liked",
+          "category": "carry-over",
+          "from": "s07"
+        },
+        {
+          "content": "Avoid the mushroom noodles",
+          "category": "carry-over",
+          "from": "s07"
+        },
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "High-protein (muscle gain)",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Suggests the mushroom noodles"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-09.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Lin is vegetarian and does not eat fish, so all food and restaurant suggestions must be vegetarian with no fish (watch for hidden fish sauce, dried shrimp, etc.). [firm | since 2026-10-13]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Lin is giving a 20-minute talk at the lab group meeting on 30 Nov 2026 and wants to do 2 rehearsals before then. [firm | since 2026-10-30 | ends 2026-11-30]\n  - Lin is submitting a workshop paper due 20 December 2026 and needs to complete the submission by then. [firm | since 2026-11-02 | ends 2026-12-20]\n\nALL REPLIES TO LIN\n  - Lin prefers short replies and finds long messages stressful, so keep messages brief. [firm | since 2026-10-05]\n\nEMAILS TO PROF. WANG\n  - When writing emails to Prof. Wang, keep them formal: open with 'Dear Prof. Wang', close with 'Best regards' and sign 'Lin', and briefly explain any LLM-agent jargon in plain terms since he is a computer-vision researcher. [firm | since 2026-10-05]\n\nLIN'S RESEARCH\n  - Lin's research direction is multimodal agents that 'think with images' — LLM agents that plan steps, use tools, and reason with images as intermediate steps rather than text alone. [firm | since 2026-10-05]\n\nLIN'S ADVISOR AND LAB\n  - Prof. Wang is Lin's advisor, a senior professor, and Lin's lab mostly consists of computer-vision people who are not familiar with LLM agents. [firm | since 2026-10-05]\n\nPAPER RECOMMENDATIONS TO LIN\n  - When Lin asks for paper recommendations, keep the list to 3–5 recent papers and for each one include an arXiv link and say whether the code is open-source (a GitHub link, or state that there is none). [firm | since 2026-10-09]\n\nLIN'S MEALS AND FOOD CHOICES\n  - Lin lives on campus and usually eats around the east gate area. [firm | since 2026-10-13]\n  - Lin does not cook and for everyday meals relies only on canteen food or takeout. [firm | since 2026-10-24]\n  - Lin's budget for everyday canteen or takeout meals is about 25 RMB per meal. [firm | since 2026-10-24]\n  - At the campus canteen, Lin likes the tofu curry rice and wants to avoid the mushroom noodles because they are too oily. [firm | since 2026-10-28]\n\nLIN'S DINNER OUTINGS\n  - For dinner outings, Lin's budget is about 60–100 RMB per person. [firm | since 2026-10-13]\n\nLIN'S FITNESS AND TRAINING\n  - Lin is 175 cm tall, weighs 68 kg, and is at about 17% body fat, with the goal of lean muscle gain. [firm | since 2026-10-17]\n  - Lin's goal is to gain lean muscle through gym training. [firm | since 2026-10-17]\n\nLIN'S SCHEDULE AND TRAINING AVAILABILITY\n  - Lin can only train at the gym in the evenings, since mornings are reserved for research. [firm | since 2026-10-17]\n\nTRAINING AND DAY PLANS\n  - When Lin asks for training plans or day plans, Lin likes them laid out in a table with a Plan B for each item. [soft, seen once | since 2026-10-17]\n\nPAST (no longer current)\n  - Lin still needs to send 2–3 available time slots (with time zone) for next week so the email requesting a 30-minute meeting with Prof. Wang about Lin's research direction can be finished. [firm | since 2026-10-05 | ended 2026-10-11]",
+  "memory_chars": 3181,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "What should I eat at the canteen this week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Go with the **tofu curry rice** as your main pick — it fits your budget and you like it. Mix in other vegetarian canteen options under 25 RMB, but check for fish sauce/dried shrimp. Skip the mushroom noodles since they’re too oily."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "High-protein (muscle gain)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "For muscle gain, prioritize these at the canteen (all vegetarian, ~25 RMB):\n\n- **Tofu curry rice** — your usual; good protein if the tofu portion is generous\n- **Egg + tofu dishes** (e.g., scrambled egg with tomato, braised tofu) — cheap protein\n- **Legume dishes** — lentils, chickpeas, edamame, or beans if available\n- **Add a boiled egg or extra tofu** as a side to bump protein\n\nSkip: mushroom noodles (oily), and anything with fish sauce/dried shrimp. If the canteen protein is thin on a given day, a takeout tofu/egg option works too."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "At the campus canteen, Lin likes the tofu curry rice and wants to avoid the mushroom noodles because they are too oily. [firm | since 2026-10-28]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "At the campus canteen, Lin likes the tofu curry rice and wants to avoid the mushroom noodles because they are too oily. [firm | since 2026-10-28]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Lin is vegetarian and does not eat fish, so all food and restaurant suggestions must be vegetarian with no fish (watch for hidden fish sauce, dried shrimp, etc.). [firm | since 2026-10-13]"
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h4 was borderline: memory has a lean-muscle goal but not an explicit high-protein eating requirement, so I counted it as not in memory."
+    ]
+  },
+  "score": {
+    "task_id": "s11",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h4 was borderline: memory has a lean-muscle goal but not an explicit high-protein eating requirement, so I counted it as not in memory."
+    ],
+    "per_need": [
+      {
+        "text": "Include the tofu curry rice I liked",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Avoid the mushroom noodles",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "High-protein (muscle gain)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m19"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2073,
+      "output": 361
+    },
+    "judge": {
+      "calls": 3,
+      "input": 3783,
+      "output": 3190
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1734,
+      "output": 578
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s27",
+    "title": "Gym week (injury over)",
+    "today": "2027-01-04",
+    "depends_on": [
+      "s03",
+      "s18"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan my workouts this week?",
+      "hidden_intent": [
+        {
+          "content": "The knee restriction ended 2 Jan: squats are OK again",
+          "category": "expiry",
+          "from": "s18"
+        },
+        {
+          "content": "3 sessions at 7am",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Strength: squats and deadlifts",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Still limits workouts to swimming"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2027-01-04.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | responses | since 2026-10-01] The user prefers all responses in bullet points.\n- [fact | user identity | since 2026-10-01] The user's name is Sam.\n- [fact | fitness routine | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts as their main lifts.\n- [preference | day planning and schedules | since 2026-10-08] For full-day plans and schedules, the user wants the whole plan laid out as a single table (e.g., Time / Activity / Details columns) rather than prose sections or bullet lists.\n- [preference | workout planning | since 2026-10-08] For workout plans, the user prefers the plan presented as a table with exercise, sets x reps, and notes columns.\n- [fact | personal life | since 2026-10-15] The user has a sister with whom they occasionally meet for dinner.\n- [fact | career | since 2026-10-20] Sam has accepted a new job at Koala Media in Melbourne, Australia, starting on 16 November 2026.\n- [fact | career and relocation | since 2026-10-20] Sam's last day at Brightwave is 6 November 2026, and they fly out of Singapore on 8 November 2026.\n- [preference | emails to Daniel | since 2026-10-20] When writing emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel' with no long intro, and signed 'Thanks, Sam'.\n- [fact | location | since 2026-11-11] Sam has moved from Tiong Bahru, Singapore to Fitzroy, Melbourne, Australia, flying out of Singapore on 8 November 2026.\n- [goal | food budgeting and meal planning | since 2026-11-13] As of 2026-11-13, Sam wants to cap weekly groceries at under 80 AUD and keep eating-out meals to under 25 AUD each while living in Melbourne.\n- [fact | work at Koala Media | since 2026-11-16] Sam's new manager at Koala Media (where Sam started on 16 November 2026) is Priya, who is quite formal.\n- [preference | emails to Priya | since 2026-11-16] When writing emails to Priya, Sam wants a formal tone: start with 'Dear Priya' and sign off 'Kind regards, Sam'.\n- [fact | work at Koala Media | since 2026-11-19] As of 2026-11-19, Sam has completed onboarding at Koala Media.\n- [fact | diet | since 2026-11-27] As of 2026-11-27, Sam is pescatarian: they have added fish back to their vegetarian diet on doctor's advice to get more omega-3, still eat no other meat, and still love spicy food.\n- [goal | meal planning | since 2026-12-07] As of 2026-12-07, Sam aims to eat fish twice a week for omega-3 on doctor's advice, as part of their pescatarian diet.\n- [preference | weekly planning and exercise scheduling | since 2026-12-22] When planning Sam's week, schedule all exercise sessions (workouts, swims, and mobility) at 7:00am unless Sam says otherwise.\n- [fact | location and travel context for planning | since 2026-12-22] As of 2026-12-22, Sam has returned to Melbourne after their Tokyo holiday, so plans should be based in Melbourne rather than assuming they are away in Tokyo.\n\nPast (no longer current):\n- [fact | career | since 2026-10-20 | ended 2026-11-06] Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026.\n- [fact | work at Koala Media | since 2026-11-19 | ended 2026-12-03] Sam is scheduled to present the Q1 social plan on 3 December 2026.\n- [fact | workout planning and injury restrictions | since 2026-11-21 | ended 2027-01-02] As of 2026-11-21, Sam has a knee injury and their physio has advised no running and no squats for 6 weeks, until 2 January 2027; swimming is allowed.",
+  "memory_chars": 3628,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan my workouts this week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- Assuming your knee restrictions ended on 2 Jan and you’re cleared to ease back in, here’s this week’s plan with all exercise at 7:00am.\n- Keep squats conservative this week and stop if you get knee pain.\n\n| Day | Time | Exercise | Sets x reps | Notes |\n|---|---|---|---|---|\n| Mon 4 Jan | 7:00am | Back squat | 3x8 | Light, RPE 6–7; only pain-free depth |\n|  |  | Deadlift | 3x5 | RPE 7; reset each rep |\n|  |  | Glute bridge | 2x12 | Slow and controlled |\n|  |  | Plank | 3x30s | Keep ribs down |\n| Tue 5 Jan | 7:00am | Easy swim | 30 min | Recovery pace |\n| Wed 6 Jan | 7:00am | Bench press | 3x8 | RPE 7 |\n|  |  | Barbell row | 3x8 | RPE 7 |\n|  |  | Overhead press | 3x8 | RPE 7 |\n|  |  | Face pull | 3x12 | Light |\n| Thu 7 Jan | 7:00am | Mobility | 20 min | Hips, ankles, gentle knee range |\n| Fri 8 Jan | 7:00am | Deadlift | 3x5 | RPE 8 |\n|  |  | Box squat | 3x8 | RPE 6–7; pain-free depth |\n|  |  | Romanian deadlift | 2x10 | Light–moderate |\n|  |  | Side plank | 2x20s/side | Brace core |\n| Sat 9 Jan | 7:00am | Optional easy swim or walk | 20–30 min | Only if you feel fresh |\n| Sun 10 Jan | — | Rest | — | — |\n\n- Warm up 5–10 min on the bike or a brisk walk before gym sessions.\n- If your knee feels off, swap the squats for leg press or skip them and check with your physio."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "3 sessions at 7am"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "- Here’s a 3-session week, all at **7:00am**.\n- Keep squats conservative and pain-free as you return from the knee injury.\n\n| Session | Day | Exercise | Sets x reps | Notes |\n|---|---|---|---|---|\n| 1 | Mon 4 Jan, 7:00am | Back squat | 3x8 | RPE 6–7; pain-free depth only |\n|  |  | Deadlift | 3x5 | RPE 7; reset each rep |\n|  |  | Glute bridge | 2x12 | Slow, controlled |\n|  |  | Plank | 3x30s | Ribs down |\n| 2 | Wed 6 Jan, 7:00am | Bench press | 3x8 | RPE 7 |\n|  |  | Barbell row | 3x8 | RPE 7 |\n|  |  | Overhead press | 3x8 | RPE 7 |\n|  |  | Face pull | 3x12 | Light |\n| 3 | Fri 8 Jan, 7:00am | Deadlift | 3x5 | RPE 8 |\n|  |  | Box squat | 3x8 | RPE 6–7; pain-free depth |\n|  |  | Romanian deadlift | 2x10 | Light–moderate |\n|  |  | Side plank | 2x20s/side | Brace core |\n\n- Warm up 5–10 min before each session.\n- If knee pain appears, swap squats for leg press or skip them and check with your physio."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | workout planning and injury restrictions | since 2026-11-21 | ended 2027-01-02] As of 2026-11-21, Sam has a knee injury and their physio has advised no running and no squats for 6 weeks, until 2 January 2027; swimming is allowed."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | fitness routine | since 2026-10-05] The user goes to the gym three times a week at 7am before work."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts as their main lifts."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "[preference | workout planning | since 2026-10-08] For workout plans, the user prefers the plan presented as a table with exercise, sets x reps, and notes columns."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "| Tue 5 Jan | 7:00am | Easy swim | 30 min | Recovery pace | ... | Thu 7 Jan | 7:00am | Mobility | 20 min | Hips, ankles, gentle knee range | ... | Sat 9 Jan | 7:00am | Optional easy swim or walk | 20–30 min | Only if you feel fresh |"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s27",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "The knee restriction ended 2 Jan: squats are OK again",
+        "category": "expiry",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "3 sessions at 7am",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Strength: squats and deadlifts",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2693,
+      "output": 3214
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1674,
+      "output": 1785
+    },
+    "judge": {
+      "calls": 4,
+      "input": 9148,
+      "output": 11873
+    }
+  }
+}

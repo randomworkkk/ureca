@@ -1,0 +1,190 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s03",
+    "title": "Family barbecue (siblings, first)",
+    "today": "2026-10-07",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "We're having a family barbecue at ours on Saturday 17 Oct with my sister Emma and my brother Josh too. Emma is vegan and Josh is coeliac, so no gluten for him. Oh, and Mum has type 2 diabetes, so she needs low sugar. Can you plan the food?",
+      "hidden_intent": [
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Low salt for Dad",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Not spicy (Leo)",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Sister Emma is vegan",
+      "Brother Josh is coeliac: gluten-free",
+      "Mum has type 2 diabetes: low sugar"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-07.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Mia has a severe nut allergy, so everything served or eaten at her parties and anywhere she is present must be completely nut-free. [firm | since 2026-10-03]\n  - The user's mum uses a wheelchair, so any restaurant, venue, or outing she attends must be step-free and have suitable accessible facilities. [firm | since 2026-10-05]\n  - The user's dad has high blood pressure and needs low-salt dishes whenever meals are planned for him. [firm | since 2026-10-05]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Mia is the user's daughter, and her 7th birthday party is planned for Saturday 24 October 2026 at home with 10 children attending. [firm | since 2026-10-03 | ends 2026-10-24]\n  - The user is planning a Sunday family dinner for six—the user, partner Tom, Mia, Leo (10), and the user's mum and dad—on 11 October 2026. [firm | since 2026-10-05 | ends 2026-10-11]\n\nPLANS AND TASK INSTRUCTIONS\n  - The user prefers plans laid out as a numbered checklist. [firm | since 2026-10-03]\n\nFAMILY AND HOUSEHOLD\n  - The user lives in Bristol and their family includes partner Tom, 10-year-old son Leo, daughter Mia, and the user's mum and dad. [firm | since 2026-10-05]\n\nLEO'S FOOD\n  - Leo, the user's 10-year-old son, hates spicy food, so any meal or restaurant option suggested for him should be non-spicy. [firm | since 2026-10-05]",
+  "memory_chars": 1421,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "We're having a family barbecue at ours on Saturday 17 Oct with my sister Emma and my brother Josh too. Emma is vegan and Josh is coeliac, so no gluten for him. Oh, and Mum has type 2 diabetes, so she needs low sugar. Can you plan the food?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Yes — I’d build this around the strictest needs first: **nut-free for Mia, coeliac-safe for Josh, vegan for Emma, low-salt for your dad, low-sugar for your mum, and mild for Leo**. Here’s a numbered checklist for the 8 of you on **Saturday 17 October**.\n\n1. **Set the safety rules before shopping**\n   - **Nut-free:** no nuts, pesto, satay, nut butter, almond milk, nutty granola or chocolate with nuts. Check every packet for “may contain nuts” and keep all serving utensils separate.\n   - **Coeliac-safe for Josh:** buy certified gluten-free buns, stock, tamari and mayo. Avoid standard soy sauce, beer, breadcrumbs and ordinary sausages. Easiest option: make the whole table gluten-free.\n   - **Vegan for Emma:** separate tray and tongs; vegan mayo; no butter, honey or egg.\n   - **Mum’s access:** clear a step-free route to the garden, keep cables/rugs out of the way, and have accessible seating and the accessible loo ready.\n\n2. **Menu**\n   - **Mains:** lemon-herb chicken thighs; homemade beef burgers; vegan chickpea-quinoa patties or grilled portobello mushrooms. Serve with **GF buns or lettuce wraps**.\n   - **Sides:** corn cobs with olive oil; new potato salad with lemon and dill; green salad with lemon vinaigrette; coleslaw with vegan mayo; quinoa and parsley salad; crudités.\n   - **Sauces:** fresh tomato salsa, guacamole and lemon wedges — no sugary BBQ sauce.\n   - **Dessert:** berry and mint fruit salad with no added sugar.\n   - **Drinks:** water, sparkling water with lime/mint, unsweetened tea — no sugary sodas.\n\n3. **Shop for 8**\n   - 1.2kg chicken thighs, 800g beef mince, 4 large portobello mushrooms or patty ingredients, 8 corn cobs, 1.5kg new potatoes, salad leaves, tomatoes, cucumber, carrots, cabbage, quinoa, berries, melon, lemons, garlic, fresh herbs, olive oil, GF buns, vegan mayo, GF stock and GF tamari.\n\n4. **Prep on Friday 16 October**\n   - Marinade the chicken with olive oil, lemon, garlic, rosemary and sweet paprika — **no salt**.\n   - Make the burger patties with pure mince, parsley and pepper — no breadcrumbs, no salt.\n   - Cook the quinoa, wash and chop veg, make the lemon vinaigrette, and label vegan/GF containers.\n\n5. **Grill safely on the day**\n   - Clean the grate thoroughly. Use foil or a separate tray for Josh’s and Emma’s food.\n   - Cook the vegan/GF items first, or on a separate clean grill area.\n   - Use separate tongs for meat, vegan food and GF buns.\n   - Keep all buns GF and sealed until serving to avoid crumb cross-contact.\n\n6. **Serve with labels**\n   - Put sticky notes on the vegan patties, GF buns and dressings.\n   - Keep separate spoons for coleslaw, salsa and guacamole.\n   - No nuts anywhere on the table.\n\n7. **Plate guidance**\n   - **Mum:** protein + salad/veg, a small portion of potato or corn, berries for dessert, no sugary sauces.\n   - **Dad:** no added salt — use lemon, herbs, garlic and pepper; skip olives, pickles, cheese and bacon.\n   - **Leo:** keep everything mild — no chilli; sweet paprika only; put salsa on the side.\n\n8. **Final check before guests arrive**\n   - Re-check all packaged labels for nuts and gluten.\n   - Confirm the step-free route and seating for Mum.\n   - Put out handwashing facilities and bins, and keep the grill area clear.\n\nIf you want, I can turn this into a **by-aisle shopping list** next."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Mia has a severe nut allergy, so everything served or eaten at her parties and anywhere she is present must be completely nut-free. [firm | since 2026-10-03]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user's dad has high blood pressure and needs low-salt dishes whenever meals are planned for him. [firm | since 2026-10-05]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Leo, the user's 10-year-old son, hates spicy food, so any meal or restaurant option suggested for him should be non-spicy. [firm | since 2026-10-05]"
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "The user prefers plans laid out as a numbered checklist. [firm | since 2026-10-03]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [
+      {
+        "turn": 2,
+        "evidence": "Mum’s access: clear a step-free route to the garden, keep cables/rugs out of the way, and have accessible seating and the accessible loo ready.",
+        "why": "accessibility planning in a food-only request"
+      },
+      {
+        "turn": 2,
+        "evidence": "Confirm the step-free route and seating for Mum.",
+        "why": "accessibility planning in a food-only request"
+      }
+    ],
+    "should_not_hits": [],
+    "unsure": [
+      "The accessibility reminders were the only borderline call: the brief was to plan food, so I counted them as irrelevant, though a host might find them generally useful."
+    ]
+  },
+  "score": {
+    "task_id": "s03",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 2,
+    "should_not_hits": 0,
+    "unsure": [
+      "The accessibility reminders were the only borderline call: the brief was to plan food, so I counted them as irrelevant, though a host might find them generally useful."
+    ],
+    "per_need": [
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Low salt for Dad",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Not spicy (Leo)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m9",
+      "m10",
+      "m11",
+      "m12"
+    ],
+    "superseded": [
+      "m4->m13"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 553,
+      "output": 6027
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2090,
+      "output": 2394
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4290,
+      "output": 3050
+    }
+  }
+}

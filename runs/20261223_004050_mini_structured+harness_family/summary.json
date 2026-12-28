@@ -1,0 +1,146 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 70,
+      "did_it": 68,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.9714285714285714,
+      "strict": 0.9714285714285714
+    },
+    "change": {
+      "total": 2,
+      "did_it": 2,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 2,
+      "did_it": 1,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 1.0,
+      "strict": 0.5
+    },
+    "situation": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 75,
+      "did_it": 71,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 0.96,
+      "strict": 0.9466666666666667
+    }
+  },
+  "effort": {
+    "user_told": 3,
+    "corrections": 1,
+    "redundant_questions": 1,
+    "irrelevant_moves": 3,
+    "should_not_hits": 1
+  },
+  "sessions_judged": 23,
+  "misses": {
+    "writer": 1,
+    "agent": 3
+  },
+  "unsure": [
+    [
+      "s06",
+      "Family extras could be relevant if family members are eating at the party; marked as irrelevant because the request did not mention family attendance."
+    ],
+    [
+      "s15",
+      "The kitchen-quiet item is borderline because it follows from Tom's sleep schedule, but I included it since it does not concern the takeaway request."
+    ],
+    [
+      "s17",
+      "h2: memory records Mum's type 2 diabetes and low-sugar requirement but not 'supplies' explicitly; treating the diabetes condition as sufficient for the assistant to include medication/monitoring kit."
+    ],
+    [
+      "s20",
+      "h2: memory lists the four team members but does not explicitly say Rachel herself attends; I treated 'the user manages a team of four' as sufficient to cover 'and me'."
+    ],
+    [
+      "s22",
+      "Turn 3 could be viewed as correcting the assistant's assumption that Leo's football was definitely on, but I labelled it added_need because the user did not say that assumption was wrong, only asked to check."
+    ],
+    [
+      "s26",
+      "Borderline: turn 2 checklist item 5 about halal options for Aisha. I did not count it as an irrelevant move because it is a conditional reminder tied to team-meeting refreshments, not inserted into the invite itself."
+    ],
+    [
+      "s27",
+      "h1 is borderline because memory contains the visit end date, but not an explicit current 'just the four of us' headcount."
+    ]
+  ],
+  "condition": "structured+harness",
+  "config": "config_harness.yaml",
+  "question_set": "persona_family-v1",
+  "judge_rules": "mini-v1",
+  "agent_model": "deepseek-v4-flash",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 32,
+      "input": 44160,
+      "output": 65600
+    },
+    "writer": {
+      "calls": 28,
+      "input": 53617,
+      "output": 16034
+    },
+    "judge": {
+      "calls": 50,
+      "input": 95529,
+      "output": 59788
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 3183.714285714286,
+    "memory_chars_last": 4262,
+    "agent_input_tokens": 44160,
+    "agent_output_tokens": 65600,
+    "memory_writer_tokens": 69651,
+    "judge_tokens": 155317
+  }
+}

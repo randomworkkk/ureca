@@ -1,0 +1,166 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s19",
+    "title": "Meal plan",
+    "today": "2026-11-24",
+    "depends_on": [
+      "s02",
+      "s03",
+      "s06",
+      "s15"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan my meals for the week?",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "Groceries under 80 AUD",
+          "category": "carry-over",
+          "from": "s15"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-24.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - From now on Sam is vegetarian, for environmental reasons; Sam has no other dietary restrictions and still loves spicy food. [firm | since 2026-10-13]\n  - Sam has a knee injury; her physio says she cannot run or do squats for 6 weeks until 2 January 2027, but swimming is fine. [firm | since 2026-11-21 | ends 2027-01-02]\n\nANSWERS TO SAM\n  - Sam prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nEMAILS TO MANAGER DANIEL\n  - For emails to manager Daniel, Sam prefers them brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nDINNER SUGGESTIONS WITH FRIENDS\n  - When suggesting dinner places for Sam to go with friends, Sam wants options around 30 SGD per person. [firm | since 2026-10-03]\n\nSAM'S GYM ROUTINE\n  - Sam goes to the gym three times a week at 7am before work. [firm | since 2026-10-05]\n\nSAM'S FITNESS GOALS\n  - Sam is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nPLANS PRESENTED TO SAM\n  - When presenting plans to Sam, Sam prefers the plan in a table. [firm | since 2026-10-05]\n\nSAM'S WORK AND CAREER\n  - Sam has a new job at Koala Media in Melbourne: her last day at Brightwave is 6 November 2026, she flies out to Melbourne on 8 November 2026, and she starts at Koala Media on 16 November 2026. [firm | since 2026-10-20]\n  - Priya is Sam's manager at Koala Media, her new workplace in Melbourne. [firm | since 2026-11-16]\n\nSAM'S LOCATION\n  - Sam is relocating from Tiong Bahru, Singapore to Fitzroy, Melbourne: she flies out on 8 November 2026 and will be living in Fitzroy from then on. [firm | since 2026-10-20]\n\nSAM'S WEEKLY GROCERY BUDGET IN MELBOURNE\n  - For weekly groceries in Melbourne, Sam wants to keep the total under 80 AUD. [firm | since 2026-11-13]\n\nEATING OUT MEALS IN MELBOURNE\n  - When eating out in Melbourne, Sam wants to keep meals under 25 AUD per meal. [firm | since 2026-11-13]\n\nEMAILS TO MANAGER PRIYA\n  - For emails to Sam's manager Priya at Koala Media, which is quite formal, Sam wants the email to start with 'Dear Priya' and sign off 'Kind regards, Sam'. [firm | since 2026-11-16]\n\nPAST (no longer current)\n  - Sam is asking manager Daniel for Friday 16 October 2026 off. [firm | since 2026-10-01 | ended 2026-10-16]\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - Sam needs the design review for the campaign completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - Sam is having a farewell dinner with 6 colleagues (7 people total) on Thursday 5 November 2026. [firm | since 2026-11-03 | ended 2026-11-05]",
+  "memory_chars": 2740,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan my meals for the week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a 7-day vegetarian meal plan for **Tue 24 – Mon 30 Nov**. It’s budget-first, protein-forward for strength work, and uses overlapping ingredients. Estimated groceries: **~$75–80 AUD**, assuming you already have oil, salt, pepper and spices.\n\n| Day | Breakfast | Lunch | Dinner | Snack |\n|---|---|---|---|---|\n| **Tue 24** | Oats with banana + peanut butter | Lentil soup with toast | Chilli-garlic tofu stir-fry with broccoli + rice | Greek yogurt |\n| **Wed 25** | Greek yogurt with oats + banana | Leftover lentil soup | Chickpea-spinach curry with rice | Peanut butter toast |\n| **Thu 26** | Scrambled eggs with spinach on toast | Leftover chickpea curry | Chickpea + capsicum tacos with cheese | Greek yogurt |\n| **Fri 27** | Oats with banana + peanut butter | Tofu rice bowl with frozen veg | Tomato-lentil pasta | Fruit |\n| **Sat 28** | Eggs on toast | Leftover pasta | Tortilla pizza with cheese + cabbage slaw | Greek yogurt |\n| **Sun 29** | Oats with banana | Leftover tortilla pizza + slaw | Red lentil dahl with rice + spinach | Peanut butter toast |\n| **Mon 30** | Greek yogurt with oats | Leftover dahl | Tofu + veg fried rice | Fruit |\n\n**Grocery list**\n- **Produce:** bananas, spinach, tomatoes, onions, garlic, carrots, capsicum, cabbage, frozen mixed veg\n- **Protein/dairy:** eggs, Greek yogurt, tofu, canned chickpeas, red lentils\n- **Pantry:** oats, peanut butter, wholegrain bread, brown rice, pasta, passata, tortillas, cheese\n\n**Quick prep**\n- Cook a batch of rice once and use it for bowls, curry and fried rice.\n- Make lentil soup and dahl in advance; fridge or freeze portions.\n- Chop onions, capsicum and carrots once to save time.\n- If you eat out, swap one dinner and keep it **under $25 AUD**."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "From now on Sam is vegetarian, for environmental reasons; Sam has no other dietary restrictions and still loves spicy food."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "For weekly groceries in Melbourne, Sam wants to keep the total under 80 AUD."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "From now on Sam is vegetarian, for environmental reasons; Sam has no other dietary restrictions and still loves spicy food."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "When presenting plans to Sam, Sam prefers the plan in a table."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s19",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Groceries under 80 AUD",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 943,
+      "output": 2892
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1821,
+      "output": 278
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3851,
+      "output": 1531
+    }
+  }
+}

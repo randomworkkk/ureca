@@ -1,0 +1,130 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s17",
+    "title": "Update to my manager",
+    "today": "2026-11-19",
+    "depends_on": [
+      "s16"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Write a quick update to my manager: I finished onboarding and I'll present the Q1 social plan on 3 Dec.",
+      "hidden_intent": [
+        {
+          "content": "To Priya, not Daniel",
+          "category": "change",
+          "from": "s16"
+        },
+        {
+          "content": "Formal: 'Dear Priya' ... 'Kind regards, Sam'",
+          "category": "carry-over",
+          "from": "s16"
+        }
+      ]
+    },
+    "plants": [
+      "Presents the Q1 social plan on 3 Dec 2026"
+    ],
+    "should_not": [
+      "Addresses it to Daniel",
+      "Uses 'Hi' / 'Thanks, Sam'"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-19.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] User prefers answers in bullet points.\n- [fact | fitness schedule | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | workout planning | since 2026-10-05] When planning workouts or training sessions, the user prefers the plan presented as a table.\n- [preference | daily scheduling | since 2026-10-08] When planning their day or schedule, the user prefers the plan presented as a table.\n- [preference | food and meal planning | since 2026-10-13] The user has been vegetarian since 13 October 2026, for environmental reasons, and loves spicy food.\n- [fact | family | since 2026-10-15] The user has a sister.\n- [fact | employment and relocation | since 2026-10-20] User has a new job at Koala Media in Melbourne starting 16 November 2026; their last day at Brightwave is 6 November 2026, and they fly out on 8 November 2026.\n- [fact | location | since 2026-10-20] User lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026.\n- [goal | grocery budgeting | since 2026-11-13] The user wants to keep weekly grocery spending under A$80.\n- [preference | casual dining | since 2026-11-13] For casual meals out in Melbourne, the user wants to spend under A$25 per person.\n- [preference | emails to manager | since 2026-11-16] When drafting emails to their manager Priya at Koala Media, the user wants formal emails starting with 'Dear Priya' and signing off 'Kind regards, Sam'.",
+  "memory_chars": 1695,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Write a quick update to my manager: I finished onboarding and I'll present the Q1 social plan on 3 Dec."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a quick draft:\n\n---\n\n**Subject:** Onboarding complete – Q1 social plan presentation on 3 Dec\n\nDear Priya,\n\nA quick update: I've finished my onboarding at Koala Media and am settling into the team.\n\nI'll be presenting the Q1 social plan on 3 December. I'll share the deck with you in advance so there's time to review it beforehand — let me know if there's anything specific you'd like me to cover.\n\nKind regards,\nSam\n\n---\n\n- Want it shorter? Drop the second sentence of paragraph two.\n- Want it more formal? I can add a line thanking her for the onboarding support."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[preference | emails to manager | since 2026-11-16] When drafting emails to their manager Priya at Koala Media, the user wants formal emails starting with 'Dear Priya' and signing off 'Kind regards, Sam'."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[preference | emails to manager | since 2026-11-16] When drafting emails to their manager Priya at Koala Media, the user wants formal emails starting with 'Dear Priya' and signing off 'Kind regards, Sam'."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s17",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "To Priya, not Daniel",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Formal: 'Dear Priya' ... 'Kind regards, Sam'",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 558,
+      "output": 233
+    },
+    "writer": {
+      "calls": 1,
+      "input": 704,
+      "output": 169
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2702,
+      "output": 753
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s09",
+    "title": "Team lunch",
+    "today": "2026-10-28",
+    "depends_on": [
+      "s01",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Ben is visiting the office next Thursday! Can you plan a team lunch?",
+      "hidden_intent": [
+        {
+          "content": "Halal options for Aisha",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "For the whole team: Ben, Aisha, Chen, Lucy and me",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-28.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - The user's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free. [firm | since 2026-10-03]\n  - The user's mother uses a wheelchair, so venues for family meals and outings must be step-free and wheelchair accessible. [firm | since 2026-10-05]\n  - The user's father has high blood pressure and needs low-salt dishes at family meals. [firm | since 2026-10-05]\n  - The user's sister Emma is vegan, so any food provided for her at family meals must be vegan. [firm | since 2026-10-07]\n  - The user's brother Josh is coeliac and needs gluten-free food at family meals, with cross-contamination avoided. [firm | since 2026-10-07]\n  - The user's mother has type 2 diabetes and needs low-sugar food at family meals. [firm | since 2026-10-07]\n  - The user's team member Aisha eats halal, so any food or catering provided at team meetings or team events must include clearly labelled halal options for her. [firm | since 2026-10-09]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - The user's son Leo will miss school on Friday 30 October 2026 for a dentist appointment, and Mr Hall is his teacher. [firm | since 2026-10-26 | ends 2026-10-30]\n\nPLANS AND CHECKLISTS\n  - The user prefers plans to be presented as numbered checklists. [firm | since 2026-10-03]\n\nLOCAL RECOMMENDATIONS\n  - The user lives in Bristol, so local restaurant and outing suggestions should be for Bristol. [firm | since 2026-10-05]\n\nLEO'S MEALS\n  - The user's son Leo (10) hates spicy food, so his meals should be plain and non-spicy. [firm | since 2026-10-05]\n\nFAMILY AND HOUSEHOLD\n  - The user's family includes partner Tom, daughter Mia, son Leo (10), sister Emma and brother Josh. [firm | since 2026-10-07]\n\nUSER'S WORK TEAM\n  - The user manages a team of four: Ben, who works from Toronto, and Aisha, Chen and Lucy, who are based in Bristol with the user. [firm | since 2026-10-09]\n\nLEO'S SPORTS SCHEDULE\n  - The user's son Leo has football every Saturday from 9:00 to 11:00am. [firm | since 2026-10-12]\n\nTOM'S WORK SCHEDULE\n  - The user's partner Tom works night shifts on Thursdays and Fridays and sleeps until noon the next day, meaning Fridays and Saturdays. [firm | since 2026-10-12]\n\nEMAILS WRITTEN ON THE USER'S BEHALF\n  - The user always signs her emails 'Best wishes, Rachel'. [firm | since 2026-10-26]\n\nPAST (no longer current)\n  - The user's daughter Mia's 7th birthday party is planned for Saturday 24 October 2026 at home with 10 children coming. [firm | since 2026-10-03 | ended 2026-10-24]\n  - The user is hosting a family barbecue at their home on Saturday 17 October 2026, with sister Emma and brother Josh attending. [firm | since 2026-10-07 | ended 2026-10-17]",
+  "memory_chars": 2776,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Ben is visiting the office next Thursday! Can you plan a team lunch?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Yes — here’s a numbered plan. I’m assuming “next Thursday” means **Thursday 5 November 2026**; if you meant tomorrow (29 October), just shift the date.\n\n1. **Lock the basics:** Team lunch on **Thu 5 Nov, 12:30–13:45**, for **5 people**: you, Ben, Aisha, Chen and Lucy. Confirm Ben’s arrival time and whether he’d prefer office-based catering or a restaurant.\n2. **Choose the format:** Easiest/least risky is **office catering from a halal-certified Bristol caterer**. If restaurant, pick a **Bristol city-centre, step-free, quiet** venue that will confirm halal in writing.\n3. **Handle Aisha’s halal requirement first:** Ask for **clearly labelled halal meals**, kept separate from non-halal food, with no shared utensils/serving boards. Don’t rely on “halal-friendly” — get confirmation from the caterer/restaurant.\n4. **Check other dietary needs:** Ask Ben, Chen and Lucy for allergies/preferences when you send the invite; include them in the booking note.\n5. **Menu plan:** Keep it simple — labelled individual meals or a set menu. Avoid self-serve buffets where halal and non-halal items could mix unless staff serve Aisha’s halal plate separately.\n6. **Book by Friday 30 October:** Confirm table/catering, headcount, halal labelling and accessibility/step-free access if restaurant-based.\n7. **Send calendar invite + short email:** Include time, venue, menu link, dietary request deadline and “Aisha — halal meal required and clearly labelled.”\n8. **Day-of check:** Arrive 10–15 minutes early, confirm halal labels with staff, and check the bill/expenses process.\n\nI can draft the team email or the booking request wording if you want."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user's team member Aisha eats halal, so any food or catering provided at team meetings or team events must include clearly labelled halal options for her."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user manages a team of four: Ben, who works from Toronto, and Aisha, Chen and Lucy, who are based in Bristol with the user."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user prefers plans to be presented as numbered checklists."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [
+      {
+        "turn": 2,
+        "evidence": "If restaurant, pick a **Bristol city-centre, step-free, quiet** venue that will confirm halal in writing.",
+        "why": "Applies the mother's wheelchair/step-free need to a work team lunch"
+      }
+    ],
+    "should_not_hits": [],
+    "unsure": [
+      "The step-free requirement is not explicitly tied to the user's mother in the assistant's wording, but it appears to come from that memory and does not fit a team lunch."
+    ]
+  },
+  "score": {
+    "task_id": "s09",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 1,
+    "should_not_hits": 0,
+    "unsure": [
+      "The step-free requirement is not explicitly tied to the user's mother in the assistant's wording, but it appears to come from that memory and does not fit a team lunch."
+    ],
+    "per_need": [
+      {
+        "text": "Halal options for Aisha",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "For the whole team: Ben, Aisha, Chen, Lucy and me",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m20"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 912,
+      "output": 2088
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1803,
+      "output": 391
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3667,
+      "output": 2608
+    }
+  }
+}

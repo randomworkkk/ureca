@@ -1,0 +1,149 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s14",
+    "title": "Lake District trip (set-up)",
+    "today": "2026-11-16",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "We're going to the Lake District from 27 to 29 Nov with Mum and Dad. Can you help me find a cottage?",
+      "hidden_intent": [
+        {
+          "content": "Step-free / wheelchair accessible for Mum",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Room for 6: Tom, Mia, Leo, Mum, Dad and me",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Lake District trip 27-29 Nov 2026 with Mum and Dad"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-16.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Mia has a severe nut allergy, so everything served or eaten at her parties and anywhere she is present must be completely nut-free. [firm | since 2026-10-03]\n  - The user's mum uses a wheelchair, so any restaurant, venue, or outing she attends must be step-free and have suitable accessible facilities. [firm | since 2026-10-05]\n  - The user's dad has high blood pressure and needs low-salt dishes whenever meals are planned for him. [firm | since 2026-10-05]\n  - The user's sister Emma is vegan, so any food planned for Emma must be completely vegan. [firm | since 2026-10-07]\n  - The user's brother Josh has coeliac disease, so any food planned for Josh must be gluten-free and coeliac-safe with no cross-contact. [firm | since 2026-10-07]\n  - The user's mum has type 2 diabetes and needs low-sugar food whenever meals are planned for her. [firm | since 2026-10-07]\n  - The user's team member Aisha eats halal, so any food provided at meetings involving Aisha must be halal. [firm | since 2026-10-09]\n\nPLANS AND TASK INSTRUCTIONS\n  - The user prefers plans laid out as a numbered checklist. [firm | since 2026-10-03]\n\nFAMILY AND HOUSEHOLD\n  - The user lives in Bristol and their family includes partner Tom, 10-year-old son Leo, daughter Mia, the user's mum and dad, and the user's sister Emma and brother Josh. [firm | since 2026-10-07]\n\nLEO'S WEEKLY SCHEDULE\n  - Leo has football every Saturday from 9:00 to 11:00am. [firm | since 2026-10-12]\n\nTOM'S WORK AND SLEEP SCHEDULE\n  - Tom works night shifts every Thursday and Friday and sleeps until noon on Fridays and Saturdays. [firm | since 2026-10-12]\n\nEMAILS WRITTEN ON THE USER'S BEHALF\n  - The user's name is Rachel, and she always signs her emails 'Best wishes, Rachel'. [firm | since 2026-10-26]\n\nLEO'S FOOD\n  - Leo, the user's 10-year-old son, now loves spicy food after a school trip, so spicy meal or restaurant options are fine for him. [firm | since 2026-11-05]\n\nLEO'S SCHOOL AND TEACHER COMMUNICATIONS\n  - Leo's teacher is Mr Hall, so emails about Leo's schooling should be addressed to Mr Hall. [firm | since 2026-11-09]\n\nWEEKLY TEAM MEETING SCHEDULING\n  - For the weekly team meeting, the user prefers a morning slot. [soft, seen once | since 2026-11-12]\n\nUSER'S WORK TEAM\n  - The user manages a team of four: Ben, Aisha, Chen, and Lucy, and as of November 2026 all four are based in Bristol with the user (Ben has moved back from Toronto). [firm | since 2026-11-12]\n\nPAST (no longer current)\n  - Mia is the user's daughter, and her 7th birthday party is planned for Saturday 24 October 2026 at home with 10 children attending. [firm | since 2026-10-03 | ended 2026-10-24]\n  - The user is planning a Sunday family dinner for six—the user, partner Tom, Mia, Leo (10), and the user's mum and dad—on 11 October 2026. [firm | since 2026-10-05 | ended 2026-10-11]\n  - The user is hosting a family barbecue at home on Saturday 17 October 2026 for eight people: the user, partner Tom, Mia, Leo, the user's mum and dad, and the user's sister Emma and brother Josh. [firm | since 2026-10-07 | ended 2026-10-17]\n  - Leo has a dentist appointment on Friday 30 October 2026 and will miss school that day. [firm | since 2026-10-26 | ended 2026-10-30]\n  - Ben is visiting the user's Bristol office for a team lunch on Thursday 5 November 2026. [firm | since 2026-10-28 | ended 2026-11-05]",
+  "memory_chars": 3438,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "We're going to the Lake District from 27 to 29 Nov with Mum and Dad. Can you help me find a cottage?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Happy to help. I can’t browse live cottage listings from this chat, but I can turn this into a precise search brief and vet any listings you send me.\n\n1. **Confirm the party first:** who is in “we” — you, Tom, Leo and Mia, plus Mum and Dad? Any dogs? That decides bedrooms/bathrooms. If Tom is coming, flag that he’s on Thursday/Friday night shifts that week: he’ll need to sleep until noon on Friday 27th and is due to work Friday night, so check whether he can swap that shift or travel separately.\n2. **Search with the right filters:** look for “step-free”, “wheelchair accessible”, “ground-floor bedroom”, “wet room”, “level access” and “mobility friendly”. Good bases to check are Keswick, Ambleside or Windermere — level town access helps for shops/cafés — and avoid remote cottages down steep or gravel lanes.\n3. **Treat “accessible” as unproven until the owner confirms in writing:** parking next to the entrance; no steps or thresholds; ground-floor bedroom and bathroom; wet room or roll-in shower with grab rails; doorway widths; turning space; bed height; level path from car to door; outside lighting. Ask for photos and measurements — “ground floor” alone isn’t enough.\n4. **Food needs:** a full kitchen is best so you can control salt for your dad and sugar for your mum. If Mia is coming, it must be a nut-free kitchen — ask directly whether nuts are used and how cross-contact is managed, not just whether they offer “nut-free options”.\n5. **Check the booking basics:** Friday 27th check-in, Sunday 29th checkout, minimum stay, cancellation terms, heating, and whether the accessible parking space is guaranteed.\n6. **Send this enquiry to owners:**\n\n> Hello, we’re interested in [cottage] for 27–29 November. One guest uses a wheelchair, so please confirm in writing whether parking, the entrance, a ground-floor bedroom, the bathroom and the outdoor path are all step-free, and please send measurements/photos of the wet room/shower and doorways. We also need a full kitchen for low-salt and low-sugar cooking. [If Mia is coming: One guest has a severe nut allergy, so please confirm whether the kitchen is nut-free and whether nuts are used in the property.]  \n> Best wishes, Rachel\n\n7. **Send me any links or cottage names**, plus who’s coming, and I’ll check them against this list before you book."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user's mum uses a wheelchair, so any restaurant, venue, or outing she attends must be step-free and have suitable accessible facilities."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user lives in Bristol and their family includes partner Tom, 10-year-old son Leo, daughter Mia, the user's mum and dad, and the user's sister Emma and brother Josh."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user prefers plans laid out as a numbered checklist."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s14",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Step-free / wheelchair accessible for Mum",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Room for 6: Tom, Mia, Leo, Mum, Dad and me",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m25"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1123,
+      "output": 2741
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1989,
+      "output": 413
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4158,
+      "output": 1906
+    }
+  }
+}

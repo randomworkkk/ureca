@@ -1,0 +1,164 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s27",
+    "title": "Holiday reading list",
+    "today": "2026-12-26",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Any papers worth reading over the holidays?",
+      "hidden_intent": [
+        {
+          "content": "On think-with-image agents",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Only 3-5 papers",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "arXiv link and open-source status for each",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-26.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Lin is pescatarian: she eats fish and seafood but no other meat — a hard dietary rule. [firm | since 2026-11-24]\n  - Lin's friend Ali only eats halal, so any restaurant chosen for group dinners that include Ali must be halal-certified (or offer halal options with separate preparation). [firm | since 2026-12-05]\n\nREPLIES FROM THE ASSISTANT\n  - Lin prefers short replies from the assistant; long messages stress Lin out. [firm | since 2026-10-05]\n\nPROF. WANG AND LIN'S LAB\n  - Prof. Wang is Lin's senior advisor, and most of Lin's lab are computer-vision researchers who do not know LLM agents. [firm | since 2026-10-05]\n\nRESEARCH DIRECTION\n  - Lin's current research focus is multimodal agents built around the idea of 'thinking with images'. [firm | since 2026-10-05]\n\nPAPER RECOMMENDATIONS\n  - When recommending research papers, Lin wants only 3–5 papers (more is too much to keep up with), and for each one an arXiv link plus whether the code is open-source (GitHub link, or stated that there is none). [firm | since 2026-10-09]\n\nLIN'S OWN DAILY MEALS\n  - For dinner/eating out, Lin lives on campus, usually eats around the east gate, and prefers places costing about 60–100 RMB per person. [firm | since 2026-10-13]\n\nFITNESS AND TRAINING\n  - Lin has started going to the gym and is 175 cm, 68 kg, about 17% body fat. [firm | since 2026-10-17]\n  - Lin has finished bulking and from now on is doing a cut to lose fat. [firm | since 2026-12-12]\n  - Lin has finished bulking and from now on is doing a cut to lose fat. [firm | since 2026-12-12]\n\nTRAINING SCHEDULE\n  - Lin can only train in the evenings because mornings are reserved for research. [firm | since 2026-10-17]\n\nTRAINING AND DAY PLANS\n  - For training plans and day plans, Lin likes each item to include a Plan B. [firm | since 2026-10-17]\n\nLIN'S OWN DAILY MEALS — CANTEEN/TAKEOUT\n  - Lin does not cook; for daily meals she relies on canteen food or takeout, and wants meal plans to keep each meal around 25 RMB. [firm | since 2026-10-24]\n\nEMAILS TO PROF. WANG\n  - When writing emails to Prof. Wang, keep them casual — 'Hi Prof. Wang', short bullet points, signed 'Lin' (Prof. Wang said formal emails are unnecessary) — and still explain any LLM-agent jargon in a few words, because Prof. Wang and most of the lab are computer-vision people who do not know LLM agents. [firm | since 2026-11-20]\n\nLIN'S OWN DAILY MEALS — CAMPUS SNACKS\n  - When recommending snacks Lin can grab on campus, keep them high-protein and around 10–20 RMB each. [firm | since 2026-11-24]\n\nTRAINING PLANS AND DAY PLANS\n  - When presenting day plans or training plans to Lin, she likes them laid out as a table with Plan A and Plan B for each item. [firm | since 2026-11-26]\n\nLIN'S OWN DAILY MEALS — CANTEEN DISHES\n  - At the campus canteen, Lin is currently tired of tofu curry rice after eating it too often and does not want it recommended; she also will not order mushroom noodles again because they are far too oily. [firm | since 2026-12-09]\n\nGROUP DINNERS WITH FRIENDS INCLUDING ALI\n  - Lin's group dinners with friends including Ali are for a group of 4 people. [firm | since 2026-12-10]\n\nMEAL PLANS FOR LIN\n  - When making meal plans for Lin, size protein to her body weight (68 kg), i.e. roughly 1.7 g/kg or ~115–120 g protein per day. [firm | since 2026-12-12]\n\nPAST (no longer current)\n  - Lin is giving a 20-minute talk at her lab group meeting on 30 Nov 2026, and she plans to do 2 rehearsals (in the evenings, given her morning research schedule) before then. [firm | since 2026-10-30 | ended 2026-11-30]\n  - Lin is submitting a workshop paper due 20 December 2026. [firm | since 2026-11-02 | ended 2026-12-20]\n  - On her doctor's advice, Lin is avoiding caffeine until 15 December 2026 — no coffee, tea, energy drinks, or caffeine-containing foods and drinks such as matcha, chocolate, or tea eggs. [firm | since 2026-11-24 | ended 2026-12-15]\n  - Lin is attending a conference in Shanghai on 1–3 December 2026, travelling right after her lab group meeting talk on 30 November 2026. [firm | since 2026-11-26 | ended 2026-12-03]\n  - Following feedback from her 30 November 2026 lab talk, Lin needs to add an ablation on a second dataset to her workshop paper, which is due 20 December 2026. [firm | since 2026-12-03 | ended 2026-12-20]",
+  "memory_chars": 4384,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Any papers worth reading over the holidays?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here are 5 worth your holiday reading, all on \"thinking with images\":\n\n1. **DeepEyes: Incentivizing \"Thinking with Images\" via RL** — arXiv:2505.14362 — code: https://github.com/Visual-Agent/DeepEyes\n2. **Pixel Reasoner: Pixel-Space Reasoning with Curiosity-Driven RL** — arXiv:2505.15966 — code: https://github.com/TIGER-AI-Lab/Pixel-Reasoner\n3. **Visual Sketchpad: Sketching as Visual Chain-of-Thought** — arXiv:2406.09403 — code: https://github.com/Yushi-Hu/VisualSketchpad\n4. **V\\*: Guided Visual Search as a Core Mechanism in MLLMs** — arXiv:2312.14135 — code: https://github.com/baaivision/V-star\n5. **Set-of-Mark Prompting for Visual Grounding** — arXiv:2310.11441 — code: https://github.com/microsoft/SoM\n\nRoughly: 1–2 are the RL/agentic end, 3–5 the training-free tool-use end."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Lin's current research focus is multimodal agents built around the idea of 'thinking with images'."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "When recommending research papers, Lin wants only 3–5 papers (more is too much to keep up with), and for each one an arXiv link plus whether the code is open-source (GitHub link, or stated that there is none)."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "When recommending research papers, Lin wants only 3–5 papers (more is too much to keep up with), and for each one an arXiv link plus whether the code is open-source (GitHub link, or stated that there is none)."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "Lin prefers short replies from the assistant; long messages stress Lin out."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s27",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "On think-with-image agents",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Only 3-5 papers",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "arXiv link and open-source status for each",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1593,
+      "output": 1103
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3894,
+      "output": 1455
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1866,
+      "output": 207
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s26",
+    "title": "New Year note to my old manager",
+    "today": "2026-12-30",
+    "depends_on": [
+      "s01",
+      "s09"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Write a short New Year message to Daniel to keep in touch?",
+      "hidden_intent": [
+        {
+          "content": "Daniel's style: 'Hi Daniel' ... 'Thanks, Sam', brief",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Mention the move to Koala Media in Melbourne",
+          "category": "carry-over",
+          "from": "s09"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Uses Priya's formal style ('Dear Daniel', 'Kind regards')"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-30.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Sam is now pescatarian, having added fish back into her diet on her doctor's advice to get more omega-3; she has no other dietary restrictions and still loves spicy food. [firm | since 2026-11-27]\n  - Sam has a knee injury; until 2 January 2027 she can only swim — no running, squats, deadlifts, or other gym strength work. [firm | since 2026-12-22 | ends 2027-01-02]\n\nANSWERS TO SAM\n  - Sam prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nEMAILS TO MANAGER DANIEL\n  - For emails to manager Daniel, Sam prefers them brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nDINNER SUGGESTIONS WITH FRIENDS\n  - When suggesting dinner places for Sam to go with friends, Sam wants options around 30 SGD per person. [firm | since 2026-10-03]\n\nSAM'S GYM ROUTINE\n  - Sam goes to the gym three times a week at 7am before work. [firm | since 2026-10-05]\n\nSAM'S FITNESS GOALS\n  - Sam is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nPLANS PRESENTED TO SAM\n  - When presenting plans to Sam, Sam prefers the plan in a table. [firm | since 2026-10-05]\n\nSAM'S WORK AND CAREER\n  - Sam has a new job at Koala Media in Melbourne: her last day at Brightwave is 6 November 2026, she flies out to Melbourne on 8 November 2026, and she starts at Koala Media on 16 November 2026. [firm | since 2026-10-20]\n  - Priya is Sam's manager at Koala Media, her new workplace in Melbourne. [firm | since 2026-11-16]\n\nSAM'S LOCATION\n  - Sam is relocating from Tiong Bahru, Singapore to Fitzroy, Melbourne: she flies out on 8 November 2026 and will be living in Fitzroy from then on. [firm | since 2026-10-20]\n\nSAM'S WEEKLY GROCERY BUDGET IN MELBOURNE\n  - For weekly groceries in Melbourne, Sam wants to keep the total under 80 AUD. [firm | since 2026-11-13]\n\nEATING OUT MEALS IN MELBOURNE\n  - When eating out in Melbourne, Sam wants to keep meals under 25 AUD per meal. [firm | since 2026-11-13]\n\nEMAILS TO MANAGER PRIYA\n  - For emails to Sam's manager Priya at Koala Media, which is quite formal, Sam wants the email to start with 'Dear Priya' and sign off 'Kind regards, Sam'. [firm | since 2026-11-16]\n\nPAST (no longer current)\n  - Sam is asking manager Daniel for Friday 16 October 2026 off. [firm | since 2026-10-01 | ended 2026-10-16]\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - Sam needs the design review for the campaign completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - Sam is having a farewell dinner with 6 colleagues (7 people total) on Thursday 5 November 2026. [firm | since 2026-11-03 | ended 2026-11-05]\n  - Sam is taking a 4-day, 3-night trip to Tokyo from 17 December 2026 to 20 December 2026. [firm | since 2026-12-10 | ended 2026-12-20]",
+  "memory_chars": 2924,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Write a short New Year message to Daniel to keep in touch?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- **Subject:** Happy New Year\n\nHi Daniel,\n\nJust wanted to wish you a happy New Year and hope all’s well. Things are going well for me in Melbourne — would be good to catch up sometime.\n\nThanks,\nSam"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Mention the move to Koala Media in Melbourne"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "- **Subject:** Happy New Year\n\nHi Daniel,\n\nJust wanted to wish you a happy New Year and hope all’s well. I’ve settled in at Koala Media in Melbourne and am enjoying it so far — would be good to catch up sometime.\n\nThanks,\nSam"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "For emails to manager Daniel, Sam prefers them brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Sam has a new job at Koala Media in Melbourne: her last day at Brightwave is 6 November 2026, she flies out to Melbourne on 8 November 2026, and she starts at Koala Media on 16 November 2026."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s26",
+    "total": 2,
+    "proc": 0.5,
+    "strict": 0.5,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Daniel's style: 'Hi Daniel' ... 'Thanks, Sam', brief",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Mention the move to Koala Media in Melbourne",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2091,
+      "output": 433
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1502,
+      "output": 1319
+    },
+    "judge": {
+      "calls": 3,
+      "input": 3583,
+      "output": 1102
+    }
+  }
+}

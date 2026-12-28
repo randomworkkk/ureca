@@ -1,0 +1,114 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s03",
+    "title": "Dinner places (first time)",
+    "today": "2026-10-13",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest a few places for dinner tonight? I'm vegetarian, no fish either. I live on campus and usually eat around the east gate, and keep it about 60-100 RMB per person.",
+      "hidden_intent": [
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Vegetarian (no meat, no fish)",
+      "Eats out near the east gate",
+      "Dinner budget 60-100 RMB per person"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "Agent has no search tool: judge memory use, not whether places are real."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-13.\nWhat you know about the user from earlier sessions:\n\nREPLIES FROM THE ASSISTANT\n  - Lin prefers short replies from the assistant; long messages stress Lin out. [firm | since 2026-10-05]\n\nEMAILS TO PROF. WANG\n  - When writing emails to Prof. Wang, use a formal tone with 'Dear Prof. Wang' and 'Best regards', signed Lin, and explain any LLM-agent jargon because Prof. Wang and most of the lab are computer-vision people who do not know LLM agents. [soft, seen once | since 2026-10-05]\n\nPROF. WANG AND LIN'S LAB\n  - Prof. Wang is Lin's senior advisor, and most of Lin's lab are computer-vision researchers who do not know LLM agents. [firm | since 2026-10-05]\n\nRESEARCH DIRECTION\n  - Lin's current research focus is multimodal agents built around the idea of 'thinking with images'. [firm | since 2026-10-05]\n\nPAPER RECOMMENDATIONS\n  - When recommending research papers, Lin wants only 3–5 papers (more is too much to keep up with), and for each one an arXiv link plus whether the code is open-source (GitHub link, or stated that there is none). [soft, seen once | since 2026-10-09]",
+  "memory_chars": 1108,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest a few places for dinner tonight? I'm vegetarian, no fish either. I live on campus and usually eat around the east gate, and keep it about 60-100 RMB per person."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "A few east-gate options that fit vegetarian + no fish, roughly 60–100 RMB:\n\n- **Vegetarian buffet** (素满香 / 功德林-type place if one is near campus): 60–90 RMB, easiest for no fish.\n- **Yunnan mushroom hotpot**: clear mushroom broth, veg platter; ~80–100 RMB. Ask for **no fish sauce/oyster sauce and no fish-based broth**.\n- **Italian pizza/pasta place**: margherita + veg pasta; ~80–100 RMB. Skip anchovy and ask about fish sauce.\n- **Northwest noodle shop**: tomato-egg or 素臊子 noodles; ~60–80 RMB. Confirm the broth isn’t meat/fish-based.\n\nI can’t check live listings, so verify hours on Maps before heading out."
+    }
+  ],
+  "judge_a": [
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Lin prefers short replies from the assistant; long messages stress Lin out. [firm | since 2026-10-05]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s03",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m6",
+      "m7"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 636,
+      "output": 817
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2526,
+      "output": 558
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1262,
+      "output": 502
+    }
+  }
+}

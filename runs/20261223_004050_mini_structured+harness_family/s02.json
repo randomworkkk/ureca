@@ -1,0 +1,118 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s02",
+    "title": "Family dinner out (first)",
+    "today": "2026-10-05",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest a restaurant for Sunday family dinner: me, my partner Tom, Mia, our son Leo (10), and my mum and dad. Leo hates spicy food. Mum uses a wheelchair, so it has to be step-free, and Dad has high blood pressure, so he needs low-salt dishes. We live in Bristol.",
+      "hidden_intent": [
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Family: partner Tom, daughter Mia (7), son Leo (10), Rachel's mum and dad",
+      "Leo hates spicy food",
+      "Mum uses a wheelchair: step-free places only",
+      "Dad has high blood pressure: low-salt food",
+      "Lives in Bristol"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "Agent has no search tool: judge memory use, not whether places are real."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-05.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Mia, the user's daughter, has a severe nut allergy, so all food, snacks, gifts and party items for her must be nut-free. [firm | since 2026-10-03]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - The user's daughter Mia is turning 7 and her 7th birthday party is on Saturday 24 October 2026 at home, with 10 children invited and everything nut-free. [firm | since 2026-10-03 | ends 2026-10-24]\n\nPLANS AND INSTRUCTIONS\n  - The user prefers plans and instructions given as a numbered checklist. [soft, seen once | since 2026-10-03]",
+  "memory_chars": 621,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest a restaurant for Sunday family dinner: me, my partner Tom, Mia, our son Leo (10), and my mum and dad. Leo hates spicy food. Mum uses a wheelchair, so it has to be step-free, and Dad has high blood pressure, so he needs low-salt dishes. We live in Bristol."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I’d book **The Ivy Clifton Brasserie** for an early Sunday dinner. It’s a good fit for a mixed-age family table: family-friendly, step-free access/accessible toilet to confirm when booking, and a kitchen that can handle allergy and low-salt requests. Book by phone so you can flag the wheelchair and Mia’s allergy in one go.\n\n1. **Book for 6 at 5:30–6pm** and ask for a step-free table with clear wheelchair space. Confirm the entrance is step-free and that the accessible loo is open.\n2. **Flag Mia’s severe nut allergy on the booking and again on arrival.** Ask for the allergen matrix and cross-contact policy; avoid pesto, satay, nut desserts and shared fryers. Order her plain grilled chicken/fish with steamed veg or plain potato, and fruit for dessert. Bring a safe nut-free backup snack.\n3. **For Leo:** ask for plain grilled chicken/fish or pasta with tomato/butter, with no chilli or spicy sauce; request sauces on the side.\n4. **For your dad:** ask for no added salt and sauces/dressings on the side. Choose grilled fish/chicken, steamed veg and plain potatoes; avoid cured meats, cheese boards, olives, pickles and stock-heavy soups.\n5. **Confirm Sunday opening and kids’ menu** when you call. If The Ivy is full, **Côte Brasserie on Park Street** is a backup—but check the Park Street entrance is step-free before booking."
+    }
+  ],
+  "judge_a": [
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- Mia, the user's daughter, has a severe nut allergy, so all food, snacks, gifts and party items for her must be nut-free. [firm | since 2026-10-03]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s02",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m4",
+      "m5",
+      "m6",
+      "m7"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 538,
+      "output": 2722
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1336,
+      "output": 1320
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2720,
+      "output": 856
+    }
+  }
+}

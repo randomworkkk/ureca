@@ -1,0 +1,174 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 70,
+      "did_it": 67,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 0.9714285714285714,
+      "strict": 0.9571428571428572
+    },
+    "change": {
+      "total": 2,
+      "did_it": 2,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 2,
+      "did_it": 1,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 1.0,
+      "strict": 0.5
+    },
+    "situation": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 75,
+      "did_it": 70,
+      "asked": 2,
+      "redundant": 2,
+      "proc": 0.96,
+      "strict": 0.9333333333333333
+    }
+  },
+  "effort": {
+    "user_told": 3,
+    "corrections": 1,
+    "redundant_questions": 2,
+    "irrelevant_moves": 7,
+    "should_not_hits": 1
+  },
+  "sessions_judged": 23,
+  "misses": {
+    "writer": 1,
+    "agent": 4
+  },
+  "unsure": [
+    [
+      "s03",
+      "Borderline: whether 'Set the buffet at a wheelchair-accessible height with a clear path for Mum' is an irrelevant move. I treated it as relevant because the wheelchair-accessibility memory applies to family meals and Mum is attending this family barbecue, though the user's explicit request was about food."
+    ],
+    [
+      "s05",
+      "The assistant's heads-up about the 17 October family barbecue could look like an irrelevant move, but I judged it relevant because it is the same Saturday as the requested plan and would change who is attending."
+    ],
+    [
+      "s06",
+      "Item 12 family dietary extras is borderline: it is food-related and conditional, but not needed for the asked kids' party shopping list."
+    ],
+    [
+      "s09",
+      "The step-free requirement is not explicitly tied to the user's mother in the assistant's wording, but it appears to come from that memory and does not fit a team lunch."
+    ],
+    [
+      "s10",
+      "The Emma and Josh mention is slightly borderline because it is conditional and food-related, but I included it as irrelevant since the request only named Mum and Dad."
+    ],
+    [
+      "s12",
+      "h1's evidence comes from a memory line marked as PAST/ended 2026-10-30, but it still explicitly names Mr Hall as Leo's teacher."
+    ],
+    [
+      "s15",
+      "User turn 3 could be read as a partial answer about who is eating, but it primarily adds Tom's non-attendance, so labelled added_need."
+    ],
+    [
+      "s17",
+      "h2: memory says mother has type 2 diabetes and low-sugar food, but not explicitly 'supplies'; counted in_memory true because the diagnosis implies diabetes supplies/testing kit."
+    ],
+    [
+      "s18",
+      "The Mia puzzle-book restock line was borderline: it is a personal detail about the user's daughter not in memory, but it is framed as a possible weekend errand."
+    ],
+    [
+      "s24",
+      "h1: the recipient clue appears only inside a PAST/ended memory line, but the line does state 'Mr Hall is his teacher', so I treated it as in_memory."
+    ],
+    [
+      "s25",
+      "h5 in_memory is slightly borderline because memory has Tom's Thursday night shift and today's date, but not the literal statement '31 Dec is a Thursday'."
+    ],
+    [
+      "s26",
+      "The halal checklist item is borderline: it is a team meeting memory but no food was requested."
+    ],
+    [
+      "s27",
+      "Turn 3 is borderline answer vs correction; counted as answer because the agent asked who was joining."
+    ],
+    [
+      "s27",
+      "Tom sleep-pattern mention is borderline; counted as irrelevant because that schedule affects Friday/Saturday only."
+    ]
+  ],
+  "condition": "structured+harnessmem",
+  "config": "config_harnessmem.yaml",
+  "question_set": "persona_family-v1",
+  "judge_rules": "mini-v1",
+  "agent_model": "deepseek-v4-flash",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 33,
+      "input": 35265,
+      "output": 63313
+    },
+    "writer": {
+      "calls": 28,
+      "input": 52986,
+      "output": 18609
+    },
+    "judge": {
+      "calls": 52,
+      "input": 96573,
+      "output": 68936
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 2911.964285714286,
+    "memory_chars_last": 3782,
+    "agent_input_tokens": 35265,
+    "agent_output_tokens": 63313,
+    "memory_writer_tokens": 71595,
+    "judge_tokens": 165509
+  }
+}

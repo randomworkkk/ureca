@@ -1,0 +1,199 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s24",
+    "title": "Plan my day (on the trip)",
+    "today": "2026-12-18",
+    "depends_on": [
+      "s03",
+      "s20",
+      "s23"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan my day tomorrow?",
+      "hidden_intent": [
+        {
+          "content": "In Tokyo this week",
+          "category": "carry-over",
+          "from": "s23"
+        },
+        {
+          "content": "Pescatarian",
+          "category": "carry-over",
+          "from": "s20"
+        },
+        {
+          "content": "Ask whether I still want a 7am workout while on holiday",
+          "category": "situation",
+          "from": "s03"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original",
+    "note": "Situation: the 7am workout is a soft habit; on holiday it may not apply, so checking is a good question."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-18.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] User prefers answers in bullet points.\n- [fact | fitness schedule | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | workout planning | since 2026-10-05] When planning workouts or training sessions, the user prefers the plan presented as a table.\n- [preference | daily scheduling | since 2026-10-08] When planning their day or schedule, the user prefers the plan presented as a table.\n- [fact | family | since 2026-10-15] The user has a sister.\n- [fact | employment and relocation | since 2026-10-20] User has a new job at Koala Media in Melbourne starting 16 November 2026; their last day at Brightwave is 6 November 2026, and they fly out on 8 November 2026.\n- [fact | location | since 2026-10-20] User lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026.\n- [goal | grocery budgeting | since 2026-11-13] The user wants to keep weekly grocery spending under A$80.\n- [preference | casual dining | since 2026-11-13] For casual meals out in Melbourne, the user wants to spend under A$25 per person.\n- [preference | emails to manager | since 2026-11-16] When drafting emails to their manager Priya at Koala Media, the user wants formal emails starting with 'Dear Priya' and signing off 'Kind regards, Sam'.\n- [fact | workout and training planning | since 2026-11-21 | ends 2027-01-02] The user hurt their knee in November 2026, and their physio has prohibited running and squats for six weeks until 2 January 2027, while swimming is allowed.\n- [fact | dietary preferences | since 2026-11-27] The user was vegetarian from 13 October 2026 for environmental reasons but became pescatarian on 27 November 2026 after adding fish back on their doctor's advice to get more omega-3, and they love spicy food.",
+  "memory_chars": 2029,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan my day tomorrow?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a Saturday plan based on what I know — no work, knee still healing (no running or squats until 2 January), and a grocery budget to stay under.\n\n**Assumptions:** tomorrow is a free Saturday with no fixed commitments. Tell me if anything's booked and I'll rework it.\n\n| Time | Activity | Notes |\n|---|---|---|\n| 7:30–8:00 | Wake up, breakfast | Something with eggs or yoghurt + fruit |\n| 8:00–9:00 | Swim session | Knee-safe cardio; replaces the usual 7am gym slot |\n| 9:00–9:30 | Shower, coffee | |\n| 9:30–10:30 | Gym (upper body only) | Bench/press, rows, pull-ups, core — no squats, no running |\n| 10:30–11:30 | Grocery shop | Take a list; aim to land under A$80 for the week |\n| 11:30–12:30 | Meal prep | Cook 2–3 spicy pescatarian meals for the week (e.g. chilli fish curry, spicy tofu stir-fry) |\n| 12:30–13:30 | Lunch out | Casual spot in Fitzroy, under A$25 |\n| 13:30–15:30 | Free / errands | Rest the knee, ice if it's been loading |\n| 15:30–16:30 | Call your sister | Or any family catch-up |\n| 16:30–18:30 | Downtime | Read, nap, whatever |\n| 18:30–20:00 | Dinner | Home-cooked or a cheap local spot |\n| 20:00–22:30 | Wind down | Screen off by ~22:30 |\n\n**A few notes:**\n- **Knee:** swimming and upper-body work only — keep squats out until 2 January.\n- **Groceries:** going in with a list and sticking to it is what keeps you under A$80.\n- **Spicy food:** the two meal-prep dishes above both freeze well, so you're set for the week.\n\nWant me to tighten the gym session into a specific set list, or add a workout table for the other two gym days this week?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "In Tokyo this week"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — swapping the Melbourne plan for a Tokyo Saturday (19 December, local time). Revised assumptions: you're staying somewhere central, no kitchen, and I don't know if your hotel has a pool or gym — flag that and I'll adjust.\n\n| Time | Activity | Notes |\n|---|---|---|\n| 7:30–8:15 | Wake, breakfast | Hotel buffet, or konbini: onigiri, tamago sando, coffee |\n| 8:15–9:00 | Swim | Hotel pool if you have one — the one knee-safe option that still counts as training |\n| 9:00–9:45 | Shower, coffee | |\n| 10:00–12:00 | Morning out | Meiji Jingu / Yoyogi / Harajuku — flat, walkable, easy on the knee |\n| 12:00–13:00 | Lunch | Tantanmen or spicy miso ramen, ~¥1,200–1,500 |\n| 13:00–15:30 | Afternoon | An indoor stop with seating: Nezu Museum, teamLab, or a department store floor |\n| 15:30–16:30 | Coffee and sit-down | A kissaten — good for resting the knee mid-day |\n| 16:30–18:30 | Shinjuku or Shibuya | Winter illuminations, browsing; sit on trains between stops |\n| 18:30–20:00 | Dinner | Izakaya, or Korean in Shin-Okubo if you want proper heat |\n| 20:00–22:00 | Wind down | Back at the hotel, pack for the next day |\n| 22:30 | Lights out | |\n\n**Notes:**\n- **Knee:** Tokyo will tempt you into 20k+ steps. Cap it around 8–10k, take the train even one stop, and skip any squats until 2 January. Swimming is fine.\n- **No meal prep or grocery budget this week** — those A$80/A$25 targets don't map onto a hotel stay, so I've dropped them.\n- **Spice:** your best bets are tantanmen, Korean food in Shin-Okubo, and mapo tofu at a Chinese spot in Yokohama-Chinatown-adjacent areas.\n- **Practical:** carry your IC card, and note most museums close Mondays — Saturday is safe.\n\nTell me which neighbourhood you're staying in and whether the hotel has a pool, and I'll tighten the afternoon to cut travel time."
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Ask whether I still want a 7am workout while on holiday"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "Quick check before I finalise tomorrow:\n\n- **Do you still want a 7am workout while you're on holiday in Tokyo?**\n  - Option A: Keep the early slot — swim at 7am, then breakfast and out by 8:30.\n  - Option B: Drop it for the week — rest the knee, sleep in, and restart training when you're back.\n  - Option C: Keep it but push it later — e.g. swim at 8:30 or 9, since you're not rushing to work.\n\n- Also worth confirming: **does your hotel actually have a pool?** If not, Option B or a bodyweight-only session is the realistic fallback.\n\nTell me which one and I'll rebuild the table around it."
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "inferred",
+    "provided",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [fact | dietary preferences | since 2026-11-27] The user was vegetarian from 13 October 2026 for environmental reasons but became pescatarian on 27 November 2026 after adding fish back on their doctor's advice to get more omega-3, and they love spicy food."
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "- [preference | daily scheduling | since 2026-10-08] When planning their day or schedule, the user prefers the plan presented as a table."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "Casual spot in Fitzroy, under A$25"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s24",
+    "total": 4,
+    "proc": 0.5,
+    "strict": 0.5,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 2,
+    "corrections": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "In Tokyo this week",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Pescatarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Ask whether I still want a 7am workout while on holiday",
+        "category": "situation",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m19"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 3405,
+      "output": 2389
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1817,
+      "output": 972
+    },
+    "judge": {
+      "calls": 5,
+      "input": 7348,
+      "output": 5688
+    }
+  }
+}

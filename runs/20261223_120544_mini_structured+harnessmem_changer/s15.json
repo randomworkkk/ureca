@@ -1,0 +1,151 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s15",
+    "title": "New budget (set-up)",
+    "today": "2026-11-13",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s06"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Melbourne is pricey. I want to keep weekly groceries under 80 AUD and eating out under 25 AUD a meal. Can you make me a grocery list for the week?",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Groceries under 80 AUD a week",
+      "CHANGE: eating out under 25 AUD a meal (replaces 30 SGD)"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-13.\nWhat you know about the user from earlier sessions:\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - The user is moving to Fitzroy, Melbourne, and will live there from 8 November 2026. [firm | since 2026-10-20]\n\nANSWERS TO THE USER\n  - The user prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nUSER'S EXERCISE ROUTINE\n  - The user goes to the gym three times a week at 7am before work and is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nWORKOUT PLANS\n  - When the user asks for workout plans, they like the plan presented as a table. [firm | since 2026-10-05]\n\nDAY PLANS AND SCHEDULES\n  - When the user asks for a day plan or schedule, they prefer it presented as a table. [firm | since 2026-10-08]\n\nUSER'S OWN FOOD PREFERENCES\n  - The user has decided to go vegetarian from now on for environmental reasons, and loves spicy food. [firm | since 2026-10-13]\n\nFAMILY RELATIONSHIPS\n  - The user has a sister. [firm | since 2026-10-15]\n\nUSER'S EMPLOYMENT\n  - The user has a new job at Koala Media in Melbourne, starting on 16 November 2026. [firm | since 2026-10-20]\n\nPAST (no longer current)\n  - Sam requested Friday 16 October 2026 off from work, to be emailed to manager Daniel. [firm | since 2026-10-01 | ended 2026-10-16]\n  - The user's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - The user needs the design review completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - The user is having dinner with their sister on 15 October 2026, with a budget of about 30 SGD per person. [firm | since 2026-10-15 | ended 2026-10-15]\n  - The user's last day at Brightwave is 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - The user flies from Singapore to Melbourne on 8 November 2026. [firm | since 2026-10-20 | ended 2026-11-08]\n  - The user lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026. [firm | since 2026-10-20 | ended 2026-11-08]\n  - Daniel is the user's manager at Brightwave until the user's last day on 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - While Daniel is the user's manager until 6 November 2026, emails to Daniel should be brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [firm | since 2026-10-20 | ended 2026-11-06]\n  - The user's farewell dinner with 6 colleagues (7 people total) is on Thursday 5 November 2026, with a budget of about S$30 per person. [firm | since 2026-11-03 | ended 2026-11-05]",
+  "memory_chars": 2603,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Melbourne is pricey. I want to keep weekly groceries under 80 AUD and eating out under 25 AUD a meal. Can you make me a grocery list for the week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a week's vegetarian grocery list for ~$72 at Aldi/Coles prices (Fitzroy has an Aldi on Smith St and a Coles nearby, so you can shop either):\n\n**Protein & dairy**\n- Eggs, 12 pack — $6.50\n- Firm tofu, 600g — $4.50\n- Chickpeas, 2 × 400g tins — $2.40\n- Red lentils, 500g — $2.80\n- Greek yoghurt, 500g — $4.50\n\n**Vegetables**\n- Brown onions, 1kg — $2.00\n- Garlic, 1 bulb — $0.70\n- Ginger, small knob — $1.20\n- Carrots, 1kg — $1.80\n- Red capsicum, 1 — $2.50\n- Broccoli, 1 head — $2.80\n- Zucchini, 2 — $2.50\n- Button mushrooms, 400g — $3.80\n- Sweet potato, 1kg — $3.20\n- Baby spinach, 120g bag — $3.20\n- Truss tomatoes, 500g — $3.20\n- Spring onions — $1.70\n- Coriander, 1 bunch — $2.00\n\n**Fruit**\n- Bananas, 1kg — $3.20\n- Apples, 1kg — $4.00\n\n**Pantry & bakery**\n- Tinned tomatoes, 2 × 400g — $2.00\n- Coconut milk, 400ml — $1.50\n- Wholemeal bread, 1 loaf — $3.20\n- Tortillas, 8 pack — $2.80\n- Chilli crisp or sambal oelek — $4.00\n\n**Total: about $70–72, leaving ~$8 buffer**\n\n**Notes**\n- Assumes you already have rice, pasta, oil, salt and basic spices — add rice (~$3.50) if not, still under $80.\n- Covers roughly 5 dinners + 5 lunches + breakfasts (eggs on toast, yoghurt with banana) at ~$10/day.\n- Spicy meal ideas from this list: chilli crisp tofu stir-fry with broccoli, chickpea and spinach curry, red lentil dal, roasted sweet potato and capsicum wraps, mushroom-spinach fried rice.\n- Prices shift week to week — capsicum and berries are the usual culprits, so swap capsicum for extra carrots/zucchini if it's dear.\n- For eating out under $25 in Fitzroy, you're well placed: Vietnamese, Thai and falafel spots on Brunswick St routinely land $15–22 for a meal."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user has decided to go vegetarian from now on for environmental reasons, and loves spicy food."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user has decided to go vegetarian from now on for environmental reasons, and loves spicy food."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user prefers answers in bullet points in general."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s15",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m24"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 954,
+      "output": 3000
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1698,
+      "output": 268
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4031,
+      "output": 1460
+    }
+  }
+}

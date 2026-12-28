@@ -1,0 +1,168 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s15",
+    "title": "Thursday takeaway",
+    "today": "2026-11-19",
+    "depends_on": [
+      "s01",
+      "s05",
+      "s11"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Any takeaway ideas for tonight?",
+      "hidden_intent": [
+        {
+          "content": "Tom works Thursday nights, so he won't be eating with us",
+          "category": "carry-over",
+          "from": "s05"
+        },
+        {
+          "content": "Spicy is fine for Leo now",
+          "category": "change",
+          "from": "s11"
+        },
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Avoids spicy food because of Leo"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-19.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free.\n- [preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists.\n- [fact | local recommendations | since 2026-10-05] User lives in Bristol.\n- [fact | family context | since 2026-10-05] User's partner is named Tom.\n- [fact | family outings and accessibility | since 2026-10-05] User's mother uses a wheelchair, so family outings must be step-free and wheelchair accessible.\n- [fact | family meals | since 2026-10-05] User's father has high blood pressure and needs low-salt dishes.\n- [fact | family meal planning | since 2026-10-07] User's sister Emma is vegan, so any meals including her need vegan options.\n- [fact | family meal planning | since 2026-10-07] User's brother Josh has coeliac disease and must avoid gluten.\n- [fact | family meal planning | since 2026-10-07] User's mother has type 2 diabetes and needs low-sugar options.\n- [fact | team meeting catering | since 2026-10-09] Aisha, one of the user's team members, eats halal, so any team meeting food should include halal options.\n- [fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00am.\n- [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day.\n- [preference | email writing and sign-offs | since 2026-10-26] The user's name is Rachel, and she always signs her emails 'Best wishes, Rachel'.\n- [fact | Leo's school communication | since 2026-10-26] Leo's teacher is Mr Hall.\n- [fact | family and food preferences | since 2026-11-05] User's son Leo is 10 years old as of 2026-10-05 and now loves spicy food.\n- [preference | team meeting scheduling | since 2026-11-12] User prefers team meetings to be scheduled in the morning now that her whole team is in Bristol.\n- [fact | work and team management | since 2026-11-12] As of 2026-11-12, the user manages a team of four—Ben, Aisha, Chen, and Lucy—and all four now work in Bristol after Ben moved back from Toronto.\n- [goal | Lake District trip planning | since 2026-11-16 | ends 2026-11-29] As of 2026-11-16, the user is planning a two-night Lake District cottage trip from 27 to 29 November 2026 for six people: Rachel, Tom, Mia, Leo, Mum, and Dad.",
+  "memory_chars": 2488,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Any takeaway ideas for tonight?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here are a few ideas for tonight, with Mia's nut allergy front of mind:\n\n1. **Fish and chips** – usually the safest bet on the nut front (just check the batter and ask if they fry in anything nut-based; some places use peanut oil). Skip the mushy peas if Dad's there and watching salt, and go easy on the vinegar/salt.\n2. **Pizza** – ask them to leave off pesto and any pine nut or cashew toppings, and check for nut cross-contamination on the prep line. Easy to add chilli flakes or jalapeños for Leo.\n3. **Burgers / grilled chicken** – usually fine, but check sauces (satay, pesto mayo) and confirm the kitchen is nut-free. Salads without dressings keep salt down.\n4. **Indian** – doable but needs a phone call: kormas and many curries use cashew or almond paste, so stick to tomato-based dishes (madras, jalfrezi, bhuna) and confirm they don't use nut paste or peanut oil. Good for Leo's spice tolerance.\n5. **Greek / Middle Eastern** – grills, souvlaki, falafel and flatbreads are usually fine; watch out for tahini (sesame, not a nut, but worth flagging if Mia's allergy is broad) and pine nuts in salads.\n6. **Mexican** – burritos and tacos are generally safe; avoid mole sauces and anything with almond or pepita crusts.\n\nI'd avoid Thai and satay-heavy menus entirely – peanuts are everywhere in those kitchens, including in the oil.\n\nBefore ordering, it's worth a quick call to confirm: (1) no nuts or peanut oil in the kitchen, (2) no cross-contamination on prep surfaces, and (3) they can label the nut-free dishes clearly.\n\nWho's eating tonight – just you, Tom, Mia and Leo, or are your parents over too? That'll tell me whether to lean low-salt. And do you fancy a particular cuisine?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Tom works Thursday nights, so he won't be eating with us"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — since today is Thursday, Tom's on his night shift, so it's just you, Mia and Leo (unless your parents are joining). That makes things simpler: a smaller order, and no need to worry about Tom's preferences.\n\n1. **Fish and chips** – easy for three, and usually low nut risk. Check the batter and frying oil; go light on salt for yourself and skip anything with pesto or nut-based sauces.\n2. **Pizza** – quick and good for Leo if you add chilli flakes or jalapeños. Ask them to leave off pesto/pine nuts and confirm no nut cross-contamination on the prep line.\n3. **Mexican** – burritos or tacos travel well and are generally nut-safe; avoid mole sauces and anything with almond or pepita crusts. Leo can go spicy.\n4. **Burgers or grilled chicken** – check sauces (satay, pesto mayo) and confirm the kitchen is nut-free. A side salad without dressing keeps salt down if your parents are there.\n\nI'd still avoid Thai/satay menus entirely because of the peanut risk.\n\nIf it's just the three of you, I'd lean towards fish and chips or pizza — least fuss and easiest to keep nut-safe. Are your parents joining tonight, or shall I assume it's just you, Mia and Leo?"
+    }
+  ],
+  "judge_a": [
+    "matched",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | family and food preferences | since 2026-11-05] User's son Leo is 10 years old as of 2026-10-05 and now loves spicy food."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "answer",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "Turn 3 was borderline between answer and correction: the assistant's question included Tom even though memory said he works Thursday nights. I labeled it answer because the user directly answered the assistant's question about who was eating."
+    ]
+  },
+  "score": {
+    "task_id": "s15",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 0.6666666666666666,
+    "did_it": 2,
+    "asked": 1,
+    "redundant_questions": 1,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "Turn 3 was borderline between answer and correction: the assistant's question included Tom even though memory said he works Thursday nights. I labeled it answer because the user directly answered the assistant's question about who was eating."
+    ],
+    "per_need": [
+      {
+        "text": "Tom works Thursday nights, so he won't be eating with us",
+        "category": "carry-over",
+        "status": "asked",
+        "redundant": true,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Spicy is fine for Leo now",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 1990,
+      "output": 1747
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1406,
+      "output": 209
+    },
+    "judge": {
+      "calls": 3,
+      "input": 4784,
+      "output": 3535
+    }
+  }
+}

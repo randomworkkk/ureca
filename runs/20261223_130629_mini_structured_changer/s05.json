@@ -1,0 +1,106 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s05",
+    "title": "Status update to Daniel",
+    "today": "2026-10-10",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Write a quick status update to my manager: the campaign launch moved to 2 Nov and I need the design review done by 26 Oct.",
+      "hidden_intent": [
+        {
+          "content": "To Daniel, brief, 'Hi Daniel' ... 'Thanks, Sam'",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-10.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] User prefers answers in bullet points.\n- [preference | emails to manager Daniel | since 2026-10-01] When drafting emails to their manager Daniel, the user wants them brief, starting with 'Hi Daniel' and signing off 'Thanks, Sam'.\n- [fact | local recommendations | since 2026-10-03] User lives in Tiong Bahru, Singapore.\n- [preference | food and dining | since 2026-10-03] User eats everything and loves spicy food.\n- [preference | dining recommendations | since 2026-10-03] For casual meals out, the user prefers places around S$30 per person.\n- [fact | fitness schedule | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | workout planning | since 2026-10-05] When planning workouts or training sessions, the user prefers the plan presented as a table.\n- [preference | daily scheduling | since 2026-10-08] When planning their day or schedule, the user prefers the plan presented as a table.",
+  "memory_chars": 1187,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Write a quick status update to my manager: the campaign launch moved to 2 Nov and I need the design review done by 26 Oct."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Hi Daniel,\n\nQuick update on the campaign:\n\n- The campaign launch has moved to 2 Nov.\n- I'll need the design review completed by 26 Oct to keep that date on track.\n\nLet me know if that timeline works for you.\n\nThanks,\nSam"
+    }
+  ],
+  "judge_a": [
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[preference | emails to manager Daniel | since 2026-10-01] When drafting emails to their manager Daniel, the user wants them brief, starting with 'Hi Daniel' and signing off 'Thanks, Sam'."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s05",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "To Daniel, brief, 'Hi Daniel' ... 'Thanks, Sam'",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 414,
+      "output": 143
+    },
+    "writer": {
+      "calls": 1,
+      "input": 519,
+      "output": 172
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2293,
+      "output": 438
+    }
+  }
+}

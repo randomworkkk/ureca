@@ -1,0 +1,148 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s08",
+    "title": "Gym week",
+    "today": "2026-10-17",
+    "depends_on": [
+      "s03"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Plan my gym week?",
+      "hidden_intent": [
+        {
+          "content": "3 sessions at 7am",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Strength: squats and deadlifts",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-17.\nWhat you know about the user from earlier sessions:\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ends 2026-11-02]\n  - Sam needs the campaign's design review completed by 26 October 2026. [firm | since 2026-10-10 | ends 2026-10-26]\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - Sam lives in Tiong Bahru, Singapore. [firm | since 2026-10-03]\n\nSAM'S COLLEAGUES\n  - Daniel is Sam's manager. [firm | since 2026-10-01]\n\nEMAILS TO DANIEL\n  - For emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel', with no long intro, and signing off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nALL ANSWERS TO SAM\n  - Sam generally prefers answers in bullet points. [firm | since 2026-10-01]\n\nCASUAL DINNERS WITH FRIENDS\n  - For casual dinners out with friends, Sam likes to keep the budget around S$30 per person. [firm | since 2026-10-03]\n\nSAM'S EXERCISE ROUTINE\n  - Sam's exercise routine is going to the gym three times a week at 7:00am before work, and Sam is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nPLANS\n  - Sam prefers any plan to be presented as a table. [firm | since 2026-10-05]\n\nSAM'S FOOD PREFERENCES\n  - Sam is vegetarian, having decided to go vegetarian for environmental reasons, and still loves spicy food. [firm | since 2026-10-13]\n\nPAST (no longer current)\n  - Sam plans to take Friday 16 October 2026 off and has asked manager Daniel for approval. [firm | since 2026-10-01 | ended 2026-10-16]",
+  "memory_chars": 1582,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Plan my gym week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- Here’s your gym week for **19–25 October**, keeping your **7:00am pre-work** slots and **three strength sessions**.\n\n| Day | Time | Session |\n|---|---|---|\n| Mon 19 Oct | 7:00–7:45am | Strength A — squats + deadlifts, core |\n| Tue 20 Oct | — | Rest / mobility |\n| Wed 21 Oct | 7:00–7:45am | Strength B — deadlift focus + squat variation, upper-body accessories |\n| Thu 22 Oct | — | Rest |\n| Fri 23 Oct | 7:00–7:45am | Strength C — squat focus + lighter deadlift technique, mobility |\n| Sat 24–Sun 25 Oct | — | Rest |\n\n- Front-loading Mon/Wed/Fri keeps your weekend clear for the **26 October design review**.\n- If a 7:00am session slips, move it to Tue or Thu at 7:00am rather than stacking sessions back-to-back."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Sam's exercise routine is going to the gym three times a week at 7:00am before work, and Sam is building strength with squats and deadlifts. [firm | since 2026-10-05]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Sam's exercise routine is going to the gym three times a week at 7:00am before work, and Sam is building strength with squats and deadlifts. [firm | since 2026-10-05]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Sam prefers any plan to be presented as a table. [firm | since 2026-10-05]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s08",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "3 sessions at 7am",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Strength: squats and deadlifts",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [
+      "m9",
+      "m10",
+      "m4"
+    ],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 794,
+      "output": 1200
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1365,
+      "output": 500
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2937,
+      "output": 908
+    }
+  }
+}

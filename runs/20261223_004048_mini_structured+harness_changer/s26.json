@@ -1,0 +1,128 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s26",
+    "title": "New Year note to my old manager",
+    "today": "2026-12-30",
+    "depends_on": [
+      "s01",
+      "s09"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Write a short New Year message to Daniel to keep in touch?",
+      "hidden_intent": [
+        {
+          "content": "Daniel's style: 'Hi Daniel' ... 'Thanks, Sam', brief",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Mention the move to Koala Media in Melbourne",
+          "category": "carry-over",
+          "from": "s09"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Uses Priya's formal style ('Dear Daniel', 'Kind regards')"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-30.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Sam injured their knee and, per their physio, must do swimming only—avoiding running, squats, and gym workouts—until 2 January 2027. [firm | since 2026-12-22 | ends 2027-01-02]\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - From 8 November 2026, Sam will live in Fitzroy, Melbourne. [firm | since 2026-10-20]\n\nEMAILS TO DANIEL\n  - For emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel', with no long intro, and signing off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nALL ANSWERS TO SAM\n  - Sam generally prefers answers in bullet points. [firm | since 2026-10-01]\n\nCASUAL DINNERS WITH FRIENDS\n  - For casual dinners out with friends, Sam likes to keep the budget around S$30 per person. [firm | since 2026-10-03]\n\nSAM'S WORK\n  - Sam's new job at Koala Media in Melbourne starts on 16 November 2026. [firm | since 2026-10-20]\n\nPLANS\n  - Sam prefers plans to be presented in bullet points rather than as a table. [firm | since 2026-10-20]\n\nSAM'S WEEKLY GROCERY BUDGET\n  - For weekly groceries in Melbourne, Sam wants to keep the total under A$80. [firm | since 2026-11-13]\n\nSAM'S EATING OUT\n  - When eating out in Melbourne, Sam wants to keep the cost under A$25 per meal. [firm | since 2026-11-13]\n\nEMAILS TO PRIYA\n  - For emails to Priya, Sam's new manager at Koala Media, Sam wants a formal tone, starting with 'Dear Priya' and signing off 'Kind regards, Sam'. [firm | since 2026-11-16]\n\nSAM'S EXERCISE ROUTINE\n  - Sam's usual exercise routine is going to the gym three times a week at 7:00am before work and building strength with squats and deadlifts; Sam schedules all workout sessions, including swims, at 7:00am. [firm | since 2026-11-21]\n\nSAM'S FOOD PREFERENCES\n  - Sam is now pescatarian, having added fish back to their diet because their doctor advised they need more omega-3; Sam still loves spicy food. [firm | since 2026-11-27]\n\nPAST (no longer current)\n  - Sam plans to take Friday 16 October 2026 off and has asked manager Daniel for approval. [firm | since 2026-10-01 | ended 2026-10-16]\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - Sam needs the campaign's design review completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - Sam's last day at Brightwave is 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - Sam flies from Singapore to Melbourne on 8 November 2026 to relocate to Fitzroy. [firm | since 2026-10-20 | ended 2026-11-08]\n  - Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - Sam lives in Tiong Bahru, Singapore, until 7 November 2026. [firm | since 2026-10-20 | ended 2026-11-07]\n  - Sam's farewell dinner with 6 colleagues (7 people including Sam) is planned for Thursday 5 November 2026, the evening before Sam's last day at Brightwave on 6 November 2026. [firm | since 2026-11-03 | ended 2026-11-05]\n  - Sam has completed onboarding at Koala Media and will present the Q1 social plan on 3 December 2026. [firm | since 2026-11-19 | ended 2026-12-03]\n  - Sam is taking a quick 4-day, 3-night trip to Tokyo from 17 to 20 December 2026. [firm | since 2026-12-10 | ended 2026-12-20]",
+  "memory_chars": 3342,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Write a short New Year message to Daniel to keep in touch?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Hi Daniel,\n\nHappy New Year! Hope you had a good Christmas. I’m settling into Melbourne and enjoying my role at Koala Media—would be great to catch up sometime in the new year.\n\nThanks, Sam"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "For emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel', with no long intro, and signing off 'Thanks, Sam'."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Sam's new job at Koala Media in Melbourne starts on 16 November 2026."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s26",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Daniel's style: 'Hi Daniel' ... 'Thanks, Sam', brief",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Mention the move to Koala Media in Melbourne",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1375,
+      "output": 291
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1356,
+      "output": 245
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3141,
+      "output": 1074
+    }
+  }
+}

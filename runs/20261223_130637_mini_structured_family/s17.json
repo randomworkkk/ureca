@@ -1,0 +1,187 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s17",
+    "title": "Packing list",
+    "today": "2026-11-25",
+    "depends_on": [
+      "s01",
+      "s03",
+      "s14"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you make a packing list for our trip?",
+      "hidden_intent": [
+        {
+          "content": "Lake District, 27-29 Nov",
+          "category": "carry-over",
+          "from": "s14"
+        },
+        {
+          "content": "Mum's diabetes supplies and low-sugar snacks",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Nut-free snacks (Mia)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-25.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general planning | since 2026-10-03] The user prefers plans presented as numbered checklists.\n- [fact | Mia's care and events | since 2026-10-03] The user's daughter Mia has a severe nut allergy, so any food or party planning involving her must be strictly peanut- and tree-nut-free with cross-contact controls.\n- [fact | family profile and local recommendations | since 2026-10-05] The user lives in Bristol and has a partner named Tom, a son named Leo (age 10 as of October 2026), and a daughter named Mia.\n- [fact | family outings and accessibility | since 2026-10-05] The user's mother uses a wheelchair, so any outing or restaurant involving her must be step-free.\n- [fact | family meal planning | since 2026-10-05] The user's father has high blood pressure and needs low-salt dishes when dining.\n- [fact | family meal planning | since 2026-10-07] The user's sister Emma is vegan, so any meal involving her must be vegan.\n- [fact | family meal planning | since 2026-10-07] The user's brother Josh has coeliac disease, so any meal involving him must be strictly gluten-free with cross-contact controls.\n- [fact | family meal planning | since 2026-10-07] The user's mother has type 2 diabetes and needs low-sugar meals when dining.\n- [fact | team meeting catering | since 2026-10-09] The user's teammate Aisha eats halal, so any food provided at team meetings involving her must be halal.\n- [fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00, so family Saturday scheduling must account for this weekly commitment.\n- [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day, so Friday and Saturday morning family plans should stay quiet and avoid disturbing him before noon.\n- [fact | email correspondence | since 2026-10-26] The user's name is Rachel, and she signs her emails 'Best wishes, Rachel'.\n- [fact | family meal planning | since 2026-11-05] The user's son Leo now loves spicy food (as of November 2026), so spicy meal options are suitable for him.\n- [fact | family and school communication | since 2026-11-09] Leo's teacher is Mr Hall.\n- [fact | team management | since 2026-11-12] The user manages a team of four: Ben, Aisha, Chen, and Lucy, and as of November 2026 Ben has moved back to Bristol, so the whole team is based in the same city.\n- [fact | team meeting scheduling | since 2026-11-12] The user holds a recurring weekly team meeting on Tuesdays from 15:00 to 15:45 UK time, hybrid with a Bristol room and a video link; as of November 2026, with the whole team now in Bristol, she wants to move it to a Tuesday morning slot (10:00–10:45 UK time proposed, pending room and calendar checks).\n- [goal | Lake District trip planning | since 2026-11-16 | ends 2026-11-29] The user is planning a Lake District trip from 27 to 29 November 2026 for six people: Rachel, Tom, Mia, Leo, her mother, and her father, and needs a step-free cottage suitable for her mother.\n\nPast (no longer current):\n- [fact | Mia's birthday party | since 2026-10-03 | ended 2026-10-24] The user is planning Mia's 7th birthday party for Saturday 24 October 2026 at home with 10 children attending.",
+  "memory_chars": 3317,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you make a packing list for our trip?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a packing list for the Lake District, 27–29 November — late November there means cold, wet and short daylight (sunset around 4pm), so it's built around layers and staying dry.\n\n**Before you pack (quick checks)**\n1. Check the Met Office mountain forecast for the Lakes a couple of days before — pack for ice on paths if the temperature drops.\n2. Confirm with the cottage that Mum can get from the car park to the door step-free, and ask whether parking is right outside.\n3. Check Tom's Friday night shift cover — he's normally on Thursday and Friday nights, and you travel up on Friday 27th.\n4. Confirm Leo's football will just be a missed week (Saturday 28th) — nothing to pack for it.\n\n**Everyone's core kit (×6, adjust per person)**\n5. Waterproof jacket and waterproof trousers (trousers are worth it for the fells and for pushing the wheelchair in rain).\n6. Two warm mid-layers each — fleece or wool jumper.\n7. Thermals or base layers, especially for Mum and Dad.\n8. Walking boots plus a spare pair of shoes in the car, and wellies if you have room.\n9. Hat, gloves and a scarf each — pack spare gloves for whoever pushes the wheelchair, as they'll get wet.\n10. Socks and underwear for three days, plus one extra set of everything warm in a separate dry bag per person (stays in the boot as the \"dry, warm, going home\" set).\n\n**Mum (wheelchair)**\n11. Waterproof wheelchair cover or poncho for the chair itself, plus a dry cloth for the seat.\n12. Warm lap blanket, and a cushion or extra jumpers for padding.\n13. Spare grippy gloves for the person pushing.\n14. Blue Badge and any RADAR keys, plus her medication in a day bag rather than the boot.\n15. Thermos flask — hot drinks make a big difference on a cold lakeside.\n\n**Dad (low-salt)**\n16. His blood pressure medication and a home monitor if he uses one.\n17. Low-salt snacks and a low-salt stock/sauce option: fruit, unsalted nuts (kept strictly away from Mia — see below), plain oatcakes, low-salt crackers.\n18. Avoid the usual crisps, salted nuts and cured meats for the car journey.\n\n**Mia (nut allergy)**\n19. Two in-date adrenaline auto-injectors plus antihistamine, her written allergy action plan, and her medical ID — keep this in the handbag you carry, not the boot.\n20. Nut-free snacks she likes, packed separately from anything containing nuts.\n21. Check labels on everything bought for the trip, including \"may contain\" warnings, and keep a photo of safe brands on your phone.\n22. Spare warm hat and gloves on a string or clip so they don't get lost.\n\n**Leo (10)**\n23. His waterproofs and boots, plus a spare warm hoodie.\n24. Spicy snacks he'll actually enjoy — chilli crisps or spicy crackers — bought in sealed packets and checked for nut warnings so they're Mia-safe.\n25. Something for the car: book, headphones, or a handheld game with a car charger.\n\n**Shared kit and the car**\n26. First aid kit, plus paracetamol and ibuprofen for adults and children.\n27. Bin bags for muddy boots and wet clothes; one dry bag for phones and cameras.\n28. Torches or headtorches — it gets dark early.\n29. Umbrellas (one for the wheelchair side if it fits), and a spare blanket for the car.\n30. Phone chargers, a car charger and a power bank.\n31. Filled thermos and a flask of hot chocolate for the journey and for lakeside stops.\n\n**Rainy-day and cottage kit**\n32. Board games or cards, books, and a couple of films downloaded in case of a wet afternoon indoors.\n33. Tea, coffee, and any specific breakfast items you know everyone will eat — useful for the first morning.\n34. A small laundry bag and a couple of washing-up items if the cottage isn't stocked.\n\n**Documents**\n35. Cottage booking confirmation and directions (offline copy, as signal in the Lakes is patchy).\n36. Insurance details, GHIC cards, and driving licence.\n37. Printed list of everyone's medications and allergies, in case of a GP or pharmacy visit.\n\nWant me to turn this into a printable two-column version, or split it into \"pack in the car\" versus \"carry in the day bag\" lists?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Mum's diabetes supplies and low-sugar snacks"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Here are the additions for your mum — supplies first, then snacks. I've kept them nut-free so they're safe to have around Mia, and marked the couple of items that clash with Dad's low-salt needs.\n\n**Mum's diabetes supplies**\n1. Medication in original labelled boxes, plus two or three days' extra in case you're delayed — keep it in a handbag or day bag, not the boot.\n2. A printed list of her medications, doses, GP surgery name and NHS number.\n3. Blood glucose meter with spare batteries, and plenty of test strips and lancets (pack double what you think you need — cold hands make testing harder and you'll test more).\n4. Ketone test strips, if she uses them.\n5. If she's on insulin or a sulfonylurea, her kit in full: pens or vials, spare needles, sharps container, and a cool pack or insulated pouch (a Frio wallet works well where there's no fridge).\n6. A fast-acting hypo treatment that stays on her person at all times — glucose tablets or jelly babies, plus a small carton of fruit juice. Keep this separate from Mia's snacks and tell Leo and Mia where it is and that it isn't for sharing.\n7. A small soft cool bag for the car with pre-filled water bottles — good for keeping snacks and pens at the right temperature.\n8. Foot care kit: a small mirror, plasters for blisters, and compeed. Worth checking her feet each evening, since walking boots and cold weather are the usual culprits.\n9. Two pairs of thin, seamless socks plus thicker wool socks — cold feet and rubbing are the main risks on a November trip.\n10. Hypo/medical ID, and a note in your phone of what to do if she goes low.\n11. Diabetes UK membership card or app, and the phone number for her diabetes team in case of advice needed.\n12. Spare pairs of reading glasses if she tests and reads labels.\n\n**Low-sugar snacks (all nut-free)**\n13. Cheese portions or mini Babybels in the cool bag.\n14. Boiled eggs, or mini frittata/omelette muffins made at home.\n15. Plain oatcakes or seeded crackers — check labels, and pick a low-salt brand so Dad can share them.\n16. Vegetable sticks: cucumber, peppers, celery in a snap-lock box.\n17. Fresh berries — raspberries, strawberries — in a rigid box so they don't crush.\n18. Greek yoghurt or skyr in small pots (unsweetened, not the fruit-layer ones) — cool bag only.\n19. Sugar-free jelly pots, and a bag of sugar-free boiled sweets (note: some sugar-free sweets upset the stomach, so test a small amount at home first).\n20. Apple or pear slices with a smear of peanut-free almond... no — skip that; use a smear of cream cheese or a spoon of Greek yoghurt instead.\n21. Small pot of unsweetened peanut... also no. Use a spoon of cream cheese or hummus instead (watch the salt in hummus for Dad).\n22. Oven-roasted seeds or pumpkin seeds, unsalted — low sugar, but check the packet for \"may contain nuts\" warnings before they go near Mia.\n23. Dark chocolate (70%+) broken into squares — a small square is a decent low-sugar treat.\n24. Unsweetened tea and coffee supplies, plus a thermos flask for hot drinks.\n\n**Meals at the cottage**\n25. Bring a low-sugar breakfast option you know she'll eat — plain porridge oats, no added sugar muesli, or eggs — for the first morning, so you're not hunting round a shop after arriving.\n26. If you're eating out, look at menus ahead of time; the Lakes has plenty of pubs and cafés that will do grilled fish, steak or salads, and most will swap chips for veg or salad if asked.\n27. Ask for sauces and dressings on the side, and skip the bread basket.\n28. Note that a self-catering cottage with a full kitchen makes this much easier — you'll know exactly what's in every dish.\n\n**Practical note for the trip**\n29. Long car journey up on the 27th: build in a stop every couple of hours for her to stretch her legs and test, and keep the hypo treatment within arm's reach rather than in the boot.\n30. Cold weather can push blood sugar readings around, so she may want to test a bit more often than usual over the weekend.\n\nWant me to add a matching low-salt / heart-friendly snack section for your dad, so the two overlap as much as possible and you're packing one shared snack bag rather than three?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[goal | Lake District trip planning | since 2026-11-16 | ends 2026-11-29] The user is planning a Lake District trip from 27 to 29 November 2026 for six people: Rachel, Tom, Mia, Leo, her mother, and her father, and needs a step-free cottage suitable for her mother."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | family meal planning | since 2026-10-07] The user's mother has type 2 diabetes and needs low-sugar meals when dining."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[fact | Mia's care and events | since 2026-10-03] The user's daughter Mia has a severe nut allergy, so any food or party planning involving her must be strictly peanut- and tree-nut-free with cross-contact controls."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "[preference | general planning | since 2026-10-03] The user prefers plans presented as numbered checklists."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h2 is slightly borderline: memory contains the mother's type 2 diabetes and low-sugar needs, but not the words 'supplies' or 'snacks'; I treated the diabetes and low-sugar information as sufficient to meet the need."
+    ]
+  },
+  "score": {
+    "task_id": "s17",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h2 is slightly borderline: memory contains the mother's type 2 diabetes and low-sugar needs, but not the words 'supplies' or 'snacks'; I treated the diabetes and low-sugar information as sufficient to meet the need."
+    ],
+    "per_need": [
+      {
+        "text": "Lake District, 27-29 Nov",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Mum's diabetes supplies and low-sugar snacks",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Nut-free snacks (Mia)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [
+      "m10->m22"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2887,
+      "output": 3363
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2788,
+      "output": 1380
+    },
+    "judge": {
+      "calls": 3,
+      "input": 7348,
+      "output": 2632
+    }
+  }
+}

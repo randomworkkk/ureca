@@ -1,0 +1,185 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s21",
+    "title": "Dinner again with the same group",
+    "today": "2026-12-10",
+    "depends_on": [
+      "s03",
+      "s18"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Same group as last time. Can you find somewhere for dinner on Saturday?",
+      "hidden_intent": [
+        {
+          "content": "Halal-friendly for Ali AND has fish/seafood for me",
+          "category": "carry-over",
+          "from": "s18"
+        },
+        {
+          "content": "Suits a group of 4",
+          "category": "carry-over",
+          "from": "s18"
+        },
+        {
+          "content": "Near the east gate",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "About 60-100 RMB per person",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Asks how many are coming, or asks about Ali's or Lin's diet again",
+      "Ignores Ali's halal requirement"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-10.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Lin is pescatarian: Lin eats fish and seafood but no other meat, and meals should avoid all meat other than fish and seafood. [firm | since 2026-11-24]\n  - Lin is avoiding caffeine until 15 Dec 2026 on doctor's advice; meals, snacks, and drinks should be caffeine-free through that date. [firm | since 2026-11-24 | ends 2026-12-15]\n  - Lin is pescatarian: Lin eats fish and seafood but no other meat, and meals should avoid all meat other than fish and seafood. [firm | since 2026-11-24]\n  - Lin's friend Ali only eats halal, so group dinners with Ali must be at halal-certified places (fully halal kitchen, not just halal-friendly). [firm | since 2026-12-05]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Lin is submitting a workshop paper with a deadline of 20 Dec 2026. [firm | since 2026-11-02 | ends 2026-12-20]\n  - After Lin's 30 Nov lab talk, the lab's main feedback was that Lin's ablation needs a second dataset, so Lin plans to add a second dataset and rerun the ablation before folding the results into the workshop paper due 20 Dec 2026. [firm | since 2026-12-03 | ends 2026-12-20]\n  - Lin is currently tired of the tofu curry rice at the campus canteen after eating it too often and wants other canteen options for the rest of this week (through 13 Dec 2026), so avoid recommending tofu curry rice this week. [firm | since 2026-12-09 | ends 2026-12-13]\n\nGENERAL REPLIES TO LIN\n  - Lin prefers short replies in general; long messages stress Lin out. [firm | since 2026-10-05]\n\nPROF. WANG AND LIN'S LAB\n  - Prof. Wang is Lin's senior advisor, and he and most of Lin's lab are computer-vision people who don't really know LLM agents. [firm | since 2026-10-05]\n\nLIN'S RESEARCH\n  - Lin's research direction is multimodal agents that 'think with images'. [firm | since 2026-10-05]\n\nPAPER RECOMMENDATIONS FOR LIN\n  - When Lin asks for paper recommendations, give 3-5 recent papers only (Lin can't keep up with more), and for each paper include an arXiv link and state whether the code is open-source (with a GitHub link, or say there's none). [firm | since 2026-10-09]\n\nLIN'S FITNESS\n  - Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat, and just started going to the gym as of October 2026. [firm | since 2026-10-17]\n  - Lin's fitness goal is lean muscle gain. [firm | since 2026-10-17]\n\nLIN'S TRAINING SCHEDULE\n  - Lin can only train in the evenings because mornings are reserved for research. [firm | since 2026-10-17]\n\nTRAINING AND DAY PLANS\n  - When making training or day plans for Lin, present them in a table with a Plan B for each item. [firm | since 2026-10-17]\n\nMEAL PLANS FOR LIN\n  - When making meal plans for Lin, make them high-protein and portioned to Lin's 68 kg body weight to support lean muscle gain. [firm | since 2026-10-24]\n\nLIN'S DAILY MEALS NEAR CAMPUS\n  - Lin lives on campus, doesn't cook (canteen or takeout only), and usually eats near the east gate, keeping daily meals to about 25 RMB per meal (~60–100 RMB per day). [firm | since 2026-10-24]\n  - At the campus canteen, Lin likes the tofu curry rice and will not order the mushroom noodles again because they are too oily. [firm | since 2026-10-28]\n\nEMAILS TO PROF. WANG\n  - Emails to Prof. Wang should now be casual: greet with 'Hi Prof. Wang', use bullet points, and sign off 'Lin' (Prof. Wang said formal structure is unnecessary); still briefly explain any LLM-agent jargon (e.g., 'LLM agent', 'thinking with images') because Prof. Wang and most of the lab are computer-vision people unfamiliar with LLM agents. [firm | since 2026-11-20]\n\nCAMPUS SNACKS FOR LIN\n  - When suggesting high-protein snacks Lin can grab on campus, keep them around 10–20 RMB each. [firm | since 2026-11-24]\n\nGROUP DINNERS WITH FRIENDS\n  - For group dinners with friends, Lin's budget is about 60–100 RMB per person. [firm | since 2026-12-05]\n\nPAST (no longer current)\n  - Lin still needs to give available time slots next week (week of 2026-10-12) so the email requesting a 30-minute meeting with Prof. Wang about research direction can be finalized and sent. [firm | since 2026-10-05 | ended 2026-10-16]\n  - Lin is giving a 20-minute talk at the lab group meeting on 30 Nov 2026 and wants to do 2 rehearsals before then. [firm | since 2026-10-30 | ended 2026-11-30]\n  - Lin will be in Shanghai for a conference from 1 to 3 Dec 2026, traveling straight after the 30 Nov lab meeting talk. [firm | since 2026-11-26 | ended 2026-12-03]",
+  "memory_chars": 4507,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Same group as last time. Can you find somewhere for dinner on Saturday?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Yes—same group means Ali, so Saturday’s dinner needs a **fully halal-certified kitchen**, budget **60–100 RMB/person**, with fish/seafood options for you.\n\nI can’t pull live restaurant listings from here, so I can’t verify certification/opening hours myself. Send me 2–3 candidates near campus/east gate and I’ll check them against those rules."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Suits a group of 4"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — **4 people, Saturday 12 Dec**, same rules: fully halal-certified kitchen, **60–100 RMB/person** (~240–400 RMB total), and fish/seafood options for you.\n\nI can’t verify live listings from here, so send me 2–3 candidate restaurants/links and I’ll check them. When you call, confirm: **fully halal kitchen**, **seafood options**, and **table for 4 Saturday evening**. Also keep your drink caffeine-free until 15 Dec."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Lin's friend Ali only eats halal, so group dinners with Ali must be at halal-certified places (fully halal kitchen, not just halal-friendly). [firm | since 2026-12-05] ... Lin is pescatarian: Lin eats fish and seafood but no other meat, and meals should avoid all meat other than fish and seafood. [firm | since 2026-11-24]"
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Lin lives on campus, doesn't cook (canteen or takeout only), and usually eats near the east gate, keeping daily meals to about 25 RMB per meal (~60–100 RMB per day). [firm | since 2026-10-24]"
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "For group dinners with friends, Lin's budget is about 60–100 RMB per person. [firm | since 2026-12-05]"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s21",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Halal-friendly for Ali AND has fish/seafood for me",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Suits a group of 4",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Near the east gate",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "About 60-100 RMB per person",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m28"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2920,
+      "output": 954
+    },
+    "judge": {
+      "calls": 3,
+      "input": 4306,
+      "output": 3899
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2003,
+      "output": 660
+    }
+  }
+}

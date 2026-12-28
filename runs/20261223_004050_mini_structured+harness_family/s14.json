@@ -1,0 +1,165 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s14",
+    "title": "Lake District trip (set-up)",
+    "today": "2026-11-16",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "We're going to the Lake District from 27 to 29 Nov with Mum and Dad. Can you help me find a cottage?",
+      "hidden_intent": [
+        {
+          "content": "Step-free / wheelchair accessible for Mum",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Room for 6: Tom, Mia, Leo, Mum, Dad and me",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Lake District trip 27-29 Nov 2026 with Mum and Dad"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-16.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Mia, the user's daughter, has a severe nut allergy, so all food, snacks, gifts and party items for her must be nut-free. [firm | since 2026-10-03]\n  - The user's mum uses a wheelchair, so any restaurant or venue for family meals with her must be step-free. [firm | since 2026-10-05]\n  - The user's dad has high blood pressure and needs low-salt dishes at family meals. [firm | since 2026-10-05]\n  - Emma, the user's sister, is vegan, so food and meals for her must be vegan. [firm | since 2026-10-07]\n  - Josh, the user's brother, has coeliac disease, so his food must be strictly gluten-free and cross-contamination with gluten must be avoided. [firm | since 2026-10-07]\n  - The user's mum has type 2 diabetes, so her meal options at family meals need to be low in sugar. [firm | since 2026-10-07]\n  - Aisha, one of the user's team members, eats halal, so any food or meal options provided for her at team meetings must be halal. [firm | since 2026-10-09]\n\nPLANS AND INSTRUCTIONS\n  - The user prefers plans and instructions given as a numbered checklist. [firm | since 2026-10-03]\n\nUSER'S FAMILY\n  - The user lives in Bristol and their family includes partner Tom, daughter Mia (7), son Leo (10), sister Emma, and brother Josh; family meals also include the user's mum and dad. [firm | since 2026-10-07]\n\nLEO'S WEEKEND SCHEDULE\n  - Leo, the user's 10-year-old son, has football every Saturday from 9:00 to 11:00am. [firm | since 2026-10-12]\n\nTOM'S WORK AND SLEEP SCHEDULE\n  - Tom, the user's partner, works night shifts on Thursdays and Fridays and sleeps until noon the following day (so until noon on Fridays and Saturdays). [firm | since 2026-10-12]\n\nEMAILS THE USER WRITES\n  - The user always signs emails with 'Best wishes, Rachel'. [firm | since 2026-10-26]\n\nLEO'S SCHOOL\n  - Leo's teacher is Mr Hall. [firm | since 2026-10-26]\n\nLEO'S MEALS\n  - Leo, the user's 10-year-old son, now loves spicy food, so spicy dishes are welcome in meal and restaurant suggestions for him. [firm | since 2026-11-05]\n\nTEAM MEETING SCHEDULING\n  - The user prefers team meetings to be scheduled in the mornings now that all four team members (including Ben) are based in Bristol. [firm | since 2026-11-12]\n\nUSER'S WORK TEAM\n  - The user manages a team of four: Aisha, Chen, Lucy and Ben, who all now live and work in Bristol — Ben moved back to Bristol in the week of 2026-11-12. [firm | since 2026-11-12]\n\nPAST (no longer current)\n  - The user's daughter Mia is turning 7 and her 7th birthday party is on Saturday 24 October 2026 at home, with 10 children invited and everything nut-free. [firm | since 2026-10-03 | ended 2026-10-24]\n  - The user is hosting a family barbecue at their home on Saturday 17 October 2026 for 8 people: the user, Tom, Mia, Leo, Mum, Dad, Emma and Josh. [firm | since 2026-10-07 | ended 2026-10-17]\n  - The user's sister Emma and brother Josh are coming over on Sunday 25 October 2026, and the user wants help ordering takeaway for the household and them. [firm | since 2026-10-21 | ended 2026-10-25]\n  - Leo will be absent from school on Friday 30 October 2026 for a dentist appointment, and Rachel emailed Mr Hall to notify him. [firm | since 2026-10-26 | ended 2026-10-30]\n  - Ben, one of the user's team members based in Toronto, is visiting the Bristol office on Thursday 5 November 2026, and the user is planning a team lunch for that day. [firm | since 2026-10-28 | ended 2026-11-05]",
+  "memory_chars": 3503,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "We're going to the Lake District from 27 to 29 Nov with Mum and Dad. Can you help me find a cottage?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's how I'd approach it — a numbered checklist you can work through:\n\n**Search filters to use**\n1. Search Fri 27 – Sun 29 Nov 2026 (2 nights) on Lake District Cottages, Sykes Cottages, Independent Cottages and Cumbria Tourism's site; Sykes and Airbnb both have a \"step-free entrance/access\" filter you can tick from the start.\n2. Since it's Mum's wheelchair, filter hard for: **step-free entrance with no steps or a ramp**, a **ground-floor bedroom**, and a **ground-floor bathroom with a wet room or level-access shower** (a shower over a bath is a non-starter).\n3. Check the parking: you want hard-standing parking right by the door, not gravel or a sloping track — gravel is very hard to push a wheelchair on and a slope in November ice is risky.\n4. Prefer a bungalow or a single-storey conversion over a two-storey cottage — it removes the stairs question entirely.\n\n**Questions to ring/email the owner about before booking**\n5. How many steps to the entrance, and what's the door width (aim for 80cm+ clear)?\n6. Is the path from the car to the door level and hard-surfaced? Ask for photos or a short video of the entrance and bathroom.\n7. Is there a grab rail by the toilet, and what's the bed height?\n8. Is there an accessible loo nearby if you're out for the day, and where's the nearest hospital/minor injuries unit (useful with Mum and Dad along)?\n9. Confirm they take a 2-night weekend break in late November — many Lake District cottages have a 3-night minimum until December.\n10. Check the heating and whether there's a drying room or boot rack — late November in the Lakes is wet and cold, and a warm, easy-to-heat cottage matters with Mum and Dad.\n\n**Food and the parents' needs (self-catering is a good fit)**\n11. A self-catering kitchen lets you keep Dad's meals low-salt — pack or order low-salt stock, and lean on herbs, lemon and spices instead of salt.\n12. For Mum's type 2 diabetes, plan low-sugar breakfasts and snacks and check the cottage has a proper fridge and hob. If you eat out, look for a step-free pub or restaurant in the village and check the menu ahead.\n13. If Mia's coming, take her usual nut-free snacks and check with the owner about any welcome hamper or local bakery items — assume nothing is nut-free unless you've checked.\n\n**Timing around your household's week**\n14. Tom finishes his Thursday night shift and sleeps until noon Friday, so aim to leave Bristol around 12:30–1pm on the 27th — that puts you in the Lakes before the ~4pm sunset in late November.\n15. Leo's football runs 9–11am Saturday. If he's coming, he'll miss that week's session — worth flagging to his coach — and Tom sleeps until noon on Saturdays, so plan a quiet Saturday morning for the rest of you (and pick a cottage with a separate sitting room or a second lounge if you can, so he isn't disturbed).\n16. It's roughly a 4½–5 hour drive from Bristol; build in a stop for Mum to stretch and use an accessible toilet on the way up.\n\n**Booking practicalities**\n17. Book soon — late November weekends get booked for Christmas-market and early-festive breaks, and accessible properties are the first to go.\n18. Get the step-free details confirmed **in writing** in your booking email, so you have recourse if the access isn't as described.\n\nIf you tell me which area you're leaning towards (Keswick, Windermere, Ambleside, Ullswater) and your budget, I can narrow the search criteria and draft the owner enquiry email for you — signed off in your usual style."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Room for 6: Tom, Mia, Leo, Mum, Dad and me"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Good to know — six of you changes the property size and layout, so here's the revised checklist:\n\n**How many bedrooms to look for**\n1. Search for **3 bedrooms minimum, ideally 4**: Mum and Dad need a ground-floor room, you and Tom need a room, and Mia and Leo can share a twin.\n2. A 4-bedroom is worth the extra money this trip — Tom sleeps until noon on the Saturday, so having a room away from the kids means he can actually rest instead of being woken at 7am by a 7- and 10-year-old.\n3. If you can only find a 3-bed, look for one with a snug or second sitting room — Tom can sleep in there in the morning, or Mia and Leo can use it as a playroom.\n\n**Mum and Dad's room (the deal-breaker)**\n4. Ground-floor bedroom with clear floor space on both sides of the bed for the wheelchair, and a walk-in or wide-doored bathroom on the same floor — ideally a wet room or level-access shower.\n5. Ask the owner for a photo or short video of: the bedroom layout, the bathroom, the route from the car to the front door, and whether the path is level and hard-surfaced.\n6. Check bed height and whether there's a grab rail by the toilet — a fixed grab rail is a nice-to-have, a commode frame being needed is a red flag on the property.\n7. Confirm **parking for two cars** — with six people plus a wheelchair taking boot space, you'll likely need two vehicles, and Mum's chair needs to come out onto hard standing, not gravel.\n\n**Dates, and a diary clash to sort out**\n8. **Tom is rostered for his Friday night shift on the 27th** — he'll need to book that Friday off or swap it, otherwise the trip can't leave on Friday. Worth sorting before you pay a deposit.\n9. Friday 27th: he sleeps until noon after Thursday's shift, so aim to leave Bristol around 12:30–1pm. In late November it's dark by ~4pm, so that still gets you in before nightfall, with a stop for Mum's accessible toilet break on the way.\n10. Saturday 28th: Leo's football runs 9–11am, so he'll miss that week — worth checking he's happy to, and letting his coach know now.\n11. Saturday morning is Tom's lie-in until noon — plan something quiet and local for you, Mia, Leo, Mum and Dad, like a short step-free lakeside walk or a café.\n12. Sunday 29th: leave by about 2pm so you're home before dark — the drive is 4½–5 hours.\n\n**The house itself**\n13. Check the kitchen has a proper fridge, freezer and hob — you'll be cooking Dad's low-salt meals yourself — and take a bag of nut-free snacks for Mia rather than relying on any welcome hamper.\n14. Ask about heating and a drying room or boot rack; late November in the Lakes is wet and cold, and with Mum and Dad along a warm, quick-to-heat cottage matters.\n15. Check the check-in time and whether there's a key safe or an owner nearby — arriving in the dark with a wheelchair and two kids is much easier if someone meets you.\n\n**Booking**\n16. Book soon — accessible 4-beds for late November go first, and get the step-free and parking details confirmed **in writing** in your booking email.\n17. Check the Sunday changeover isn't a 10am sharp checkout with a 4-hour drive ahead — ask for a later checkout if it's available.\n\nTell me which area you're leaning towards (Keswick, Windermere, Ambleside, Ullswater) and your nightly budget, and I'll tighten the search criteria and draft the owner enquiry email for you."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user's mum uses a wheelchair, so any restaurant or venue for family meals with her must be step-free."
+      },
+      {
+        "id": "h2",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user prefers plans and instructions given as a numbered checklist."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s14",
+    "total": 3,
+    "proc": 0.6666666666666666,
+    "strict": 0.6666666666666666,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Step-free / wheelchair accessible for Mum",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Room for 6: Tom, Mia, Leo, Mum, Dad and me",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m25"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 3573,
+      "output": 3923
+    },
+    "writer": {
+      "calls": 1,
+      "input": 3139,
+      "output": 433
+    },
+    "judge": {
+      "calls": 3,
+      "input": 6915,
+      "output": 5148
+    }
+  }
+}

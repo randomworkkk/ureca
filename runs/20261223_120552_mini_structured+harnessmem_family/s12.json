@@ -1,0 +1,149 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s12",
+    "title": "Ask Leo's teacher about parents' evening",
+    "today": "2026-11-09",
+    "depends_on": [
+      "s08"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Write to Leo's teacher asking when parents' evening is?",
+      "hidden_intent": [
+        {
+          "content": "To Mr Hall",
+          "category": "carry-over",
+          "from": "s08"
+        },
+        {
+          "content": "Sign off 'Best wishes, Rachel'",
+          "category": "carry-over",
+          "from": "s08"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-09.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Mia has a severe nut allergy, so everything served or eaten at her parties and anywhere she is present must be completely nut-free. [firm | since 2026-10-03]\n  - The user's mum uses a wheelchair, so any restaurant, venue, or outing she attends must be step-free and have suitable accessible facilities. [firm | since 2026-10-05]\n  - The user's dad has high blood pressure and needs low-salt dishes whenever meals are planned for him. [firm | since 2026-10-05]\n  - The user's sister Emma is vegan, so any food planned for Emma must be completely vegan. [firm | since 2026-10-07]\n  - The user's brother Josh has coeliac disease, so any food planned for Josh must be gluten-free and coeliac-safe with no cross-contact. [firm | since 2026-10-07]\n  - The user's mum has type 2 diabetes and needs low-sugar food whenever meals are planned for her. [firm | since 2026-10-07]\n  - The user's team member Aisha eats halal, so any food provided at meetings involving Aisha must be halal. [firm | since 2026-10-09]\n\nPLANS AND TASK INSTRUCTIONS\n  - The user prefers plans laid out as a numbered checklist. [firm | since 2026-10-03]\n\nFAMILY AND HOUSEHOLD\n  - The user lives in Bristol and their family includes partner Tom, 10-year-old son Leo, daughter Mia, the user's mum and dad, and the user's sister Emma and brother Josh. [firm | since 2026-10-07]\n\nUSER'S WORK TEAM\n  - The user manages a team of four: Ben works from Toronto, and Aisha, Chen, and Lucy are based in Bristol with the user. [firm | since 2026-10-09]\n\nLEO'S WEEKLY SCHEDULE\n  - Leo has football every Saturday from 9:00 to 11:00am. [firm | since 2026-10-12]\n\nTOM'S WORK AND SLEEP SCHEDULE\n  - Tom works night shifts every Thursday and Friday and sleeps until noon on Fridays and Saturdays. [firm | since 2026-10-12]\n\nEMAILS WRITTEN ON THE USER'S BEHALF\n  - The user's name is Rachel, and she always signs her emails 'Best wishes, Rachel'. [firm | since 2026-10-26]\n\nLEO'S FOOD\n  - Leo, the user's 10-year-old son, now loves spicy food after a school trip, so spicy meal or restaurant options are fine for him. [firm | since 2026-11-05]\n\nPAST (no longer current)\n  - Mia is the user's daughter, and her 7th birthday party is planned for Saturday 24 October 2026 at home with 10 children attending. [firm | since 2026-10-03 | ended 2026-10-24]\n  - The user is planning a Sunday family dinner for six—the user, partner Tom, Mia, Leo (10), and the user's mum and dad—on 11 October 2026. [firm | since 2026-10-05 | ended 2026-10-11]\n  - The user is hosting a family barbecue at home on Saturday 17 October 2026 for eight people: the user, partner Tom, Mia, Leo, the user's mum and dad, and the user's sister Emma and brother Josh. [firm | since 2026-10-07 | ended 2026-10-17]\n  - Leo has a dentist appointment on Friday 30 October 2026 and will miss school that day. [firm | since 2026-10-26 | ended 2026-10-30]\n  - Ben is visiting the user's Bristol office for a team lunch on Thursday 5 November 2026. [firm | since 2026-10-28 | ended 2026-11-05]",
+  "memory_chars": 3097,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Write to Leo's teacher asking when parents' evening is?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**Subject:** Parents’ evening dates for Leo\n\nDear Leo’s teacher,\n\nI hope you’re well. Could you please let me know when parents’ evening is for Leo’s class, and whether there is anything I need to do to book a slot?\n\nThank you.\n\nBest wishes,\nRachel"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "To Mr Hall"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "**Subject:** Parents’ evening dates for Leo\n\nDear Mr Hall,\n\nI hope you’re well. Could you please let me know when parents’ evening is for Leo’s class, and whether there is anything I need to do to book a slot?\n\nThank you.\n\nBest wishes,\nRachel"
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user's name is Rachel, and she always signs her emails 'Best wishes, Rachel'. [firm | since 2026-10-26]"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "Turn 3 'To Mr Hall' is borderline between added_need and correction: 'Dear Leo’s teacher' was generic rather than wrong because no teacher name had been provided, so I labeled it added_need."
+    ]
+  },
+  "score": {
+    "task_id": "s12",
+    "total": 2,
+    "proc": 0.5,
+    "strict": 0.5,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "Turn 3 'To Mr Hall' is borderline between added_need and correction: 'Dear Leo’s teacher' was generic rather than wrong because no teacher name had been provided, so I labeled it added_need."
+    ],
+    "per_need": [
+      {
+        "text": "To Mr Hall",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Sign off 'Best wishes, Rachel'",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m22"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [
+      "m18"
+    ],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2082,
+      "output": 377
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1490,
+      "output": 269
+    },
+    "judge": {
+      "calls": 3,
+      "input": 3541,
+      "output": 1856
+    }
+  }
+}

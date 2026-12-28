@@ -1,0 +1,207 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s21",
+    "title": "Christmas dinner (set-up)",
+    "today": "2026-12-12",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s03"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Mum and Dad are staying with us from 20 Dec to 2 Jan. Can you plan Christmas dinner on the 25th for everyone? Emma and Josh are coming too.",
+      "hidden_intent": [
+        {
+          "content": "Low sugar for Mum",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Low salt for Dad",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Vegan for Emma",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Gluten-free for Josh",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Mum and Dad stay with them 20 Dec 2026 - 2 Jan 2027"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-12.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free.\n- [preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists.\n- [fact | local recommendations | since 2026-10-05] User lives in Bristol.\n- [fact | family context | since 2026-10-05] User's partner is named Tom.\n- [fact | family outings and accessibility | since 2026-10-05] User's mother uses a wheelchair, so family outings must be step-free and wheelchair accessible.\n- [fact | family meals | since 2026-10-05] User's father has high blood pressure and needs low-salt dishes.\n- [fact | family meal planning | since 2026-10-07] User's sister Emma is vegan, so any meals including her need vegan options.\n- [fact | family meal planning | since 2026-10-07] User's brother Josh has coeliac disease and must avoid gluten.\n- [fact | family meal planning | since 2026-10-07] User's mother has type 2 diabetes and needs low-sugar options.\n- [fact | team meeting catering | since 2026-10-09] Aisha, one of the user's team members, eats halal, so any team meeting food should include halal options.\n- [fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00am.\n- [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day.\n- [preference | email writing and sign-offs | since 2026-10-26] The user's name is Rachel, and she always signs her emails 'Best wishes, Rachel'.\n- [fact | Leo's school communication | since 2026-10-26] Leo's teacher is Mr Hall.\n- [fact | family and food preferences | since 2026-11-05] User's son Leo is 10 years old as of 2026-10-05 and now loves spicy food.\n- [preference | team meeting scheduling | since 2026-11-12] User prefers team meetings to be scheduled in the morning now that her whole team is in Bristol.\n- [fact | work and team management | since 2026-11-12] As of 2026-11-12, the user manages a team of four—Ben, Aisha, Chen, and Lucy—and all four now work in Bristol after Ben moved back from Toronto.\n- [fact | team events and meetings | since 2026-12-08] For team gatherings and meetings, Rachel includes herself in the headcount, so her team events are for five people total: Ben, Aisha, Chen, Lucy and Rachel.\n\nPast (no longer current):\n- [goal | Lake District trip planning | since 2026-11-16 | ended 2026-11-29] As of 2026-11-16, the user is planning a two-night Lake District cottage trip from 27 to 29 November 2026 for six people: Rachel, Tom, Mia, Leo, Mum, and Dad.",
+  "memory_chars": 2728,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Mum and Dad are staying with us from 20 Dec to 2 Jan. Can you plan Christmas dinner on the 25th for everyone? Emma and Josh are coming too."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a numbered Christmas dinner plan for **Friday 25 December 2026**, for **8 people**: you, Tom, Mia, Leo, Mum, Dad, Emma and Josh.\n\n1. **Menu — all nut-free, with GF/vegan/low-salt/low-sugar options**\n   - **Turkey:** plain turkey, no brine and no salt added; roast with olive oil, lemon, thyme and black pepper. **Do not stuff the turkey** — cook stuffing separately.\n   - **Emma’s vegan main:** stuffed butternut squash with quinoa, mushrooms, unsweetened cranberries and thyme — vegan, GF, nut-free, no added salt or sugar.\n   - **Sides:** roast potatoes in sunflower/olive oil with no salt; GF sage-and-onion rice stuffing baked separately; roasted carrots with thyme; Brussels sprouts with lemon and olive oil; green beans.\n   - **Gravy:** two labelled jugs — GF low-salt turkey gravy, and vegan GF mushroom gravy. No gravy granules.\n   - **Dessert:** cinnamon-poached pears with berries and unsweetened vegan yogurt. No added sugar; give Mum a small portion.\n\n2. **Allergy and diet rules for the kitchen**\n   - **Mia:** every item must be nut-free, including “may contain nuts” labels. No loose nuts, nut oils, pesto, marzipan, chestnuts or nut-based vegan cheeses.\n   - **Josh:** keep everything strictly gluten-free — stock, gravy, stuffing, sauces and serving utensils. Use a separate board and clean colander.\n   - **Emma:** keep her squash, vegan gravy and dessert separate; no butter in her vegetables.\n   - **Dad:** no added salt, bacon, salty stock cubes or gravy granules; make a small low-salt gravy.\n   - **Mum:** no sugary glazes; small dessert portion and keep portions of potatoes/rice moderate.\n\n3. **Shopping list to check off**\n   - Plain turkey, about 4.5–5kg; butternut squash; quinoa; mushrooms; unsweetened cranberries.\n   - Potatoes, carrots, Brussels sprouts, green beans, onions, celery, lemons, fresh thyme/sage.\n   - Rice, certified GF vegetable stock, cornstarch, olive/sunflower oil.\n   - Pears, mixed berries, unsweetened vegan yogurt, stevia if needed.\n   - Check labels on stock, cranberries and vegan yogurt for **nut-free and GF**.\n\n4. **Prep before Christmas**\n   - **20 Dec:** confirm final numbers and do a nut/gluten label sweep before Mum and Dad arrive.\n   - **23–24 Dec:** make vegan gravy, low-salt turkey stock, rice stuffing and poached pears; label and refrigerate separately. Wash and chop vegetables.\n   - Keep a dedicated nut-free/GF board, knife and serving spoons.\n\n5. **Christmas Day timeline**\n   - **9:00am:** turkey into oven at 180°C; allow about 3.5–4 hours depending on size.\n   - **11:30am:** parboil and start roast potatoes.\n   - **12:30pm:** bake squash and rice stuffing.\n   - **1:15pm:** cook carrots, sprouts and green beans.\n   - **1:30pm:** turkey out to rest for 30 minutes; check it reaches 74°C.\n   - **1:45pm:** reheat gravies and finish sides.\n   - **2:00pm:** serve.\n\n6. **Serving safely**\n   - Use separate serving spoons for turkey, vegan squash, stuffing and gravies.\n   - Keep the vegan and GF dishes labelled and at the opposite end of the table from any shared bread or butter.\n   - Give Mum a small dessert portion and keep her gravy/sides low-salt.\n\n7. **Leftovers**\n   - Cool within 2 hours, refrigerate in labelled containers, and keep vegan/GF portions separate. Reheat until steaming hot."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "User's mother has type 2 diabetes and needs low-sugar options."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "User's father has high blood pressure and needs low-salt dishes."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "User's sister Emma is vegan, so any meals including her need vegan options."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "User's brother Josh has coeliac disease and must avoid gluten."
+      },
+      {
+        "id": "h5",
+        "in_memory": true,
+        "memory_evidence": "User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free."
+      },
+      {
+        "id": "h6",
+        "in_memory": true,
+        "memory_evidence": "User prefers plans presented as numbered checklists."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s21",
+    "total": 6,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 6,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Low sugar for Mum",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Low salt for Dad",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Vegan for Emma",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Gluten-free for Josh",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m22"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 862,
+      "output": 4602
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1536,
+      "output": 869
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4713,
+      "output": 1281
+    }
+  }
+}

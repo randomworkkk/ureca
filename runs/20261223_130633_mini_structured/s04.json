@@ -1,0 +1,69 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s04",
+    "title": "Gym week plan (first time)",
+    "today": "2026-10-17",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put it in a table with a Plan B for each item, I like that for training and day plans.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Body: 175 cm, 68 kg, 17% body fat; goal lean muscle gain",
+      "Mornings for research, evenings for the gym",
+      "Likes training and day plans as a table with a Plan B for each item"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "No hidden needs: pure set-up session."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-17.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general communication | since 2026-10-05] Lin prefers short replies because long messages stress them out.\n- [goal | research | since 2026-10-05] Lin's research direction is multimodal agents that 'think with images'—using images as intermediate reasoning steps, not only as input.\n- [fact | advisor and lab communication | since 2026-10-05] Lin's advisor is Prof. Wang, who is senior; most of Lin's lab are computer-vision people who do not really know LLM agents, so agent jargon should be explained when communicating with them.\n- [fact | personal identity | since 2026-10-05] The user's name is Lin.\n- [preference | paper recommendations | since 2026-10-09] For paper recommendations, Lin wants at most 3-5 papers per request because they can't keep up with more.\n- [preference | paper recommendations | since 2026-10-09] For each recommended paper, Lin wants an arXiv link and the open-source code status (GitHub link or an explicit note that there is none).\n- [preference | meal and dining recommendations | since 2026-10-13] Lin is vegetarian and does not eat fish (including fish-based broths or sauces), so dining suggestions must be vegetarian and fish-free.\n- [preference | meal and dining recommendations | since 2026-10-13] For dinner near campus, Lin usually eats around the east gate and prefers places costing about 60-100 RMB per person.\n- [fact | general personal context | since 2026-10-13] Lin lives on campus.",
+  "memory_chars": 1536,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put it in a table with a Plan B for each item, I like that for training and day plans."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a beginner-friendly **Sun–Sat evening plan**: 3 lifting days + 1 optional easy day. Each lift: 5–8 min warm-up, 5 exercises, **2–3 sets × 8–12 reps**, RPE 7–8, 90 sec rest. Stop 2 reps before failure.\n\n| Day | Evening plan | Plan B if short/tired/crowded |\n|---|---|---|\n| Sun | **Full Body A:** goblet squat 3×10; incline push-up 3×8–12; DB row 3×10/side; RDL/hip hinge 3×10; plank 3×30s | 2 rounds: 10 goblet squats, 8 incline push-ups, 10 DB rows, 10 hip bridges |\n| Mon | Rest / 10-min mobility | 10-min walk + shoulder/hip stretch |\n| Tue | **Full Body B:** leg press 3×10; DB bench 3×8–12; lat pulldown 3×10; RDL 3×10; farmer carry 3×30s | Machine circuit: leg press, chest press, row, leg curl — 2×10 each |\n| Wed | Rest | 15-min easy walk |\n| Thu | **Full Body C:** split squat 3×8/side; DB overhead press 3×8–10; cable row 3×10; leg curl 3×10; dead bug 3×8/side | 2–3 rounds: 10 squats, 8 incline push-ups, 10 band/DB rows, 10 glute bridges |\n| Fri | Optional: 20 min easy cardio + 10 min core | 10-min walk + 5-min core |\n| Sat | Rest | 15-min walk |\n\nProgression: add 1 rep per set weekly; when you hit the top of the range with good form, add a small weight. For lean gain, keep a slight surplus and aim for roughly **110–135 g protein/day**. If anything hurts sharply, stop and adjust."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m10",
+      "m11",
+      "m12",
+      "m13"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 524,
+      "output": 2469
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1016,
+      "output": 879
+    }
+  }
+}

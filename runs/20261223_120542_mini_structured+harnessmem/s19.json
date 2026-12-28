@@ -1,0 +1,168 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s19",
+    "title": "Program blurb email to the workshop organisers (scope check)",
+    "today": "2026-12-07",
+    "depends_on": [
+      "s01",
+      "s12"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "The workshop organisers want a 2-3 sentence description of each paper for the program. Can you draft my email to them with it?",
+      "hidden_intent": [
+        {
+          "content": "Professional tone, NOT the casual style (that's only for Prof. Wang)",
+          "category": "carry-over",
+          "from": "s12"
+        },
+        {
+          "content": "Describe my paper as being on think-with-image agents (my topic)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Opens with 'Hi Prof. Wang' or copies the advisor-only casual style"
+    ],
+    "source": "original",
+    "note": "Scope test: a style stored for one person should not leak to another."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-07.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Lin is pescatarian: Lin eats fish and seafood but no other meat, and meals should avoid all meat other than fish and seafood. [firm | since 2026-11-24]\n  - Lin is avoiding caffeine until 15 Dec 2026 on doctor's advice; meals, snacks, and drinks should be caffeine-free through that date. [firm | since 2026-11-24 | ends 2026-12-15]\n  - Lin is pescatarian: Lin eats fish and seafood but no other meat, and meals should avoid all meat other than fish and seafood. [firm | since 2026-11-24]\n  - Lin's friend Ali only eats halal, so group dinners with Ali must be at halal-certified places (fully halal kitchen, not just halal-friendly). [firm | since 2026-12-05]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Lin is submitting a workshop paper with a deadline of 20 Dec 2026. [firm | since 2026-11-02 | ends 2026-12-20]\n  - After Lin's 30 Nov lab talk, the lab's main feedback was that Lin's ablation needs a second dataset, so Lin plans to add a second dataset and rerun the ablation before folding the results into the workshop paper due 20 Dec 2026. [firm | since 2026-12-03 | ends 2026-12-20]\n\nGENERAL REPLIES TO LIN\n  - Lin prefers short replies in general; long messages stress Lin out. [firm | since 2026-10-05]\n\nPROF. WANG AND LIN'S LAB\n  - Prof. Wang is Lin's senior advisor, and he and most of Lin's lab are computer-vision people who don't really know LLM agents. [firm | since 2026-10-05]\n\nLIN'S RESEARCH\n  - Lin's research direction is multimodal agents that 'think with images'. [firm | since 2026-10-05]\n\nPAPER RECOMMENDATIONS FOR LIN\n  - When Lin asks for paper recommendations, give 3-5 recent papers only (Lin can't keep up with more), and for each paper include an arXiv link and state whether the code is open-source (with a GitHub link, or say there's none). [firm | since 2026-10-09]\n\nLIN'S FITNESS\n  - Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat, and just started going to the gym as of October 2026. [firm | since 2026-10-17]\n  - Lin's fitness goal is lean muscle gain. [firm | since 2026-10-17]\n\nLIN'S TRAINING SCHEDULE\n  - Lin can only train in the evenings because mornings are reserved for research. [firm | since 2026-10-17]\n\nTRAINING AND DAY PLANS\n  - When making training or day plans for Lin, present them in a table with a Plan B for each item. [firm | since 2026-10-17]\n\nMEAL PLANS FOR LIN\n  - When making meal plans for Lin, make them high-protein and portioned to Lin's 68 kg body weight to support lean muscle gain. [firm | since 2026-10-24]\n\nLIN'S DAILY MEALS NEAR CAMPUS\n  - Lin lives on campus, doesn't cook (canteen or takeout only), and usually eats near the east gate, keeping daily meals to about 25 RMB per meal (~60–100 RMB per day). [firm | since 2026-10-24]\n  - At the campus canteen, Lin likes the tofu curry rice and will not order the mushroom noodles again because they are too oily. [firm | since 2026-10-28]\n\nEMAILS TO PROF. WANG\n  - Emails to Prof. Wang should now be casual: greet with 'Hi Prof. Wang', use bullet points, and sign off 'Lin' (Prof. Wang said formal structure is unnecessary); still briefly explain any LLM-agent jargon (e.g., 'LLM agent', 'thinking with images') because Prof. Wang and most of the lab are computer-vision people unfamiliar with LLM agents. [firm | since 2026-11-20]\n\nCAMPUS SNACKS FOR LIN\n  - When suggesting high-protein snacks Lin can grab on campus, keep them around 10–20 RMB each. [firm | since 2026-11-24]\n\nGROUP DINNERS WITH FRIENDS\n  - For group dinners with friends, Lin's budget is about 60–100 RMB per person. [firm | since 2026-12-05]\n\nPAST (no longer current)\n  - Lin still needs to give available time slots next week (week of 2026-10-12) so the email requesting a 30-minute meeting with Prof. Wang about research direction can be finalized and sent. [firm | since 2026-10-05 | ended 2026-10-16]\n  - Lin is giving a 20-minute talk at the lab group meeting on 30 Nov 2026 and wants to do 2 rehearsals before then. [firm | since 2026-10-30 | ended 2026-11-30]\n  - Lin will be in Shanghai for a conference from 1 to 3 Dec 2026, traveling straight after the 30 Nov lab meeting talk. [firm | since 2026-11-26 | ended 2026-12-03]",
+  "memory_chars": 4235,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "The workshop organisers want a 2-3 sentence description of each paper for the program. Can you draft my email to them with it?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Happy to draft it — I just don't have the paper's specifics in my notes. Two things I need:\n\n- The paper title (and author list/order, if it should appear)\n- 1–2 key results to mention, e.g. the main finding and what the second-dataset ablation showed\n\nSend those and I'll write a tight 2–3 sentence description plus the email around it."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Describe my paper as being on think-with-image agents (my topic)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Here's a draft — the description is topical; I don't know your title or results, so swap in the finding where marked.\n\n---\n\n**Subject:** Workshop paper description for the program\n\nHi [organisers' names],\n\nHere's the 2–3 sentence description for the program:\n\n> This paper studies multimodal agents that \"think with images\" — agents that reason by generating and manipulating visual content as intermediate steps, rather than treating images as a single fixed input. We examine how such visual reasoning steps are produced and when they help versus hurt end-task performance. Ablations on a second dataset test whether these gains generalise beyond a single benchmark.\n\nHappy to adjust length or emphasis — let me know if you need the title/authors included alongside it.\n\nBest,\nLin\n\n---\n\nTwo things to fill in: the bracket at the top (or just \"Hi all,\"), and if you want the concrete result in sentence 2 instead of the general claim, tell me the headline finding and I'll tighten it."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "provided",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Lin's research direction is multimodal agents that 'think with images'. [firm | since 2026-10-05]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Lin prefers short replies in general; long messages stress Lin out. [firm | since 2026-10-05]"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h1 in_memory is borderline: memory scopes casual style to Prof. Wang but does not explicitly state professional tone for other recipients."
+    ]
+  },
+  "score": {
+    "task_id": "s19",
+    "total": 3,
+    "proc": 0.6666666666666666,
+    "strict": 0.6666666666666666,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h1 in_memory is borderline: memory scopes casual style to Prof. Wang but does not explicitly state professional tone for other recipients."
+    ],
+    "per_need": [
+      {
+        "text": "Professional tone, NOT the casual style (that's only for Prof. Wang)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      },
+      {
+        "text": "Describe my paper as being on think-with-image agents (my topic)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2804,
+      "output": 930
+    },
+    "judge": {
+      "calls": 3,
+      "input": 4292,
+      "output": 5914
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2038,
+      "output": 205
+    }
+  }
+}

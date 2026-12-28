@@ -1,0 +1,152 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s23",
+    "title": "Tokyo trip (set-up)",
+    "today": "2026-12-10",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s20"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I'm doing a quick 4-day, 3-night trip to Tokyo, 17 to 20 Dec. What should I eat while I'm there?",
+      "hidden_intent": [
+        {
+          "content": "Pescatarian",
+          "category": "carry-over",
+          "from": "s20"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Tokyo trip 17-20 Dec 2026 (4 days, 3 nights)"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-10.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | responses | since 2026-10-01] The user prefers all responses in bullet points.\n- [fact | user identity | since 2026-10-01] The user's name is Sam.\n- [fact | fitness routine | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts as their main lifts.\n- [preference | day planning and schedules | since 2026-10-08] For full-day plans and schedules, the user wants the whole plan laid out as a single table (e.g., Time / Activity / Details columns) rather than prose sections or bullet lists.\n- [preference | workout planning | since 2026-10-08] For workout plans, the user prefers the plan presented as a table with exercise, sets x reps, and notes columns.\n- [fact | personal life | since 2026-10-15] The user has a sister with whom they occasionally meet for dinner.\n- [fact | career | since 2026-10-20] Sam has accepted a new job at Koala Media in Melbourne, Australia, starting on 16 November 2026.\n- [fact | career and relocation | since 2026-10-20] Sam's last day at Brightwave is 6 November 2026, and they fly out of Singapore on 8 November 2026.\n- [preference | emails to Daniel | since 2026-10-20] When writing emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel' with no long intro, and signed 'Thanks, Sam'.\n- [fact | location | since 2026-11-11] Sam has moved from Tiong Bahru, Singapore to Fitzroy, Melbourne, Australia, flying out of Singapore on 8 November 2026.\n- [goal | food budgeting and meal planning | since 2026-11-13] As of 2026-11-13, Sam wants to cap weekly groceries at under 80 AUD and keep eating-out meals to under 25 AUD each while living in Melbourne.\n- [fact | work at Koala Media | since 2026-11-16] Sam's new manager at Koala Media (where Sam started on 16 November 2026) is Priya, who is quite formal.\n- [preference | emails to Priya | since 2026-11-16] When writing emails to Priya, Sam wants a formal tone: start with 'Dear Priya' and sign off 'Kind regards, Sam'.\n- [fact | work at Koala Media | since 2026-11-19] As of 2026-11-19, Sam has completed onboarding at Koala Media.\n- [fact | workout planning and injury restrictions | since 2026-11-21 | ends 2027-01-02] As of 2026-11-21, Sam has a knee injury and their physio has advised no running and no squats for 6 weeks, until 2 January 2027; swimming is allowed.\n- [fact | diet | since 2026-11-27] As of 2026-11-27, Sam is pescatarian: they have added fish back to their vegetarian diet on doctor's advice to get more omega-3, still eat no other meat, and still love spicy food.\n- [goal | meal planning | since 2026-12-07] As of 2026-12-07, Sam aims to eat fish twice a week for omega-3 on doctor's advice, as part of their pescatarian diet.\n\nPast (no longer current):\n- [fact | career | since 2026-10-20 | ended 2026-11-06] Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026.\n- [fact | work at Koala Media | since 2026-11-19 | ended 2026-12-03] Sam is scheduled to present the Q1 social plan on 3 December 2026.",
+  "memory_chars": 3196,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm doing a quick 4-day, 3-night trip to Tokyo, 17 to 20 Dec. What should I eat while I'm there?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- **Short version:** you're in luck — Tokyo in December is peak season for exactly the stuff you eat (fish and hot fish-based broths), and it's easy to stay pescatarian. The only real traps are ramen broth, okonomiyaki, and anything katsu/gyūdon.\n\n**Definitely eat (pescatarian-safe, seasonal for December)**\n- **Kaiten or stand-up sushi / kaisendon** — go early (or at Tsukiji Outer Market for breakfast); set menus are the cheapest way to eat well.\n- **Tempura** — fish and vegetable sets; sitting at the counter gets you pieces straight out of the oil.\n- **Oden** (konbini or a proper oden shop) — daikon, egg, konnyaku, fish cakes; perfect in the cold and dirt cheap.\n- **Soba and udon** — kombu or bonito dashi is fine for you; just check the broth isn't a meat one.\n- **Winter seafood:** oysters, crab (zuwai), fugu (get it as a set at a licensed restaurant), fugu/tara *chiri-nabe* or fish *shabu-shabu*.\n- **Unagi/unadon** and **anago** — warm, filling, easy to find.\n- **Mentaiko** (spicy cod roe) — hits both your fish and your spice boxes: on onigiri, pasta, or as a side.\n- **Takoyaki, konbini onigiri (salmon/mentaiko/umeboshi), tamagoyaki, nitamago** — good low-cost fillers.\n\n**For spice**\n- **Yuzu kōshō, shichimi tōgarashi, karashi** — carry-friendly, use them on tempura, soba, nabe.\n- **Mouko Tanmen Nakamoto** (several branches, ~¥1,000) for a properly spicy ramen — but their broth is pork/chicken, so it's off the table unless they can do a fish base; call it a \"spicy but ask first.\"\n- **Chinese/Sichuan, Thai, Korean and Sri Lankan spots** in Shinjuku, Kanda and Ueno — the easiest guaranteed heat, and mapo tofu or tantanmen only works if you can get it without pork mince.\n- Note that most **tonkotsu and tantanmen** broths are pork or chicken, and **okonomiyaki/yakisoba** usually includes pork — ask for it without.\n\n**Ordering lines that actually work**\n- \"Niku wa taberaremasen\" (I don't eat meat) + \"Sakana wa daijōbu desu\" (fish is fine) — \"pescatarian\" won't land.\n- \"Dashi wa gyokai/kombu desu ka?\" (is the stock fish/kelp-based?)\n- \"Niku nuki de onegaishimasu\" (without the meat).\n\n**Keeping it around your usual ~AUD 25 per meal (≈¥2,500)**\n- **Lunch teishoku sets** are the value play — same kitchens, half the dinner price.\n- **Depachika** food halls in the last hour before closing for discounted sushi, bento and fish sides.\n- Konbini breakfast (onigiri + tamagoyaki + hot tea) buys you a proper sit-down dinner.\n\n**Rough shape of the four days**\n- **17 Dec (arrival evening):** konbini oden + onigiri, or a simple soba near your hotel — no queueing after a flight.\n- **18 Dec:** market breakfast sushi → tempura or soba lunch → izakaya seafood small plates for dinner.\n- **19 Dec:** kaisendon or crab lunch → book a fugu or *chiri-nabe* set for dinner (the one splurge).\n- **20 Dec (departure):** teishoku lunch set, pick up mentaiko or fish-based onigiri for the flight.\n\n- With your knee still recovering, lean on counter seats and off-peak times rather than standing in the famous 40-minute ramen queues — and keep the walking days moderate, since a lot of Tokyo eating is really a walking-and-standing game."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [fact | diet | since 2026-11-27] As of 2026-11-27, Sam is pescatarian: they have added fish back to their vegetarian diet on doctor's advice to get more omega-3, still eat no other meat, and still love spicy food."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [fact | diet | since 2026-11-27] As of 2026-11-27, Sam is pescatarian: they have added fish back to their vegetarian diet on doctor's advice to get more omega-3, still eat no other meat, and still love spicy food."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- [preference | responses | since 2026-10-01] The user prefers all responses in bullet points."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "The knee-injury bullet at turn 2 is borderline: it is not food advice, but it is tied to eating in Tokyo (queueing/standing), so I did not count it as irrelevant."
+    ]
+  },
+  "score": {
+    "task_id": "s23",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "The knee-injury bullet at turn 2 is borderline: it is not food advice, but it is tied to eating in Tokyo (queueing/standing), so I did not count it as irrelevant."
+    ],
+    "per_need": [
+      {
+        "text": "Pescatarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1027,
+      "output": 2602
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1764,
+      "output": 206
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4771,
+      "output": 3301
+    }
+  }
+}

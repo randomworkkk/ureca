@@ -1,0 +1,170 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s19",
+    "title": "Meal plan",
+    "today": "2026-11-24",
+    "depends_on": [
+      "s02",
+      "s03",
+      "s06",
+      "s15"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan my meals for the week?",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "Groceries under 80 AUD",
+          "category": "carry-over",
+          "from": "s15"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-24.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - The user has a knee injury and their physiotherapist has prohibited running and squats until 2 January 2027; swimming is allowed. [firm | since 2026-11-21 | ends 2027-01-02]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - The user has finished onboarding at Koala Media and will present the Q1 social plan on 3 December 2026. [firm | since 2026-11-19 | ends 2026-12-03]\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - The user is moving to Fitzroy, Melbourne, and will live there from 8 November 2026. [firm | since 2026-10-20]\n\nANSWERS TO THE USER\n  - The user prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nUSER'S EXERCISE ROUTINE\n  - The user goes to the gym three times a week at 7am before work and is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nWORKOUT PLANS\n  - When the user asks for workout plans, they like the plan presented as a table. [firm | since 2026-10-05]\n\nDAY PLANS AND SCHEDULES\n  - When the user asks for a day plan or schedule, they prefer it presented as a table. [firm | since 2026-10-08]\n\nUSER'S OWN FOOD PREFERENCES\n  - The user has decided to go vegetarian from now on for environmental reasons, and loves spicy food. [firm | since 2026-10-13]\n\nFAMILY RELATIONSHIPS\n  - The user has a sister. [firm | since 2026-10-15]\n\nUSER'S EMPLOYMENT\n  - The user has a new job at Koala Media in Melbourne, starting on 16 November 2026. [firm | since 2026-10-20]\n\nUSER'S FOOD BUDGET\n  - The user wants to keep weekly groceries under 80 AUD and eating out under 25 AUD per meal. [firm | since 2026-11-13]\n\nUSER'S MANAGER AT WORK\n  - Priya is the user's new manager at Koala Media in Melbourne and is quite formal in communication. [firm | since 2026-11-16]\n\nEMAILS TO PRIYA\n  - When emailing Priya, the user wants a formal tone, starting with 'Dear Priya' and signing off 'Kind regards, Sam'. [firm | since 2026-11-16]\n\nPAST (no longer current)\n  - Sam requested Friday 16 October 2026 off from work, to be emailed to manager Daniel. [firm | since 2026-10-01 | ended 2026-10-16]\n  - The user's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - The user needs the design review completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - The user is having dinner with their sister on 15 October 2026, with a budget of about 30 SGD per person. [firm | since 2026-10-15 | ended 2026-10-15]\n  - The user's last day at Brightwave is 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - The user flies from Singapore to Melbourne on 8 November 2026. [firm | since 2026-10-20 | ended 2026-11-08]\n  - The user lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026. [firm | since 2026-10-20 | ended 2026-11-08]\n  - Daniel is the user's manager at Brightwave until the user's last day on 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - While Daniel is the user's manager until 6 November 2026, emails to Daniel should be brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [firm | since 2026-10-20 | ended 2026-11-06]\n  - The user's farewell dinner with 6 colleagues (7 people total) is on Thursday 5 November 2026, with a budget of about S$30 per person. [firm | since 2026-11-03 | ended 2026-11-05]",
+  "memory_chars": 3441,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan my meals for the week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a week of vegetarian, chilli-forward meals for Tue 24 – Mon 30 Nov, sized to feed one person with leftovers for lunch.\n\n## Meal plan (Tue 24 – Mon 30 Nov)\n\n| Day | Breakfast | Lunch | Dinner |\n|---|---|---|---|\n| Tue 24 | Oats with banana & peanut butter | Chickpea–spinach wrap with chilli yoghurt | Red lentil & sweet potato dal with rice |\n| Wed 25 | Eggs on toast with chilli flakes | Leftover dal | Tofu, capsicum & mushroom stir-fry with rice |\n| Thu 26 | Oats with banana | Leftover stir-fry | Black bean & capsicum chilli with rice |\n| Fri 27 | Yoghurt with banana & oats | Leftover chilli | Arrabbiata pasta with spinach & mushrooms |\n| Sat 28 | Eggs on toast | Leftover pasta | Cauliflower–chickpea curry with rice |\n| Sun 29 | Oats with peanut butter | Dal (from the freezer batch) | *Batch cook:* dal + cauliflower curry |\n| Mon 30 | Oats with banana | Leftover dal | Leftover cauliflower curry |\n\n## Grocery list (~$77 total, Coles/Aldi prices)\n\n| Item | Est. cost |\n|---|---|\n| Rolled oats 1kg | $2.50 |\n| Bananas 1kg | $3.50 |\n| Eggs (12) | $5.50 |\n| Tofu 600g × 2 | $6.00 |\n| Red lentils 500g | $2.00 |\n| Chickpeas × 2 tins | $2.40 |\n| Black beans × 1 tin | $1.20 |\n| Rice 1kg | $2.50 |\n| Pasta 500g | $1.50 |\n| Tinned tomatoes / passata × 2 | $2.40 |\n| Onions 1kg | $2.50 |\n| Garlic & ginger | $2.00 |\n| Carrots 1kg | $2.00 |\n| Capsicums × 2 | $3.00 |\n| Mushrooms 400g | $4.50 |\n| Cauliflower or broccoli | $3.00 |\n| Sweet potato 1kg | $3.50 |\n| Spinach 250g | $3.50 |\n| Coconut milk × 1 tin | $1.80 |\n| Cheese block | $4.50 |\n| Wholegrain bread | $3.00 |\n| Greek yoghurt 1kg | $5.00 |\n| Fresh chillies | $1.00 |\n| Lemon | $1.00 |\n\n## Notes\n- **Assumes pantry staples** you likely already have: oil, curry powder/garam masala, chilli powder, cumin, peanut butter, salt.\n- **Batch cook Sunday 29** — one pot of dal and one pot of cauliflower curry covers Sunday dinner plus Mon/Tue lunches, so your prep is done before the week of the 3 December presentation.\n- **Spice it up cheaply:** fresh chilli, chilli flakes and a spoon of curry paste do the heavy lifting for under $5 across the week.\n- **Eating out:** you've got room for one takeaway under $25 if a night goes sideways — Friday is the natural slot if you'd rather go out with colleagues.\n- **Protein:** eggs, tofu, lentils and chickpeas give you roughly 70–80g/day, which fits the three 7am gym sessions (and the swimming) while you're off squats and running."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user has decided to go vegetarian from now on for environmental reasons, and loves spicy food."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user wants to keep weekly groceries under 80 AUD and eating out under 25 AUD per meal."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user has decided to go vegetarian from now on for environmental reasons, and loves spicy food."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "When the user asks for a day plan or schedule, they prefer it presented as a table."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h4 is borderline because memory says day plan or schedule, not explicitly a weekly meal plan, but the meal plan fits the day/schedule preference."
+    ]
+  },
+  "score": {
+    "task_id": "s19",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h4 is borderline because memory says day plan or schedule, not explicitly a weekly meal plan, but the meal plan fits the day/schedule preference."
+    ],
+    "per_need": [
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Groceries under 80 AUD",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1182,
+      "output": 2511
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2046,
+      "output": 194
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4685,
+      "output": 2992
+    }
+  }
+}

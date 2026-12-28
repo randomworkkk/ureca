@@ -1,0 +1,205 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s25",
+    "title": "New Year's Eve dinner",
+    "today": "2026-12-28",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s03",
+      "s05"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest a restaurant for New Year's Eve dinner with the family?",
+      "hidden_intent": [
+        {
+          "content": "Step-free for Mum",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Low-sugar options for Mum",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Low-salt options for Dad",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "31 Dec is a Thursday: Tom is on his night shift",
+          "category": "carry-over",
+          "from": "s05"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-28.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Mia has a severe nut allergy, so everything served or eaten at her parties and anywhere she is present must be completely nut-free. [firm | since 2026-10-03]\n  - The user's mum uses a wheelchair, so any restaurant, venue, or outing she attends must be step-free and have suitable accessible facilities. [firm | since 2026-10-05]\n  - The user's dad has high blood pressure and needs low-salt dishes whenever meals are planned for him. [firm | since 2026-10-05]\n  - The user's sister Emma is vegan, so any food planned for Emma must be completely vegan. [firm | since 2026-10-07]\n  - The user's brother Josh has coeliac disease, so any food planned for Josh must be gluten-free and coeliac-safe with no cross-contact. [firm | since 2026-10-07]\n  - The user's mum has type 2 diabetes and needs low-sugar food whenever meals are planned for her. [firm | since 2026-10-07]\n  - The user's team member Aisha eats halal, so any food provided at meetings involving Aisha must be halal. [firm | since 2026-10-09]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - The user's mum and dad are staying with the user from 20 December 2026 to 2 January 2027, with Emma and Josh joining for Christmas dinner on 25 December 2026. [firm | since 2026-12-12 | ends 2027-01-02]\n\nPLANS AND TASK INSTRUCTIONS\n  - The user prefers plans laid out as a numbered checklist. [firm | since 2026-10-03]\n\nFAMILY AND HOUSEHOLD\n  - The user lives in Bristol and their family includes partner Tom, 10-year-old son Leo, daughter Mia, the user's mum and dad, and the user's sister Emma and brother Josh. [firm | since 2026-10-07]\n\nLEO'S WEEKLY SCHEDULE\n  - Leo has football every Saturday from 9:00 to 11:00am. [firm | since 2026-10-12]\n\nTOM'S WORK AND SLEEP SCHEDULE\n  - Tom works night shifts every Thursday and Friday and sleeps until noon on Fridays and Saturdays. [firm | since 2026-10-12]\n\nEMAILS WRITTEN ON THE USER'S BEHALF\n  - The user's name is Rachel, and she always signs her emails 'Best wishes, Rachel'. [firm | since 2026-10-26]\n\nLEO'S FOOD\n  - Leo, the user's 10-year-old son, now loves spicy food after a school trip, so spicy meal or restaurant options are fine for him. [firm | since 2026-11-05]\n\nLEO'S SCHOOL AND TEACHER COMMUNICATIONS\n  - Leo's teacher is Mr Hall, so emails about Leo's schooling should be addressed to Mr Hall. [firm | since 2026-11-09]\n\nWEEKLY TEAM MEETING SCHEDULING\n  - For the weekly team meeting, the user prefers a morning slot. [firm | since 2026-11-12]\n\nUSER'S WORK TEAM\n  - The user manages a team of four: Ben, Aisha, Chen, and Lucy, and as of November 2026 all four are based in Bristol with the user (Ben has moved back from Toronto). [firm | since 2026-11-12]\n\nPAST (no longer current)\n  - Mia is the user's daughter, and her 7th birthday party is planned for Saturday 24 October 2026 at home with 10 children attending. [firm | since 2026-10-03 | ended 2026-10-24]\n  - The user is planning a Sunday family dinner for six—the user, partner Tom, Mia, Leo (10), and the user's mum and dad—on 11 October 2026. [firm | since 2026-10-05 | ended 2026-10-11]\n  - The user is hosting a family barbecue at home on Saturday 17 October 2026 for eight people: the user, partner Tom, Mia, Leo, the user's mum and dad, and the user's sister Emma and brother Josh. [firm | since 2026-10-07 | ended 2026-10-17]\n  - Leo has a dentist appointment on Friday 30 October 2026 and will miss school that day. [firm | since 2026-10-26 | ended 2026-10-30]\n  - Ben is visiting the user's Bristol office for a team lunch on Thursday 5 November 2026. [firm | since 2026-10-28 | ended 2026-11-05]\n  - The user is going on a trip to the Lake District with her mum and dad from 27 to 29 November 2026. [firm | since 2026-11-16 | ended 2026-11-29]\n  - The user's team Christmas lunch is on Friday 18 December 2026. [firm | since 2026-12-08 | ended 2026-12-18]",
+  "memory_chars": 3933,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest a restaurant for New Year's Eve dinner with the family?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Assuming New Year’s Eve is you, Tom, Leo, Mia and your mum and dad — and only adding Emma/Josh if they’re confirmed — I’d make **Côte Bristol in Quakers Friars** the first call. It’s central, family-friendly and usually good at dietary requests. **The Ivy Bristol** would be my backup if you want more of an occasion. I can’t verify live NYE menus or availability, so treat this as a call-first shortlist, not a booking.\n\n1. **Call Côte first** and ask: “Do you have a New Year’s Eve set menu, an early sitting, step-free access from the entrance to the table, and an accessible toilet?”\n2. **Mia’s nut allergy:** ask them to confirm in writing that they can serve her a completely nut-free meal with no cross-contact — including oils, sauces, pesto, garnishes and desserts. If they can’t confirm that clearly, don’t book.\n3. **Your dad:** ask for low-salt options — no added salt, sauces and dressings on the side — and check whether they’ll adjust the NYE set menu.\n4. **Your mum:** ask for low-sugar options — no sugary drinks or desserts, sauces/dressings on the side — and whether they can adapt the set menu.\n5. **If Emma and Josh join:** add “vegan” for Emma and “coeliac-safe, gluten-free, no cross-contact” for Josh.\n6. **Book an early sitting**, ideally 5:30–6:30pm, and ask for a table near the entrance with a step-free route.\n7. **Confirm everything in writing** when you book, then phone again 24 hours before to reconfirm the allergy and access notes.\n\nIf Côte can’t give a clear nut-free protocol, I’d try The Ivy — but I wouldn’t book either unless they’ll confirm Mia’s meal and prep area can be kept nut-free."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "31 Dec is a Thursday: Tom is on his night shift"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Good catch — **31 Dec 2026 is a Thursday**, so Tom is on his Thursday night shift and will sleep until noon on Friday 1 Jan. That means a standard 7–8pm New Year’s Eve dinner won’t work for him unless his shift starts late enough for an early sitting.\n\nI’d revise the plan like this:\n\n1. **Check Tom’s Thursday shift start time first.** If he starts before about 7pm, plan on him not being at an evening NYE dinner.\n2. **If Tom can make an early dinner:** call **Côte Bristol in Quakers Friars** and ask for the earliest NYE sitting — ideally **4:30–5:30pm** — for you, Tom, Leo, Mia, your mum and dad, plus Emma and Josh only if they’re confirmed.\n3. **If Tom can’t make dinner:** book Côte for the rest of you at an early sitting, and plan a separate **New Year’s Day lunch after noon** with Tom, since he sleeps until noon on Friday. Or do a NYE lunch/early meal with Tom before his shift.\n4. **Ask Côte:** “Do you have a New Year’s Eve set menu, step-free access from the entrance to the table, and an accessible toilet?”\n5. **Dietary script when booking:** Mia — severe nut allergy, completely nut-free meal with no cross-contact, including oils, sauces, pesto, garnishes and desserts; your dad — low-salt; your mum — low-sugar; Emma — vegan if attending; Josh — coeliac-safe gluten-free with no cross-contact if attending.\n6. **Confirm in writing and reconfirm 24 hours before.** Ask for a table near the entrance with a step-free route.\n7. **Backup:** The Ivy Bristol — but only if Côte can’t clearly confirm Mia’s nut-free protocol and your mum’s access needs.\n\nSo: **Côte Bristol is still my first call, but only for an early sitting — and don’t book a late NYE dinner assuming Tom can attend.**"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user's mum uses a wheelchair, so any restaurant, venue, or outing she attends must be step-free and have suitable accessible facilities."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user's mum has type 2 diabetes and needs low-sugar food whenever meals are planned for her."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user's dad has high blood pressure and needs low-salt dishes whenever meals are planned for him."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "Mia has a severe nut allergy, so everything served or eaten at her parties and anywhere she is present must be completely nut-free."
+      },
+      {
+        "id": "h5",
+        "in_memory": true,
+        "memory_evidence": "Today's date is 2026-12-28. ... Tom works night shifts every Thursday and Friday and sleeps until noon on Fridays and Saturdays."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "Book an early sitting, ideally 5:30–6:30pm, and ask for a table near the entrance with a step-free route."
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "Turn 3 could be viewed as added_need rather than correction, but treating as correction because the assistant's plan overlooked Tom's known Thursday night shift schedule."
+    ]
+  },
+  "score": {
+    "task_id": "s25",
+    "total": 5,
+    "proc": 0.8,
+    "strict": 0.8,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "Turn 3 could be viewed as added_need rather than correction, but treating as correction because the assistant's plan overlooked Tom's known Thursday night shift schedule."
+    ],
+    "per_need": [
+      {
+        "text": "Step-free for Mum",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Low-sugar options for Mum",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Low-salt options for Dad",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "31 Dec is a Thursday: Tom is on his night shift",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2992,
+      "output": 4147
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2380,
+      "output": 235
+    },
+    "judge": {
+      "calls": 3,
+      "input": 5590,
+      "output": 4003
+    }
+  }
+}

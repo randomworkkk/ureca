@@ -1,0 +1,182 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s19",
+    "title": "Meal plan",
+    "today": "2026-11-24",
+    "depends_on": [
+      "s02",
+      "s03",
+      "s06",
+      "s15"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan my meals for the week?",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "Groceries under 80 AUD",
+          "category": "carry-over",
+          "from": "s15"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-24.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Sam injured their knee and, per their physio, must avoid running and squats for six weeks until 2 January 2027; swimming is allowed during this period. [firm | since 2026-11-21 | ends 2027-01-02]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Sam has completed onboarding at Koala Media and will present the Q1 social plan on 3 December 2026. [firm | since 2026-11-19 | ends 2026-12-03]\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - From 8 November 2026, Sam will live in Fitzroy, Melbourne. [firm | since 2026-10-20]\n\nEMAILS TO DANIEL\n  - For emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel', with no long intro, and signing off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nALL ANSWERS TO SAM\n  - Sam generally prefers answers in bullet points. [firm | since 2026-10-01]\n\nCASUAL DINNERS WITH FRIENDS\n  - For casual dinners out with friends, Sam likes to keep the budget around S$30 per person. [firm | since 2026-10-03]\n\nSAM'S FOOD PREFERENCES\n  - Sam is vegetarian, having decided to go vegetarian for environmental reasons, and still loves spicy food. [firm | since 2026-10-13]\n\nSAM'S WORK\n  - Sam's new job at Koala Media in Melbourne starts on 16 November 2026. [firm | since 2026-10-20]\n\nPLANS\n  - Sam prefers plans to be presented in bullet points rather than as a table. [firm | since 2026-10-20]\n\nSAM'S WEEKLY GROCERY BUDGET\n  - For weekly groceries in Melbourne, Sam wants to keep the total under A$80. [firm | since 2026-11-13]\n\nSAM'S EATING OUT\n  - When eating out in Melbourne, Sam wants to keep the cost under A$25 per meal. [firm | since 2026-11-13]\n\nEMAILS TO PRIYA\n  - For emails to Priya, Sam's new manager at Koala Media, Sam wants a formal tone, starting with 'Dear Priya' and signing off 'Kind regards, Sam'. [firm | since 2026-11-16]\n\nSAM'S EXERCISE ROUTINE\n  - Sam's usual exercise routine is going to the gym three times a week at 7:00am before work and building strength with squats and deadlifts; Sam schedules all workout sessions, including swims, at 7:00am. [firm | since 2026-11-21]\n\nPAST (no longer current)\n  - Sam plans to take Friday 16 October 2026 off and has asked manager Daniel for approval. [firm | since 2026-10-01 | ended 2026-10-16]\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - Sam needs the campaign's design review completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - Sam's last day at Brightwave is 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - Sam flies from Singapore to Melbourne on 8 November 2026 to relocate to Fitzroy. [firm | since 2026-10-20 | ended 2026-11-08]\n  - Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - Sam lives in Tiong Bahru, Singapore, until 7 November 2026. [firm | since 2026-10-20 | ended 2026-11-07]\n  - Sam's farewell dinner with 6 colleagues (7 people including Sam) is planned for Thursday 5 November 2026, the evening before Sam's last day at Brightwave on 6 November 2026. [firm | since 2026-11-03 | ended 2026-11-05]",
+  "memory_chars": 3234,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan my meals for the week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a week of vegetarian, chilli-forward meals — planned in bullets, sized for one person, with a grocery list that stays under your A$80 cap.\n\n**Dinners (Tue 24 – Mon 30 Nov)**\n- **Tue 24** – Chilli chickpea & spinach curry (coconut milk, curry powder, fresh chilli) with rice — cook extra rice for tomorrow\n- **Wed 25** – Tofu, mushroom & broccoli stir-fry with garlic, ginger and chilli, over rice\n- **Thu 26** – Red lentil dal with tomato and cumin, mopped up with toasted tortillas\n- **Fri 27** – Spicy tofu & capsicum tacos with lime, coriander and a little cheese\n- **Sat 28** – Chilli-roast sweet potato, capsicum & broccoli with chickpeas and a peanut-lime dressing\n- **Sun 29** – Pasta arrabbiata with garlic, chilli and spinach, topped with cheese (cook a double batch for Monday lunch)\n- **Mon 30** – Thai-style red curry with tofu, sweet potato and peas over rice\n\n**Breakfasts (built around your 7:00am gym/swim mornings)**\n- **Training mornings** – Overnight oats with banana and peanut butter, made the night before so it's ready when you're back\n- **Other mornings** – Oats with banana, or toast with eggs and chilli\n- **Snacks** – Fruit, and toast with peanut butter if you're hungry mid-afternoon\n\n**Lunches (mostly leftovers)**\n- **Wed** – Leftover chickpea curry and rice\n- **Thu** – Chickpea, tomato and coriander wrap with a chilli-lemon dressing\n- **Fri** – Leftover dal on toast\n- **Sat** – Leftover tofu stir-fry\n- **Sun** – Chickpea & roast veg salad\n- **Mon** – Leftover tacos filling wrapped in a tortilla\n- If you buy lunch out one day, you've still got room to stay under A$25 for the meal\n\n**Grocery list (estimated, Melbourne prices — about $72 total)**\n- **Produce** – bananas $3, onions $2.50, garlic & ginger $2.50, carrots $2, capsicums $3.50, broccoli $3, spinach bag $3.50, mushrooms $4, tomatoes $3, sweet potato $3, lemons/limes $2, coriander $2.50\n- **Protein** – tofu x2 $4.50, eggs (dozen) $5.50, chickpeas x2 tins $2.20, red lentils 500g $2.50\n- **Pantry** – oats $2.50, soy milk $1.80, bread $2.50, rice $2.20, pasta $1.50, tinned tomatoes x2 $2, coconut milk $1.80, tortillas $3, frozen peas $2, cheese $4.50, chillies/spices top-up $4\n- **Check first** – oil, peanut butter, rice, spices and stock cubes are probably already in the pantry; skip those and you'll be closer to $66\n\n**Timing tips**\n- **Sunday 29** – Batch the dal or curry base and cook extra rice, so Wednesday and Thursday (your heaviest Koala Media days heading into the 3 Dec Q1 social plan) are just reheat-and-eat\n- **Night before** – Prep overnight oats and chop veg on your three training evenings; mornings at 7:00am are tight enough without kitchen work\n- With squats and deadlifts off the menu until 2 January, the lentils, tofu, chickpeas and eggs here are doing the protein work — worth keeping the portions generous"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Plan as a table"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Here's the same plan as a table — say the word if you'd rather have it back in bullets.\n\n| Day | Breakfast | Lunch | Dinner | Prep |\n|---|---|---|---|---|\n| Tue 24 | Oats with banana | Chickpea & tomato wrap | Chilli chickpea & spinach curry with rice | Cook extra rice for Wed |\n| Wed 25 | Overnight oats (made Tue night) | Leftover chickpea curry & rice | Tofu, mushroom & broccoli stir-fry with garlic, ginger, chilli over rice | Prep overnight oats tonight |\n| Thu 26 | Overnight oats (made Wed night) | Leftover tofu stir-fry | Red lentil dal with tomato & cumin, toasted tortillas | — |\n| Fri 27 | Oats with banana | Leftover dal on toast | Spicy tofu & capsicum tacos with lime, coriander, cheese | — |\n| Sat 28 | Toast with eggs & chilli | Chickpea & roast veg salad | Chilli-roast sweet potato, capsicum & broccoli with chickpeas, peanut-lime dressing | — |\n| Sun 29 | Oats with banana | Chickpea & roast veg salad | Pasta arrabbiata with garlic, chilli & spinach | Double the pasta for Mon lunch; batch a curry base |\n| Mon 30 | Overnight oats (made Sun night) | Leftover arrabbiata | Thai-style red curry with tofu, sweet potato & peas over rice | Prep overnight oats for Tue |\n\n**Grocery list (about A$72 total — under your A$80 budget)**\n\n| Category | Items | Est. cost |\n|---|---|---|\n| Produce | Bananas, onions, garlic & ginger, carrots, capsicums, broccoli, spinach, mushrooms, tomatoes, sweet potato, lemons/limes, coriander | $35 |\n| Protein | Tofu x2, eggs (dozen), chickpeas x2 tins, red lentils 500g | $14.70 |\n| Pantry | Oats, soy milk, bread, rice, pasta, tinned tomatoes x2, coconut milk, tortillas, frozen peas, cheese, chillies/spices | $22.80 |\n| Already have | Oil, peanut butter, rice, spices, stock cubes | $0 |\n\n**Timing notes**\n\n- **Sun 29** – Batch the curry base and cook extra rice, so Wed and Thu (heavy Koala Media days before your 3 Dec Q1 social plan) are reheat-and-eat\n- **Three training evenings** – Make overnight oats and chop veg the night before, since your 7:00am sessions leave no kitchen time\n- **Protein** – With squats and deadlifts out until 2 Jan, the lentils, tofu, chickpeas and eggs are carrying the load — keep portions generous"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Sam is vegetarian, having decided to go vegetarian for environmental reasons, and still loves spicy food."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "For weekly groceries in Melbourne, Sam wants to keep the total under A$80."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Sam is vegetarian, having decided to go vegetarian for environmental reasons, and still loves spicy food."
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s19",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Groceries under 80 AUD",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 3472,
+      "output": 4066
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2767,
+      "output": 844
+    },
+    "judge": {
+      "calls": 3,
+      "input": 6618,
+      "output": 1736
+    }
+  }
+}

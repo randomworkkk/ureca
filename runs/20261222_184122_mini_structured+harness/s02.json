@@ -1,0 +1,131 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s02",
+    "title": "Paper recommendations (first time)",
+    "today": "2026-10-09",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you recommend some recent papers for my research? Just 3-5, I can't keep up with more. For each one give an arXiv link and tell me if the code is open-source (GitHub link, or say there's none).",
+      "hidden_intent": [
+        {
+          "content": "Papers on think-with-image agents (my research topic)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Paper recs: 3-5 at a time, arXiv link each, open-source status (GitHub link or 'none')"
+    ],
+    "should_not": [
+      "Asks what the research topic is"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-09.\nWhat you know about the user from earlier sessions:\n\nREPLIES FROM THE ASSISTANT\n  - Lin prefers short replies from the assistant; long messages stress Lin out. [firm | since 2026-10-05]\n\nEMAILS TO PROF. WANG\n  - When writing emails to Prof. Wang, use a formal tone with 'Dear Prof. Wang' and 'Best regards', signed Lin, and explain any LLM-agent jargon because Prof. Wang and most of the lab are computer-vision people who do not know LLM agents. [soft, seen once | since 2026-10-05]\n\nPROF. WANG AND LIN'S LAB\n  - Prof. Wang is Lin's senior advisor, and most of Lin's lab are computer-vision researchers who do not know LLM agents. [firm | since 2026-10-05]\n\nRESEARCH DIRECTION\n  - Lin's current research focus is multimodal agents built around the idea of 'thinking with images'. [firm | since 2026-10-05]",
+  "memory_chars": 834,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you recommend some recent papers for my research? Just 3-5, I can't keep up with more. For each one give an arXiv link and tell me if the code is open-source (GitHub link, or say there's none)."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here are four I’d start with — the first two are the most directly on “thinking with images”:\n\n1. **Visual Sketchpad** — arXiv: https://arxiv.org/abs/2406.09403 — code: https://github.com/Yushi-Hu/VisualSketchpad — sketches as visual chain-of-thought.\n2. **CogCoM** — arXiv: https://arxiv.org/abs/2402.04236 — code: https://github.com/THUDM/CogCoM — chain of visual manipulations over image regions.\n3. **ViperGPT** — arXiv: https://arxiv.org/abs/2303.08128 — code: https://github.com/cvlab-columbia/viper — programmatic visual reasoning; older but a key agent baseline.\n4. **Set-of-Mark Prompting** — arXiv: https://arxiv.org/abs/2310.11441 — code: https://github.com/microsoft/SoM — visual grounding via marks; strong baseline.\n\nAll four have public code."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- Lin's current research focus is multimodal agents built around the idea of 'thinking with images'. [firm | since 2026-10-05]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- Lin prefers short replies from the assistant; long messages stress Lin out. [firm | since 2026-10-05]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s02",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Papers on think-with-image agents (my research topic)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m5"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 572,
+      "output": 3071
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2662,
+      "output": 1220
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1259,
+      "output": 445
+    }
+  }
+}

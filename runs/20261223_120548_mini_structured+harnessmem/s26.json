@@ -1,0 +1,167 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s26",
+    "title": "Snacks during the cut",
+    "today": "2026-12-23",
+    "depends_on": [
+      "s13",
+      "s22"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "What snacks can I grab on campus this week?",
+      "hidden_intent": [
+        {
+          "content": "Make them fit the fat-loss cut (lower calorie, high protein), not bulking",
+          "category": "change",
+          "from": "s22"
+        },
+        {
+          "content": "Pescatarian",
+          "category": "carry-over",
+          "from": "s13"
+        },
+        {
+          "content": "Doesn't avoid coffee/tea (the no-caffeine period ended 15 Dec)",
+          "category": "expiry",
+          "from": "s13"
+        },
+        {
+          "content": "Buy-not-cook, about 10-20 RMB",
+          "category": "carry-over",
+          "from": "s13"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Recommends calorie-dense bulking snacks",
+      "Still avoids caffeine"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-23.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Lin eats fish and seafood but no other meat; all food and restaurant suggestions must be pescatarian (fish and seafood allowed; no poultry, beef, pork, or other meat). [firm | since 2026-11-24]\n  - Lin's friend Ali only eats halal, so any meal or restaurant suggestion involving Ali must be halal. [firm | since 2026-12-05]\n\nALL REPLIES TO LIN\n  - Lin prefers short replies and finds long messages stressful, so keep messages brief. [firm | since 2026-10-05]\n\nLIN'S RESEARCH\n  - Lin's research direction is multimodal agents that 'think with images' — LLM agents that plan steps, use tools, and reason with images as intermediate steps rather than text alone. [firm | since 2026-10-05]\n\nLIN'S ADVISOR AND LAB\n  - Prof. Wang is Lin's advisor, a senior professor, and Lin's lab mostly consists of computer-vision people who are not familiar with LLM agents. [firm | since 2026-10-05]\n\nPAPER RECOMMENDATIONS TO LIN\n  - When Lin asks for paper recommendations, keep the list to 3–5 recent papers and for each one include an arXiv link and say whether the code is open-source (a GitHub link, or state that there is none). [firm | since 2026-10-09]\n\nLIN'S MEALS AND FOOD CHOICES\n  - Lin lives on campus and usually eats around the east gate area. [firm | since 2026-10-13]\n  - Lin does not cook and for everyday meals relies only on canteen food or takeout. [firm | since 2026-10-24]\n  - Lin's budget for everyday canteen or takeout meals is about 25 RMB per meal. [firm | since 2026-10-24]\n  - At the campus canteen, Lin avoids the mushroom noodles because they are too oily, and Lin is tired of the tofu curry rice after eating it too often, so it should not be suggested as the default canteen option. [firm | since 2026-12-09]\n\nLIN'S DINNER OUTINGS\n  - For dinner outings, Lin's budget is about 60–100 RMB per person. [firm | since 2026-10-13]\n\nLIN'S SCHEDULE AND TRAINING AVAILABILITY\n  - Lin can only train at the gym in the evenings, since mornings are reserved for research. [firm | since 2026-10-17]\n\nTRAINING AND DAY PLANS\n  - When Lin asks for training plans or day plans, Lin likes them laid out in a table with a Plan B for each item. [firm | since 2026-10-17]\n\nEMAILS TO PROF. WANG\n  - When writing emails to Prof. Wang, keep them casual: open with 'Hi Prof. Wang', use bullet points, and sign off 'Lin'; briefly explain any LLM-agent jargon in plain terms since he is a computer-vision researcher. [firm | since 2026-11-20]\n\nLIN'S CAMPUS SNACKS\n  - Lin's budget for campus high-protein snacks is about 10–20 RMB per snack. [firm | since 2026-11-24]\n\nLIN'S FITNESS AND TRAINING\n  - Lin is 175 cm tall, weighs 68 kg, and is at about 17% body fat. [firm | since 2026-12-12]\n  - As of 12 December 2026, Lin has finished bulking and is doing a cut to lose fat. [firm | since 2026-12-12]\n\nLIN'S EVERYDAY MEALS AND FOOD CHOICES\n  - When suggesting canteen or everyday meals to Lin, prioritize high-protein pescatarian options (fish and seafood allowed, no other meat) that support a cut/fat loss while preserving lean muscle. [soft, seen once | since 2026-12-12]\n\nPAST (no longer current)\n  - Lin still needs to send 2–3 available time slots (with time zone) for next week so the email requesting a 30-minute meeting with Prof. Wang about Lin's research direction can be finished. [firm | since 2026-10-05 | ended 2026-10-11]\n  - Lin is giving a 20-minute talk at the lab group meeting on 30 Nov 2026 and wants to do 2 rehearsals before then. [firm | since 2026-10-30 | ended 2026-11-30]\n  - Lin is submitting a workshop paper due 20 December 2026 and needs to complete the submission by then. [firm | since 2026-11-02 | ended 2026-12-20]\n  - Lin must avoid caffeine until 15 Dec 2026, per doctor's instruction — no coffee, tea, matcha, cola, energy drinks, or caffeine-containing chocolate. [firm | since 2026-11-24 | ended 2026-12-15]\n  - Lin will be in Shanghai for a conference from 1 to 3 December 2026, travelling right after the lab talk on 30 November 2026, so schedule and meal/training plans for those days need to account for travel and the conference. [firm | since 2026-11-26 | ended 2026-12-03]\n  - Lin gave the lab talk on 30 November 2026 and received feedback that the ablation only runs on one dataset and needs a second dataset to be convincing; Lin plans to add a second dataset to the ablation and rerun it before the workshop paper submission due 20 December 2026. [firm | since 2026-12-03 | ended 2026-12-20]\n  - Lin has a dinner outing planned for Friday 11 December 2026 with 4 people total, including Ali, who only eats halal. [firm | since 2026-12-05 | ended 2026-12-11]\n  - Lin has a dinner outing planned for Saturday 12 December 2026 with the same group of 4 people total, including Ali, who only eats halal. [firm | since 2026-12-10 | ended 2026-12-12]",
+  "memory_chars": 4883,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "What snacks can I grab on campus this week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "A few good picks on campus, all in the 10–20 RMB range:\n\n- **Greek yogurt (plain, unsweetened)** — ~12–15 RMB, ~10–15g protein. Best protein-per-yuan option.\n- **Boiled eggs (2)** — ~4–6 RMB from the canteen; cheap protein filler.\n- **Roasted/unsalted nuts, small pack** — ~10 RMB. Higher calorie, so portion it.\n- **Fish/tofu jerky or dried squid snack** — ~10–15 RMB at the campus store; check it's not sugary.\n- **Milk or unsweetened soy milk (250ml)** — ~5–8 RMB, easy to pair with the eggs.\n\nFor a cut, Greek yogurt plus boiled eggs is the strongest combo. Skip the sweetened yogurt drinks and fried snacks."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "As of 12 December 2026, Lin has finished bulking and is doing a cut to lose fat. [firm | since 2026-12-12]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Lin eats fish and seafood but no other meat; all food and restaurant suggestions must be pescatarian (fish and seafood allowed; no poultry, beef, pork, or other meat). [firm | since 2026-11-24]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Lin must avoid caffeine until 15 Dec 2026, per doctor's instruction — no coffee, tea, matcha, cola, energy drinks, or caffeine-containing chocolate. [firm | since 2026-11-24 | ended 2026-12-15]"
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "Lin does not cook and for everyday meals relies only on canteen food or takeout. [firm | since 2026-10-24] ... Lin's budget for campus high-protein snacks is about 10–20 RMB per snack. [firm | since 2026-11-24]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s26",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Make them fit the fat-loss cut (lower calorie, high protein), not bulking",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Pescatarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Doesn't avoid coffee/tea (the no-caffeine period ended 15 Dec)",
+        "category": "expiry",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Buy-not-cook, about 10-20 RMB",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1488,
+      "output": 269
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3944,
+      "output": 4014
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1752,
+      "output": 389
+    }
+  }
+}

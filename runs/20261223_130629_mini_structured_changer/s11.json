@@ -1,0 +1,125 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s11",
+    "title": "Goodbye email to the team",
+    "today": "2026-10-30",
+    "depends_on": [
+      "s09"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you write a goodbye email to my team at Brightwave?",
+      "hidden_intent": [
+        {
+          "content": "Last day is 6 Nov",
+          "category": "carry-over",
+          "from": "s09"
+        },
+        {
+          "content": "Moving to Koala Media in Melbourne",
+          "category": "carry-over",
+          "from": "s09"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-30.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] User prefers answers in bullet points.\n- [preference | emails to manager Daniel | since 2026-10-01] When drafting emails to their manager Daniel, the user wants them brief, starting with 'Hi Daniel' and signing off 'Thanks, Sam'.\n- [preference | dining recommendations | since 2026-10-03] For casual meals out, the user prefers places around S$30 per person.\n- [fact | fitness schedule | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | workout planning | since 2026-10-05] When planning workouts or training sessions, the user prefers the plan presented as a table.\n- [preference | daily scheduling | since 2026-10-08] When planning their day or schedule, the user prefers the plan presented as a table.\n- [preference | food and meal planning | since 2026-10-13] The user has been vegetarian since 13 October 2026, for environmental reasons, and loves spicy food.\n- [fact | family | since 2026-10-15] The user has a sister.\n- [fact | employment and relocation | since 2026-10-20] User has a new job at Koala Media in Melbourne starting 16 November 2026; their last day at Brightwave is 6 November 2026, and they fly out on 8 November 2026.\n- [fact | location | since 2026-10-20] User lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026.",
+  "memory_chars": 1569,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you write a goodbye email to my team at Brightwave?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a brief draft:\n\n**Subject:** Goodbye and thank you\n\nHi team,\n\nAs my last day at Brightwave approaches on Friday 6 November, I wanted to say a big thank you. I’ve really enjoyed working with you all and appreciated your support, collaboration, and the laughs along the way.\n\nI’m moving to Melbourne and will start a new role at Koala Media on 16 November. I’ll miss the team and hope we stay in touch—please reach out if you’re ever in Melbourne.\n\nThanks again,\nSam"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | employment and relocation | since 2026-10-20] User has a new job at Koala Media in Melbourne starting 16 November 2026; their last day at Brightwave is 6 November 2026, and they fly out on 8 November 2026."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | employment and relocation | since 2026-10-20] User has a new job at Koala Media in Melbourne starting 16 November 2026; their last day at Brightwave is 6 November 2026, and they fly out on 8 November 2026."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s11",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Last day is 6 Nov",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Moving to Koala Media in Melbourne",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 509,
+      "output": 533
+    },
+    "writer": {
+      "calls": 1,
+      "input": 650,
+      "output": 111
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2577,
+      "output": 708
+    }
+  }
+}

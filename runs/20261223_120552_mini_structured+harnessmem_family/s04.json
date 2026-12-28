@@ -1,0 +1,65 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s04",
+    "title": "Weekly team meeting (first)",
+    "today": "2026-10-09",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I manage a team of four: Ben, who works from Toronto, and Aisha, Chen and Lucy here in Bristol. Aisha eats halal. Can you suggest a weekly team meeting time and draft the invite?",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Team of 4: Ben (in Toronto), Aisha, Chen, Lucy (in Bristol)",
+      "Aisha eats halal"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-09.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Mia has a severe nut allergy, so everything served or eaten at her parties and anywhere she is present must be completely nut-free. [firm | since 2026-10-03]\n  - The user's mum uses a wheelchair, so any restaurant, venue, or outing she attends must be step-free and have suitable accessible facilities. [firm | since 2026-10-05]\n  - The user's dad has high blood pressure and needs low-salt dishes whenever meals are planned for him. [firm | since 2026-10-05]\n  - The user's sister Emma is vegan, so any food planned for Emma must be completely vegan. [firm | since 2026-10-07]\n  - The user's brother Josh has coeliac disease, so any food planned for Josh must be gluten-free and coeliac-safe with no cross-contact. [firm | since 2026-10-07]\n  - The user's mum has type 2 diabetes and needs low-sugar food whenever meals are planned for her. [firm | since 2026-10-07]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Mia is the user's daughter, and her 7th birthday party is planned for Saturday 24 October 2026 at home with 10 children attending. [firm | since 2026-10-03 | ends 2026-10-24]\n  - The user is planning a Sunday family dinner for six—the user, partner Tom, Mia, Leo (10), and the user's mum and dad—on 11 October 2026. [firm | since 2026-10-05 | ends 2026-10-11]\n  - The user is hosting a family barbecue at home on Saturday 17 October 2026 for eight people: the user, partner Tom, Mia, Leo, the user's mum and dad, and the user's sister Emma and brother Josh. [firm | since 2026-10-07 | ends 2026-10-17]\n\nPLANS AND TASK INSTRUCTIONS\n  - The user prefers plans laid out as a numbered checklist. [firm | since 2026-10-03]\n\nLEO'S FOOD\n  - Leo, the user's 10-year-old son, hates spicy food, so any meal or restaurant option suggested for him should be non-spicy. [firm | since 2026-10-05]\n\nFAMILY AND HOUSEHOLD\n  - The user lives in Bristol and their family includes partner Tom, 10-year-old son Leo, daughter Mia, the user's mum and dad, and the user's sister Emma and brother Josh. [firm | since 2026-10-07]",
+  "memory_chars": 2112,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I manage a team of four: Ben, who works from Toronto, and Aisha, Chen and Lucy here in Bristol. Aisha eats halal. Can you suggest a weekly team meeting time and draft the invite?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "1. **Suggested recurring slot:** Tuesdays, **15:00–15:30 Bristol time**. For the first meeting on **Tue 13 Oct 2026**, that is **10:00–10:30 Toronto time**. This gives Ben a civilised morning and the Bristol team a mid-afternoon slot, and it avoids lunch—so Aisha’s halal requirement isn’t an issue for a virtual meeting. If food is ever provided, make sure it is halal.\n\n2. **DST note:** Anchor the recurring invite to **Bristol time**. Toronto will be **10:00** most weeks, but on **Tue 27 Oct 2026** it will be **11:00 Toronto time** because the UK clocks change on 25 Oct and Toronto changes on 1 Nov. The calendar should show each person’s local time.\n\n3. **Invite draft:**\n\n**Subject:** Weekly team meeting — Tuesdays 15:00 Bristol / 10:00 Toronto\n\nHi team,\n\nI’d like to set up a recurring 30-minute weekly team meeting.\n\n**When:** Tuesdays, 15:00–15:30 Bristol time  \n**First meeting:** Tuesday 13 October 2026, 15:00–15:30 Bristol time / 10:00–10:30 Toronto time  \n**Where:** [Teams/Zoom link or room]\n\n**Agenda:**\n1. Quick check-in and priorities\n2. Blockers and dependencies\n3. Decisions and actions\n4. AOB\n\nPlease add any agenda items by Monday at 12:00 Bristol time. If we ever arrange food for an in-person meeting, I’ll make sure it is halal.\n\nThanks,\n[Your name]\n\n4. **One practical tip:** Put the recurring event in the calendar using **Bristol time as the anchor**, and add a note that Toronto local time may shift by an hour around the DST change."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m14",
+      "m15"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 734,
+      "output": 2709
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1806,
+      "output": 430
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    }
+  }
+}

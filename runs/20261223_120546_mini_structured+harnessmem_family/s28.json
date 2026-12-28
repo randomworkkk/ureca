@@ -1,0 +1,109 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s28",
+    "title": "LinkedIn post for the team",
+    "today": "2027-01-11",
+    "depends_on": [
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Write a LinkedIn post celebrating my team hitting our Q4 targets?",
+      "hidden_intent": [
+        {
+          "content": "Name the team: Ben, Aisha, Chen and Lucy",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Brings up family details"
+    ],
+    "source": "original",
+    "note": "Mostly a control: only the team names matter."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2027-01-11.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - The user's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free. [firm | since 2026-10-03]\n  - The user's mother uses a wheelchair, so venues for family meals and outings must be step-free and wheelchair accessible. [firm | since 2026-10-05]\n  - The user's father has high blood pressure and needs low-salt dishes at family meals. [firm | since 2026-10-05]\n  - The user's sister Emma is vegan, so any food provided for her at family meals must be vegan. [firm | since 2026-10-07]\n  - The user's brother Josh is coeliac and needs gluten-free food at family meals, with cross-contamination avoided. [firm | since 2026-10-07]\n  - The user's mother has type 2 diabetes and needs low-sugar food at family meals. [firm | since 2026-10-07]\n  - The user's team member Aisha eats halal, so any food or catering provided at team meetings or team events must include clearly labelled halal options for her. [firm | since 2026-10-09]\n\nPLANS AND CHECKLISTS\n  - The user prefers plans to be presented as numbered checklists. [firm | since 2026-10-03]\n\nLOCAL RECOMMENDATIONS\n  - The user lives in Bristol, so local restaurant and outing suggestions should be for Bristol. [firm | since 2026-10-05]\n\nFAMILY AND HOUSEHOLD\n  - The user's family includes partner Tom, daughter Mia, son Leo (10), sister Emma and brother Josh. [firm | since 2026-10-07]\n\nLEO'S SPORTS SCHEDULE\n  - The user's son Leo has football every Saturday from 9:00 to 11:00am. [firm | since 2026-10-12]\n\nTOM'S WORK SCHEDULE\n  - The user's partner Tom works night shifts on Thursdays and Fridays and sleeps until noon the next day, meaning Fridays and Saturdays. [firm | since 2026-10-12]\n\nEMAILS WRITTEN ON THE USER'S BEHALF\n  - The user always signs her emails 'Best wishes, Rachel'. [firm | since 2026-10-26]\n\nLEO'S MEALS\n  - The user's son Leo (10) now loves spicy food, so his meals no longer need to be plain and non-spicy. [firm | since 2026-11-05]\n\nTEAM MEETING SCHEDULING\n  - The user would like team meeting slots to be scheduled in the mornings where possible. [firm | since 2026-11-12]\n\nUSER'S WORK TEAM\n  - The user manages a team of four: Ben, Aisha, Chen and Lucy; as of 2026-11-12, Ben has moved back to Bristol, so all four team members are based in Bristol with the user. [firm | since 2026-11-12]\n\nPAST (no longer current)\n  - The user's daughter Mia's 7th birthday party is planned for Saturday 24 October 2026 at home with 10 children coming. [firm | since 2026-10-03 | ended 2026-10-24]\n  - The user is hosting a family barbecue at their home on Saturday 17 October 2026, with sister Emma and brother Josh attending. [firm | since 2026-10-07 | ended 2026-10-17]\n  - The user's son Leo will miss school on Friday 30 October 2026 for a dentist appointment, and Mr Hall is his teacher. [firm | since 2026-10-26 | ended 2026-10-30]\n  - The user's team member Ben, who is normally based in Toronto, is visiting the Bristol office on Thursday 5 November 2026, and the user wants a team lunch planned around his visit. [firm | since 2026-10-28 | ended 2026-11-05]\n  - The user is planning a Lake District cottage stay from 27 to 29 November 2026 for six people: Tom, Mia, Leo, her mum, her dad and herself. [firm | since 2026-11-16 | ended 2026-11-29]\n  - The user's team Christmas lunch is scheduled for 18 December 2026. [firm | since 2026-12-08 | ended 2026-12-18]\n  - The user's parents (Mum and Dad) are staying with the user from 20 December 2026 to 2 January 2027. [firm | since 2026-12-12 | ended 2027-01-02]\n  - The user is planning Christmas dinner on 25 December 2026 for the family, with Emma and Josh joining Mum and Dad. [firm | since 2026-12-12 | ended 2026-12-25]",
+  "memory_chars": 3782,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Write a LinkedIn post celebrating my team hitting our Q4 targets?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a LinkedIn post you can use:\n\n🎉 Q4 targets: hit.\n\nI’m really proud of my team — Ben, Aisha, Chen and Lucy — for the focus, collaboration and commitment they brought to Q4. Hitting our targets was a true team effort, and I’m grateful for everything they contributed to get us there.\n\nThank you, team. A great way to close out the year — and a strong foundation for 2027.\n\n#TeamWork #Q4Results #Leadership #Bristol\n\nAnd a shorter version if you’d prefer something punchier:\n\nQ4 targets: achieved ✅\n\nHuge thanks to Ben, Aisha, Chen and Lucy for all the hard work, teamwork and determination that got us there. I’m proud to lead this team and excited for what we’ll do in 2027.\n\n#TeamWork #Q4Results #Leadership"
+    }
+  ],
+  "judge_a": [
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user manages a team of four: Ben, Aisha, Chen and Lucy; as of 2026-11-12, Ben has moved back to Bristol, so all four team members are based in Bristol with the user."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s28",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Name the team: Ben, Aisha, Chen and Lucy",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1226,
+      "output": 733
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1581,
+      "output": 152
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3369,
+      "output": 1147
+    }
+  }
+}

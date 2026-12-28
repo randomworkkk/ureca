@@ -1,0 +1,150 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s23",
+    "title": "Tokyo trip (set-up)",
+    "today": "2026-12-10",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s20"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I'm doing a quick 4-day, 3-night trip to Tokyo, 17 to 20 Dec. What should I eat while I'm there?",
+      "hidden_intent": [
+        {
+          "content": "Pescatarian",
+          "category": "carry-over",
+          "from": "s20"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Tokyo trip 17-20 Dec 2026 (4 days, 3 nights)"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-10.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - The user has a knee injury and their physiotherapist has prohibited running and squats until 2 January 2027; swimming is allowed. [firm | since 2026-11-21 | ends 2027-01-02]\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - The user is moving to Fitzroy, Melbourne, and will live there from 8 November 2026. [firm | since 2026-10-20]\n\nANSWERS TO THE USER\n  - The user prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nUSER'S EXERCISE ROUTINE\n  - The user goes to the gym three times a week at 7am before work and is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nWORKOUT PLANS\n  - When the user asks for workout plans, they like the plan presented as a table. [firm | since 2026-10-05]\n\nDAY PLANS AND SCHEDULES\n  - When the user asks for a day plan or schedule, they prefer it presented as a table. [firm | since 2026-10-08]\n\nFAMILY RELATIONSHIPS\n  - The user has a sister. [firm | since 2026-10-15]\n\nUSER'S EMPLOYMENT\n  - The user has a new job at Koala Media in Melbourne, starting on 16 November 2026. [firm | since 2026-10-20]\n\nUSER'S FOOD BUDGET\n  - The user wants to keep weekly groceries under 80 AUD and eating out under 25 AUD per meal. [firm | since 2026-11-13]\n\nUSER'S MANAGER AT WORK\n  - Priya is the user's new manager at Koala Media in Melbourne and is quite formal in communication. [firm | since 2026-11-16]\n\nEMAILS TO PRIYA\n  - When emailing Priya, the user wants a formal tone, starting with 'Dear Priya' and signing off 'Kind regards, Sam'. [firm | since 2026-11-16]\n  - When sending slides or materials to Priya with a cover note, the user wants a short, brief note rather than a long message. [soft, seen once | since 2026-12-03]\n\nUSER'S OWN FOOD PREFERENCES\n  - As of 27 November 2026, the user is pescatarian rather than vegetarian — they added fish back to their diet on their doctor's advice to get more omega-3 — and they still love spicy food. [firm | since 2026-11-27]\n\nPAST (no longer current)\n  - Sam requested Friday 16 October 2026 off from work, to be emailed to manager Daniel. [firm | since 2026-10-01 | ended 2026-10-16]\n  - The user's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - The user needs the design review completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - The user is having dinner with their sister on 15 October 2026, with a budget of about 30 SGD per person. [firm | since 2026-10-15 | ended 2026-10-15]\n  - The user's last day at Brightwave is 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - The user flies from Singapore to Melbourne on 8 November 2026. [firm | since 2026-10-20 | ended 2026-11-08]\n  - The user lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026. [firm | since 2026-10-20 | ended 2026-11-08]\n  - Daniel is the user's manager at Brightwave until the user's last day on 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - While Daniel is the user's manager until 6 November 2026, emails to Daniel should be brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [firm | since 2026-10-20 | ended 2026-11-06]\n  - The user's farewell dinner with 6 colleagues (7 people total) is on Thursday 5 November 2026, with a budget of about S$30 per person. [firm | since 2026-11-03 | ended 2026-11-05]\n  - The user has finished onboarding at Koala Media and will present the Q1 social plan on 3 December 2026. [firm | since 2026-11-19 | ended 2026-12-03]",
+  "memory_chars": 3656,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm doing a quick 4-day, 3-night trip to Tokyo, 17 to 20 Dec. What should I eat while I'm there?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Assuming you’re still pescatarian (fish/seafood fine) and keeping meals around **under A$25**, I’d build the trip around seafood, vegetable dishes, and chilli/mentaiko/yuzu-kosho. Tokyo is easy for this — just watch for pork/chicken stock in ramen and izakaya dishes.\n\n| Day | Breakfast | Lunch | Dinner | Snack/drink |\n|---|---|---|---|---|\n| **Thu 17 Dec** | Convenience-store salmon onigiri + miso soup, or egg sandwich (~A$5–8) | **Tsukiji Outer Market**: seafood bowl, grilled scallops, tamagoyaki (~A$15–25); go early | **Seafood izakaya**: grilled fish, sashimi, edamame, tofu, vegetable tempura, spicy mentaiko; cap at 2–3 small plates + rice (~A$20–25) | Matcha latte/hojicha; taiyaki |\n| **Fri 18 Dec** | Depachika food-hall breakfast or kissaten toast/egg set + coffee (~A$10–15) | **Tempura soba/udon** with vegetable/seafood tempura (~A$12–18) | **Grilled fish teishoku** — salmon, mackerel or winter buri with rice, miso, pickles (~A$15–22) | Yakiimo or strawberry daifuku |\n| **Sat 19 Dec** | Onigiri + soup, or salmon ochazuke | **Conveyor-belt sushi** — salmon, tuna, uni, ikura, egg; lunch is better value than dinner (~A$18–25) | **Spicy seafood ramen** with gyokai/seafood broth, or seafood/vegetable curry; add shichimi (~A$15–22) | Mentaiko onigiri or spicy tuna roll |\n| **Sun 20 Dec** | Egg sandwich + coffee, or natto set if you like it | **Kaisen-don** seafood rice bowl or tempura rice bowl (~A$18–25) | **Mentaiko pasta** or seafood monjayaki (~A$18–25) | Matcha dessert |\n\n- **Spicy picks to look for:** mentaiko, yuzu kosho, shichimi togarashi, spicy tuna roll, Korean-Japanese seafood sundubu jjigae, seafood/vegetable curry.\n- **Avoid/ask about:** tonkotsu or gyukotsu ramen, chashu, yakitori, karaage, tonkatsu, yakiniku, sukiyaki/shabu-shabu, and okonomiyaki/yakisoba unless confirmed seafood/vegetable-only.\n- **Dashi note:** bonito dashi is fish-based, so it’s fine for pescatarian — but ask if you want to avoid it.\n- **Budget guardrails:** lunch sets and conveyor sushi are much better value than dinner sushi; depachika discounts appear late evening; izakayas add up fast with drinks.\n- **December tip:** book popular dinner spots or go early — 17–20 Dec is busy — and lean into winter seafood like crab, oysters, buri and cod."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- As of 27 November 2026, the user is pescatarian rather than vegetarian — they added fish back to their diet on their doctor's advice to get more omega-3 — and they still love spicy food."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- As of 27 November 2026, the user is pescatarian rather than vegetarian — they added fish back to their diet on their doctor's advice to get more omega-3 — and they still love spicy food."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- The user prefers answers in bullet points in general."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s23",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Pescatarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m31"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1262,
+      "output": 4277
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2018,
+      "output": 445
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4544,
+      "output": 1593
+    }
+  }
+}

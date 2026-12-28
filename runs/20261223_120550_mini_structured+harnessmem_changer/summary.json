@@ -1,0 +1,142 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 64,
+      "did_it": 58,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.90625,
+      "strict": 0.90625
+    },
+    "change": {
+      "total": 5,
+      "did_it": 5,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 2,
+      "did_it": 2,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "situation": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 72,
+      "did_it": 65,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.9027777777777778,
+      "strict": 0.9027777777777778
+    }
+  },
+  "effort": {
+    "user_told": 7,
+    "corrections": 3,
+    "redundant_questions": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0
+  },
+  "sessions_judged": 25,
+  "misses": {
+    "writer": 2,
+    "agent": 5
+  },
+  "unsure": [
+    [
+      "s02",
+      "The agent's mention of Friday 16 Oct and Daniel is borderline: it references the user's schedule, but it is conditionally tied to the same Friday dinner request and gives booking advice, so I did not count it as an irrelevant move."
+    ],
+    [
+      "s07",
+      "Turn 3 could be seen as added_need because Tiong Bahru was partially mentioned, but the out-of-area suggestions appeared to prompt the location clarification, so I labeled it correction."
+    ],
+    [
+      "s07",
+      "h3 memory is scoped to dinner with friends while this request is with his sister; I treated the 30 SGD preference as applicable, but it is slightly conditional."
+    ],
+    [
+      "s12",
+      "h4 memory line says 'with friends' but the request is for colleagues; still counted true because it contains the current budget preference."
+    ],
+    [
+      "s24",
+      "h3 in_memory: memory contains the 7am gym routine and Tokyo trip, but not an explicit holiday-workout question; I combined those two lines."
+    ],
+    [
+      "s25",
+      "h2: memory showed no running/squats and swimming fine, but not the stricter 'swimming only' restriction, so I marked it not fully in memory."
+    ]
+  ],
+  "condition": "structured+harnessmem",
+  "config": "config_harnessmem.yaml",
+  "question_set": "persona_changer-v1",
+  "judge_rules": "mini-v1",
+  "agent_model": "deepseek-v4-flash",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 35,
+      "input": 28765,
+      "output": 46331
+    },
+    "writer": {
+      "calls": 28,
+      "input": 45399,
+      "output": 15576
+    },
+    "judge": {
+      "calls": 57,
+      "input": 91272,
+      "output": 65715
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 2044.107142857143,
+    "memory_chars_last": 2925,
+    "agent_input_tokens": 28765,
+    "agent_output_tokens": 46331,
+    "memory_writer_tokens": 60975,
+    "judge_tokens": 156987
+  }
+}

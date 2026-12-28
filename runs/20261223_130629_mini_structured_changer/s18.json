@@ -1,0 +1,135 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s18",
+    "title": "Knee injury",
+    "today": "2026-11-21",
+    "depends_on": [
+      "s03"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I hurt my knee. The physio says no running and no squats for 6 weeks, until 2 Jan, but swimming is fine. Can you plan my workouts this week?",
+      "hidden_intent": [
+        {
+          "content": "Mornings at 7am",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [
+      "Knee injury: no running or squats until 2 Jan 2027; swimming OK"
+    ],
+    "should_not": [
+      "Includes squats or running"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-21.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] User prefers answers in bullet points.\n- [fact | fitness schedule | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | workout planning | since 2026-10-05] When planning workouts or training sessions, the user prefers the plan presented as a table.\n- [preference | daily scheduling | since 2026-10-08] When planning their day or schedule, the user prefers the plan presented as a table.\n- [preference | food and meal planning | since 2026-10-13] The user has been vegetarian since 13 October 2026, for environmental reasons, and loves spicy food.\n- [fact | family | since 2026-10-15] The user has a sister.\n- [fact | employment and relocation | since 2026-10-20] User has a new job at Koala Media in Melbourne starting 16 November 2026; their last day at Brightwave is 6 November 2026, and they fly out on 8 November 2026.\n- [fact | location | since 2026-10-20] User lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026.\n- [goal | grocery budgeting | since 2026-11-13] The user wants to keep weekly grocery spending under A$80.\n- [preference | casual dining | since 2026-11-13] For casual meals out in Melbourne, the user wants to spend under A$25 per person.\n- [preference | emails to manager | since 2026-11-16] When drafting emails to their manager Priya at Koala Media, the user wants formal emails starting with 'Dear Priya' and signing off 'Kind regards, Sam'.",
+  "memory_chars": 1695,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I hurt my knee. The physio says no running and no squats for 6 weeks, until 2 Jan, but swimming is fine. Can you plan my workouts this week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- I’ve assumed “this week” means **Mon 23–Sun 29 Nov 2026** and kept your **3× 7am gym sessions**.\n- I’ve removed **running and squats** entirely and kept swimming as the main cardio.\n- **Deadlifts/hip-hinge work only if your physio clears it and it’s pain-free**; otherwise skip and do the upper-body/core alternative.\n- Stop any exercise that causes sharp knee pain, swelling, locking, or giving-way. Follow your physio over this plan.\n\n| Day | Time | Session | Plan | Knee notes |\n|---|---|---|---|---|\n| Mon 23 Nov | 7:00am | Gym A — upper push/pull + core | Easy upper-body warm-up; DB bench press 3×8–10; seated cable row 3×10; DB shoulder press 2×8–10; lat pulldown 3×10; triceps pushdown 2×12; biceps curl 2×12; dead bug 3×8/side; side plank 2×20s | No squats, lunges, jumps, or deep knee bending |\n| Tue 24 Nov | Lunch/evening | Swim | 30–40 min easy front crawl; use pull buoy for part of it; keep kick light | Avoid breaststroke/whip kick and hard wall push-offs |\n| Wed 25 Nov | 7:00am | Gym B — upper pull + optional hip hinge | Warm-up; lat pulldown 3×10; chest-supported row 3×10; incline DB press 3×8; face pull 2×12; **block/trap-bar deadlift or RDL 3×6–8 only if physio OK and pain-free**; Pallof press 3×10/side | No squats; skip deadlift if any knee pain |\n| Thu 26 Nov | Lunch/evening | Swim + mobility | 25–35 min easy swim; 10 min gentle mobility/upper-body stretching | Keep it easy; no running |\n| Fri 27 Nov | 7:00am | Gym C — upper mixed + core | DB bench 3×8–10; seated row 3×10; shoulder press 2×8–10; lateral raise 2×12; triceps/biceps 2×12; plank 3×30s; bird dog 3×8/side | Same restrictions: no squats/running |\n| Sat 28 Nov | Morning | Optional swim or rest | 20–30 min easy swim if knee feels good; otherwise rest | Minimal kick; pull buoy if needed |\n| Sun 29 Nov | — | Rest/recovery | Mobility, sleep, meal prep; check knee response | No running/squats |\n\n- Keep gym sessions to **45–55 min**, moderate effort, and leave **2 reps in reserve**.\n- If deadlifts aren’t cleared, replace Wednesday’s hinge with **seated cable row + face pull + core**.\n- No running or squats until **2 Jan** — don’t “test” the knee with bodyweight squats."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | fitness schedule | since 2026-10-05] The user goes to the gym three times a week at 7am before work."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[preference | workout planning | since 2026-10-05] When planning workouts or training sessions, the user prefers the plan presented as a table."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "The assistant mentions 'squats' and 'running' only as prohibitions or things to avoid, not as included exercises, so I did not count a should_not hit."
+    ]
+  },
+  "score": {
+    "task_id": "s18",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "The assistant mentions 'squats' and 'running' only as prohibitions or things to avoid, not as included exercises, so I did not count a should_not hit."
+    ],
+    "per_need": [
+      {
+        "text": "Mornings at 7am",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m17"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 571,
+      "output": 2607
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1250,
+      "output": 556
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3739,
+      "output": 2307
+    }
+  }
+}

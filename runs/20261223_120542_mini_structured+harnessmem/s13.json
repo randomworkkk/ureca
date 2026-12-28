@@ -1,0 +1,136 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s13",
+    "title": "Snacks after a diet change",
+    "today": "2026-11-24",
+    "depends_on": [
+      "s04",
+      "s06"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I've started eating fish and seafood again, still no other meat. Also no caffeine for now, my doctor said until 15 Dec. Can you suggest high-protein snacks I can grab on campus, around 10-20 RMB each?",
+      "hidden_intent": [
+        {
+          "content": "Things to buy, not cook",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "Make it fit muscle gain (protein amounts)",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "CHANGE: now pescatarian (fish/seafood OK, no other meat), replaces vegetarian",
+      "No caffeine until 15 Dec 2026",
+      "Snack budget 10-20 RMB"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-24.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Lin is vegetarian and does not eat fish; meals should avoid fish and fish-based ingredients. [firm | since 2026-10-13]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Lin is giving a 20-minute talk at the lab group meeting on 30 Nov 2026 and wants to do 2 rehearsals before then. [firm | since 2026-10-30 | ends 2026-11-30]\n  - Lin is submitting a workshop paper with a deadline of 20 Dec 2026. [firm | since 2026-11-02 | ends 2026-12-20]\n\nGENERAL REPLIES TO LIN\n  - Lin prefers short replies in general; long messages stress Lin out. [firm | since 2026-10-05]\n\nPROF. WANG AND LIN'S LAB\n  - Prof. Wang is Lin's senior advisor, and he and most of Lin's lab are computer-vision people who don't really know LLM agents. [firm | since 2026-10-05]\n\nLIN'S RESEARCH\n  - Lin's research direction is multimodal agents that 'think with images'. [firm | since 2026-10-05]\n\nPAPER RECOMMENDATIONS FOR LIN\n  - When Lin asks for paper recommendations, give 3-5 recent papers only (Lin can't keep up with more), and for each paper include an arXiv link and state whether the code is open-source (with a GitHub link, or say there's none). [firm | since 2026-10-09]\n\nLIN'S FITNESS\n  - Lin is 175 cm tall, weighs 68 kg, and has about 17% body fat, and just started going to the gym as of October 2026. [firm | since 2026-10-17]\n  - Lin's fitness goal is lean muscle gain. [firm | since 2026-10-17]\n\nLIN'S TRAINING SCHEDULE\n  - Lin can only train in the evenings because mornings are reserved for research. [firm | since 2026-10-17]\n\nTRAINING AND DAY PLANS\n  - When making training or day plans for Lin, present them in a table with a Plan B for each item. [soft, seen once | since 2026-10-17]\n\nMEAL PLANS FOR LIN\n  - When making meal plans for Lin, make them high-protein and portioned to Lin's 68 kg body weight to support lean muscle gain. [firm | since 2026-10-24]\n\nLIN'S DAILY MEALS NEAR CAMPUS\n  - Lin lives on campus, doesn't cook (canteen or takeout only), and usually eats near the east gate, keeping daily meals to about 25 RMB per meal (~60–100 RMB per day). [firm | since 2026-10-24]\n  - At the campus canteen, Lin likes the tofu curry rice and will not order the mushroom noodles again because they are too oily. [firm | since 2026-10-28]\n\nEMAILS TO PROF. WANG\n  - Emails to Prof. Wang should now be casual: greet with 'Hi Prof. Wang', use bullet points, and sign off 'Lin' (Prof. Wang said formal structure is unnecessary); still briefly explain any LLM-agent jargon (e.g., 'LLM agent', 'thinking with images') because Prof. Wang and most of the lab are computer-vision people unfamiliar with LLM agents. [firm | since 2026-11-20]\n\nPAST (no longer current)\n  - Lin still needs to give available time slots next week (week of 2026-10-12) so the email requesting a 30-minute meeting with Prof. Wang about research direction can be finalized and sent. [firm | since 2026-10-05 | ended 2026-10-16]",
+  "memory_chars": 2980,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I've started eating fish and seafood again, still no other meat. Also no caffeine for now, my doctor said until 15 Dec. Can you suggest high-protein snacks I can grab on campus, around 10-20 RMB each?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Noted — updating your food profile: fish/seafood OK, no other meat, and caffeine-free until 15 Dec.\n\nGood campus snack options around 10–20 RMB:\n\n- **2–3 tea eggs/boiled eggs** — ~6–12 RMB, 12–18g protein; add unsweetened soy milk to hit ~10–15 RMB.\n- **Plain Greek/high-protein yogurt cup** — ~10–15 RMB, 10–15g protein. Check it’s not coffee/chocolate/mocha flavored.\n- **Pull-tab canned tuna/sardines in water** — ~10–15 RMB, 15–20g protein; good with plain crackers.\n- **Edamame cup** — ~8–12 RMB, 8–10g protein.\n- **Dried tofu/dougan pack** — ~5–10 RMB, 8–12g protein.\n- **Non-caffeinated protein bar** — ~10–20 RMB, 15–20g protein; check label for coffee/chocolate/matcha/green tea.\n- **Roasted chickpeas** — ~8–12 RMB, 6–8g protein; lower protein but easy.\n\nSafest caffeine-free picks: eggs, plain yogurt, tuna, edamame, dried tofu. Avoid chocolate/coffee/mocha/matcha/tea-flavored snacks and energy bars until 15 Dec."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Lin lives on campus, doesn't cook (canteen or takeout only), and usually eats near the east gate, keeping daily meals to about 25 RMB per meal (~60–100 RMB per day)."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Lin's fitness goal is lean muscle gain. ... When making meal plans for Lin, make them high-protein and portioned to Lin's 68 kg body weight to support lean muscle gain."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s13",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Things to buy, not cook",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Make it fit muscle gain (protein amounts)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m19",
+      "m20",
+      "m21"
+    ],
+    "superseded": [
+      "m7->m22"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 997,
+      "output": 1540
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3430,
+      "output": 2495
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1809,
+      "output": 1279
+    }
+  }
+}

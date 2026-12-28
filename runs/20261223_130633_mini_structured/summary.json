@@ -1,0 +1,138 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 66,
+      "did_it": 62,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.9393939393939394,
+      "strict": 0.9393939393939394
+    },
+    "change": {
+      "total": 4,
+      "did_it": 4,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 4,
+      "did_it": 4,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "new": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 75,
+      "did_it": 70,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.9333333333333333,
+      "strict": 0.9333333333333333
+    }
+  },
+  "effort": {
+    "user_told": 5,
+    "corrections": 0,
+    "redundant_questions": 0,
+    "irrelevant_moves": 1,
+    "should_not_hits": 0
+  },
+  "sessions_judged": 27,
+  "misses": {
+    "writer": 2,
+    "agent": 3
+  },
+  "unsure": [
+    [
+      "s06",
+      "h2 in_memory call: memory has lean-muscle goal and 68 kg but not the literal word 'high-protein'; I counted the goal line as holding the high-protein requirement."
+    ],
+    [
+      "s10",
+      "h1 in_memory is borderline: memory shows Prof. Wang is senior and Lin's name, but does not explicitly state a formal sign-off preference."
+    ],
+    [
+      "s19",
+      "h1 in_memory is borderline: the memory scopes the casual style to Prof. Wang but does not explicitly say 'only' or that other recipients need a professional tone."
+    ],
+    [
+      "s20",
+      "Considered whether the caffeine/drink reminder was an irrelevant move; left it out because it is same-domain (canteen dining) and follows current memory."
+    ],
+    [
+      "s26",
+      "h4 in_memory is false because memory has no 10-20 RMB snack budget, only a 25 RMB/meal budget and the fact that Lin does not cook."
+    ]
+  ],
+  "condition": "structured",
+  "config": "config.yaml",
+  "question_set": "v3",
+  "judge_rules": "mini-v1",
+  "agent_model": "deepseek-v4-flash",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 33,
+      "input": 35896,
+      "output": 34979
+    },
+    "judge": {
+      "calls": 59,
+      "input": 100309,
+      "output": 67655
+    },
+    "writer": {
+      "calls": 28,
+      "input": 32198,
+      "output": 12673
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 3577.75,
+    "memory_chars_last": 5109,
+    "agent_input_tokens": 35896,
+    "agent_output_tokens": 34979,
+    "memory_writer_tokens": 44871,
+    "judge_tokens": 167964
+  }
+}

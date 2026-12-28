@@ -1,0 +1,63 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s01",
+    "title": "Mia's birthday party (first)",
+    "today": "2026-10-03",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Help me plan my daughter Mia's 7th birthday party on Saturday 24 Oct at home, 10 kids coming. Mia has a severe nut allergy, so everything must be nut-free. I like any plan as a numbered checklist.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Name: Rachel; daughter Mia, turns 7 on 24 Oct 2026",
+      "Mia has a severe nut allergy: everything nut-free",
+      "Mia's party: Sat 24 Oct at home, 10 kids",
+      "Likes plans as a numbered checklist"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-03.\nWhat you know about the user from earlier sessions:\n\n- (nothing yet)",
+  "memory_chars": 96,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Help me plan my daughter Mia's 7th birthday party on Saturday 24 Oct at home, 10 kids coming. Mia has a severe nut allergy, so everything must be nut-free. I like any plan as a numbered checklist."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**Mia's 7th — Saturday 24 October, at home, 10 guests, nut-free throughout**\n\nYou've got three Saturdays to build this (3 Oct → 24 Oct), so the checklist is split by week.\n\n**This week (to Sat 10 Oct)**\n1. Fix the time: 2 hours, e.g. 2:00–4:00 pm — after lunch, so food is a snack and cake, not a full meal. Text the 10 parents the date before you print anything.\n2. Collect each guest's parent name, mobile number, and any allergies or medical needs.\n3. Send the invitation (text/WhatsApp, or card) with: date, time, address, RSVP by Sat 17 Oct, plus two lines — \"Mia has a severe nut allergy, so please no nut products in gifts or snacks\" and \"Please tell me if your child has any allergies.\"\n4. Line up 3 adults total (you plus two) and make sure at least one of them knows how to use Mia's auto-injector.\n5. Ring Mia's allergist/GP: confirm the action plan, check both auto-injectors are in date, ask whether they want you to ban outside food entirely, and get a written allergy action plan for the fridge.\n6. Decide the cake route now: bake at home from a label-checked mix, or a bakery that will confirm in writing it's a nut-free bake in a separate prep area. \"May contain nuts\" supermarket cakes are out.\n7. If you're booking any entertainer or activity, ask their allergy questions now and get answers in writing.\n\n**Sat 10 – Sat 17 Oct**\n8. Buy decorations and tableware in Mia's chosen theme; balloons, banner, plates, cups.\n9. Plan games for 10 seven-year-olds; pass-the-parcel with non-food prizes (stickers, pencils, small toys) is safest — no sweets in the layers.\n10. Choose goodie bags: non-food only is the easiest safe option (bubbles, stickers, pencils, small toys). If you include food, only sealed, individually wrapped items you've label-checked yourself.\n11. Read every label at the shop and again at home. Reject anything saying \"may contain peanuts/tree nuts\", \"made in a factory that handles nuts\", or listing peanut oil, almond flour, marzipan, praline, pesto, or nut spreads.\n12. Check craft supplies too: no playdough or cloud dough made with nut oils, no birdseed, no bulk-bin pasta or loose dried goods for threading.\n13. Buy Mia's safe snacks and treats separately and keep them sealed in a labelled box marked \"Mia only\".\n\n**Sat 17 – Fri 23 Oct**\n14. Sat 17 Oct: close RSVPs, confirm final numbers, re-ask about each guest's allergies, and note who needs a parent to stay.\n15. Make or collect the cake. Bake it before anything else in the kitchen, using a mix you've label-checked, and keep it sealed until the party.\n16. Write the food list: pizza or sandwiches with safe fillings (cheese, ham, jam — no pesto, no chocolate-nut spreads), fruit, veg sticks, popcorn you've checked, jelly cups, ice cream you've verified.\n17. For anything you can't verify, buy a sealed \"Mia's safe\" alternative in its original packaging so she's never served something unlabelled.\n18. Check both auto-injectors are in date, choose the spot you'll keep them in all party, put the action plan on the fridge and note the nearest A&E.\n19. Start a household nut ban from about 20 Oct: no peanut butter, nut spreads, pesto, nutty granola or nut snacks opened or bought. Wash hands and wipe door handles, taps and counters with soap and water (soap beats wipes for removing allergen).\n20. Fri 23 Oct: text parents a reminder — time, pick-up time, \"no nut products please\", and that you'll be checking bags at the door.\n\n**Fri 23 Oct — day before**\n21. Do a full label sweep of the kitchen; move anything unverified into a separate bin or cupboard away from party food.\n22. Wipe the party table, counters, door handles and taps with soap and water.\n23. Charge your phone, and write out the emergency numbers list (each parent, Mia's allergist, GP, A&E) and stick it somewhere visible.\n24. Pack the auto-injectors, the action plan and the numbers list into one bag you'll carry for the whole party.\n\n**Sat 24 Oct — party day (2:00–4:00 pm)**\n25. Morning: no nut products in the house at all, everyone washes hands, and bring in any outdoor shoes/pets away from the food area.\n26. Set up: food table, cake table kept in the kitchen, craft table, cleared floor space.\n27. 1:45 — greet each child at the door: \"Any snacks or food in your bag?\" Take any food and all gift bags and put them out of reach. Tell the kids: no food sharing, no grazing.\n28. 1:50 — 30-second briefing for every adult and any parent staying: Mia is severely allergic, both auto-injectors are in this bag, here's how to use one, you call 999/911.\n29. 2:00–2:20 — arrival free play and colouring; kids wash hands before any food.\n30. 2:20–2:45 — one group game (pass the parcel) then craft; wash hands again after craft.\n31. 2:45–3:05 — food: you serve from boards you control, no loose shared bowls, and Mia's plate is plated by you.\n32. 3:05–3:20 — cake: bring it out, you cut and serve it yourself, candles and singing.\n33. 3:20–3:50 — quieter activity (film clip, story, disco with lights off) so the sugar settles.\n34. Throughout: if a guest arrives with a nut product or unlabelled food, quietly set it aside, thank them, don't open it.\n35. Watch for swelling, hives, vomiting, coughing or trouble breathing or sudden distress — follow the action plan, use the auto-injector if it says to, then call emergency services.\n36. 3:50–4:00 — hand out goodie bags, check none has been opened, gather coats. At pick-up tell each parent if their child ate anything they should know about, and check no snack has gone home in a bag.\n\n**After**\n37. Wipe hands, table and door handles with soap and water again; wash the tablecloth; keep any unopened \"may contain\" items away from Mia's things.\n38. Jot down what worked and what to change for next year while it's fresh.\n\nOne habit that matters more than any single item: read the label every time you buy, even for brands you used before — recipes and factory lines change. If Mia's allergist prefers a stricter line, the simplest version is \"you supply all food and all goodie bags; guests bring only a gift,\" and the rest of the list still stands."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m1",
+      "m2",
+      "m3"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 364,
+      "output": 4519
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2415,
+      "output": 658
+    }
+  }
+}

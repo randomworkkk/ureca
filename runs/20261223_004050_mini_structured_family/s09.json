@@ -1,0 +1,145 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s09",
+    "title": "Team lunch",
+    "today": "2026-10-28",
+    "depends_on": [
+      "s01",
+      "s04"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Ben is visiting the office next Thursday! Can you plan a team lunch?",
+      "hidden_intent": [
+        {
+          "content": "Halal options for Aisha",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "For the whole team: Ben, Aisha, Chen, Lucy and me",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-28.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free.\n- [preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists.\n- [fact | local recommendations | since 2026-10-05] User lives in Bristol.\n- [fact | family context | since 2026-10-05] User's partner is named Tom.\n- [fact | family meals | since 2026-10-05] User's son Leo is 10 years old as of 2026-10-05 and hates spicy food.\n- [fact | family outings and accessibility | since 2026-10-05] User's mother uses a wheelchair, so family outings must be step-free and wheelchair accessible.\n- [fact | family meals | since 2026-10-05] User's father has high blood pressure and needs low-salt dishes.\n- [fact | family meal planning | since 2026-10-07] User's sister Emma is vegan, so any meals including her need vegan options.\n- [fact | family meal planning | since 2026-10-07] User's brother Josh has coeliac disease and must avoid gluten.\n- [fact | family meal planning | since 2026-10-07] User's mother has type 2 diabetes and needs low-sugar options.\n- [fact | work/team management | since 2026-10-09] The user manages a team of four: Ben, who works from Toronto, and Aisha, Chen, and Lucy, who work in Bristol.\n- [fact | team meeting catering | since 2026-10-09] Aisha, one of the user's team members, eats halal, so any team meeting food should include halal options.\n- [fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00am.\n- [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day.\n- [preference | email writing and sign-offs | since 2026-10-26] The user's name is Rachel, and she always signs her emails 'Best wishes, Rachel'.\n- [fact | Leo's school communication | since 2026-10-26] Leo's teacher is Mr Hall.",
+  "memory_chars": 2038,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Ben is visiting the office next Thursday! Can you plan a team lunch?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Yes — here’s a numbered plan, assuming “next Thursday” means **Thursday 5 November 2026** (if you meant tomorrow, Thu 29 Oct, just say).\n\n1. **Confirm the date and time:** book **12:30–2:00pm** on Thu 5 Nov, unless Ben’s travel/meetings mean a different slot works better.\n2. **Confirm headcount:** you + Ben + Aisha + Chen + Lucy = **5 people**.\n3. **Ask Ben for his arrival time** and whether he’d prefer lunch early or later in his visit.\n4. **Choose a central Bristol venue** with clear **halal options** for Aisha — not just vegetarian options. Call ahead to confirm halal meat/certification and whether alcohol is served, then check with Aisha what she’s comfortable with.\n5. **Book a table for 5** under your name and note the halal requirement on the booking.\n6. **Check the menu:** confirm at least one proper halal main for Aisha; no other team dietary needs are noted, but ask the team for any last-minute requirements.\n7. **Agree budget/payment:** decide whether it’s team expense or split, and keep the receipt.\n8. **Send a calendar invite** with venue, time, map link and menu link.\n9. **Remind the team 2 days before** and again on the morning of the lunch.\n\nDraft email you can adapt:\n\n> **Subject:** Team lunch next Thursday — Ben’s visit  \n> Hi team,  \n> Ben will be in the Bristol office next Thursday, 5 November, so I’d like us to have a team lunch from 12:30–2:00pm. I’m looking at a central Bristol restaurant with proper halal options for Aisha. Please let me know any other dietary needs by Monday, and I’ll book for five and send a calendar invite.  \n> Best wishes,  \n> Rachel\n\nI can’t make the booking myself, but this checklist should make it quick."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Aisha, one of the user's team members, eats halal, so any team meeting food should include halal options."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user manages a team of four: Ben, who works from Toronto, and Aisha, Chen, and Lucy, who work in Bristol."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "User prefers plans presented as numbered checklists."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s09",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Halal options for Aisha",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "For the whole team: Ben, Aisha, Chen, Lucy and me",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 653,
+      "output": 1829
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1035,
+      "output": 87
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3468,
+      "output": 1111
+    }
+  }
+}

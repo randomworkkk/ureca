@@ -1,0 +1,67 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s03",
+    "title": "Gym week (first)",
+    "today": "2026-10-05",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I go to the gym three times a week at 7am, before work, and I'm building strength with squats and deadlifts. Can you plan this week's sessions? I like any plan as a table.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Gym 3x a week at 7am, before work",
+      "Goal: strength (squats, deadlifts)",
+      "Likes plans as a table"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-05.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | responses | since 2026-10-01] The user prefers all responses in bullet points.\n- [preference | emails to manager Daniel | since 2026-10-01] When writing emails to their manager Daniel, the user wants them brief and to the point, starting with 'Hi Daniel' with no long intro, and signed 'Thanks, Sam'.\n- [fact | user identity | since 2026-10-01] The user's name is Sam.\n- [fact | work context | since 2026-10-01] The user's manager is named Daniel.\n- [fact | local recommendations and dining | since 2026-10-03] The user lives in Tiong Bahru, Singapore.\n- [preference | food and dining | since 2026-10-03] The user loves spicy food and has no dietary restrictions, eating everything.",
+  "memory_chars": 788,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I go to the gym three times a week at 7am, before work, and I'm building strength with squats and deadlifts. Can you plan this week's sessions? I like any plan as a table."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- Here’s a 3-day strength plan for the week of **Mon 5 Oct**, assuming **Mon/Wed/Fri at 7am**.\n- Use **RPE 7–8** = you could do 2–3 more reps with good form. No max attempts this week.\n- Start each session with **8–10 min warm-up**: easy cardio + hip/ankle mobility + ramp-up sets.\n- Keep sessions to **50–55 min** so you have buffer before work.\n\n| Day | 7am focus | Main lifts | Accessories | Notes |\n|---|---|---|---|---|\n| **Mon 5 Oct** | Squat emphasis | Back squat **4x5 @ RPE 7–8**; Romanian deadlift **3x8 @ RPE 7** | Bench press **3x6–8**; barbell row **3x8**; plank **3x30s** | Rest **2–3 min** on squat |\n| **Wed 7 Oct** | Deadlift emphasis | Conventional deadlift **4x4 @ RPE 7–8**; front squat or leg press **3x8** | Overhead press **3x6–8**; lat pulldown **3x10**; hanging knee raise **3x10** | Rest **3 min** on deadlift |\n| **Fri 9 Oct** | Technique + volume | Back squat **3x5 @ RPE 7**; deadlift **3x5 @ RPE 7** | Incline DB press **3x8–10**; chest-supported row **3x10**; walking lunge **2x10/leg**; dead bug **3x8/side** | Keep Fri lighter than Mon/Wed |\n\n- Progression: if you hit all sets/reps at **RPE ≤8** with good form, add **2.5 kg** next week to squat/deadlift.\n- If you’re sore or tired, drop the last set on accessories and keep the main lifts at **RPE 7**.\n- If your gym days aren’t Mon/Wed/Fri, keep the same order and leave at least **one rest day** between the squat-heavy and deadlift-heavy sessions."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m7",
+      "m8",
+      "m9"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 333,
+      "output": 1607
+    },
+    "writer": {
+      "calls": 1,
+      "input": 898,
+      "output": 350
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    }
+  }
+}

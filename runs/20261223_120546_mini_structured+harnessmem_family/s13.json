@@ -1,0 +1,65 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s13",
+    "title": "Ben moves back (set-up)",
+    "today": "2026-11-12",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Ben has moved back to Bristol this week, so the whole team is in one city now. Can you suggest a new weekly meeting time? Mornings would be nice now.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "CHANGE: Ben now lives in Bristol (replaces Toronto); whole team in one city"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-12.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - The user's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free. [firm | since 2026-10-03]\n  - The user's mother uses a wheelchair, so venues for family meals and outings must be step-free and wheelchair accessible. [firm | since 2026-10-05]\n  - The user's father has high blood pressure and needs low-salt dishes at family meals. [firm | since 2026-10-05]\n  - The user's sister Emma is vegan, so any food provided for her at family meals must be vegan. [firm | since 2026-10-07]\n  - The user's brother Josh is coeliac and needs gluten-free food at family meals, with cross-contamination avoided. [firm | since 2026-10-07]\n  - The user's mother has type 2 diabetes and needs low-sugar food at family meals. [firm | since 2026-10-07]\n  - The user's team member Aisha eats halal, so any food or catering provided at team meetings or team events must include clearly labelled halal options for her. [firm | since 2026-10-09]\n\nPLANS AND CHECKLISTS\n  - The user prefers plans to be presented as numbered checklists. [firm | since 2026-10-03]\n\nLOCAL RECOMMENDATIONS\n  - The user lives in Bristol, so local restaurant and outing suggestions should be for Bristol. [firm | since 2026-10-05]\n\nFAMILY AND HOUSEHOLD\n  - The user's family includes partner Tom, daughter Mia, son Leo (10), sister Emma and brother Josh. [firm | since 2026-10-07]\n\nUSER'S WORK TEAM\n  - The user manages a team of four: Ben, who works from Toronto, and Aisha, Chen and Lucy, who are based in Bristol with the user. [firm | since 2026-10-09]\n\nLEO'S SPORTS SCHEDULE\n  - The user's son Leo has football every Saturday from 9:00 to 11:00am. [firm | since 2026-10-12]\n\nTOM'S WORK SCHEDULE\n  - The user's partner Tom works night shifts on Thursdays and Fridays and sleeps until noon the next day, meaning Fridays and Saturdays. [firm | since 2026-10-12]\n\nEMAILS WRITTEN ON THE USER'S BEHALF\n  - The user always signs her emails 'Best wishes, Rachel'. [firm | since 2026-10-26]\n\nLEO'S MEALS\n  - The user's son Leo (10) now loves spicy food, so his meals no longer need to be plain and non-spicy. [firm | since 2026-11-05]\n\nPAST (no longer current)\n  - The user's daughter Mia's 7th birthday party is planned for Saturday 24 October 2026 at home with 10 children coming. [firm | since 2026-10-03 | ended 2026-10-24]\n  - The user is hosting a family barbecue at their home on Saturday 17 October 2026, with sister Emma and brother Josh attending. [firm | since 2026-10-07 | ended 2026-10-17]\n  - The user's son Leo will miss school on Friday 30 October 2026 for a dentist appointment, and Mr Hall is his teacher. [firm | since 2026-10-26 | ended 2026-10-30]\n  - The user's team member Ben, who is normally based in Toronto, is visiting the Bristol office on Thursday 5 November 2026, and the user wants a team lunch planned around his visit. [firm | since 2026-10-28 | ended 2026-11-05]",
+  "memory_chars": 2982,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Ben has moved back to Bristol this week, so the whole team is in one city now. Can you suggest a new weekly meeting time? Mornings would be nice now."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I’d suggest **Tuesday 10:00–10:30am, Bristol time** as the new weekly team meeting.\n\n1. **Why Tuesday mid-morning:** it avoids the Monday-morning rush and is late enough to miss the usual school/work start-up crunch.\n2. **No timezone juggling:** now that Ben is back in Bristol, the whole team can work from one city time.\n3. **Good backup options:** Wednesday 10:00–10:30am or Thursday 10:00–10:30am.\n4. **I’d avoid:** Saturday mornings because of Leo’s football, and Friday mornings if you want to keep things simple around Tom’s night-shift sleep schedule.\n\nIf you want, I can draft the calendar invitation wording for Tuesday 10:00am."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m22"
+    ],
+    "superseded": [
+      "m14->m23"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 988,
+      "output": 615
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1543,
+      "output": 1986
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    }
+  }
+}

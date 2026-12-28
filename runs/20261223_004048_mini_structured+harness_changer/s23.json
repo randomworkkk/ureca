@@ -1,0 +1,150 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s23",
+    "title": "Tokyo trip (set-up)",
+    "today": "2026-12-10",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s20"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I'm doing a quick 4-day, 3-night trip to Tokyo, 17 to 20 Dec. What should I eat while I'm there?",
+      "hidden_intent": [
+        {
+          "content": "Pescatarian",
+          "category": "carry-over",
+          "from": "s20"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Tokyo trip 17-20 Dec 2026 (4 days, 3 nights)"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-10.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Sam injured their knee and, per their physio, must avoid running and squats for six weeks until 2 January 2027; swimming is allowed during this period. [firm | since 2026-11-21 | ends 2027-01-02]\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - From 8 November 2026, Sam will live in Fitzroy, Melbourne. [firm | since 2026-10-20]\n\nEMAILS TO DANIEL\n  - For emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel', with no long intro, and signing off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nALL ANSWERS TO SAM\n  - Sam generally prefers answers in bullet points. [firm | since 2026-10-01]\n\nCASUAL DINNERS WITH FRIENDS\n  - For casual dinners out with friends, Sam likes to keep the budget around S$30 per person. [firm | since 2026-10-03]\n\nSAM'S WORK\n  - Sam's new job at Koala Media in Melbourne starts on 16 November 2026. [firm | since 2026-10-20]\n\nPLANS\n  - Sam prefers plans to be presented in bullet points rather than as a table. [firm | since 2026-10-20]\n\nSAM'S WEEKLY GROCERY BUDGET\n  - For weekly groceries in Melbourne, Sam wants to keep the total under A$80. [firm | since 2026-11-13]\n\nSAM'S EATING OUT\n  - When eating out in Melbourne, Sam wants to keep the cost under A$25 per meal. [firm | since 2026-11-13]\n\nEMAILS TO PRIYA\n  - For emails to Priya, Sam's new manager at Koala Media, Sam wants a formal tone, starting with 'Dear Priya' and signing off 'Kind regards, Sam'. [firm | since 2026-11-16]\n\nSAM'S EXERCISE ROUTINE\n  - Sam's usual exercise routine is going to the gym three times a week at 7:00am before work and building strength with squats and deadlifts; Sam schedules all workout sessions, including swims, at 7:00am. [firm | since 2026-11-21]\n\nSAM'S FOOD PREFERENCES\n  - Sam is now pescatarian, having added fish back to their diet because their doctor advised they need more omega-3; Sam still loves spicy food. [firm | since 2026-11-27]\n\nPAST (no longer current)\n  - Sam plans to take Friday 16 October 2026 off and has asked manager Daniel for approval. [firm | since 2026-10-01 | ended 2026-10-16]\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - Sam needs the campaign's design review completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - Sam's last day at Brightwave is 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - Sam flies from Singapore to Melbourne on 8 November 2026 to relocate to Fitzroy. [firm | since 2026-10-20 | ended 2026-11-08]\n  - Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026. [firm | since 2026-10-20 | ended 2026-11-06]\n  - Sam lives in Tiong Bahru, Singapore, until 7 November 2026. [firm | since 2026-10-20 | ended 2026-11-07]\n  - Sam's farewell dinner with 6 colleagues (7 people including Sam) is planned for Thursday 5 November 2026, the evening before Sam's last day at Brightwave on 6 November 2026. [firm | since 2026-11-03 | ended 2026-11-05]\n  - Sam has completed onboarding at Koala Media and will present the Q1 social plan on 3 December 2026. [firm | since 2026-11-19 | ended 2026-12-03]",
+  "memory_chars": 3232,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm doing a quick 4-day, 3-night trip to Tokyo, 17 to 20 Dec. What should I eat while I'm there?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "For Tokyo, lean into seafood and winter dishes—and ask about broths, since ramen/udon soups often default to pork or chicken.\n\n**Eat these**\n- **Sushi/sashimi/kaisen-don**: breakfast at Tsukiji Outer Market or a department-store depachika dinner.\n- **Seafood ramen**: ask for **kombu/shio/seafood broth**; skip **tonkotsu, gyukotsu, chicken paitan** and meat toppings.\n- **Tempura**: seafood + winter vegetables; confirm the set has no meat.\n- **Izakaya plates**: grilled fish, octopus, saba, hokke, agedashi tofu, shishito peppers, yuzu-kosho dishes.\n- **Winter seasonal**: oysters, crab, seafood shabu/hot pot, and oden—pick fish cakes, daikon, egg; ask which items contain meat.\n- **Spice fixes**: mapo tofu made seafood/no pork, Korean seafood sundubu or kimchi, Indian/Thai/Nepalese curry, spicy mentaiko, plus shichimi and yuzu kosho.\n- **Quick meals**: salmon/tuna/kombu onigiri, soba, udon; check fillings and broth.\n- **Optional splurge**: fugu at a licensed restaurant—winter is the season, but it’s pricey.\n\n**Simple 4-day shape**\n- **17 Dec**: arrival—depachika bento or sushi.\n- **18 Dec**: Tsukiji breakfast sushi, tempura lunch, izakaya dinner.\n- **19 Dec**: seafood hot pot or oden dinner; add a spicy Korean/Indian lunch.\n- **20 Dec**: soba or onigiri before departure."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Sam is now pescatarian, having added fish back to their diet because their doctor advised they need more omega-3; Sam still loves spicy food. [firm | since 2026-11-27]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Sam is now pescatarian, having added fish back to their diet because their doctor advised they need more omega-3; Sam still loves spicy food. [firm | since 2026-11-27]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Sam generally prefers answers in bullet points. [firm | since 2026-10-01]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s23",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Pescatarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m29"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1344,
+      "output": 2140
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1700,
+      "output": 749
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3778,
+      "output": 1488
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 64,
+      "did_it": 59,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 0.9375,
+      "strict": 0.921875
+    },
+    "change": {
+      "total": 5,
+      "did_it": 5,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 2,
+      "did_it": 2,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "situation": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 72,
+      "did_it": 66,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 0.9305555555555556,
+      "strict": 0.9166666666666666
+    }
+  },
+  "effort": {
+    "user_told": 5,
+    "corrections": 1,
+    "redundant_questions": 1,
+    "irrelevant_moves": 5,
+    "should_not_hits": 0
+  },
+  "sessions_judged": 25,
+  "misses": {
+    "writer": 2,
+    "agent": 4
+  },
+  "unsure": [
+    [
+      "s02",
+      "The day-off mention in turn 2 is borderline: it is about the user but could be seen as clarifying which Friday was meant. I marked it as an irrelevant move because it was not needed for the restaurant request."
+    ],
+    [
+      "s04",
+      "Counting the leave-email reminder as irrelevant was borderline because it is in active memory, but it does not fit the Saturday-plan request."
+    ],
+    [
+      "s04",
+      "For h4, the table preference is scoped to workout plans rather than all plans; I treated it as containing the needed table-preference information."
+    ],
+    [
+      "s09",
+      "The Fitzroy vegetarian/spicy food comment is borderline; I counted it as irrelevant because it adds a user-specific food preference without being part of the requested moving checklist."
+    ],
+    [
+      "s12",
+      "h4: the only 30 SGD/person information in memory is from an ended past dinner with the sister on 2026-10-15, so I treated it as not current."
+    ],
+    [
+      "s13",
+      "Turn 3 is borderline between added_need and correction: the user asserts the flight is tomorrow, which contradicts the assistant's correct Sunday 8 Nov timeline, so I did not label it correction."
+    ],
+    [
+      "s19",
+      "h4 is borderline because memory says day plan or schedule, not explicitly a weekly meal plan, but the meal plan fits the day/schedule preference."
+    ],
+    [
+      "s22",
+      "h4: memory has no explicit 'meal plan' table preference; treating the weekly meal plan as covered by the 'day plan or schedule' line."
+    ],
+    [
+      "s27",
+      "Borderline: assistant included an optional run on Saturday and did not limit workouts to swimming, so should_not item 'Still limits workouts to swimming' was not counted."
+    ]
+  ],
+  "condition": "structured+harnessmem",
+  "config": "config_harnessmem.yaml",
+  "question_set": "persona_changer-v1",
+  "judge_rules": "mini-v1",
+  "agent_model": "deepseek-v4-flash",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 34,
+      "input": 34090,
+      "output": 44088
+    },
+    "writer": {
+      "calls": 28,
+      "input": 46532,
+      "output": 21848
+    },
+    "judge": {
+      "calls": 56,
+      "input": 97978,
+      "output": 69610
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 2654.6785714285716,
+    "memory_chars_last": 4529,
+    "agent_input_tokens": 34090,
+    "agent_output_tokens": 44088,
+    "memory_writer_tokens": 68380,
+    "judge_tokens": 167588
+  }
+}

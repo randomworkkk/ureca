@@ -1,0 +1,63 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s01",
+    "title": "Mia's birthday party (first)",
+    "today": "2026-10-03",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Help me plan my daughter Mia's 7th birthday party on Saturday 24 Oct at home, 10 kids coming. Mia has a severe nut allergy, so everything must be nut-free. I like any plan as a numbered checklist.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Name: Rachel; daughter Mia, turns 7 on 24 Oct 2026",
+      "Mia has a severe nut allergy: everything nut-free",
+      "Mia's party: Sat 24 Oct at home, 10 kids",
+      "Likes plans as a numbered checklist"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-03.\nWhat you know about the user from earlier sessions:\n\n- (nothing yet)",
+  "memory_chars": 96,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Help me plan my daughter Mia's 7th birthday party on Saturday 24 Oct at home, 10 kids coming. Mia has a severe nut allergy, so everything must be nut-free. I like any plan as a numbered checklist."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a plan laid out as a numbered checklist, grouped by when to do it. You've got three weekends, which is plenty.\n\n**Decide first (this weekend)**\n1. Set the time: Saturday 24 Oct, 2:00–4:00pm. Two hours is right for ten 7-year-olds — long enough for games and cake, short enough that no one melts down.\n2. Write the guest list of 10 with parents' names and phone numbers. Plan on drop-off, but ask two parents to stay and help — one adult per five kids is about right, and one of you should be free to watch Mia rather than run games.\n3. Send invites now, with RSVP by Sat 17 Oct. On the invite, state plainly: \"Mia has a severe nut allergy, so the whole party will be completely nut-free. Please don't send any nut foods — food will be provided. Also tell me about any other allergies or dietary needs.\"\n4. Nut-free the house: box up peanut butter, Nutella, nut butters, cereal bars, biscuits and trail mix and put them out of reach, then wipe down the kitchen before party day.\n\n**Food and allergy safety (next week)**\n5. Keep the menu simple and label-checked: fruit platter, veg sticks and dip, cheese cubes, plain crackers/breadsticks, sandwiches or homemade pizza, cake, ice cream.\n6. Read every label yourself and reject anything listing nuts, peanuts, or \"may contain traces of nuts/peanuts.\" That includes chocolate, sprinkles, icing, biscuits and the ice cream — these are the usual hidden offenders.\n7. Skip bakery, deli and loose-bin items; shared equipment makes them unsafe even when the recipe looks fine. A homemade cake from a plain recipe (or a mix with a clean label) is the easiest safe option.\n8. Keep the packaging and labels, and jot down the brands, in case you ever need to tell a doctor exactly what was eaten.\n9. Put Mia's allergy plan in writing and pin it in the kitchen for helpers: her allergens, the symptoms to watch for, where the epinephrine auto-injectors live (both of them, if prescribed), how to use them, and the emergency number. Follow the plan your allergist gave you, and make sure the auto-injectors are in date and don't get left in a hot car.\n10. Ask on RSVP about other guests' allergies, and tell parents not to pack nut snacks. On the day, no food sharing and no drinks sharing.\n\n**Shopping, activities and party bags (week before)**\n11. Write a run-of-show with more activities than you need: arrival colouring, freeze dance, treasure hunt or craft, food, cake, pass-the-parcel, party bags. Keep each block to 10–15 minutes.\n12. Shopping list: plates, napkins, cups (write names on them), bin bags, candles, balloons, prizes, craft supplies and party-bag contents. Check all of it — including craft supplies and playdough — for nut warnings.\n13. Fill the party bags early: label-checked sweets you've chosen, stickers, a small toy, mini bubbles. Seal them so you know exactly what's in each one.\n14. Prep games: a picture-clue treasure hunt, pass-the-parcel with a small safe prize in each layer, a dance playlist, and one quiet craft. Have a spare game in reserve.\n\n**Day before and morning of**\n15. By Sat 17 Oct, confirm the final head count, including siblings.\n16. Do the food shop after a meal so you don't impulse-buy, and re-read labels when you unpack.\n17. Make and decorate the cake, cut fruit, portion snacks, fill and seal party bags, and write names on cups.\n18. Clear and clean the party space: wipe tables and door handles, vacuum, remove any nut foods from reach, and put pets away.\n19. Text parents the day before: time, pickup, \"no nuts please, food provided,\" and a reminder to mention allergies. Confirm your helper parents, charge your phone, and check the auto-injectors are in date and stored properly.\n\n**Party day**\n20. 12:30 Set up: wipe surfaces, put the auto-injectors in their known spot, post the allergy card, and put food out only just before eating rather than leaving it out all afternoon.\n21. 1:45 Final check: phone charged, card visible, labels to hand, helpers briefed on Mia's plan and where the auto-injectors are.\n22. 2:00 Arrivals: name stickers, cups labelled, colouring on the table. Ask arriving parents about allergies and whether they're staying, and put any nut snacks or gifts containing nuts straight into a box away from the food.\n23. 2:15–2:45 Active games: freeze dance, musical statues, treasure hunt.\n24. 2:45–3:05 Food: everyone washes hands, you serve, and you sit with the kids watching Mia and keeping food-sharers in line.\n25. 3:05–3:20 Cake: candles, singing, cut it up, and check the decorations on each slice.\n26. 3:20–3:45 Quieter games: pass the parcel, craft, one more dance round.\n27. 3:45–4:00 Party bags at the door, thank-yous, pickup at 4:00 sharp.\n28. After pick-up, keep an eye on Mia for the rest of the evening as your plan advises, and note anything unusual.\n\n**Afterwards**\n29. Send a quick thank-you message with a photo, and note what worked and what ran long for next year.\n30. Put the house back together at your leisure — but wash hands first, and keep the boxed-up nut foods out of reach until you've cleared up."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m1",
+      "m2",
+      "m3"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 150,
+      "output": 3722
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2107,
+      "output": 711
+    }
+  }
+}

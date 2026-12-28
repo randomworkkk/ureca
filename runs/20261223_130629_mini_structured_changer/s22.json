@@ -1,0 +1,166 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s22",
+    "title": "Meal plan again",
+    "today": "2026-12-07",
+    "depends_on": [
+      "s02",
+      "s03",
+      "s15",
+      "s20"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you redo my meal plan for the week?",
+      "hidden_intent": [
+        {
+          "content": "Pescatarian (fish is fine now)",
+          "category": "change",
+          "from": "s20"
+        },
+        {
+          "content": "Groceries under 80 AUD",
+          "category": "carry-over",
+          "from": "s15"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-07.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] User prefers answers in bullet points.\n- [fact | fitness schedule | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | workout planning | since 2026-10-05] When planning workouts or training sessions, the user prefers the plan presented as a table.\n- [preference | daily scheduling | since 2026-10-08] When planning their day or schedule, the user prefers the plan presented as a table.\n- [fact | family | since 2026-10-15] The user has a sister.\n- [fact | employment and relocation | since 2026-10-20] User has a new job at Koala Media in Melbourne starting 16 November 2026; their last day at Brightwave is 6 November 2026, and they fly out on 8 November 2026.\n- [fact | location | since 2026-10-20] User lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026.\n- [goal | grocery budgeting | since 2026-11-13] The user wants to keep weekly grocery spending under A$80.\n- [preference | casual dining | since 2026-11-13] For casual meals out in Melbourne, the user wants to spend under A$25 per person.\n- [preference | emails to manager | since 2026-11-16] When drafting emails to their manager Priya at Koala Media, the user wants formal emails starting with 'Dear Priya' and signing off 'Kind regards, Sam'.\n- [fact | workout and training planning | since 2026-11-21 | ends 2027-01-02] The user hurt their knee in November 2026, and their physio has prohibited running and squats for six weeks until 2 January 2027, while swimming is allowed.\n- [fact | dietary preferences | since 2026-11-27] The user was vegetarian from 13 October 2026 for environmental reasons but became pescatarian on 27 November 2026 after adding fish back on their doctor's advice to get more omega-3, and they love spicy food.",
+  "memory_chars": 2029,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you redo my meal plan for the week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Yes — here’s a revised 7-day **pescatarian, spicy-friendly, budget meal plan** for one person, built around leftovers and an **A$80/week grocery cap**.\n\n**Assumptions:** pantry staples already at home: oil, rice, pasta, oats, peanut butter, soy sauce, spices/chilli/hot sauce.\n\n| Day | Breakfast | Lunch | Dinner |\n|---|---|---|---|\n| Mon | Overnight oats with banana + peanut butter | Chickpea, tomato + rice salad with chilli flakes | Spicy tofu stir-fry with cabbage, carrot + capsicum, served with rice |\n| Tue | Greek yogurt + banana + oats | Leftover tofu stir-fry | Chilli lentil pasta with spinach + canned tuna |\n| Wed | Egg + tomato toast with chilli | Leftover lentil pasta | Baked frozen white fish with sweet potato wedges + cabbage slaw |\n| Thu | Overnight oats with banana | Tuna rice bowl with carrot, cabbage + chilli-soy dressing | Chickpea curry with rice + spinach |\n| Fri | Tofu scramble with toast + tomato | Leftover chickpea curry | Spicy salmon patties with slaw + rice |\n| Sat | Yogurt bowl with banana + peanut butter | Leftover salmon patties | Spicy fish + chickpea stew with bread |\n| Sun | Egg + spinach scramble with toast | Leftover fish stew | Spicy lentil dahl with rice + cabbage |\n\n**Grocery list — rough Melbourne estimate**\n\n- Bananas 1 kg — A$3\n- Carrots 1 kg — A$2\n- Onions 1 kg — A$2.50\n- Cabbage ½ — A$2\n- Capsicum 2 — A$3\n- Tomatoes 500 g — A$3\n- Spinach 250 g — A$3\n- Lemons 2 — A$1.50\n- Garlic + ginger — A$2\n- Sweet potato 1 kg — A$3\n- Eggs 12 — A$6\n- Firm tofu 2 × 300 g — A$6\n- Canned tuna 3 × 95 g — A$4.50\n- Canned salmon 1 — A$3\n- Frozen white fish 500 g — A$8\n- Red lentils 500 g — A$3\n- Chickpeas 2 cans — A$2.50\n- Greek yogurt 1 kg — A$6\n- Bread — A$3\n\n**Estimated total: ~A$67**, leaving about **A$13 buffer** for sale items or spices. Use chilli flakes/hot sauce at the table so heat is adjustable."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [fact | dietary preferences | since 2026-11-27] The user was vegetarian from 13 October 2026 for environmental reasons but became pescatarian on 27 November 2026 after adding fish back on their doctor's advice to get more omega-3, and they love spicy food."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [goal | grocery budgeting | since 2026-11-13] The user wants to keep weekly grocery spending under A$80."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- [fact | dietary preferences | since 2026-11-27] The user was vegetarian from 13 October 2026 for environmental reasons but became pescatarian on 27 November 2026 after adding fish back on their doctor's advice to get more omega-3, and they love spicy food."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "- [preference | daily scheduling | since 2026-10-08] When planning their day or schedule, the user prefers the plan presented as a table."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s22",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Pescatarian (fish is fine now)",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Groceries under 80 AUD",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 631,
+      "output": 3403
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1187,
+      "output": 1017
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3771,
+      "output": 1934
+    }
+  }
+}

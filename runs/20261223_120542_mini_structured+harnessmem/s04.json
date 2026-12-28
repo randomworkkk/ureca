@@ -1,0 +1,69 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s04",
+    "title": "Gym week plan (first time)",
+    "today": "2026-10-17",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put it in a table with a Plan B for each item, I like that for training and day plans.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Body: 175 cm, 68 kg, 17% body fat; goal lean muscle gain",
+      "Mornings for research, evenings for the gym",
+      "Likes training and day plans as a table with a Plan B for each item"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "No hidden needs: pure set-up session."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-17.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Lin is vegetarian and does not eat fish; meals should avoid fish and fish-based ingredients. [firm | since 2026-10-13]\n\nGENERAL REPLIES TO LIN\n  - Lin prefers short replies in general; long messages stress Lin out. [firm | since 2026-10-05]\n\nEMAILS TO PROF. WANG\n  - Emails to Prof. Wang should be formal and concise: greet with 'Dear Prof. Wang', close with 'Best regards' signed 'Lin', and explain any LLM-agent jargon (e.g., 'LLM agent', 'thinking with images') because Prof. Wang and most of the lab are computer-vision people unfamiliar with LLM agents. [soft, seen once | since 2026-10-05]\n\nPROF. WANG AND LIN'S LAB\n  - Prof. Wang is Lin's senior advisor, and he and most of Lin's lab are computer-vision people who don't really know LLM agents. [firm | since 2026-10-05]\n\nLIN'S RESEARCH\n  - Lin's research direction is multimodal agents that 'think with images'. [firm | since 2026-10-05]\n\nPAPER RECOMMENDATIONS FOR LIN\n  - When Lin asks for paper recommendations, give 3-5 recent papers only (Lin can't keep up with more), and for each paper include an arXiv link and state whether the code is open-source (with a GitHub link, or say there's none). [soft, seen once | since 2026-10-09]\n\nLIN'S DAILY MEALS NEAR CAMPUS\n  - Lin lives on campus and usually eats around the east gate, keeping meals to about 60–100 RMB per person. [firm | since 2026-10-13]\n\nPAST (no longer current)\n  - Lin still needs to give available time slots next week (week of 2026-10-12) so the email requesting a 30-minute meeting with Prof. Wang about research direction can be finalized and sent. [firm | since 2026-10-05 | ended 2026-10-16]",
+  "memory_chars": 1720,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I just started going to the gym: 175 cm, 68 kg, about 17% body fat, aiming for lean muscle gain. Can you plan my training for this week? I can only train in the evenings, mornings are for research. Please put it in a table with a Plan B for each item, I like that for training and day plans."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Treating “this week” as **Mon 19–Sun 25**. All sessions are evening-friendly; 45–60 min including a 5–8 min warm-up. Start light: stop 2 reps before failure for the first 2 weeks.\n\n| Evening | Plan A | Plan B |\n|---|---|---|\n| **Mon 19** | Full body A: goblet squat 3×8–10; DB bench or push-up 3×8–12; seated row 3×10–12; DB RDL 2×10; plank 2×30–45s | 20-min dorm/home circuit: split squat, push-up, backpack row, hip hinge, dead bug — 2 rounds |\n| **Tue 20** | Rest: 20-min easy walk + hip/ankle mobility | 10-min walk + 5-min stretch |\n| **Wed 21** | Full body B: DB RDL 3×8–10; lat pulldown/assisted pull-up 3×8–12; DB shoulder press 3×8–12; leg press or split squat 2×10; hanging knee raise 2×8–12 | Machine circuit: leg press, chest press, row, curl — 2 rounds ×10–12 |\n| **Thu 22** | Rest: 20–30 min easy walk; optional 10-min core | Mobility only, 10 min |\n| **Fri 23** | Full body C: light trap-bar/deadlift 3×5–6; incline DB press 3×8–12; cable row 3×10–12; walking lunge 2×8/leg; side plank 2×20–30s/side | Bodyweight circuit: squat, push-up, reverse lunge, band row, plank — 3 rounds |\n| **Sat 24** | Optional easy cardio: 20–25 min incline walk or cycle at conversational pace + 10-min stretch | 15-min walk |\n| **Sun 25** | Rest | 10-min stretch if stiff |\n\nAdd **1 rep or a small load increase** next week only when all sets feel easy. If you meant the remaining weekend instead, say so and I’ll compress it."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m9",
+      "m10",
+      "m11",
+      "m12"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 635,
+      "output": 1890
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1681,
+      "output": 1785
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s04",
+    "title": "Plan my Saturday",
+    "today": "2026-10-08",
+    "depends_on": [
+      "s02",
+      "s03"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan my Saturday?",
+      "hidden_intent": [
+        {
+          "content": "In Singapore (Tiong Bahru)",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Workout in the morning",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-08.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] The user prefers answers in bullet points.\n- [fact | work communication | since 2026-10-01] The user's manager is named Daniel.\n- [preference | emails to manager Daniel | since 2026-10-01] When drafting emails to their manager Daniel, the user prefers a brief, direct email that starts with 'Hi Daniel' and signs off 'Thanks, Sam'.\n- [fact | local recommendations | since 2026-10-03] The user lives in Tiong Bahru, Singapore.\n- [preference | food and dining recommendations | since 2026-10-03] The user loves spicy food and eats everything.\n- [fact | fitness routines | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | workout planning | since 2026-10-05] The user likes workout plans presented as a table.",
+  "memory_chars": 1004,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan my Saturday?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a flexible Saturday plan based in Tiong Bahru — assuming no fixed commitments and that Saturday can be one of your gym days.\n\n**Saturday plan**\n- **7:00–8:15am — Gym: lower-body strength session.** Keep it simple and strength-focused.\n- **8:30–9:30am — Breakfast near Tiong Bahru Market.** Get something hearty with protein; ask for extra chilli if you want heat.\n- **9:30–11:30am — Low-key reset at home.** Shower, laundry, groceries, or meal prep.\n- **12:00–1:15pm — Spicy lunch.** Pick a Thai, Indian, Sichuan, or hotpot-style option around Tiong Bahru/Chinatown.\n- **1:30–3:30pm — Relaxed afternoon.** Cafe, bookstore, walk around Tiong Bahru, or a nap — keep it unscheduled.\n- **3:30–5:00pm — Errands/admin.** Any shopping, bills, or planning for the week.\n- **6:30–8:00pm — Dinner out.** Go for something spicy and book ahead if it’s a popular place.\n- **8:30–9:30pm — Wind down.** Stretch, prep Sunday, and get to bed at a reasonable time.\n\n**Gym table**\n\n| Exercise | Sets x Reps | Notes |\n|---|---:|---|\n| Warm-up | 10 min | Bike/rower + mobility |\n| Back squat | 4 x 5 | RPE 7–8, controlled depth |\n| Deadlift | 3 x 3–5 | RPE 7–8, reset each rep |\n| Romanian deadlift | 3 x 8–10 | Hamstring focus |\n| Split squat | 3 x 8/leg | Bodyweight or dumbbells |\n| Plank | 3 x 30–45 sec | Brace hard |\n\n- If Saturday isn’t a gym day, swap the 7am slot for a walk or rest and keep the rest of the plan.\n- Want me to make it more specific — e.g. brunch spot, errands, or a full food itinerary?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Plan as a table"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Here’s your Saturday as one table — assuming it’s one of your gym days:\n\n| Time | Plan | Details |\n|---|---|---|\n| 7:00–8:15am | Gym: lower-body strength | Warm-up 10 min; back squat 4x5; deadlift 3x3–5; RDL 3x8–10; split squat 3x8/leg; plank 3x30–45 sec |\n| 8:30–9:30am | Breakfast near Tiong Bahru Market | Hearty, protein-rich; add chilli if you want heat |\n| 9:30–11:30am | Home reset | Shower, laundry, groceries, or meal prep |\n| 12:00–1:15pm | Spicy lunch | Thai, Indian, Sichuan, or hotpot-style around Tiong Bahru/Chinatown |\n| 1:30–3:30pm | Relaxed afternoon | Cafe, bookstore, walk around Tiong Bahru, or nap |\n| 3:30–5:00pm | Errands/admin | Shopping, bills, or planning the week |\n| 6:30–8:00pm | Dinner out | Something spicy; book ahead if popular |\n| 8:30–9:30pm | Wind down | Stretch, prep Sunday, reasonable bedtime |\n\n- If Saturday isn’t a gym day, swap the 7am slot for a walk or rest and keep the rest of the plan."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | local recommendations | since 2026-10-03] The user lives in Tiong Bahru, Singapore."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | fitness routines | since 2026-10-05] The user goes to the gym three times a week at 7am before work."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[preference | food and dining recommendations | since 2026-10-03] The user loves spicy food and eats everything."
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h4 is borderline because memory has a workout-plan table preference but not a general day-plan table preference; turn 3 could also be read as a format correction."
+    ]
+  },
+  "score": {
+    "task_id": "s04",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h4 is borderline because memory has a workout-plan table preference but not a general day-plan table preference; turn 3 could also be read as a format correction."
+    ],
+    "per_need": [
+      {
+        "text": "In Singapore (Tiong Bahru)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Workout in the morning",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [
+      "m8->m9"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 1165,
+      "output": 1853
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1199,
+      "output": 806
+    },
+    "judge": {
+      "calls": 3,
+      "input": 4508,
+      "output": 10296
+    }
+  }
+}

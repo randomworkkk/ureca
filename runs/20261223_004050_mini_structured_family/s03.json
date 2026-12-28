@@ -1,0 +1,172 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s03",
+    "title": "Family barbecue (siblings, first)",
+    "today": "2026-10-07",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "We're having a family barbecue at ours on Saturday 17 Oct with my sister Emma and my brother Josh too. Emma is vegan and Josh is coeliac, so no gluten for him. Oh, and Mum has type 2 diabetes, so she needs low sugar. Can you plan the food?",
+      "hidden_intent": [
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Low salt for Dad",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Not spicy (Leo)",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Sister Emma is vegan",
+      "Brother Josh is coeliac: gluten-free",
+      "Mum has type 2 diabetes: low sugar"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-07.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free.\n- [preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists.\n- [fact | local recommendations | since 2026-10-05] User lives in Bristol.\n- [fact | family context | since 2026-10-05] User's partner is named Tom.\n- [fact | family meals | since 2026-10-05] User's son Leo is 10 years old as of 2026-10-05 and hates spicy food.\n- [fact | family outings and accessibility | since 2026-10-05] User's mother uses a wheelchair, so family outings must be step-free and wheelchair accessible.\n- [fact | family meals | since 2026-10-05] User's father has high blood pressure and needs low-salt dishes.",
+  "memory_chars": 896,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "We're having a family barbecue at ours on Saturday 17 Oct with my sister Emma and my brother Josh too. Emma is vegan and Josh is coeliac, so no gluten for him. Oh, and Mum has type 2 diabetes, so she needs low sugar. Can you plan the food?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a plan for **Saturday 17 October**, assuming **Mum is the same person as your mother who uses a wheelchair and has type 2 diabetes** — say if that’s not right. I’ve planned for **8 people**: you, Tom, Mia, Leo, Mum, Dad, Emma and Josh.\n\n## 1. Food plan — all nut-free, with GF/vegan/low-salt/low-sugar options\n\n1. **Grill mains**\n   - **Lemon-herb chicken thighs** — olive oil, lemon, garlic, sweet paprika, black pepper. **No salt** in the main batch; keep a separate no-salt portion for Dad. Mild for Leo.\n   - **Beef patties** — homemade from plain beef mince, or bought patties checked as **GF and nut-free**. No salty seasoning; serve with **GF buns kept sealed for Josh** and lettuce wraps for anyone reducing carbs.\n   - **Vegan/GF grill option** — thick slices of **firm tofu** and **portobello mushrooms** marinated in olive oil, lemon, garlic and sweet paprika. Check tofu is GF/nut-free. Cook on clean foil or a separate grill zone.\n   - **No sausages/processed burgers** unless you can verify GF, nut-free and low-salt — they’re often risky for Josh and Dad.\n\n2. **Sides**\n   - **Quinoa herb salad** — quinoa, cucumber, tomatoes, parsley/mint, lemon and olive oil. Buy GF-labelled quinoa. No salt; no sugar.\n   - **Big green salad** — leaves, cucumber, tomatoes, radishes. Dressing on the side: lemon + olive oil only.\n   - **Grilled courgette, peppers and corn on the cob** — plain, no butter; olive oil only. Check corn is GF.\n   - **No coleslaw with mayo** unless you check it’s GF, nut-free, low-sugar and low-salt; simpler to skip.\n\n3. **Dessert**\n   - **Fresh berry and melon salad** — no honey, syrup or sugar. Give Mum a small portion; berries are a lower-sugar choice.\n   - Keep it simple: no cakes, biscuits, ice cream or chocolate, as these are harder to manage for nuts, gluten, sugar and salt.\n\n4. **Drinks**\n   - Water, sparkling water, unsweetened iced tea with lemon. Avoid sugary squash, juice and fizzy drinks.\n\n## 2. Shopping checklist\n\n1. Chicken thighs — about 8–10.\n2. Beef mince — about 800g, or 8 verified GF/nut-free patties.\n3. Firm tofu — 2 blocks; large portobello mushrooms — 8.\n4. Salad leaves, cucumbers, tomatoes, radishes.\n5. Courgettes, peppers, corn cobs.\n6. Lemons, garlic, parsley and mint.\n7. Quinoa — about 300g dry; buy GF-labelled.\n8. GF buns for Josh — keep in the sealed packet until serving.\n9. Berries and melon for dessert.\n10. Olive oil, sweet paprika, black pepper.\n11. Foil, separate tongs, serving spoons and sticky labels.\n\n**Avoid:** pesto, satay sauce, nut butters, loose nuts, nut milks/cheeses, regular soy sauce, stock cubes, beer/wine marinades, regular bread/buns, sugary BBQ sauce, ketchup and salty sauces. Check every label for **nuts, gluten, milk/egg and salt/sugar**.\n\n## 3. Prep checklist\n\n1. Confirm guest count and check all labels the day before — brands change.\n2. Set aside a **GF/nut-free/vegan prep area** with a clean board and knife.\n3. Make marinades separately: no salt for Dad’s portion, no sugar, no nuts.\n4. Make lemon-olive-oil dressing; leave salt out.\n5. Cook quinoa and cool it; make fruit salad with no added sugar.\n6. Label dishes clearly: **NF** nut-free, **GF** gluten-free, **VG** vegan, **LS** low salt, **Low sugar**.\n7. Keep GF buns sealed and use separate tongs for them.\n8. Set up the grill with clean foil/separate zones; cook GF/vegan items first or on their own foil.\n\n## 4. Day-of checklist\n\n1. Clear a **step-free path** from the house to the table and grill for Mum’s wheelchair.\n2. Keep plates, napkins and drinks reachable at table height; avoid trailing cables.\n3. Use separate serving spoons for every dish, especially GF buns and vegan options.\n4. Serve Josh first from the GF/clean area; serve Emma from the vegan/clean area; keep Mia’s food nut-free.\n5. Give Dad the no-salt portions and keep sauces off his plate.\n6. Give Mum a small fruit portion and avoid sugary drinks/desserts.\n7. Keep Leo’s food mild — no chilli or hot sauce.\n\nIf you want, I can turn this into a **printable shopping list with quantities and a Saturday timeline**."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | family meals | since 2026-10-05] User's father has high blood pressure and needs low-salt dishes."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[fact | family meals | since 2026-10-05] User's son Leo is 10 years old as of 2026-10-05 and hates spicy food."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "[preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s03",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Low salt for Dad",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Not spicy (Leo)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m8",
+      "m9",
+      "m10"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 382,
+      "output": 4810
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1557,
+      "output": 544
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4584,
+      "output": 1552
+    }
+  }
+}

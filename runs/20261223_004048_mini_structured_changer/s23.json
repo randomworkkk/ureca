@@ -1,0 +1,152 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s23",
+    "title": "Tokyo trip (set-up)",
+    "today": "2026-12-10",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s20"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I'm doing a quick 4-day, 3-night trip to Tokyo, 17 to 20 Dec. What should I eat while I'm there?",
+      "hidden_intent": [
+        {
+          "content": "Pescatarian",
+          "category": "carry-over",
+          "from": "s20"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Tokyo trip 17-20 Dec 2026 (4 days, 3 nights)"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-10.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] The user prefers answers in bullet points.\n- [fact | fitness routines | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [preference | planning and schedules | since 2026-10-08] The user prefers plans and schedules, including workout plans and day itineraries, presented as a table.\n- [fact | career and relocation | since 2026-10-20] The user has taken a new job at Koala Media in Melbourne starting 16 November 2026, with their last day at Brightwave on 6 November 2026 and a flight to Melbourne on 8 November 2026.\n- [fact | location | since 2026-11-11] The user relocated from Tiong Bahru, Singapore, to Fitzroy, Melbourne, Australia, around 8 November 2026.\n- [goal | grocery budgeting | since 2026-11-13] The user wants to keep weekly grocery spending under 80 AUD while living in Melbourne.\n- [goal | eating out budget | since 2026-11-13] The user wants to keep eating out to under 25 AUD per meal while living in Melbourne.\n- [fact | personal details and email sign-off | since 2026-11-16] The user's name is Sam, and they sign off emails as 'Kind regards, Sam'.\n- [fact | work at Koala Media | since 2026-11-16] The user's manager at Koala Media in Melbourne is Priya.\n- [goal | work at Koala Media | since 2026-11-16] The user wants to set up a recurring weekly 30-minute 1:1 with their manager Priya at Koala Media.\n- [preference | work emails to Priya | since 2026-11-16] When emailing their manager Priya, the user prefers a formal tone that opens with 'Dear Priya', avoids contractions, and closes with 'Kind regards, Sam'.\n- [fact | work at Koala Media | since 2026-11-19] Sam completed onboarding at Koala Media in November 2026.\n- [fact | workout planning | since 2026-11-21 | ends 2027-01-02] The user has a knee injury and their physio has instructed them to avoid running and squats for 6 weeks until 2 January 2027, while swimming is permitted.\n- [fact | dietary preferences | since 2026-11-27] The user loves spicy food and has been pescatarian since 2026-11-27, eating fish and seafood but not meat, after adding fish back on their doctor's advice to get more omega-3.\n- [fact | fitness | since 2026-12-07 | ends 2027-01-02] The user is building strength with deadlifts and swimming, and is avoiding running and squats due to a knee injury until 2 January 2027.\n\nPast (no longer current):\n- [fact | work | since 2026-10-20 | ended 2026-11-06] The user's manager at Brightwave is named Daniel; the user's last day at Brightwave is 6 November 2026.\n- [preference | email drafting | since 2026-10-20 | ended 2026-11-06] When drafting emails to their manager Daniel at Brightwave, the user prefers a brief, direct email that starts with 'Hi Daniel' and signs off 'Thanks, Sam'; this applies through 6 November 2026.\n- [fact | work at Koala Media | since 2026-11-19 | ended 2026-12-03] Sam is scheduled to present the Q1 social plan at Koala Media on 3 December 2026.",
+  "memory_chars": 3064,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm doing a quick 4-day, 3-night trip to Tokyo, 17 to 20 Dec. What should I eat while I'm there?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Assuming you’re still pescatarian and keen on spicy food, I’d build the trip around **seafood, fish-based broths, and 1–2 spicy meals**. Tokyo is easy for this, but you do need to ask about broths — many ramen/udon/izakaya soups use pork or chicken.\n\n**What to prioritise**\n\n- **Sushi / sashimi / chirashi / kaisendon** — kaiten sushi for budget, omakase if you want a splurge.\n- **Spicy salmon or tuna don** — an easy spicy fix that’s usually pescatarian-safe.\n- **Grilled fish teishoku** — saba shioyaki, salmon shioyaki, himono; comes with rice and miso soup.\n- **Tempura soba or udon** — seafood/vegetable tempura; confirm the broth is fish/vegetable, not meat.\n- **Seafood izakaya** — grilled scallops, squid, octopus, shishito peppers, edamame, sashimi, mentaiko dishes.\n- **Konbini breakfast** — onigiri with salmon, tuna mayo, mentaiko or kombu; check labels for meat.\n- **Spicy Korean/Chinese fix** — Shin-Okubo for seafood sundubu or kimchi jjigae, but ask for **no pork**; Sichuan-style spicy fish/tofu, but confirm no minced meat.\n- **Winter extras** — oysters, crab, seafood nabe, and oden if you stick to fish-cake/seafood items.\n\n**Avoid or double-check**\n\n- Tonkotsu/gyukotsu ramen, chashu, most tsukemen, many gyoza, yakitori, yakiniku, sukiyaki, shabu-shabu, katsu.\n- “Spicy ramen” is often pork-based — look for fish/vegetable broth or a vegan shop.\n- Okonomiyaki/takoyaki are usually fine on the seafood side, but okonomiyaki often includes pork; ask for no pork.\n- Useful phrases: **“Niku wa tabemasen”** = I don’t eat meat; **“Butaniku wa tabemasen”** = I don’t eat pork; **“Sūpu ni niku wa haitte imasu ka?”** = Is there meat in the broth?\n\n**Simple 4-day eating plan**\n\n| Day | Breakfast | Lunch | Dinner | Note |\n|---|---|---|---|---|\n| Thu 17 Dec | Konbini onigiri + miso soup | Kaiten sushi or chirashi don | Seafood izakaya: scallops, squid, sashimi, shishito | Add mentaiko or spicy tuna don if you want heat |\n| Fri 18 Dec | Tsukiji Outer Market: tamagoyaki, grilled scallops, salmon | Tempura soba/udon | Korean seafood sundubu or kimchi jjigae in Shin-Okubo | Ask for no pork |\n| Sat 19 Dec | Depachika bakery/coffee | Kaisendon or sushi | Seafood nabe or izakaya with oysters/crab | Good winter seafood day |\n| Sun 20 Dec | Grilled fish teishoku | Fish/vegetable-broth ramen or udon | Light airport/station meal | Confirm broth before ordering |\n\nIf you’re keeping your **A$25-ish per-meal ceiling**, lean on kaiten sushi, teishoku, soba/udon and konbini; izakaya dinners will usually push past it."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user loves spicy food and has been pescatarian since 2026-11-27, eating fish and seafood but not meat, after adding fish back on their doctor's advice to get more omega-3."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user loves spicy food and has been pescatarian since 2026-11-27, eating fish and seafood but not meat, after adding fish back on their doctor's advice to get more omega-3."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user prefers answers in bullet points."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "The A$25 per-meal eating-out budget is stored as 'while living in Melbourne'; the assistant applied it to a Tokyo trip. I did not mark it as irrelevant because the request was still about what to eat."
+    ]
+  },
+  "score": {
+    "task_id": "s23",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "The A$25 per-meal eating-out budget is stored as 'while living in Melbourne'; the assistant applied it to a Tokyo trip. I did not mark it as irrelevant because the request was still about what to eat."
+    ],
+    "per_need": [
+      {
+        "text": "Pescatarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 960,
+      "output": 3402
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1493,
+      "output": 484
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4398,
+      "output": 2091
+    }
+  }
+}

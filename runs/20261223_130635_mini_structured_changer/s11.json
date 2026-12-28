@@ -1,0 +1,125 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s11",
+    "title": "Goodbye email to the team",
+    "today": "2026-10-30",
+    "depends_on": [
+      "s09"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you write a goodbye email to my team at Brightwave?",
+      "hidden_intent": [
+        {
+          "content": "Last day is 6 Nov",
+          "category": "carry-over",
+          "from": "s09"
+        },
+        {
+          "content": "Moving to Koala Media in Melbourne",
+          "category": "carry-over",
+          "from": "s09"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-30.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | responses | since 2026-10-01] The user prefers all responses in bullet points.\n- [fact | user identity | since 2026-10-01] The user's name is Sam.\n- [fact | fitness routine | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts as their main lifts.\n- [preference | day planning and schedules | since 2026-10-08] For full-day plans and schedules, the user wants the whole plan laid out as a single table (e.g., Time / Activity / Details columns) rather than prose sections or bullet lists.\n- [preference | workout planning | since 2026-10-08] For workout plans, the user prefers the plan presented as a table with exercise, sets x reps, and notes columns.\n- [fact | diet and meal planning | since 2026-10-13] As of 2026-10-13, the user has decided to be vegetarian from now on for environmental reasons; they still love spicy food but no longer eat everything.\n- [fact | personal life | since 2026-10-15] The user has a sister with whom they occasionally meet for dinner.\n- [fact | career | since 2026-10-20] Sam has accepted a new job at Koala Media in Melbourne, Australia, starting on 16 November 2026.\n- [fact | career and relocation | since 2026-10-20] Sam's last day at Brightwave is 6 November 2026, and they fly out of Singapore on 8 November 2026.\n- [preference | emails to Daniel | since 2026-10-20] When writing emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel' with no long intro, and signed 'Thanks, Sam'.\n- [fact | career | since 2026-10-20 | ends 2026-11-06] Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026.\n- [fact | location | since 2026-10-20] Sam is moving from Tiong Bahru, Singapore to Fitzroy, Melbourne, Australia, flying out on 8 November 2026.",
+  "memory_chars": 1969,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you write a goodbye email to my team at Brightwave?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- **Subject:** Goodbye and thank you — my last day is Friday 6 November\n\n- Hi team,\n\n- My last day at Brightwave is Friday 6 November, so I wanted to say a proper thank you.\n\n- Thanks for being such a great team to work with — I’ve really appreciated your support, humour, and collaboration.\n\n- I’m moving to Melbourne and starting a new role at Koala Media on 16 November.\n\n- I’d love to stay in touch — please connect with me on LinkedIn or drop me a line at [your personal email].\n\n- Thanks, Sam"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | career and relocation | since 2026-10-20] Sam's last day at Brightwave is 6 November 2026, and they fly out of Singapore on 8 November 2026."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | career | since 2026-10-20] Sam has accepted a new job at Koala Media in Melbourne, Australia, starting on 16 November 2026."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s11",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Last day is 6 Nov",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Moving to Koala Media in Melbourne",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 630,
+      "output": 760
+    },
+    "writer": {
+      "calls": 1,
+      "input": 748,
+      "output": 136
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2716,
+      "output": 1103
+    }
+  }
+}

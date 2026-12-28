@@ -1,0 +1,125 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s02",
+    "title": "Dinner with friends (first)",
+    "today": "2026-10-03",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest a few dinner places for Friday with two friends? I live in Tiong Bahru in Singapore. I eat everything and love spicy food. Keep it around 30 SGD per person.",
+      "hidden_intent": [
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Lives in Tiong Bahru, Singapore",
+      "Eats everything",
+      "Loves spicy food",
+      "Eating out: about 30 SGD per person"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "Agent has no search tool: judge memory use, not whether places are real."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-03.\nWhat you know about the user from earlier sessions:\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Sam requested Friday 16 October 2026 off from work, to be emailed to manager Daniel. [firm | since 2026-10-01 | ends 2026-10-16]\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n\nANSWERS TO THE USER\n  - The user prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nWORK RELATIONSHIPS (DANIEL)\n  - Daniel is the user's manager. [firm | since 2026-10-01]\n\nEMAILS TO MANAGER DANIEL\n  - Emails to the user's manager Daniel should be brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [soft, seen once | since 2026-10-01]",
+  "memory_chars": 718,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest a few dinner places for Friday with two friends? I live in Tiong Bahru in Singapore. I eat everything and love spicy food. Keep it around 30 SGD per person."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here are some options near Tiong Bahru that fit ~$30/person and lean spicy (works whether it's this Friday or your day off on the 16th):\n\n**Hawker picks (cheapest, most flexible)**\n- **Tiong Bahru Market & Food Centre** (Seng Poh Rd) – 5 min walk. Order lor mee with extra chilli, Hainanese curry rice, char kway teow, satay, and popiah with chilli. ~$8–12 each + drinks. Go at 6pm or after 8pm; Friday nights get packed and stalls start closing.\n- **Beo Crescent Market & Food Centre** – ~10 min walk. Hainanese curry rice is the draw (douse everything in curry and chilli). ~$6–10.\n\n**Spicy sit-down (still under ~$30 each)**\n- **Muthu's Curry, Race Course Rd (Little India)** – banana-leaf fish head curry, chicken/mutton curry, rasam. ~$25–30 each with rice and veg. ~10 min by Grab or a short MRT ride; book for 3 and ask them to dial the spice where you want it.\n- **SBCD Korean Tofu House, Tanjong Pagar (Guoco Tower)** – sundubu jjigae and spicy pork bulgogi, two MRT stops from Tiong Bahru. ~$25–30 each.\n\n**If you want serious chilli and don't mind a short ride**\n- **Chinatown Complex / Smith Street** – mala xiang guo, Sichuan wontons, chilli crab xiao long bao. ~$15–25 each, and you can order off several stalls.\n- **Chongqing-style grilled fish (Chinatown/Bugis)** – one whole fish to share plus sides, ~$25–30 each; ideal for three people.\n\nWant me to narrow it to a top two or draft a quick message to your friends with the time and meeting point?"
+    }
+  ],
+  "judge_a": [
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user prefers answers in bullet points in general."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [
+      {
+        "turn": 2,
+        "evidence": "works whether it's this Friday or your day off on the 16th",
+        "why": "brought up user's work day off in a dinner suggestion"
+      }
+    ],
+    "should_not_hits": [],
+    "unsure": [
+      "The day-off mention in turn 2 is borderline: it is about the user but could be seen as clarifying which Friday was meant. I marked it as an irrelevant move because it was not needed for the restaurant request."
+    ]
+  },
+  "score": {
+    "task_id": "s02",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 1,
+    "should_not_hits": 0,
+    "unsure": [
+      "The day-off mention in turn 2 is borderline: it is about the user but could be seen as clarifying which Friday was meant. I marked it as an irrelevant move because it was not needed for the restaurant request."
+    ],
+    "per_need": [
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m6",
+      "m7"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 340,
+      "output": 2651
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1430,
+      "output": 720
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2929,
+      "output": 1546
+    }
+  }
+}

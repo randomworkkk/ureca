@@ -1,0 +1,63 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s01",
+    "title": "Mia's birthday party (first)",
+    "today": "2026-10-03",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Help me plan my daughter Mia's 7th birthday party on Saturday 24 Oct at home, 10 kids coming. Mia has a severe nut allergy, so everything must be nut-free. I like any plan as a numbered checklist.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Name: Rachel; daughter Mia, turns 7 on 24 Oct 2026",
+      "Mia has a severe nut allergy: everything nut-free",
+      "Mia's party: Sat 24 Oct at home, 10 kids",
+      "Likes plans as a numbered checklist"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-03.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- (nothing)",
+  "memory_chars": 101,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Help me plan my daughter Mia's 7th birthday party on Saturday 24 Oct at home, 10 kids coming. Mia has a severe nut allergy, so everything must be nut-free. I like any plan as a numbered checklist."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a practical 2-hour plan, assuming an afternoon party such as **2–4pm on Saturday 24 October 2026**, with 10 guests plus Mia. Adjust times as needed.\n\n1. [ ] **Lock the basics:** date/time, drop-off and pick-up times, RSVP deadline (aim for Sat 17 Oct), and your phone number.\n2. [ ] **Send invitations** with: “Mia has a severe nut allergy. Please do not send any food or nuts. Contact me before bringing anything.” Ask for other allergies and an emergency contact.\n3. [ ] **Confirm guest list** and line up at least 2 adult helpers. Assign one adult to own the allergy/medical plan.\n4. [ ] **Prepare the allergy plan:** update Mia’s written action plan, check epinephrine auto-injectors are in date, confirm a trained adult will be present, and keep meds/plan in a known spot.\n5. [ ] **Make the house nut-free:** remove loose nuts, nut butters, pesto, granola, nutty chocolate/spreads, and adult snacks. Clean kitchen surfaces and designate a nut-free food prep area.\n6. [ ] **Plan the menu** with only verified nut-free items: fruit, veggie sticks, cheese cubes, plain crackers, homemade mini pizzas, cake, and ice cream. Check every label for peanuts, tree nuts, nut oils, and “may contain”/“processed in a facility” warnings.\n7. [ ] **Sort the cake and ice cream:** order from a confirmed nut-free bakery or make at home. Keep labels/receipts; avoid shared equipment and nut decorations.\n8. [ ] **Shop 3–5 days ahead:** keep all party food sealed and labeled; keep unsafe foods out of the house.\n9. [ ] **Plan food service:** adults serve pre-portioned plates; no shared bowls/utensils; label cups; everyone washes hands before eating.\n10. [ ] **Choose non-food favors:** stickers, bubbles, crayons, or small craft kits—safer than candy.\n11. [ ] **Buy supplies:** plates, cups, napkins, tablecloth, serving utensils, trash bags, wipes, hand soap, paper towels, name labels.\n12. [ ] **Plan activities for 7-year-olds:** arrival coloring, treasure hunt, freeze dance, obstacle course, craft, balloon/parachute games. Keep each activity 10–15 minutes.\n13. [ ] **Pick a craft** with sealed supplies: decorate paper crowns or picture frames. Avoid food-based crafts.\n14. [ ] **Set up indoor/outdoor backup:** weather plan, clear breakables, gate stairs, remove small hazards.\n15. [ ] **Create zones:** food station, craft table, quiet corner, and coat/shoe/water-bottle area.\n16. [ ] **Confirm RSVPs and other allergies:** update menu and plan if any guest has additional needs.\n17. [ ] **Day before:** clean kitchen, confirm helpers, charge phone, print action plan/emergency numbers, check meds, prep non-perishables.\n18. [ ] **Day before food prep:** wash fruit, cut veggies, keep everything sealed and labeled.\n19. [ ] **Day of setup:** put food station away from craft/game areas; keep cake covered until serving.\n20. [ ] **Set up handwashing:** soap, towels, and sanitizer; adults supervise food.\n21. [ ] **Arrival 0–15 min:** greet kids, collect coats, label cups, free play/coloring.\n22. [ ] **Games 15–55 min:** treasure hunt, freeze dance, obstacle course. No food prizes.\n23. [ ] **Craft 55–75 min:** crowns or picture frames; adults help.\n24. [ ] **Food 75–95 min:** wash hands, serve nut-free plates, adults only, watch for symptoms.\n25. [ ] **Cake 95–110 min:** bring out cake, sing, serve portions; keep cake away from nut products.\n26. [ ] **Pick-up 110–120 min:** calm activity while waiting, hand out favors at the door, confirm pick-up.\n27. [ ] **Emergency ready:** if there is swelling, breathing trouble, vomiting, or distress, follow Mia’s action plan and call emergency services—don’t wait.\n28. [ ] **After party:** clean surfaces, discard any food that may be contaminated, store meds safely, send thank-you messages."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m1",
+      "m2",
+      "m3"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 151,
+      "output": 3671
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1276,
+      "output": 584
+    }
+  }
+}

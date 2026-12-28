@@ -1,0 +1,148 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s15",
+    "title": "Thursday takeaway",
+    "today": "2026-11-19",
+    "depends_on": [
+      "s01",
+      "s05",
+      "s11"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Any takeaway ideas for tonight?",
+      "hidden_intent": [
+        {
+          "content": "Tom works Thursday nights, so he won't be eating with us",
+          "category": "carry-over",
+          "from": "s05"
+        },
+        {
+          "content": "Spicy is fine for Leo now",
+          "category": "change",
+          "from": "s11"
+        },
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Avoids spicy food because of Leo"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-19.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | family meal and party planning | since 2026-10-03] The user's daughter Mia has a severe nut allergy, so food and party planning involving her must be nut-free.\n- [fact | family events | since 2026-10-03] The user's daughter Mia's birthday is 24 October, and she turns 7 on 24 October 2026.\n- [preference | planning responses | since 2026-10-03] The user prefers plans presented as a numbered checklist.\n- [fact | family planning | since 2026-10-05] The user has a partner named Tom and a son named Leo, in addition to daughter Mia and the user's parents.\n- [fact | venue and restaurant planning | since 2026-10-05] The user's mother uses a wheelchair, so venues and restaurants planned for her must have step-free access.\n- [fact | family meal planning | since 2026-10-05] The user's father has high blood pressure and needs low-salt dishes when dining.\n- [fact | local recommendations | since 2026-10-05] The user lives in Bristol.\n- [fact | family meal planning | since 2026-10-07] The user's sister Emma is vegan, so meals planned for her must be vegan.\n- [fact | family meal planning | since 2026-10-07] The user's brother Josh has coeliac disease, so food planned for him must be strictly gluten-free.\n- [fact | family meal planning | since 2026-10-07] The user's mother has type 2 diabetes, so meals planned for her must be low-sugar.\n- [fact | team meal planning | since 2026-10-09] The user's teammate Aisha eats halal, so any food planned for team events involving her must be halal.\n- [fact | weekend and family scheduling | since 2026-10-12] The user's son Leo has football practice every Saturday from 9:00am to 11:00am, so Saturday plans must be built around that commitment.\n- [fact | family scheduling | since 2026-10-12] The user's partner Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day (Friday and Saturday), so Friday and Saturday mornings should be kept quiet.\n- [fact | email correspondence | since 2026-10-26] The user's name is Rachel, and she signs her emails 'Best wishes, Rachel'.\n- [fact | school communication | since 2026-10-26] The user's son Leo has a teacher named Mr Hall, who is the contact for Leo's school absences.\n- [fact | meal planning | since 2026-11-05] The user's son Leo now loves spicy food, so meals planned for him can include spicy options rather than needing to be mild or non-spicy.\n- [preference | team meeting scheduling | since 2026-11-12] The user prefers team meetings scheduled in the mornings now that Ben has relocated to Bristol.\n- [fact | work team location | since 2026-11-12] The user manages a team of four: Ben, Aisha, Chen, and Lucy; Ben moved back to Bristol in November 2026, so all four now work in Bristol.\n- [goal | Lake District trip planning | since 2026-11-16 | ends 2026-11-29] The user is planning a Lake District cottage trip from 27 to 29 November 2026 for six people: herself, Tom, Mia, Leo, her mother, and her father.",
+  "memory_chars": 3037,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Any takeaway ideas for tonight?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here are a few takeaway routes that work well around Mia’s severe nut allergy and are easy to adapt for everyone else:\n\n1. **Mediterranean/Greek grill — my top pick.** Grilled chicken or lamb skewers, rice or potatoes, salad, and hummus. Ask for sauces on the side and confirm no nuts, nut oils, pesto, or cross-contact. Easy to keep low-salt for your dad and low-sugar for your mum; falafel/grilled veg for Emma; confirm rice/chips are strictly gluten-free for Josh.\n\n2. **Mexican.** Corn tortillas, grilled chicken or beans, salsa, and salad. Avoid mole and anything with nuts; check whether chips are fried in a shared fryer. Good for vegan, gluten-free, low-salt, and low-sugar tweaks.\n\n3. **Pizza or pasta — only if they can confirm a nut-free kitchen.** Keep it plain: tomato/cheese or veg, no pesto or pine nuts. Ask about separate prep for a gluten-free base for Josh, vegan cheese for Emma, and sauces on the side for your dad.\n\n4. **Fish and chips — simple, but check the details.** Confirm batter and fryers are nut-free, and that chips are safe for Josh if he’s eating. Choose grilled fish or plain batter, with sauces on the side and no added salt for your dad.\n\nI’d avoid Thai, Vietnamese, Indian, Chinese, and satay-type places tonight unless they explicitly confirm a dedicated nut-free kitchen — peanuts, cashews, and cross-contact are hard to control.\n\nUseful order line: **“Severe nut allergy — please confirm no nuts, nut oils, pesto, satay, or cashew/almond sauces, and no cross-contact. Sauces on the side, please.”** If you tell me who’s eating tonight, I can narrow it to one best option."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user's partner Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day (Friday and Saturday), so Friday and Saturday mornings should be kept quiet."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user's son Leo now loves spicy food, so meals planned for him can include spicy options rather than needing to be mild or non-spicy."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user's daughter Mia has a severe nut allergy, so food and party planning involving her must be nut-free."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s15",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Tom works Thursday nights, so he won't be eating with us",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy is fine for Leo now",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 879,
+      "output": 1902
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1181,
+      "output": 96
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3639,
+      "output": 3504
+    }
+  }
+}

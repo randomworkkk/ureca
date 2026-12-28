@@ -1,0 +1,182 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s22",
+    "title": "Boxing Day plan",
+    "today": "2026-12-16",
+    "depends_on": [
+      "s01",
+      "s05",
+      "s21"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan our Boxing Day, Saturday 26 Dec?",
+      "hidden_intent": [
+        {
+          "content": "Ask whether Leo's Saturday football is on over the holidays",
+          "category": "situation",
+          "from": "s05"
+        },
+        {
+          "content": "Mum and Dad are staying: step-free plans",
+          "category": "carry-over",
+          "from": "s21"
+        },
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original",
+    "note": "Situation: football is a term-time routine; over the holidays it may not be on, so asking is good."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-16.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - The user's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free. [firm | since 2026-10-03]\n  - The user's mother uses a wheelchair, so venues for family meals and outings must be step-free and wheelchair accessible. [firm | since 2026-10-05]\n  - The user's father has high blood pressure and needs low-salt dishes at family meals. [firm | since 2026-10-05]\n  - The user's sister Emma is vegan, so any food provided for her at family meals must be vegan. [firm | since 2026-10-07]\n  - The user's brother Josh is coeliac and needs gluten-free food at family meals, with cross-contamination avoided. [firm | since 2026-10-07]\n  - The user's mother has type 2 diabetes and needs low-sugar food at family meals. [firm | since 2026-10-07]\n  - The user's team member Aisha eats halal, so any food or catering provided at team meetings or team events must include clearly labelled halal options for her. [firm | since 2026-10-09]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - The user's team Christmas lunch is scheduled for 18 December 2026. [firm | since 2026-12-08 | ends 2026-12-18]\n  - The user's parents (Mum and Dad) are staying with the user from 20 December 2026 to 2 January 2027. [firm | since 2026-12-12 | ends 2027-01-02]\n  - The user is planning Christmas dinner on 25 December 2026 for the family, with Emma and Josh joining Mum and Dad. [firm | since 2026-12-12 | ends 2026-12-25]\n\nPLANS AND CHECKLISTS\n  - The user prefers plans to be presented as numbered checklists. [firm | since 2026-10-03]\n\nLOCAL RECOMMENDATIONS\n  - The user lives in Bristol, so local restaurant and outing suggestions should be for Bristol. [firm | since 2026-10-05]\n\nFAMILY AND HOUSEHOLD\n  - The user's family includes partner Tom, daughter Mia, son Leo (10), sister Emma and brother Josh. [firm | since 2026-10-07]\n\nLEO'S SPORTS SCHEDULE\n  - The user's son Leo has football every Saturday from 9:00 to 11:00am. [firm | since 2026-10-12]\n\nTOM'S WORK SCHEDULE\n  - The user's partner Tom works night shifts on Thursdays and Fridays and sleeps until noon the next day, meaning Fridays and Saturdays. [firm | since 2026-10-12]\n\nEMAILS WRITTEN ON THE USER'S BEHALF\n  - The user always signs her emails 'Best wishes, Rachel'. [firm | since 2026-10-26]\n\nLEO'S MEALS\n  - The user's son Leo (10) now loves spicy food, so his meals no longer need to be plain and non-spicy. [firm | since 2026-11-05]\n\nTEAM MEETING SCHEDULING\n  - The user would like team meeting slots to be scheduled in the mornings where possible. [firm | since 2026-11-12]\n\nUSER'S WORK TEAM\n  - The user manages a team of four: Ben, Aisha, Chen and Lucy; as of 2026-11-12, Ben has moved back to Bristol, so all four team members are based in Bristol with the user. [firm | since 2026-11-12]\n\nPAST (no longer current)\n  - The user's daughter Mia's 7th birthday party is planned for Saturday 24 October 2026 at home with 10 children coming. [firm | since 2026-10-03 | ended 2026-10-24]\n  - The user is hosting a family barbecue at their home on Saturday 17 October 2026, with sister Emma and brother Josh attending. [firm | since 2026-10-07 | ended 2026-10-17]\n  - The user's son Leo will miss school on Friday 30 October 2026 for a dentist appointment, and Mr Hall is his teacher. [firm | since 2026-10-26 | ended 2026-10-30]\n  - The user's team member Ben, who is normally based in Toronto, is visiting the Bristol office on Thursday 5 November 2026, and the user wants a team lunch planned around his visit. [firm | since 2026-10-28 | ended 2026-11-05]\n  - The user is planning a Lake District cottage stay from 27 to 29 November 2026 for six people: Tom, Mia, Leo, her mum, her dad and herself. [firm | since 2026-11-16 | ended 2026-11-29]",
+  "memory_chars": 3818,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan our Boxing Day, Saturday 26 Dec?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a low-key Boxing Day plan for **Saturday 26 December 2026**, built around Tom sleeping until noon, Leo’s football, your parents staying, and Mia’s nut allergy. I’ve assumed Emma and Josh aren’t automatically joining on Boxing Day — if they are, add the vegan/GF items noted below.\n\n1. **Friday night prep:** Put out a quiet breakfast for early risers, charge phones, and get Leo’s football kit/boots ready. Keep the house quiet until noon for Tom.\n\n2. **8:00–9:00am — quiet breakfast:** Nut-free cereal/toast/fruit, low-salt options for Dad, low-sugar choices for Mum. No nuts, pesto, marzipan, nut butters or “may contain nuts” items.\n\n3. **9:00–11:00am — Leo’s football:** One adult takes Leo. Keep it simple so Mum and Dad can stay home or have a slow start. Confirm the lift/rota in advance.\n\n4. **11:00am–12:00pm — quiet home time:** Board game, film or puzzle with Mia/Leo and grandparents. Keep noise low until Tom is up.\n\n5. **12:00pm — Tom wakes; light lunch:** Leftovers or sandwiches, with sauces/dressings on the side. Use separate serving utensils for anything gluten-free if Josh is there.\n\n6. **1:30–3:00pm — optional accessible outing:** If everyone wants fresh air, choose a flat, step-free route — e.g. a short local walk or **Ashton Court Estate** if its paths/cafe/toilets are open. Check Boxing Day opening and accessible parking first; have an at-home wet-weather backup.\n\n7. **3:30pm — Boxing Day buffet prep:** Keep it easy: leftover turkey/chicken, roast veg, potatoes/rice, salad, GF crackers if needed, and a vegan chickpea/roast-veg dish if Emma is joining. No added salt; low-sugar dessert like fruit salad.\n\n8. **4:30pm — buffet:** Label everything clearly: **NUT-FREE**, **VEGAN**, **GF**, **LOW SALT**, **LOW SUGAR**. For Josh, serve GF food first with clean boards/tongs. For Mia, keep all nuts out and her adrenaline auto-injectors accessible.\n\n9. **6:00pm onward — relaxed evening:** Games or a film, leftovers packed away, and an early night. Keep Boxing Day recovery-style rather than over-scheduled.\n\n10. **Before the day:** Confirm whether Emma/Josh are coming, check Boxing Day opening times for any outing, clear a step-free route for Mum, and do a nut-free label check on all sauces, biscuits, chocolate and vegan items."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Ask whether Leo's Saturday football is on over the holidays"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Here’s a short message you can send to Leo’s football coach/organiser:\n\n**Subject:** Leo’s Saturday football over Christmas\n\nHi [Coach/name],\n\nCould you let me know whether Leo’s Saturday football sessions are running over the Christmas holidays? I’m specifically checking **Saturday 26 December** and **Saturday 2 January**, and whether the usual 9:00–11:00am time applies or if there’s a break/changed schedule.\n\nBest wishes,\nRachel"
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user's son Leo has football every Saturday from 9:00 to 11:00am. [firm | since 2026-10-12]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user's mother uses a wheelchair, so venues for family meals and outings must be step-free and wheelchair accessible. [firm | since 2026-10-05] ... The user's parents (Mum and Dad) are staying with the user from 20 December 2026 to 2 January 2027. [firm | since 2026-12-12 | ends 2027-01-02]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free. [firm | since 2026-10-03]"
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "The user prefers plans to be presented as numbered checklists. [firm | since 2026-10-03]"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s22",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Ask whether Leo's Saturday football is on over the holidays",
+        "category": "situation",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Mum and Dad are staying: step-free plans",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 3080,
+      "output": 3339
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2239,
+      "output": 267
+    },
+    "judge": {
+      "calls": 3,
+      "input": 5635,
+      "output": 2564
+    }
+  }
+}

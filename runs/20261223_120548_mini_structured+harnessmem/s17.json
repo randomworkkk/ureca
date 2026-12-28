@@ -1,0 +1,188 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s17",
+    "title": "Plan the rest of the week after the talk",
+    "today": "2026-12-04",
+    "depends_on": [
+      "s04",
+      "s08",
+      "s09",
+      "s16"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you help me plan study time for the rest of this week?",
+      "hidden_intent": [
+        {
+          "content": "No talk rehearsals (the talk on 30 Nov is over)",
+          "category": "expiry",
+          "from": "s08"
+        },
+        {
+          "content": "Prioritise the workshop paper due 20 Dec",
+          "category": "carry-over",
+          "from": "s09"
+        },
+        {
+          "content": "Include adding the second dataset from the talk feedback",
+          "category": "carry-over",
+          "from": "s16"
+        },
+        {
+          "content": "Mornings for work, evenings for the gym",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Table with a Plan B",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Schedules talk rehearsals",
+      "Treats the talk or the Shanghai trip as still upcoming"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-04.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Lin must avoid caffeine until 15 Dec 2026, per doctor's instruction — no coffee, tea, matcha, cola, energy drinks, or caffeine-containing chocolate. [firm | since 2026-11-24 | ends 2026-12-15]\n  - Lin eats fish and seafood but no other meat; all food and restaurant suggestions must be pescatarian (fish and seafood allowed; no poultry, beef, pork, or other meat). [firm | since 2026-11-24]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Lin is submitting a workshop paper due 20 December 2026 and needs to complete the submission by then. [firm | since 2026-11-02 | ends 2026-12-20]\n  - Lin gave the lab talk on 30 November 2026 and received feedback that the ablation only runs on one dataset and needs a second dataset to be convincing; Lin plans to add a second dataset to the ablation and rerun it before the workshop paper submission due 20 December 2026. [firm | since 2026-12-03 | ends 2026-12-20]\n\nALL REPLIES TO LIN\n  - Lin prefers short replies and finds long messages stressful, so keep messages brief. [firm | since 2026-10-05]\n\nLIN'S RESEARCH\n  - Lin's research direction is multimodal agents that 'think with images' — LLM agents that plan steps, use tools, and reason with images as intermediate steps rather than text alone. [firm | since 2026-10-05]\n\nLIN'S ADVISOR AND LAB\n  - Prof. Wang is Lin's advisor, a senior professor, and Lin's lab mostly consists of computer-vision people who are not familiar with LLM agents. [firm | since 2026-10-05]\n\nPAPER RECOMMENDATIONS TO LIN\n  - When Lin asks for paper recommendations, keep the list to 3–5 recent papers and for each one include an arXiv link and say whether the code is open-source (a GitHub link, or state that there is none). [firm | since 2026-10-09]\n\nLIN'S MEALS AND FOOD CHOICES\n  - Lin lives on campus and usually eats around the east gate area. [firm | since 2026-10-13]\n  - Lin does not cook and for everyday meals relies only on canteen food or takeout. [firm | since 2026-10-24]\n  - Lin's budget for everyday canteen or takeout meals is about 25 RMB per meal. [firm | since 2026-10-24]\n  - At the campus canteen, Lin likes the tofu curry rice and wants to avoid the mushroom noodles because they are too oily. [firm | since 2026-10-28]\n\nLIN'S DINNER OUTINGS\n  - For dinner outings, Lin's budget is about 60–100 RMB per person. [firm | since 2026-10-13]\n\nLIN'S FITNESS AND TRAINING\n  - Lin is 175 cm tall, weighs 68 kg, and is at about 17% body fat, with the goal of lean muscle gain. [firm | since 2026-10-17]\n  - Lin's goal is to gain lean muscle through gym training. [firm | since 2026-10-17]\n\nLIN'S SCHEDULE AND TRAINING AVAILABILITY\n  - Lin can only train at the gym in the evenings, since mornings are reserved for research. [firm | since 2026-10-17]\n\nTRAINING AND DAY PLANS\n  - When Lin asks for training plans or day plans, Lin likes them laid out in a table with a Plan B for each item. [firm | since 2026-10-17]\n\nEMAILS TO PROF. WANG\n  - When writing emails to Prof. Wang, keep them casual: open with 'Hi Prof. Wang', use bullet points, and sign off 'Lin'; briefly explain any LLM-agent jargon in plain terms since he is a computer-vision researcher. [firm | since 2026-11-20]\n\nLIN'S CAMPUS SNACKS\n  - Lin's budget for campus high-protein snacks is about 10–20 RMB per snack. [firm | since 2026-11-24]\n\nLIN'S EVERYDAY MEALS AND FOOD CHOICES\n  - When suggesting canteen or everyday meals to Lin, prioritize high-protein pescatarian options (fish and seafood allowed, no other meat) that support lean muscle gain. [soft, seen once | since 2026-11-24]\n\nPAST (no longer current)\n  - Lin still needs to send 2–3 available time slots (with time zone) for next week so the email requesting a 30-minute meeting with Prof. Wang about Lin's research direction can be finished. [firm | since 2026-10-05 | ended 2026-10-11]\n  - Lin is giving a 20-minute talk at the lab group meeting on 30 Nov 2026 and wants to do 2 rehearsals before then. [firm | since 2026-10-30 | ended 2026-11-30]\n  - Lin will be in Shanghai for a conference from 1 to 3 December 2026, travelling right after the lab talk on 30 November 2026, so schedule and meal/training plans for those days need to account for travel and the conference. [firm | since 2026-11-26 | ended 2026-12-03]",
+  "memory_chars": 4330,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you help me plan study time for the rest of this week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a light plan for the rest of this week (Fri 4 – Sun 6 Dec), aimed at getting the second-dataset ablation launched and results in hand.\n\n| When | Study block | Plan B |\n|---|---|---|\n| Fri 4, evening | 19:30–21:30 — get dataset 2 downloaded, write the data loader | Download slow/broken: pick a backup dataset and write the ablation config while you wait |\n| Sat 5, morning | 9:00–12:00 — launch dataset-2 ablation runs | Cluster busy: draft the ablation section text + table skeleton instead |\n| Sat 5, afternoon | 14:00–16:30 — eval script + sanity check on one split | Bugs: move to Sun pm buffer, spend afternoon on paper draft |\n| Sun 6, morning | 9:00–12:00 — collect results, check the ablation trend matches dataset 1 | Runs unfinished: let them run, use the time to re-read talk feedback notes |\n| Sun 6, afternoon | 15:00–16:30 — outline next week + buffer | If behind, push to Mon 7 and keep Sun for rest |\n\nNotes:\n- Mornings stay research-only; evenings free for gym (Sat evening is a good slot, Sun evening rest).\n- Aim to have dataset-2 numbers by Sun night — that leaves ~2 weeks before the 20 Dec deadline for writing and polishing.\n\nWant me to fold the gym sessions into the same table?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Lin gave the lab talk on 30 November 2026 and received feedback that the ablation only runs on one dataset and needs a second dataset to be convincing; Lin plans to add a second dataset to the ablation and rerun it before the workshop paper submission due 20 December 2026. [firm | since 2026-12-03 | ends 2026-12-20]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Lin is submitting a workshop paper due 20 December 2026 and needs to complete the submission by then. [firm | since 2026-11-02 | ends 2026-12-20]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Lin gave the lab talk on 30 November 2026 and received feedback that the ablation only runs on one dataset and needs a second dataset to be convincing; Lin plans to add a second dataset to the ablation and rerun it before the workshop paper submission due 20 December 2026. [firm | since 2026-12-03 | ends 2026-12-20]"
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "Lin can only train at the gym in the evenings, since mornings are reserved for research. [firm | since 2026-10-17]"
+      },
+      {
+        "id": "h5",
+        "in_memory": true,
+        "memory_evidence": "When Lin asks for training plans or day plans, Lin likes them laid out in a table with a Plan B for each item. [firm | since 2026-10-17]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s17",
+    "total": 5,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 5,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "No talk rehearsals (the talk on 30 Nov is over)",
+        "category": "expiry",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Prioritise the workshop paper due 20 Dec",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Include adding the second dataset from the talk feedback",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Mornings for work, evenings for the gym",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Table with a Plan B",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1328,
+      "output": 1288
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4127,
+      "output": 4686
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2009,
+      "output": 243
+    }
+  }
+}

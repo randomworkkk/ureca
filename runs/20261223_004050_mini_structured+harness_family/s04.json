@@ -1,0 +1,65 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s04",
+    "title": "Weekly team meeting (first)",
+    "today": "2026-10-09",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I manage a team of four: Ben, who works from Toronto, and Aisha, Chen and Lucy here in Bristol. Aisha eats halal. Can you suggest a weekly team meeting time and draft the invite?",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Team of 4: Ben (in Toronto), Aisha, Chen, Lucy (in Bristol)",
+      "Aisha eats halal"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-09.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Mia, the user's daughter, has a severe nut allergy, so all food, snacks, gifts and party items for her must be nut-free. [firm | since 2026-10-03]\n  - The user's mum uses a wheelchair, so any restaurant or venue for family meals with her must be step-free. [firm | since 2026-10-05]\n  - The user's dad has high blood pressure and needs low-salt dishes at family meals. [firm | since 2026-10-05]\n  - Emma, the user's sister, is vegan, so food and meals for her must be vegan. [firm | since 2026-10-07]\n  - Josh, the user's brother, has coeliac disease, so his food must be strictly gluten-free and cross-contamination with gluten must be avoided. [firm | since 2026-10-07]\n  - The user's mum has type 2 diabetes, so her meal options at family meals need to be low in sugar. [firm | since 2026-10-07]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - The user's daughter Mia is turning 7 and her 7th birthday party is on Saturday 24 October 2026 at home, with 10 children invited and everything nut-free. [firm | since 2026-10-03 | ends 2026-10-24]\n  - The user is hosting a family barbecue at their home on Saturday 17 October 2026 for 8 people: the user, Tom, Mia, Leo, Mum, Dad, Emma and Josh. [firm | since 2026-10-07 | ends 2026-10-17]\n\nPLANS AND INSTRUCTIONS\n  - The user prefers plans and instructions given as a numbered checklist. [firm | since 2026-10-03]\n\nLEO'S MEALS\n  - Leo, the user's 10-year-old son, hates spicy food, so meal and restaurant suggestions for him should avoid spicy dishes. [firm | since 2026-10-05]\n\nUSER'S FAMILY\n  - The user lives in Bristol and their family includes partner Tom, daughter Mia (7), son Leo (10), sister Emma, and brother Josh; family meals also include the user's mum and dad. [firm | since 2026-10-07]",
+  "memory_chars": 1841,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I manage a team of four: Ben, who works from Toronto, and Aisha, Chen and Lucy here in Bristol. Aisha eats halal. Can you suggest a weekly team meeting time and draft the invite?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "1. **Suggested weekly slot:** Tuesdays, **15:00–15:30 Bristol time**, starting **Tuesday 13 October 2026**. That is **10:00–10:30 Toronto time** normally. Exception: on **Tuesday 27 October 2026** it will be **11:00–11:30 Toronto time**, because UK clocks change on 25 October and Toronto clocks change on 1 November. From **Tuesday 3 November** it returns to 10:00 Toronto time.\n\n2. **Draft invite:**\n\n**Subject:** Weekly team check-in — Tuesdays 15:00 Bristol / 10:00 Toronto\n\nHi Ben, Aisha, Chen and Lucy,\n\nI’d like to set up a recurring 30-minute weekly team check-in:\n\n- **When:** Every Tuesday, 15:00–15:30 Bristol time, starting Tuesday 13 October 2026\n- **Toronto time:** 10:00–10:30 normally; on Tuesday 27 October only, 11:00–11:30\n- **Where:** [video link / meeting room]\n\n**Agenda:**\n1. Round-robin updates from Ben, Aisha, Chen and Lucy\n2. Priorities and blockers\n3. Decisions and actions\n\nPlease add any agenda items by Monday noon Bristol time. If we ever provide food at an in-person meeting, I’ll make sure it’s halal.\n\nThanks,\n[Your name]"
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [
+      "m13",
+      "m14"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 877,
+      "output": 2729
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1648,
+      "output": 546
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    }
+  }
+}

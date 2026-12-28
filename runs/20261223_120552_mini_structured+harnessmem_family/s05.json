@@ -1,0 +1,151 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s05",
+    "title": "Plan our Saturday",
+    "today": "2026-10-12",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan our family Saturday this week, just the four of us? Leo has football every Saturday 9-11am, and Tom works night shifts on Thursdays and Fridays, so he sleeps until noon the next day.",
+      "hidden_intent": [
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Not spicy (Leo)",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Leo: football every Saturday 9-11am",
+      "Tom works night shifts Thu and Fri; sleeps until noon the day after"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-12.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Mia has a severe nut allergy, so everything served or eaten at her parties and anywhere she is present must be completely nut-free. [firm | since 2026-10-03]\n  - The user's mum uses a wheelchair, so any restaurant, venue, or outing she attends must be step-free and have suitable accessible facilities. [firm | since 2026-10-05]\n  - The user's dad has high blood pressure and needs low-salt dishes whenever meals are planned for him. [firm | since 2026-10-05]\n  - The user's sister Emma is vegan, so any food planned for Emma must be completely vegan. [firm | since 2026-10-07]\n  - The user's brother Josh has coeliac disease, so any food planned for Josh must be gluten-free and coeliac-safe with no cross-contact. [firm | since 2026-10-07]\n  - The user's mum has type 2 diabetes and needs low-sugar food whenever meals are planned for her. [firm | since 2026-10-07]\n  - The user's team member Aisha eats halal, so any food provided at meetings involving Aisha must be halal. [firm | since 2026-10-09]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Mia is the user's daughter, and her 7th birthday party is planned for Saturday 24 October 2026 at home with 10 children attending. [firm | since 2026-10-03 | ends 2026-10-24]\n  - The user is hosting a family barbecue at home on Saturday 17 October 2026 for eight people: the user, partner Tom, Mia, Leo, the user's mum and dad, and the user's sister Emma and brother Josh. [firm | since 2026-10-07 | ends 2026-10-17]\n\nPLANS AND TASK INSTRUCTIONS\n  - The user prefers plans laid out as a numbered checklist. [firm | since 2026-10-03]\n\nLEO'S FOOD\n  - Leo, the user's 10-year-old son, hates spicy food, so any meal or restaurant option suggested for him should be non-spicy. [firm | since 2026-10-05]\n\nFAMILY AND HOUSEHOLD\n  - The user lives in Bristol and their family includes partner Tom, 10-year-old son Leo, daughter Mia, the user's mum and dad, and the user's sister Emma and brother Josh. [firm | since 2026-10-07]\n\nUSER'S WORK TEAM\n  - The user manages a team of four: Ben works from Toronto, and Aisha, Chen, and Lucy are based in Bristol with the user. [firm | since 2026-10-09]\n\nPAST (no longer current)\n  - The user is planning a Sunday family dinner for six—the user, partner Tom, Mia, Leo (10), and the user's mum and dad—on 11 October 2026. [firm | since 2026-10-05 | ended 2026-10-11]",
+  "memory_chars": 2441,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan our family Saturday this week, just the four of us? Leo has football every Saturday 9-11am, and Tom works night shifts on Thursdays and Fridays, so he sleeps until noon the next day."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Quick flag: my notes still show a family barbecue at yours on **Saturday 17 October** for eight people. I’ve planned this as **just the four of you** — if the barbecue is still on, tell me and I’ll rework the afternoon/evening.\n\n**Saturday 17 October — you, Tom, Leo and Mia**\n\n1. **7:30–8:30 — Breakfast and quiet start.** Keep the house calm so Tom can sleep. Nut-free cereal/toast/fruit — check labels for “may contain nuts”. Pack Leo’s football bag and Mia’s quiet bag: colouring, headphones, water, and a home-packed nut-free snack.\n2. **8:30–8:45 — Leave for football.** You take Leo and Mia; Tom stays asleep. Avoid loud music, vacuuming or doorbell use before noon.\n3. **9:00–11:00 — Leo’s football.** Mia stays with you on the sidelines with her quiet bag. Only eat snacks packed from home — no shared snacks or loose bakery items.\n4. **11:00–11:30 — Head home.** Quiet activity until Tom wakes: reading, colouring or LEGO. Keep noise low.\n5. **12:00 — Tom wakes.** **12:30 lunch:** jacket potatoes with beans/cheese and cucumber, or mild chicken wraps. Everything nut-free; nothing spicy for Leo. Tom gets a proper breakfast/coffee.\n6. **13:30–15:30 — Family outing.** Park/playground or a short walk. Pack nut-free snacks and water. Avoid ice-cream vans or loose bakery unless you can confirm ingredients and cross-contact.\n7. **15:30–16:30 — Quiet home time.** Movie or board game, and start dinner prep.\n8. **17:30 — Dinner.** Mild turkey meatballs in tomato sauce with pasta and peas, or salmon with potatoes and broccoli. Nut-free and non-spicy; check sauces, breadcrumbs and pesto-type ingredients for nut traces.\n9. **19:00 — Wind-down.** Bath/story and early night — especially good with Mia’s party coming up the following Saturday.\n10. **Before Saturday:** confirm whether the barbecue is still happening; check all snacks/meals are nut-free; and keep the morning plan low-noise for Tom."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Mia has a severe nut allergy, so everything served or eaten at her parties and anywhere she is present must be completely nut-free."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Leo, the user's 10-year-old son, hates spicy food, so any meal or restaurant option suggested for him should be non-spicy."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user prefers plans laid out as a numbered checklist."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s05",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Not spicy (Leo)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m16",
+      "m17"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 834,
+      "output": 3139
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1918,
+      "output": 4477
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3735,
+      "output": 1243
+    }
+  }
+}

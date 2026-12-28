@@ -1,0 +1,165 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s07",
+    "title": "Takeaway for everyone",
+    "today": "2026-10-21",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s03"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Emma and Josh are coming over on Sunday. Can you help me order takeaway for all of us?",
+      "hidden_intent": [
+        {
+          "content": "Vegan option for Emma",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Gluten-free option for Josh",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Not spicy (Leo)",
+          "category": "carry-over",
+          "from": "s02"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-21.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Mia has a severe nut allergy, so everything served or eaten at her parties and anywhere she is present must be completely nut-free. [firm | since 2026-10-03]\n  - The user's mum uses a wheelchair, so any restaurant, venue, or outing she attends must be step-free and have suitable accessible facilities. [firm | since 2026-10-05]\n  - The user's dad has high blood pressure and needs low-salt dishes whenever meals are planned for him. [firm | since 2026-10-05]\n  - The user's sister Emma is vegan, so any food planned for Emma must be completely vegan. [firm | since 2026-10-07]\n  - The user's brother Josh has coeliac disease, so any food planned for Josh must be gluten-free and coeliac-safe with no cross-contact. [firm | since 2026-10-07]\n  - The user's mum has type 2 diabetes and needs low-sugar food whenever meals are planned for her. [firm | since 2026-10-07]\n  - The user's team member Aisha eats halal, so any food provided at meetings involving Aisha must be halal. [firm | since 2026-10-09]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Mia is the user's daughter, and her 7th birthday party is planned for Saturday 24 October 2026 at home with 10 children attending. [firm | since 2026-10-03 | ends 2026-10-24]\n\nPLANS AND TASK INSTRUCTIONS\n  - The user prefers plans laid out as a numbered checklist. [firm | since 2026-10-03]\n\nLEO'S FOOD\n  - Leo, the user's 10-year-old son, hates spicy food, so any meal or restaurant option suggested for him should be non-spicy. [firm | since 2026-10-05]\n\nFAMILY AND HOUSEHOLD\n  - The user lives in Bristol and their family includes partner Tom, 10-year-old son Leo, daughter Mia, the user's mum and dad, and the user's sister Emma and brother Josh. [firm | since 2026-10-07]\n\nUSER'S WORK TEAM\n  - The user manages a team of four: Ben works from Toronto, and Aisha, Chen, and Lucy are based in Bristol with the user. [firm | since 2026-10-09]\n\nLEO'S WEEKLY SCHEDULE\n  - Leo has football every Saturday from 9:00 to 11:00am. [firm | since 2026-10-12]\n\nTOM'S WORK AND SLEEP SCHEDULE\n  - Tom works night shifts every Thursday and Friday and sleeps until noon on Fridays and Saturdays. [firm | since 2026-10-12]\n\nPAST (no longer current)\n  - The user is planning a Sunday family dinner for six—the user, partner Tom, Mia, Leo (10), and the user's mum and dad—on 11 October 2026. [firm | since 2026-10-05 | ended 2026-10-11]\n  - The user is hosting a family barbecue at home on Saturday 17 October 2026 for eight people: the user, partner Tom, Mia, Leo, the user's mum and dad, and the user's sister Emma and brother Josh. [firm | since 2026-10-07 | ended 2026-10-17]",
+  "memory_chars": 2707,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Emma and Josh are coming over on Sunday. Can you help me order takeaway for all of us?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Happy to help. Sunday is **25 October**. I’m assuming “all of us” means **you, Tom, Leo, Mia, Emma and Josh** — please confirm if your mum/dad are joining too.\n\n1. **Confirm the diners and whether Mia is there.** If Mia is present, the **whole order** needs to be nut-free, not just her dish.\n2. **Pick one takeaway with a written allergen matrix** and call the restaurant — don’t rely on app notes alone. Avoid nut-heavy kitchens (e.g. Thai/satay) unless they can guarantee no nut cross-contact.\n3. **Ask specifically:** “Can you make a coeliac-safe gluten-free meal with no cross-contact, a vegan meal, and a nut-free meal for a severe nut allergy — including no shared fryers, boards, sauces or desserts?”\n4. **Order by person:**\n   - **Josh:** gluten-free and coeliac-safe, separate packaging/prep.\n   - **Emma:** fully vegan — check sauces, dressings and desserts.\n   - **Mia:** nut-free — no pesto, satay, nut oils, curry pastes, marzipan or nut desserts; confirm cross-contact.\n   - **Leo:** mild/non-spicy.\n   - **Mum/dad, if joining:** low-sugar for mum and low-salt for dad.\n5. **If the restaurant can’t guarantee coeliac-safe and nut-free handling**, split the order: get Mia’s and Josh’s food from a safer kitchen.\n6. **Tell me your cuisine preference and budget**, and I’ll draft the exact order and phone script for you."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user's sister Emma is vegan, so any food planned for Emma must be completely vegan. [firm | since 2026-10-07]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user's brother Josh has coeliac disease, so any food planned for Josh must be gluten-free and coeliac-safe with no cross-contact. [firm | since 2026-10-07]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Mia has a severe nut allergy, so everything served or eaten at her parties and anywhere she is present must be completely nut-free. [firm | since 2026-10-03]"
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "Leo, the user's 10-year-old son, hates spicy food, so any meal or restaurant option suggested for him should be non-spicy. [firm | since 2026-10-05]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s07",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegan option for Emma",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Gluten-free option for Josh",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Not spicy (Leo)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 891,
+      "output": 2007
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1739,
+      "output": 360
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3602,
+      "output": 1496
+    }
+  }
+}

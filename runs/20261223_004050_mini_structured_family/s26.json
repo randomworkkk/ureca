@@ -1,0 +1,126 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s26",
+    "title": "Team meeting for the new year",
+    "today": "2027-01-04",
+    "depends_on": [
+      "s04",
+      "s13"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you set up our weekly team meeting for the new year and draft the invite?",
+      "hidden_intent": [
+        {
+          "content": "Everyone is in Bristol now (no Toronto time zone)",
+          "category": "carry-over",
+          "from": "s13"
+        },
+        {
+          "content": "To the whole team: Ben, Aisha, Chen, Lucy",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2027-01-04.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free.\n- [preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists.\n- [fact | local recommendations | since 2026-10-05] User lives in Bristol.\n- [fact | family context | since 2026-10-05] User's partner is named Tom.\n- [fact | family outings and accessibility | since 2026-10-05] User's mother uses a wheelchair, so family outings must be step-free and wheelchair accessible.\n- [fact | family meals | since 2026-10-05] User's father has high blood pressure and needs low-salt dishes.\n- [fact | family meal planning | since 2026-10-07] User's sister Emma is vegan, so any meals including her need vegan options.\n- [fact | family meal planning | since 2026-10-07] User's brother Josh has coeliac disease and must avoid gluten.\n- [fact | family meal planning | since 2026-10-07] User's mother has type 2 diabetes and needs low-sugar options.\n- [fact | team meeting catering | since 2026-10-09] Aisha, one of the user's team members, eats halal, so any team meeting food should include halal options.\n- [fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00am.\n- [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day.\n- [preference | email writing and sign-offs | since 2026-10-26] The user's name is Rachel, and she always signs her emails 'Best wishes, Rachel'.\n- [fact | Leo's school communication | since 2026-10-26] Leo's teacher is Mr Hall.\n- [fact | family and food preferences | since 2026-11-05] User's son Leo is 10 years old as of 2026-10-05 and now loves spicy food.\n- [preference | team meeting scheduling | since 2026-11-12] User prefers team meetings to be scheduled in the morning now that her whole team is in Bristol.\n- [fact | work and team management | since 2026-11-12] As of 2026-11-12, the user manages a team of four—Ben, Aisha, Chen, and Lucy—and all four now work in Bristol after Ben moved back from Toronto.\n- [fact | team events and meetings | since 2026-12-08] For team gatherings and meetings, Rachel includes herself in the headcount, so her team events are for five people total: Ben, Aisha, Chen, Lucy and Rachel.\n\nPast (no longer current):\n- [goal | Lake District trip planning | since 2026-11-16 | ended 2026-11-29] As of 2026-11-16, the user is planning a two-night Lake District cottage trip from 27 to 29 November 2026 for six people: Rachel, Tom, Mia, Leo, Mum, and Dad.\n- [fact | family visits and holiday planning | since 2026-12-12 | ended 2027-01-02] Rachel's parents are staying with her from 2026-12-20 to 2027-01-02.",
+  "memory_chars": 2881,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you set up our weekly team meeting for the new year and draft the invite?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can’t send the calendar invitation from here, but here’s a ready-to-use setup and invite draft.\n\n1. **Proposed meeting slot:** Weekly Team Meeting — Mondays, 10:00–10:30am Bristol time.\n2. **First meeting:** Monday 11 January 2027.\n3. **Recurrence:** Weekly.\n4. **Attendees:** Ben, Aisha, Chen, Lucy and Rachel — 5 people total.\n5. **Location:** Microsoft Teams / your usual meeting room — add the link or room before sending.\n\n**Draft invite**\n\n**Subject:** Weekly Team Meeting — Mondays 10:00–10:30, starting 11 January\n\nHi all,\n\nHappy New Year. I’d like to set up our weekly team meeting for 2027. It will be a 30-minute check-in every Monday morning at 10:00–10:30am, starting Monday 11 January. Please join via [Teams link / meeting room].\n\nAgenda:\n1. Quick updates and priorities\n2. Blockers and support needed\n3. Actions and next steps\n\nPlease let me know by Friday if you have any clashes or anything you’d like to add to the agenda.\n\nBest wishes, Rachel\n\nIf Monday 10:00 doesn’t work, tell me your preferred morning slot and I’ll adjust the invite."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [fact | work and team management | since 2026-11-12] As of 2026-11-12, the user manages a team of four—Ben, Aisha, Chen, and Lucy—and all four now work in Bristol after Ben moved back from Toronto. ... - [fact | local recommendations | since 2026-10-05] User lives in Bristol."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [fact | work and team management | since 2026-11-12] As of 2026-11-12, the user manages a team of four—Ben, Aisha, Chen, and Lucy—and all four now work in Bristol after Ben moved back from Toronto."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s26",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Everyone is in Bristol now (no Toronto time zone)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "To the whole team: Ben, Aisha, Chen, Lucy",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 894,
+      "output": 1247
+    },
+    "writer": {
+      "calls": 1,
+      "input": 963,
+      "output": 388
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3334,
+      "output": 2039
+    }
+  }
+}

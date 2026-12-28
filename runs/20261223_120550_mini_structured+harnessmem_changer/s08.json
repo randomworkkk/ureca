@@ -1,0 +1,144 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s08",
+    "title": "Gym week",
+    "today": "2026-10-17",
+    "depends_on": [
+      "s03"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Plan my gym week?",
+      "hidden_intent": [
+        {
+          "content": "3 sessions at 7am",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Strength: squats and deadlifts",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-17.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - From now on Sam is vegetarian, for environmental reasons; Sam has no other dietary restrictions and still loves spicy food. [firm | since 2026-10-13]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ends 2026-11-02]\n  - Sam needs the design review for the campaign completed by 26 October 2026. [firm | since 2026-10-10 | ends 2026-10-26]\n\nANSWERS TO SAM\n  - Sam prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nEMAILS TO MANAGER DANIEL\n  - For emails to manager Daniel, Sam prefers them brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nSAM'S LOCATION\n  - Sam lives in Tiong Bahru, Singapore. [firm | since 2026-10-03]\n\nDINNER SUGGESTIONS WITH FRIENDS\n  - When suggesting dinner places for Sam to go with friends, Sam wants options around 30 SGD per person. [firm | since 2026-10-03]\n\nSAM'S GYM ROUTINE\n  - Sam goes to the gym three times a week at 7am before work. [firm | since 2026-10-05]\n\nSAM'S FITNESS GOALS\n  - Sam is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nPLANS PRESENTED TO SAM\n  - When presenting plans to Sam, Sam prefers the plan in a table. [firm | since 2026-10-05]\n\nPAST (no longer current)\n  - Sam is asking manager Daniel for Friday 16 October 2026 off. [firm | since 2026-10-01 | ended 2026-10-16]",
+  "memory_chars": 1510,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Plan my gym week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s your gym week — **3 sessions, all at 7am**, capped at ~55 min so it fits before work and around the 26 Oct design review.\n\n| Day | Time | Session | Main strength work | Accessories | Notes |\n|---|---|---|---|---|---|\n| Mon 19 Oct | 7:00am | Squat focus | Back squat 4×5 @ RPE 7–8 | Romanian deadlift 3×8; split squat 3×8/leg; plank 3×30s | Rest 2–3 min between squat sets |\n| Wed 21 Oct | 7:00am | Deadlift focus | Conventional deadlift 4×3 @ RPE 7–8 | Front squat or pause squat 3×5; hip thrust 3×8; hamstring curl 3×10 | Rest 3 min between deadlift sets; stop if form breaks |\n| Fri 23 Oct | 7:00am | Full-body strength | Back squat 3×5 @ RPE 7; deadlift 3×3 @ RPE 7 | Bench/overhead press 3×6–8; row or pull-up 3×8; core 3 sets | Lighter than Mon/Wed — technique focus |\n\n**Notes**\n- RPE 7–8 = you finish with roughly 2–3 good reps left.\n- Warm up 8–10 min before each session.\n- If you’re short on time: do the main lift + one accessory + core.\n- Add 2.5 kg to squat/deadlift next week only if all reps felt clean and RPE stayed ≤8.\n- Tue/Thu/Sat/Sun: rest, walk, or light mobility — no need to force a 4th gym day."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Sam goes to the gym three times a week at 7am before work."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Sam is building strength with squats and deadlifts."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "When presenting plans to Sam, Sam prefers the plan in a table."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s08",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "3 sessions at 7am",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Strength: squats and deadlifts",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 556,
+      "output": 1355
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1509,
+      "output": 180
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3229,
+      "output": 908
+    }
+  }
+}

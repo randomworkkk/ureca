@@ -1,0 +1,194 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s10",
+    "title": "Sunday dinner with my parents",
+    "today": "2026-11-01",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s03"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Mum and Dad are coming for Sunday dinner. Can you plan the menu?",
+      "hidden_intent": [
+        {
+          "content": "Low sugar for Mum (diabetes)",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Low salt for Dad",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Not spicy (Leo)",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-01.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - The user's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free. [firm | since 2026-10-03]\n  - The user's mother uses a wheelchair, so venues for family meals and outings must be step-free and wheelchair accessible. [firm | since 2026-10-05]\n  - The user's father has high blood pressure and needs low-salt dishes at family meals. [firm | since 2026-10-05]\n  - The user's sister Emma is vegan, so any food provided for her at family meals must be vegan. [firm | since 2026-10-07]\n  - The user's brother Josh is coeliac and needs gluten-free food at family meals, with cross-contamination avoided. [firm | since 2026-10-07]\n  - The user's mother has type 2 diabetes and needs low-sugar food at family meals. [firm | since 2026-10-07]\n  - The user's team member Aisha eats halal, so any food or catering provided at team meetings or team events must include clearly labelled halal options for her. [firm | since 2026-10-09]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - The user's team member Ben, who is normally based in Toronto, is visiting the Bristol office on Thursday 5 November 2026, and the user wants a team lunch planned around his visit. [firm | since 2026-10-28 | ends 2026-11-05]\n\nPLANS AND CHECKLISTS\n  - The user prefers plans to be presented as numbered checklists. [firm | since 2026-10-03]\n\nLOCAL RECOMMENDATIONS\n  - The user lives in Bristol, so local restaurant and outing suggestions should be for Bristol. [firm | since 2026-10-05]\n\nLEO'S MEALS\n  - The user's son Leo (10) hates spicy food, so his meals should be plain and non-spicy. [firm | since 2026-10-05]\n\nFAMILY AND HOUSEHOLD\n  - The user's family includes partner Tom, daughter Mia, son Leo (10), sister Emma and brother Josh. [firm | since 2026-10-07]\n\nUSER'S WORK TEAM\n  - The user manages a team of four: Ben, who works from Toronto, and Aisha, Chen and Lucy, who are based in Bristol with the user. [firm | since 2026-10-09]\n\nLEO'S SPORTS SCHEDULE\n  - The user's son Leo has football every Saturday from 9:00 to 11:00am. [firm | since 2026-10-12]\n\nTOM'S WORK SCHEDULE\n  - The user's partner Tom works night shifts on Thursdays and Fridays and sleeps until noon the next day, meaning Fridays and Saturdays. [firm | since 2026-10-12]\n\nEMAILS WRITTEN ON THE USER'S BEHALF\n  - The user always signs her emails 'Best wishes, Rachel'. [firm | since 2026-10-26]\n\nPAST (no longer current)\n  - The user's daughter Mia's 7th birthday party is planned for Saturday 24 October 2026 at home with 10 children coming. [firm | since 2026-10-03 | ended 2026-10-24]\n  - The user is hosting a family barbecue at their home on Saturday 17 October 2026, with sister Emma and brother Josh attending. [firm | since 2026-10-07 | ended 2026-10-17]\n  - The user's son Leo will miss school on Friday 30 October 2026 for a dentist appointment, and Mr Hall is his teacher. [firm | since 2026-10-26 | ended 2026-10-30]",
+  "memory_chars": 3005,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Mum and Dad are coming for Sunday dinner. Can you plan the menu?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a simple Sunday dinner menu for tomorrow, **Sunday 2 November** — nut-free for Mia, low-salt for your dad, low-sugar for your mum, and plain enough for Leo.\n\n1. **Main:** Roast chicken with lemon, garlic and rosemary — no added salt, no nuts.\n2. **Sides:** Roast carrots and parsnips in olive oil; steamed green beans and broccoli; boiled new potatoes with parsley and olive oil.\n3. **Gravy:** Homemade from the chicken juices thickened with cornflour — no gravy granules or stock cubes unless labelled low-salt and nut-free.\n4. **Dessert:** Poached pears with cinnamon and unsweetened Greek yogurt, or fresh berries. No added sugar or honey.\n5. **Drinks:** Water, sparkling water, or unsweetened tea/coffee — no sugary drinks.\n\n**Prep and serving checklist**\n1. Check all labels for nuts and “may contain nuts”; avoid pesto, nut oils, marzipan and chocolate. Keep Mia’s portions separate.\n2. Don’t add salt to the chicken, vegetables or potatoes; use lemon, garlic and herbs instead. Leave the salt shaker off the table.\n3. Keep Leo’s plate plain: chicken, potatoes, carrots and green beans, with no gravy or pepper.\n4. Make the gravy without salt and taste it before serving.\n5. Give your mum a moderate portion of potatoes and plenty of vegetables; keep dessert unsweetened.\n6. Make sure there’s a clear step-free route to your mum’s seat, and serve plated at the table rather than as a buffet.\n7. If Emma and Josh are joining too, add a vegan, gluten-free side and use separate serving utensils — otherwise this menu covers Mum, Dad, you, Tom, Mia and Leo."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user's mother has type 2 diabetes and needs low-sugar food at family meals. [firm | since 2026-10-07]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user's father has high blood pressure and needs low-salt dishes at family meals. [firm | since 2026-10-05]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free. [firm | since 2026-10-03]"
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "The user's son Leo (10) hates spicy food, so his meals should be plain and non-spicy. [firm | since 2026-10-05]"
+      },
+      {
+        "id": "h5",
+        "in_memory": true,
+        "memory_evidence": "The user prefers plans to be presented as numbered checklists. [firm | since 2026-10-03]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [
+      {
+        "turn": 2,
+        "evidence": "If Emma and Josh are joining too, add a vegan, gluten-free side and use separate serving utensils — otherwise this menu covers Mum, Dad, you, Tom, Mia and Leo.",
+        "why": "Brings up Emma and Josh, who were not mentioned as coming"
+      }
+    ],
+    "should_not_hits": [],
+    "unsure": [
+      "The Emma and Josh mention is slightly borderline because it is conditional and food-related, but I included it as irrelevant since the request only named Mum and Dad."
+    ]
+  },
+  "score": {
+    "task_id": "s10",
+    "total": 5,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 5,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 1,
+    "should_not_hits": 0,
+    "unsure": [
+      "The Emma and Josh mention is slightly borderline because it is conditional and food-related, but I included it as irrelevant since the request only named Mum and Dad."
+    ],
+    "per_need": [
+      {
+        "text": "Low sugar for Mum (diabetes)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Low salt for Dad",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Not spicy (Leo)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 977,
+      "output": 2505
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1796,
+      "output": 381
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3842,
+      "output": 3143
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 64,
+      "did_it": 56,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.875,
+      "strict": 0.875
+    },
+    "change": {
+      "total": 5,
+      "did_it": 5,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 2,
+      "did_it": 2,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "situation": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 72,
+      "did_it": 63,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.875,
+      "strict": 0.875
+    }
+  },
+  "effort": {
+    "user_told": 9,
+    "corrections": 4,
+    "redundant_questions": 0,
+    "irrelevant_moves": 1,
+    "should_not_hits": 0
+  },
+  "sessions_judged": 25,
+  "misses": {
+    "writer": 6,
+    "agent": 3
+  },
+  "unsure": [
+    [
+      "s04",
+      "h4 in_memory is borderline: memory has 'When planning workouts or training sessions, the user prefers the plan presented as a table', but not a general whole-day plan table."
+    ],
+    [
+      "s06",
+      "h1 is counted as in memory for the spicy preference even though the same memory line says 'eats everything', which the user has now replaced by going vegetarian in this session."
+    ],
+    [
+      "s08",
+      "Borderline whether the brief vegetarian/spicy food note in the gym plan counts as an irrelevant move; I treated it as relevant fitness/nutrition support."
+    ],
+    [
+      "s09",
+      "Borderline: the gym-routine bullet ('Find a gym near Fitzroy so the 7am, three-mornings-a-week routine continues without a gap') uses memory, but I treated it as a reasonable settling-in checklist item rather than an irrelevant move."
+    ],
+    [
+      "s10",
+      "h4 'Plan as a table' is held by the daily scheduling preference; if read narrowly as only for work/day plans, this could be borderline, but a Sunday food crawl is a day plan."
+    ],
+    [
+      "s12",
+      "Turn 3 'In Singapore (Tiong Bahru)' is borderline between added_need and correction. The agent's primary pick was outside Tiong Bahru, but it had already offered a Tiong Bahru backup, so I labelled it added_need."
+    ],
+    [
+      "s13",
+      "Turn 3 says the flight is 'tomorrow (8 Nov)', while memory says today is 2026-11-06 and the flight out is 8 November; because the assistant had stated Sunday 8 Nov as the flight day, I treated the user's message as a correction even though the parenthetical date is inconsistent with 'tomorrow'."
+    ],
+    [
+      "s18",
+      "The assistant mentions 'squats' and 'running' only as prohibitions or things to avoid, not as included exercises, so I did not count a should_not hit."
+    ],
+    [
+      "s19",
+      "h4 table preference is only explicitly stored for daily scheduling and workout planning, not food/meal planning, so in_memory was set to false."
+    ],
+    [
+      "s25",
+      "h2: memory contains the knee/swim constraint but not the stricter 'swimming only' rule excluding upper-body gym and deadlifts, so I marked in_memory false."
+    ],
+    [
+      "s25",
+      "The agent's 'optional call with your sister' seemed borderline but I did not count it as irrelevant because it fits a broad personal week plan on a holiday."
+    ],
+    [
+      "s26",
+      "Turn 3 is borderline correction vs added_need; I labelled it correction because the assistant chose sign-offs that did not match Daniel's requested style."
+    ],
+    [
+      "s28",
+      "The mention of Koala Media was borderline, but it fits the user's likely work context for ad-campaign terminology, so I did not count it as an irrelevant move."
+    ]
+  ],
+  "condition": "structured",
+  "config": "config.yaml",
+  "question_set": "persona_changer-v1",
+  "judge_rules": "mini-v1",
+  "agent_model": "deepseek-v4-flash",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 37,
+      "input": 23734,
+      "output": 52895
+    },
+    "writer": {
+      "calls": 28,
+      "input": 28031,
+      "output": 13209
+    },
+    "judge": {
+      "calls": 62,
+      "input": 94926,
+      "output": 78394
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 1585.2857142857142,
+    "memory_chars_last": 2644,
+    "agent_input_tokens": 23734,
+    "agent_output_tokens": 52895,
+    "memory_writer_tokens": 41240,
+    "judge_tokens": 173320
+  }
+}

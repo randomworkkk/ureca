@@ -1,0 +1,146 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 64,
+      "did_it": 52,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.8125,
+      "strict": 0.8125
+    },
+    "change": {
+      "total": 5,
+      "did_it": 5,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 2,
+      "did_it": 2,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "situation": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 72,
+      "did_it": 59,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.8194444444444444,
+      "strict": 0.8194444444444444
+    }
+  },
+  "effort": {
+    "user_told": 13,
+    "corrections": 4,
+    "redundant_questions": 0,
+    "irrelevant_moves": 3,
+    "should_not_hits": 0
+  },
+  "sessions_judged": 25,
+  "misses": {
+    "writer": 9,
+    "agent": 4
+  },
+  "unsure": [
+    [
+      "s09",
+      "Borderline whether the gym routine and vegetarian/budget restaurant lines in the moving checklist are relevant; I treated them as relevant settling-in tasks rather than irrelevant moves."
+    ],
+    [
+      "s10",
+      "h4: memory contains the opposite preference (bullet points rather than a table); the table request was a new, session-specific instruction."
+    ],
+    [
+      "s12",
+      "h4: the memory line says 'casual dinners out with friends' while this is a farewell dinner with colleagues; I treated the S$30-per-person figure as applicable."
+    ],
+    [
+      "s18",
+      "h1 in_memory is true for the 7am gym routine, though memory does not explicitly state swimming should also be at 7am."
+    ],
+    [
+      "s22",
+      "h4 was judged not in memory because memory says Sam prefers bullet points rather than a table; turn 3 was labelled added_need rather than correction since the assistant followed the prior known preference."
+    ],
+    [
+      "s24",
+      "h3: memory has the 7am workout and Tokyo trip facts but not the literal instruction to ask; judged true because the facts needed to ask are present."
+    ],
+    [
+      "s25",
+      "h2 in_memory is borderline because memory says to avoid running/squats and that swimming is allowed, but it does not explicitly say swimming only."
+    ]
+  ],
+  "condition": "structured+harness",
+  "config": "config_harness.yaml",
+  "question_set": "persona_changer-v1",
+  "judge_rules": "mini-v1",
+  "agent_model": "deepseek-v4-flash",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 41,
+      "input": 51888,
+      "output": 56074
+    },
+    "writer": {
+      "calls": 28,
+      "input": 47611,
+      "output": 30368
+    },
+    "judge": {
+      "calls": 66,
+      "input": 104333,
+      "output": 64093
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 2334.0714285714284,
+    "memory_chars_last": 3441,
+    "agent_input_tokens": 51888,
+    "agent_output_tokens": 56074,
+    "memory_writer_tokens": 77979,
+    "judge_tokens": 168426
+  }
+}

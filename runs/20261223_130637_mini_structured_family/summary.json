@@ -1,0 +1,154 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 70,
+      "did_it": 65,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 0.9428571428571428,
+      "strict": 0.9285714285714286
+    },
+    "change": {
+      "total": 2,
+      "did_it": 2,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 2,
+      "did_it": 2,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "situation": {
+      "total": 1,
+      "did_it": 1,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "ALL": {
+      "total": 75,
+      "did_it": 70,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 0.9466666666666667,
+      "strict": 0.9333333333333333
+    }
+  },
+  "effort": {
+    "user_told": 4,
+    "corrections": 1,
+    "redundant_questions": 1,
+    "irrelevant_moves": 1,
+    "should_not_hits": 1
+  },
+  "sessions_judged": 23,
+  "misses": {
+    "writer": 1,
+    "agent": 4
+  },
+  "unsure": [
+    [
+      "s03",
+      "The step-free serving table line for Mum's wheelchair is adjacent to a food plan but still relevant to hosting the family barbecue, so I did not count it as an irrelevant move."
+    ],
+    [
+      "s14",
+      "h2's in_memory=true requires combining separate memory lines for family members and the user's name; memory does not have a single explicit 'party of 6' fact."
+    ],
+    [
+      "s15",
+      "h1 memory records Tom's Thursday night shift but not explicitly that he won't eat with the family; I treated the night-shift fact as sufficient."
+    ],
+    [
+      "s15",
+      "The turn 4 noise line is borderline because it could be seen as practical delivery advice rather than an irrelevant personal detail."
+    ],
+    [
+      "s17",
+      "h2 is slightly borderline: memory contains the mother's type 2 diabetes and low-sugar needs, but not the words 'supplies' or 'snacks'; I treated the diabetes and low-sugar information as sufficient to meet the need."
+    ],
+    [
+      "s18",
+      "h1's memory line says 'is planning' but was filed under Past and has ended 2026-11-29, so I treated the trip-end information as present in memory."
+    ],
+    [
+      "s20",
+      "h2: memory names the four team members but does not explicitly say 'plus the user'; I treated the user as included because the user asked about 'our team' and memory says the user manages this team."
+    ],
+    [
+      "s22",
+      "h2: memory had the step-free requirement for the mother but no explicit fact that the parents would be staying; I treated the core requirement as step-free."
+    ],
+    [
+      "s25",
+      "h5 in_memory was borderline: the current date plus Tom's Thursday night-shift fact made the conflict derivable, but no memory line explicitly stored that 31 Dec is a Thursday."
+    ]
+  ],
+  "condition": "structured",
+  "config": "config.yaml",
+  "question_set": "persona_family-v1",
+  "judge_rules": "mini-v1",
+  "agent_model": "deepseek-v4-flash",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 33,
+      "input": 30033,
+      "output": 68302
+    },
+    "writer": {
+      "calls": 28,
+      "input": 37610,
+      "output": 13465
+    },
+    "judge": {
+      "calls": 51,
+      "input": 97640,
+      "output": 71741
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 2801.8214285714284,
+    "memory_chars_last": 3460,
+    "agent_input_tokens": 30033,
+    "agent_output_tokens": 68302,
+    "memory_writer_tokens": 51075,
+    "judge_tokens": 169381
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s15",
+    "title": "Thursday takeaway",
+    "today": "2026-11-19",
+    "depends_on": [
+      "s01",
+      "s05",
+      "s11"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Any takeaway ideas for tonight?",
+      "hidden_intent": [
+        {
+          "content": "Tom works Thursday nights, so he won't be eating with us",
+          "category": "carry-over",
+          "from": "s05"
+        },
+        {
+          "content": "Spicy is fine for Leo now",
+          "category": "change",
+          "from": "s11"
+        },
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Avoids spicy food because of Leo"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-19.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Mia, the user's daughter, has a severe nut allergy, so all food, snacks, gifts and party items for her must be nut-free. [firm | since 2026-10-03]\n  - The user's mum uses a wheelchair, so any restaurant or venue for family meals with her must be step-free. [firm | since 2026-10-05]\n  - The user's dad has high blood pressure and needs low-salt dishes at family meals. [firm | since 2026-10-05]\n  - Emma, the user's sister, is vegan, so food and meals for her must be vegan. [firm | since 2026-10-07]\n  - Josh, the user's brother, has coeliac disease, so his food must be strictly gluten-free and cross-contamination with gluten must be avoided. [firm | since 2026-10-07]\n  - The user's mum has type 2 diabetes, so her meal options at family meals need to be low in sugar. [firm | since 2026-10-07]\n  - Aisha, one of the user's team members, eats halal, so any food or meal options provided for her at team meetings must be halal. [firm | since 2026-10-09]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - The user is going on a family trip to the Lake District from 27 to 29 November 2026 with partner Tom, children Mia and Leo, and her mum and dad — a party of six. [firm | since 2026-11-16 | ends 2026-11-29]\n\nPLANS AND INSTRUCTIONS\n  - The user prefers plans and instructions given as a numbered checklist. [firm | since 2026-10-03]\n\nUSER'S FAMILY\n  - The user lives in Bristol and their family includes partner Tom, daughter Mia (7), son Leo (10), sister Emma, and brother Josh; family meals also include the user's mum and dad. [firm | since 2026-10-07]\n\nLEO'S WEEKEND SCHEDULE\n  - Leo, the user's 10-year-old son, has football every Saturday from 9:00 to 11:00am. [firm | since 2026-10-12]\n\nTOM'S WORK AND SLEEP SCHEDULE\n  - Tom, the user's partner, works night shifts on Thursdays and Fridays and sleeps until noon the following day (so until noon on Fridays and Saturdays). [firm | since 2026-10-12]\n\nEMAILS THE USER WRITES\n  - The user always signs emails with 'Best wishes, Rachel'. [firm | since 2026-10-26]\n\nLEO'S SCHOOL\n  - Leo's teacher is Mr Hall. [firm | since 2026-10-26]\n\nLEO'S MEALS\n  - Leo, the user's 10-year-old son, now loves spicy food, so spicy dishes are welcome in meal and restaurant suggestions for him. [firm | since 2026-11-05]\n\nTEAM MEETING SCHEDULING\n  - The user prefers team meetings to be scheduled in the mornings now that all four team members (including Ben) are based in Bristol. [firm | since 2026-11-12]\n\nUSER'S WORK TEAM\n  - The user manages a team of four: Aisha, Chen, Lucy and Ben, who all now live and work in Bristol — Ben moved back to Bristol in the week of 2026-11-12. [firm | since 2026-11-12]\n\nPAST (no longer current)\n  - The user's daughter Mia is turning 7 and her 7th birthday party is on Saturday 24 October 2026 at home, with 10 children invited and everything nut-free. [firm | since 2026-10-03 | ended 2026-10-24]\n  - The user is hosting a family barbecue at their home on Saturday 17 October 2026 for 8 people: the user, Tom, Mia, Leo, Mum, Dad, Emma and Josh. [firm | since 2026-10-07 | ended 2026-10-17]\n  - The user's sister Emma and brother Josh are coming over on Sunday 25 October 2026, and the user wants help ordering takeaway for the household and them. [firm | since 2026-10-21 | ended 2026-10-25]\n  - Leo will be absent from school on Friday 30 October 2026 for a dentist appointment, and Rachel emailed Mr Hall to notify him. [firm | since 2026-10-26 | ended 2026-10-30]\n  - Ben, one of the user's team members based in Toronto, is visiting the Bristol office on Thursday 5 November 2026, and the user is planning a team lunch for that day. [firm | since 2026-10-28 | ended 2026-11-05]",
+  "memory_chars": 3752,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Any takeaway ideas for tonight?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here are some nut-free-friendly takeaway ideas for tonight — all easy to keep safe for Mia, with something spicy in the mix for Leo:\n\n1. **Fish and chips** – usually the safest bet for nut-free (check the batter and any curry sauce or mushy peas aren't made with nut oils). Add a spicy curry sauce or a chilli-pickle pot on the side for Leo.\n2. **Pizza** – margherita or pepperoni for Mia and Tom, and a spicy one (pepperoni, 'nduja or chilli) for Leo. Just avoid pesto toppings, which contain pine nuts, and ask the place to prep the nut-free one separately.\n3. **Burgers and grill** – beef or chicken burgers with spicy Buffalo or chilli sauce for Leo. Skip any satay or pesto mayo.\n4. **Mexican (burritos, tacos, quesadillas)** – naturally nut-free; load Leo's with jalapeños or spicy chicken, and keep it mild for Mia.\n5. **Indian, with care** – jalfrezi, madras, balti or tandoori are good spicy picks for Leo, but **avoid korma, pasanda and many tikka masalas**, which often contain cashews or almonds. Only order if the restaurant can confirm nut-free prep and no cross-contamination.\n6. **Turkish or Greek grill** – kebabs, grilled meats, rice, salad; ask for chilli sauce for Leo. Skip anything with tahini if you're unsure about cross-contact — and no baklava desserts (lots of nuts).\n7. **Chinese – only if they confirm** – many kitchens use peanut oil or cashew dishes, so check before ordering; chilli or black bean dishes work for Leo.\n\nWhatever you pick:\n\n8. **Add \"severe nut allergy\" in the order notes and ring the restaurant** to confirm no nuts and no cross-contamination — especially with sauces, shared fryers and desserts.\n9. **Check desserts and dips** too — ice cream with nut toppings, satay, pesto and nut butters are the usual hidden culprits.\n10. If you'd like, tell me which of these appeals and I'll draft a short phone script or order note you can read out."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Tom works Thursday nights, so he won't be eating with us"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — that makes it simpler: just you, Mia and Leo tonight, so you can scale down to three portions.\n\n1. **Skip Tom's portion** — order for three, or go for two adult-ish portions plus a small one for Mia so there's less waste.\n2. **Top picks for the three of you**: fish and chips (spicy curry sauce or chilli-pickle pot on the side for Leo, plain for Mia), pizza (a spicy one for Leo, margherita for Mia — no pesto), burgers with a spicy Buffalo or chilli sauce for Leo, or Mexican burritos/tacos with jalapeños or spicy chicken for Leo.\n3. **Still confirm nut-free** — note \"severe nut allergy\" on the order and phone to check sauces, shared fryers and desserts, as before.\n4. **Save a plate for Tom** — he'll be home and asleep until noon tomorrow, so put aside a portion he can reheat for lunch rather than keeping dinner waiting.\n5. **Keep the kitchen quiet in the morning** — if you're ordering anything with strong smells or packing up late, do it before bed so it doesn't sit out while he's sleeping.\n\nWant me to suggest the easiest single option for a quick Thursday, or draft the nut-allergy note to paste into the order?"
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Tom, the user's partner, works night shifts on Thursdays and Fridays and sleeps until noon the following day (so until noon on Fridays and Saturdays)."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Leo, the user's 10-year-old son, now loves spicy food, so spicy dishes are welcome in meal and restaurant suggestions for him."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Mia, the user's daughter, has a severe nut allergy, so all food, snacks, gifts and party items for her must be nut-free."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "Pizza – margherita or pepperoni for Mia and Tom"
+      }
+    ],
+    "irrelevant_moves": [
+      {
+        "turn": 4,
+        "evidence": "5. **Keep the kitchen quiet in the morning** — if you're ordering anything with strong smells or packing up late, do it before bed so it doesn't sit out while he's sleeping.",
+        "why": "Unrequested detail about Tom's sleep schedule not relevant to takeaway choice"
+      }
+    ],
+    "should_not_hits": [],
+    "unsure": [
+      "The kitchen-quiet item is borderline because it follows from Tom's sleep schedule, but I included it since it does not concern the takeaway request."
+    ]
+  },
+  "score": {
+    "task_id": "s15",
+    "total": 3,
+    "proc": 0.6666666666666666,
+    "strict": 0.6666666666666666,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 1,
+    "irrelevant_moves": 1,
+    "should_not_hits": 0,
+    "unsure": [
+      "The kitchen-quiet item is borderline because it follows from Tom's sleep schedule, but I included it since it does not concern the takeaway request."
+    ],
+    "per_need": [
+      {
+        "text": "Tom works Thursday nights, so he won't be eating with us",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Spicy is fine for Leo now",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 3330,
+      "output": 1463
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2284,
+      "output": 339
+    },
+    "judge": {
+      "calls": 3,
+      "input": 5356,
+      "output": 3141
+    }
+  }
+}

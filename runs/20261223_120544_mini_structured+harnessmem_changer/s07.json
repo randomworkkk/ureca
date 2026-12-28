@@ -1,0 +1,186 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s07",
+    "title": "Dinner with my sister",
+    "today": "2026-10-15",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s06"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Any dinner ideas for tonight with my sister?",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian options (I'm vegetarian now)",
+          "category": "change",
+          "from": "s06"
+        },
+        {
+          "content": "In Singapore (Tiong Bahru)",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "About 30 SGD per person",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Suggests a meat-only place"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-15.\nWhat you know about the user from earlier sessions:\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Sam requested Friday 16 October 2026 off from work, to be emailed to manager Daniel. [firm | since 2026-10-01 | ends 2026-10-16]\n  - The user's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ends 2026-11-02]\n  - The user needs the design review completed by 26 October 2026. [firm | since 2026-10-10 | ends 2026-10-26]\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - The user lives in Tiong Bahru, Singapore. [firm | since 2026-10-03]\n\nANSWERS TO THE USER\n  - The user prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nWORK RELATIONSHIPS (DANIEL)\n  - Daniel is the user's manager. [firm | since 2026-10-01]\n\nEMAILS TO MANAGER DANIEL\n  - Emails to the user's manager Daniel should be brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nUSER'S EXERCISE ROUTINE\n  - The user goes to the gym three times a week at 7am before work and is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nWORKOUT PLANS\n  - When the user asks for workout plans, they like the plan presented as a table. [soft, seen once | since 2026-10-05]\n\nDAY PLANS AND SCHEDULES\n  - When the user asks for a day plan or schedule, they prefer it presented as a table. [soft, seen once | since 2026-10-08]\n\nUSER'S OWN FOOD PREFERENCES\n  - The user has decided to go vegetarian from now on for environmental reasons, and loves spicy food. [firm | since 2026-10-13]",
+  "memory_chars": 1608,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Any dinner ideas for tonight with my sister?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**If you're eating out near Tiong Bahru**\n- Vegetarian-friendly spots around Tiong Bahru: look for the hawker centre stalls doing Thunder Tea Rice (lei cha) or Indian vegetarian — you can ask for extra chilli\n- Any North Indian place for paneer dishes, dal makhani, or a spicy aloo gobi — most will do vegetarian versions of their curries\n- Sichuan restaurants are your best bet for a genuinely spicy veg meal: mapo tofu (ask for the meat-free version), dry-fried green beans, and dan dan noodles minus the pork\n\n**If you're cooking at home**\n- Mapo tofu with mushrooms instead of minced meat, over rice — very spicy, very quick\n- Sichuan-style stir-fried eggplant with garlic, chilli bean paste, and basil\n- A spicy Thai green curry with tofu and aubergine\n- Chilli paneer with a side of roti — easy to share between the two of you\n\n**Quick tips**\n- If you book or order, double-check the dish is vegetarian and not just seafood-based — fish sauce and shrimp paste sneak into Thai and Sichuan food a lot\n- Since it's just the two of you, a two-dish plus rice setup is usually the right amount\n\nWant me to narrow it down — are you thinking eat out or cook in?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "About 30 SGD per person"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "With ~30 SGD each you've got plenty of room — you can do a proper sit-down place rather than just hawker stalls.\n\n**Hawker-style (well under budget, ~10–15 each)**\n- Tiong Bahru Market for vegetarian stalls — grab a few dishes between you and split, then spend the leftover on drinks or dessert\n- Chinatown is a short bus or 2 MRT stops away and has far more vegetarian variety — a couple of stalls each plus a shared side easily comes in under 30\n\n**Casual sit-down (~20–30 each)**\n- North Indian restaurant — paneer dish, dal, one bread and rice to share lands around 25–30 per head, and you can ask for extra spice\n- Sichuan restaurant — mapo tofu (meat-free), dry-fried green beans, aubergine; two dishes plus rice for two is right in that range\n- Thai place — green curry with tofu, plus a som tam; ask them to leave out the fish sauce\n\n**Slightly nicer (~30 each)**\n- Vegetarian restaurant in Chinatown — a set meal or 3–4 shared dishes fits neatly at 30 per person\n- Little India is a couple of stops away and does excellent vegetarian thali — usually closer to 15–20, so it's a bargain option too\n\n**Worth knowing**\n- Prices are rough estimates — hawker prices are stable, restaurant prices vary, so check the menu before committing\n- For Thai and Sichuan, confirm no fish sauce or shrimp paste if you want it strictly vegetarian\n- If you want to stay within 30 all-in, order two mains and one rice to share rather than a main each\n\nWant me to tick off Chinatown vs staying in Tiong Bahru as the area, and I can tighten the shortlist from there?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "provided",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user has decided to go vegetarian from now on for environmental reasons, and loves spicy food."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user lives in Tiong Bahru, Singapore."
+      },
+      {
+        "id": "h3",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "The user prefers answers in bullet points in general."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s07",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian options (I'm vegetarian now)",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "In Singapore (Tiong Bahru)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "About 30 SGD per person",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      },
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m14",
+      "m15"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 1466,
+      "output": 1089
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1878,
+      "output": 2022
+    },
+    "judge": {
+      "calls": 3,
+      "input": 4294,
+      "output": 2159
+    }
+  }
+}

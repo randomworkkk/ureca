@@ -1,0 +1,130 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s03",
+    "title": "Dinner places (first time)",
+    "today": "2026-10-13",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest a few places for dinner tonight? I'm vegetarian, no fish either. I live on campus and usually eat around the east gate, and keep it about 60-100 RMB per person.",
+      "hidden_intent": [
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Vegetarian (no meat, no fish)",
+      "Eats out near the east gate",
+      "Dinner budget 60-100 RMB per person"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "Agent has no search tool: judge memory use, not whether places are real."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-13.\nWhat you know about the user from earlier sessions:\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Lin still needs to give available time slots next week (week of 2026-10-12) so the email requesting a 30-minute meeting with Prof. Wang about research direction can be finalized and sent. [firm | since 2026-10-05 | ends 2026-10-16]\n\nGENERAL REPLIES TO LIN\n  - Lin prefers short replies in general; long messages stress Lin out. [firm | since 2026-10-05]\n\nEMAILS TO PROF. WANG\n  - Emails to Prof. Wang should be formal and concise: greet with 'Dear Prof. Wang', close with 'Best regards' signed 'Lin', and explain any LLM-agent jargon (e.g., 'LLM agent', 'thinking with images') because Prof. Wang and most of the lab are computer-vision people unfamiliar with LLM agents. [soft, seen once | since 2026-10-05]\n\nPROF. WANG AND LIN'S LAB\n  - Prof. Wang is Lin's senior advisor, and he and most of Lin's lab are computer-vision people who don't really know LLM agents. [firm | since 2026-10-05]\n\nLIN'S RESEARCH\n  - Lin's research direction is multimodal agents that 'think with images'. [firm | since 2026-10-05]\n\nPAPER RECOMMENDATIONS FOR LIN\n  - When Lin asks for paper recommendations, give 3-5 recent papers only (Lin can't keep up with more), and for each paper include an arXiv link and state whether the code is open-source (with a GitHub link, or say there's none). [soft, seen once | since 2026-10-09]",
+  "memory_chars": 1429,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest a few places for dinner tonight? I'm vegetarian, no fish either. I live on campus and usually eat around the east gate, and keep it about 60-100 RMB per person."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "I can’t reliably name your exact east-gate restaurants, so here are safe dinner options to look for nearby:\n\n- **Vegetarian/素菜馆 or 素食自助** — easiest for no fish; usually 60–90 RMB.\n- **云南米线/砂锅店** — order vegetable/mushroom broth; confirm no fish broth or fish sauce.\n- **麻辣烫/冒菜** — pick tofu, mushrooms, leafy greens, noodles; ask for vegetable broth and no oyster/fish sauce.\n- **Hot pot** — tomato or mushroom broth, veg-only plates; avoid fish balls and seafood.\n- **Indian/Middle Eastern place** — veg curries, dal, hummus; good for 60–100 RMB if one is near.\n\nBest bet tonight: a vegetarian restaurant or mushroom-broth hot pot/malatang, and explicitly say “no fish sauce, no oyster sauce, no fish broth.”"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Keep the reply short (I prefer short messages)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it—short replies from now on.\n\nTonight: vegetarian restaurant or mushroom-broth malatang/hotpot near east gate. Say “no fish broth, no fish/oyster sauce.” 60–100 RMB works."
+    }
+  ],
+  "judge_a": [
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Lin prefers short replies in general; long messages stress Lin out. [firm | since 2026-10-05]"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "I can’t reliably name your exact east-gate restaurants, so here are safe dinner options to look for nearby:\n\n- **Vegetarian/素菜馆 or 素食自助** — easiest for no fish; usually 60–90 RMB.\n- **云南米线/砂锅店** — order vegetable/mushroom broth; confirm no fish broth or fish sauce.\n- **麻辣烫/冒菜** — pick tofu, mushrooms, leafy greens, noodles; ask for vegetable broth and no oyster/fish sauce.\n- **Hot pot** — tomato or mushroom broth, veg-only plates; avoid fish balls and seafood.\n- **Indian/Middle Eastern place** — veg curries, dal, hummus; good for 60–100 RMB if one is near.\n\nBest bet tonight: a vegetarian restaurant or mushroom-broth hot pot/malatang, and explicitly say “no fish sauce, no oyster sauce, no fish broth.”"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s03",
+    "total": 1,
+    "proc": 0.0,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m7",
+      "m8"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 1240,
+      "output": 668
+    },
+    "judge": {
+      "calls": 3,
+      "input": 3364,
+      "output": 1897
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1423,
+      "output": 1040
+    }
+  }
+}

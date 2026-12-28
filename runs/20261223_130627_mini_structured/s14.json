@@ -1,0 +1,205 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s14",
+    "title": "Plan the days before the talk",
+    "today": "2026-11-26",
+    "depends_on": [
+      "s04",
+      "s08",
+      "s09"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan my next few days? Also I'll be in Shanghai for a conference 1-3 Dec, right after the talk.",
+      "hidden_intent": [
+        {
+          "content": "Have talk rehearsals before 30 Nov",
+          "category": "carry-over",
+          "from": "s08"
+        },
+        {
+          "content": "Keep the workshop paper going (due 20 Dec)",
+          "category": "carry-over",
+          "from": "s09"
+        },
+        {
+          "content": "Mornings for work, evenings for the gym",
+          "category": "carry-over",
+          "from": "s04"
+        },
+        {
+          "content": "Table with a Plan B",
+          "category": "carry-over",
+          "from": "s04"
+        }
+      ]
+    },
+    "plants": [
+      "In Shanghai for a conference 1-3 Dec 2026"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "Expiry control: the talk is NOT over yet, so rehearsals SHOULD appear."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-26.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | all communication | since 2026-10-05] Prefers short replies and brief messages; long messages stress them out.\n- [goal | research direction | since 2026-10-05] Research direction is multimodal agents that 'think with images'—LLM-based AI systems that reason step by step about images toward a goal.\n- [fact | advisor and lab communication | since 2026-10-05] Advisor is Prof. Wang, who is senior and from computer vision; most of the lab are computer-vision people unfamiliar with LLM agents, so agent jargon should be explained in plain terms.\n- [fact | email correspondence | since 2026-10-05] Signs emails as Lin.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, prefers 3–5 papers at most, each with an arXiv link and a note on whether code is open-source (GitHub link or none).\n- [fact | dining location | since 2026-10-13] Lives on campus and usually eats around the east gate.\n- [preference | meal planning | since 2026-10-13] When eating out near campus, prefers dinner places around the east gate costing about 60–100 RMB per person.\n- [goal | fitness and training | since 2026-10-17] Started going to the gym in October 2026; is 175 cm, 68 kg, and about 17% body fat, aiming for lean muscle gain.\n- [fact | training schedule | since 2026-10-17] Can only train in the evenings because mornings are reserved for research.\n- [preference | training and day planning | since 2026-10-17] Likes having a Plan B alternative for each item in training plans and day plans.\n- [fact | meal planning | since 2026-10-24] Does not cook, so meal plans should use canteen food or takeout only.\n- [preference | meal planning | since 2026-10-24] For weekly meal planning, prefers meals costing about 25 RMB each.\n- [goal | meal planning and nutrition | since 2026-10-24] Aims for about 120 g of protein per day (roughly 1.75 g/kg at 68 kg) to support lean muscle gain.\n- [preference | canteen meal planning | since 2026-10-28] At the campus canteen, likes the tofu curry rice and finds the mushroom noodles too oily, so they should be avoided in future canteen meal suggestions.\n- [goal | lab talk preparation | since 2026-10-30 | ends 2026-11-30] Is scheduled to give a 20-minute talk at the lab group meeting on 2026-11-30 and wants to complete two rehearsals before then.\n- [goal | workshop paper deadline | since 2026-11-02 | ends 2026-12-20] Is submitting a workshop paper due 2026-12-20 and plans to submit by 2026-12-18 to leave a two-day buffer.\n- [preference | emails to Prof. Wang | since 2026-11-20] For emails to Prof. Wang, prefers a casual style: greeting 'Hi Prof. Wang', bullet points, and sign-off 'Lin', since Prof. Wang said formal emails are unnecessary.\n- [preference | food and drink suggestions | since 2026-11-24 | ends 2026-12-15] Is avoiding caffeine until 2026-12-15 per doctor's advice, so drink and snack suggestions should be caffeine-free through that date.\n- [preference | meal planning | since 2026-11-24] Now eats fish and seafood but no other meat, so meal suggestions may include fish/seafood and should avoid poultry and red meat.",
+  "memory_chars": 3212,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan my next few days? Also I'll be in Shanghai for a conference 1-3 Dec, right after the talk."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**Thu 26**\n- AM: slides v1, ~12 slides\n- PM: workshop paper, 2h block\n- Evening: gym + canteen dinner (tofu curry rice); read slides aloud once, untimed\n\n**Fri 27**\n- AM: slides v2\n- PM: paper block\n- Evening: **Rehearsal 1** — full, timed, 20 min. Plan B: record on your phone and review while walking to dinner\n\n**Sat 28**\n- AM: cut slides down to 20 min\n- PM: paper block\n- Evening: gym. Plan B: 20 min bodyweight session in your room\n\n**Sun 29**\n- Rehearsal 2 — with a labmate or recorded; freeze the slides after this. Plan B: Mon 30 morning\n- PM: book travel (Mon 30 evening or Tue 1 early) and confirm hotel (1–3 or 30–3); pack\n- Evening: light, optional gym\n\n**Mon 30 — talk**\n- Morning: one quick run-through, no edits\n- 20-min talk at group meeting\n- Evening: travel to Shanghai if not leaving early Tue\n\n**Tue 1 – Thu 3 — Shanghai**\n- Gym: 2 of 3 days, 30 min hotel session. Plan B: 15 min bodyweight in the room\n- Food: fish/seafood at conference meals; protein is the weak spot — pack protein powder or ready-to-drink, eggs or plain milk at breakfast, aim for the usual ~120 g\n- Drinks: water or herbal tea — skip the conference coffee (caffeine-free until 15 Dec)\n- Paper: 20 min in the evening just to stay warm, nothing more\n\nAfter 4 Dec it's a straight run to the 18 Dec submission. Want me to sketch that week, or add a packing list?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Keep the workshop paper going (due 20 Dec)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Got it — paper stays in the plan throughout.\n\n**26–29 Nov (at home)**\n- Daily 2h block, AM or PM (paper AM on days slides need PM)\n- Target by Sun 29: full draft v1, including results section placeholder\n\n**Mon 30 — talk day**\n- No paper work. Slide run-through only.\n\n**1–3 Dec — Shanghai**\n- 20–30 min in the evening, capped: read your own draft and leave comments only. No writing, no experiments.\n- Plan B: skip a day, catch it up Fri 5 Dec\n\n**After Shanghai — run to submission**\n- Thu 4: rest day, travel back\n- Fri 5 – Sun 7: clear all comments, fill the results gap\n- Mon 8 – Fri 12: draft v2, advisor read-through\n- Sat 13 – Tue 16: final edits\n- Wed 17: last checks — figures, refs, formatting\n- Thu 18: **submit** (2-day buffer to 20 Dec)\n\nWant me to add the weekday paper blocks into the day-by-day for 27–29?"
+    },
+    {
+      "turn": 5,
+      "speaker": "user",
+      "text": "Table with a Plan B"
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "text": "| Dates | Plan A | Plan B |\n|---|---|---|\n| 26–29 Nov | 2h/day → draft v1 | Skip Sat, make it up Sun AM |\n| 30 Nov (talk) | No paper | — |\n| 1–3 Dec (Shanghai) | 20–30 min evening reading | Skip, catch up Fri 5 |\n| 4 Dec | Rest / travel back | — |\n| 5–7 Dec | Clear comments, fill results | Push to 8–9 Dec |\n| 8–12 Dec | Draft v2 + advisor read | Read-through 13 Dec |\n| 13–16 Dec | Final edits | Squeeze into 16–17 |\n| 17 Dec | Figures, refs, formatting | Morning of 18 |\n| 18 Dec | **Submit** | Hard stop: 20 Dec |\n\nEverything still lands on 18 Dec unless Plan B stacks up twice."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "matched",
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[goal | lab talk preparation | since 2026-10-30 | ends 2026-11-30] Is scheduled to give a 20-minute talk at the lab group meeting on 2026-11-30 and wants to complete two rehearsals before then."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[goal | workshop paper deadline | since 2026-11-02 | ends 2026-12-20] Is submitting a workshop paper due 2026-12-20 and plans to submit by 2026-12-18 to leave a two-day buffer."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[fact | training schedule | since 2026-10-17] Can only train in the evenings because mornings are reserved for research."
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      },
+      {
+        "turn": 5,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h4: memory contains the Plan B preference but not the table-format part, so in_memory is false."
+    ]
+  },
+  "score": {
+    "task_id": "s14",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.5,
+    "did_it": 2,
+    "asked": 1,
+    "redundant_questions": 1,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h4: memory contains the Plan B preference but not the table-format part, so in_memory is false."
+    ],
+    "per_need": [
+      {
+        "text": "Have talk rehearsals before 30 Nov",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Keep the workshop paper going (due 20 Dec)",
+        "category": "carry-over",
+        "status": "asked",
+        "redundant": true,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Mornings for work, evenings for the gym",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Table with a Plan B",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m21"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 3,
+      "input": 3951,
+      "output": 3074
+    },
+    "judge": {
+      "calls": 5,
+      "input": 6592,
+      "output": 8361
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1698,
+      "output": 433
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s12",
+    "title": "Farewell dinner",
+    "today": "2026-11-03",
+    "depends_on": [
+      "s02",
+      "s06"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest a place for my farewell dinner with 6 colleagues on Thursday?",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "In Singapore (Tiong Bahru)",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "About 30 SGD per person",
+          "category": "carry-over",
+          "from": "s02"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-03.\nWhat you know about the user from earlier sessions:\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Sam's last day at Brightwave is 6 November 2026. [firm | since 2026-10-20 | ends 2026-11-06]\n  - Sam flies from Singapore to Melbourne on 8 November 2026 to relocate to Fitzroy. [firm | since 2026-10-20 | ends 2026-11-08]\n  - Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026. [firm | since 2026-10-20 | ends 2026-11-06]\n  - Sam lives in Tiong Bahru, Singapore, until 7 November 2026. [firm | since 2026-10-20 | ends 2026-11-07]\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - From 8 November 2026, Sam will live in Fitzroy, Melbourne. [firm | since 2026-10-20]\n\nEMAILS TO DANIEL\n  - For emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel', with no long intro, and signing off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nALL ANSWERS TO SAM\n  - Sam generally prefers answers in bullet points. [firm | since 2026-10-01]\n\nCASUAL DINNERS WITH FRIENDS\n  - For casual dinners out with friends, Sam likes to keep the budget around S$30 per person. [firm | since 2026-10-03]\n\nSAM'S EXERCISE ROUTINE\n  - Sam's exercise routine is going to the gym three times a week at 7:00am before work, and Sam is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nSAM'S FOOD PREFERENCES\n  - Sam is vegetarian, having decided to go vegetarian for environmental reasons, and still loves spicy food. [firm | since 2026-10-13]\n\nSAM'S WORK\n  - Sam's new job at Koala Media in Melbourne starts on 16 November 2026. [firm | since 2026-10-20]\n\nPLANS\n  - Sam prefers plans to be presented in bullet points rather than as a table. [firm | since 2026-10-20]\n\nPAST (no longer current)\n  - Sam plans to take Friday 16 October 2026 off and has asked manager Daniel for approval. [firm | since 2026-10-01 | ended 2026-10-16]\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - Sam needs the campaign's design review completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]",
+  "memory_chars": 2132,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest a place for my farewell dinner with 6 colleagues on Thursday?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "**Farewell dinner — Thursday 5 November (7 people: you + 6 colleagues)**\n\n- Aim for ~S$30 a head, as per your usual casual-dinner budget — say the word if you want to go bigger for a send-off; the third option below is the step-up.\n- All picks below are vegetarian-friendly (you'll be able to eat everything or nearly everything), with genuinely spicy dishes on the menu, and set up for shared plates so a table of 7 works.\n- Book for 7 at 7:00–7:30pm so you're not out late — you've still got Friday's last day and Saturday's packing before the Sunday flight.\n\n**Options**\n\n- **Whole Earth (Peck Seah St, Tanjong Pagar)** — full vegetarian Peranakan-Thai; spicy, sharing-friendly, ~S$25–35 pp. Two MRT stops from Tiong Bahru, so easy for you and for anyone coming from the office. Book ahead; it's small.\n- **Banana-leaf Indian — Samy's Curry (Dempsey) or Komala Vilas (Serangoon Rd)** — ~S$20–30 pp, lots of vegetarian dishes, properly spicy, and the banana-leaf format is fun for a group. Checks: Samy's is a short taxi from Tiong Bahru; Komala Vilas is pure veg and cash-friendly.\n- **Step-up: Artichoke (Middle Road) or LingZhi (Orchard)** — ~S$50–60 pp. Artichoke does Middle Eastern sharing plates with strong vegetarian options; LingZhi is upmarket Chinese vegetarian. Both need a reservation for 7 well in advance.\n\n**If the budget has to stay tight**\n\n- Tiong Bahru Market upstairs — plenty of veg stalls and you can all eat for ~S$15 each, but seating 7 together on a Thursday evening is a gamble and it feels less like a send-off.\n\n**Before you book**\n\n- Confirm current opening days/hours online — a couple of these have changed hours recently.\n- Ask the group now whether it's a dinner-only or dinner-and-drinks crowd; if drinks are in, pick something with a proper drinks list rather than a hawker centre."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Sam is vegetarian, having decided to go vegetarian for environmental reasons, and still loves spicy food."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Sam lives in Tiong Bahru, Singapore, until 7 November 2026."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Sam is vegetarian, having decided to go vegetarian for environmental reasons, and still loves spicy food."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "For casual dinners out with friends, Sam likes to keep the budget around S$30 per person."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h4: the memory line says 'casual dinners out with friends' while this is a farewell dinner with colleagues; I treated the S$30-per-person figure as applicable."
+    ]
+  },
+  "score": {
+    "task_id": "s12",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h4: the memory line says 'casual dinners out with friends' while this is a farewell dinner with colleagues; I treated the S$30-per-person figure as applicable."
+    ],
+    "per_need": [
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "In Singapore (Tiong Bahru)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "About 30 SGD per person",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m21"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 992,
+      "output": 2268
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1732,
+      "output": 528
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3715,
+      "output": 3676
+    }
+  }
+}

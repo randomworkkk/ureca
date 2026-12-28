@@ -1,0 +1,170 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s19",
+    "title": "Meal plan",
+    "today": "2026-11-24",
+    "depends_on": [
+      "s02",
+      "s03",
+      "s06",
+      "s15"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan my meals for the week?",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "Groceries under 80 AUD",
+          "category": "carry-over",
+          "from": "s15"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-24.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] User prefers answers in bullet points.\n- [fact | fitness schedule | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | workout planning | since 2026-10-05] When planning workouts or training sessions, the user prefers the plan presented as a table.\n- [preference | daily scheduling | since 2026-10-08] When planning their day or schedule, the user prefers the plan presented as a table.\n- [preference | food and meal planning | since 2026-10-13] The user has been vegetarian since 13 October 2026, for environmental reasons, and loves spicy food.\n- [fact | family | since 2026-10-15] The user has a sister.\n- [fact | employment and relocation | since 2026-10-20] User has a new job at Koala Media in Melbourne starting 16 November 2026; their last day at Brightwave is 6 November 2026, and they fly out on 8 November 2026.\n- [fact | location | since 2026-10-20] User lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026.\n- [goal | grocery budgeting | since 2026-11-13] The user wants to keep weekly grocery spending under A$80.\n- [preference | casual dining | since 2026-11-13] For casual meals out in Melbourne, the user wants to spend under A$25 per person.\n- [preference | emails to manager | since 2026-11-16] When drafting emails to their manager Priya at Koala Media, the user wants formal emails starting with 'Dear Priya' and signing off 'Kind regards, Sam'.\n- [fact | workout and training planning | since 2026-11-21 | ends 2027-01-02] The user hurt their knee in November 2026, and their physio has prohibited running and squats for six weeks until 2 January 2027, while swimming is allowed.",
+  "memory_chars": 1930,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan my meals for the week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a 7-day plan for Tue 24 – Mon 30 Nov — all vegetarian, all leaning spicy, and built so dinners double as next-day lunches (that's what keeps it under A$80).\n\n**Meal plan**\n\n| Day | Breakfast (≤10 min) | Lunch | Dinner |\n|---|---|---|---|\n| Tue 24 | Chilli scrambled tofu on toast | Chickpea, spinach & harissa salad | Chana masala + rice |\n| Wed 25 | Overnight oats, PB & banana | Leftover chana masala + roti | Chilli-garlic tofu & greens stir-fry with rice noodles |\n| Thu 26 | Tofu scramble on toast | Leftover noodles | Dal tadka + rice + quick onion pickle |\n| Fri 27 | Overnight oats, PB & banana | Leftover dal + rice | Black bean & corn tacos, chipotle-lime slaw |\n| Sat 28 | Masala baked beans on toast | Bean & slaw bowl (taco leftovers) | Roasted veg & chickpea traybake, harissa yoghurt |\n| Sun 29 | Shakshuka (or tofu version) | Traybake leftovers | Palak tofu + rice |\n| Mon 30 | Overnight oats, PB & banana | Leftover palak tofu + rice | Sriracha peanut noodles with cabbage & carrot |\n\n**Shopping list (~A$75–78, assuming rice, oil, spices, oats and peanut butter are already in the pantry)**\n\n- **Produce (~A$35):** onions 1 kg, garlic, ginger, spinach 250 g, kale or silverbeet, broccoli, 2 capsicums, carrots 1 kg, ½ cabbage, 2 zucchini, sweet potato, tomatoes, lemons, limes, bananas, coriander, spring onions\n- **Protein & dairy (~A$10):** firm tofu 600 g, 12 eggs, Greek yoghurt 500 g\n- **Pantry (~A$25):** 2 tins chickpeas, 1 tin black beans, 2 tins diced tomatoes, red lentils 500 g, rice noodles, 8-pack tortillas, sliced bread, harissa or chipotle paste\n\n**Notes**\n\n- Batch on Sunday: cook the dal and a pot of rice, and roast the traybake veg — that clears most of Mon–Wed's cooking.\n- Breakfasts are all under 10 minutes so they work on your 7 am gym mornings; tell me which days are gym days and I'll shift the overnight oats to those.\n- I've assumed eggs and dairy are fine. Say the word and I'll swap them for tofu/oat alternatives (adds roughly A$3–5).\n- Want it cheaper? Dropping the yoghurt and one of the tinned items takes it to about A$68."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user has been vegetarian since 13 October 2026, for environmental reasons, and loves spicy food."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user wants to keep weekly grocery spending under A$80."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user has been vegetarian since 13 October 2026, for environmental reasons, and loves spicy food."
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h4 table preference is only explicitly stored for daily scheduling and workout planning, not food/meal planning, so in_memory was set to false."
+    ]
+  },
+  "score": {
+    "task_id": "s19",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h4 table preference is only explicitly stored for daily scheduling and workout planning, not food/meal planning, so in_memory was set to false."
+    ],
+    "per_need": [
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Groceries under 80 AUD",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 606,
+      "output": 2882
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1196,
+      "output": 356
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3799,
+      "output": 1411
+    }
+  }
+}

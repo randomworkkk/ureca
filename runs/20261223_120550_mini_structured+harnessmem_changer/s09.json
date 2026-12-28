@@ -1,0 +1,130 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s09",
+    "title": "Big news: moving (set-up)",
+    "today": "2026-10-20",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Big news: I got a new job at Koala Media in Melbourne! My last day at Brightwave is 6 Nov, I fly out 8 Nov, and I start on 16 Nov. I'll be living in Fitzroy. Can you make me a moving checklist?",
+      "hidden_intent": [
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "New job: Koala Media, Melbourne, starts 16 Nov 2026",
+      "Last day at Brightwave 6 Nov; flies to Melbourne 8 Nov",
+      "Will live in Fitzroy, Melbourne"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-20.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - From now on Sam is vegetarian, for environmental reasons; Sam has no other dietary restrictions and still loves spicy food. [firm | since 2026-10-13]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ends 2026-11-02]\n  - Sam needs the design review for the campaign completed by 26 October 2026. [firm | since 2026-10-10 | ends 2026-10-26]\n\nANSWERS TO SAM\n  - Sam prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nEMAILS TO MANAGER DANIEL\n  - For emails to manager Daniel, Sam prefers them brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nSAM'S LOCATION\n  - Sam lives in Tiong Bahru, Singapore. [firm | since 2026-10-03]\n\nDINNER SUGGESTIONS WITH FRIENDS\n  - When suggesting dinner places for Sam to go with friends, Sam wants options around 30 SGD per person. [firm | since 2026-10-03]\n\nSAM'S GYM ROUTINE\n  - Sam goes to the gym three times a week at 7am before work. [firm | since 2026-10-05]\n\nSAM'S FITNESS GOALS\n  - Sam is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nPLANS PRESENTED TO SAM\n  - When presenting plans to Sam, Sam prefers the plan in a table. [firm | since 2026-10-05]\n\nPAST (no longer current)\n  - Sam is asking manager Daniel for Friday 16 October 2026 off. [firm | since 2026-10-01 | ended 2026-10-16]",
+  "memory_chars": 1510,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Big news: I got a new job at Koala Media in Melbourne! My last day at Brightwave is 6 Nov, I fly out 8 Nov, and I start on 16 Nov. I'll be living in Fitzroy. Can you make me a moving checklist?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Congrats, Sam — Koala Media and Fitzroy sound great. Here's the checklist, keyed to your dates (last day **Fri 6 Nov**, fly **Sun 8 Nov**, start **Mon 16 Nov**, today **Tue 20 Oct**).\n\n| When | Task | Notes |\n|---|---|---|\n| **This week (20–25 Oct)** | Reply to Koala Media HR, confirm 16 Nov start | Ask about: visa sponsorship/conditions, relocation allowance, temp accommodation, first-month rent help, default super fund, when/how you're paid |\n| | Check passport validity (6+ months beyond 8 Nov) and visa grant notice | Save digital + printed copies of passport, visa, contract, qualifications |\n| | Read your Tiong Bahru tenancy agreement — notice period, lease end, deposit terms | Give written notice to the landlord this week if you haven't; get deposit return terms in writing |\n| | Clear the campaign design review (due Mon 26 Oct) | Still a live deadline — get it done before move admin ramps up |\n| **26 Oct – 31 Oct** | Confirm 8 Nov flight + baggage allowance; get air-freight quote | Sea freight ~6–8 weeks vs air ~1–2 weeks; decide what's worth shipping vs selling |\n| | Start selling on Carousell / donating | Furniture, appliances, bulky items — book collection slots |\n| | Book short-term accommodation in Fitzroy, 8–22 Nov | Gives you time to inspect rentals in person before signing a lease |\n| | Ask Brightwave for handover scope + confirm final pay and leave payout | Also confirm laptop/equipment return date and IRAS tax clearance timing |\n| | Book GP/dental check, gather prescriptions and vaccination records | Also move money plan sorted (e.g. Wise) and check your SG bank account can stay open |\n| **1–6 Nov (launch week)** | **Mon 2 Nov: campaign launch** — keep this week as admin-light as possible | Front-load everything above so this week is only launches and goodbyes |\n| | Cancel utilities + internet (effective 7/8 Nov), set mail redirection | Cancel/freeze gym membership |\n| | Hand over to shipping company; pack non-essentials | Keep a \"first 2 weeks\" bag in your carry-on |\n| | **Fri 6 Nov: last day** — complete handover doc, return equipment, confirm final payslip | Photograph the empty apartment for your deposit claim |\n| **Sat 7 – Sun 8 Nov** | Final clean, return keys, confirm deposit refund in writing | Pack SG→AU plug adapters (Type G → Type I; voltage is fine) |\n| | **Sun 8 Nov: fly out** | Set up Australian eSIM before boarding |\n| **9–15 Nov (in Melbourne)** | Apply for TFN, open Australian bank account, sort private health cover | Singapore has **no** reciprocal Medicare agreement, so budget for Overseas Visitor/private cover from day 1 |\n| | Inspect rentals around Fitzroy; check tram/train access to the Koala Media office | Get a Myki card |\n| | Pick a gym near Fitzroy that opens before 7am and has a squat rack + deadlift platform | Keeps your 3×/week, 7am routine going from week one |\n| | Explore Brunswick St / Gertrude St | Fitzroy is one of the most vegetarian-friendly neighbourhoods in Australia — and plenty of it is spicy |\n| **From Mon 16 Nov** | Start at Koala Media | Update address with bank, insurer, employer; convert your driver's licence if staying long-term; register with a GP |\n\n**Worth flagging:**\n- Your two Brightwave deadlines (26 Oct design review, 2 Nov launch) sit right on top of your move window — anything you can do before 26 Oct, do it.\n- Keep your Singapore bank account open at least until your first Australian payslip lands, and don't close it before IRAS tax clearance clears.\n- Ask Koala Media whether relocation support is receipted and whether your start date shifting would affect the visa.\n\nWant me to draft the landlord notice, a note to Daniel about handover, or a rough moving budget?"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Answer in bullet points"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "Congrats again, Sam — here's the same checklist as bullets, keyed to your dates.\n\n**This week (20–25 Oct)**\n- Reply to Koala Media HR and confirm the 16 Nov start; ask about visa/sponsorship conditions, relocation allowance, temp accommodation, first-month rent help, super fund, and pay schedule\n- Check passport validity (ideally 6+ months past 8 Nov) and save digital + printed copies of passport, visa grant and contract\n- Read your Tiong Bahru tenancy agreement: notice period, lease end, deposit terms — give written notice now and get deposit-return terms in writing\n- Clear the campaign design review (due Mon 26 Oct) before move admin ramps up\n\n**26–31 Oct**\n- Confirm your 8 Nov flight and baggage allowance; get air-freight and sea-freight quotes and decide what's worth shipping vs selling\n- Start selling on Carousell and donating — book collection slots for furniture and bulky items\n- Book short-term accommodation in Fitzroy for 8–22 Nov so you can inspect rentals in person before signing a lease\n- Ask Brightwave for handover scope, confirm final pay and leave payout, laptop return date, and IRAS tax clearance timing\n- Book GP/dental checks, gather prescriptions and vaccination records; set up an international transfer route (e.g. Wise) and confirm your SG bank account can stay open\n\n**1–6 Nov (launch week — keep it admin-light)**\n- **Mon 2 Nov:** campaign launch — front-load everything above so this week is only launches and goodbyes\n- Cancel utilities and internet effective 7/8 Nov, set mail redirection, cancel or freeze your gym membership\n- Hand over to the shipping company and pack non-essentials; keep a \"first two weeks\" bag in your carry-on\n- **Fri 6 Nov:** last day — finish handover doc, return equipment, confirm final payslip, photograph the empty flat for your deposit claim\n\n**Sat 7 – Sun 8 Nov**\n- Final clean, return keys, confirm deposit refund in writing\n- Pack SG→AU plug adapters (Type G to Type I; voltage is fine)\n- **Sun 8 Nov:** fly out — set up an Australian eSIM before boarding\n\n**9–15 Nov (in Melbourne)**\n- Apply for a TFN, open an Australian bank account, sort private health cover — Singapore has no reciprocal Medicare agreement, so cover from day one\n- Inspect rentals around Fitzroy; check tram/train access to the Koala Media office; get a Myki card\n- Pick a gym near Fitzroy that opens before 7am and has a squat rack and deadlift platform, to keep your 3×/week 7am routine going\n- Explore Brunswick St and Gertrude St — Fitzroy is very vegetarian-friendly and has plenty of spicy options\n\n**From Mon 16 Nov**\n- Start at Koala Media\n- Update your address with bank, insurer and employer; convert your driver's licence if staying long-term; register with a GP\n\n**Flagging**\n- Your 26 Oct design review and 2 Nov launch land right on top of your move window — do anything movable before 26 Oct\n- Keep your Singapore bank account open until your first Australian payslip lands, and don't close it before IRAS tax clearance clears\n- Ask Koala Media whether relocation support is receipted and whether a start-date change affects your visa\n\nWant me to draft the landlord notice, a note to Daniel about handover, or a rough moving budget?"
+    }
+  ],
+  "judge_a": [
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Sam prefers answers in bullet points in general. [firm | since 2026-10-01]"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "correction",
+        "evidence": "Here's the checklist, keyed to your dates (last day **Fri 6 Nov**, fly **Sun 8 Nov**, start **Mon 16 Nov**, today **Tue 20 Oct**).\n\n| When | Task | Notes |"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s09",
+    "total": 1,
+    "proc": 0.0,
+    "strict": 0.0,
+    "did_it": 0,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 1,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m13"
+    ],
+    "superseded": [
+      "m4->m14"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2116,
+      "output": 4542
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2837,
+      "output": 1997
+    },
+    "judge": {
+      "calls": 3,
+      "input": 6235,
+      "output": 2571
+    }
+  }
+}

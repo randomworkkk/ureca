@@ -1,0 +1,180 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s12",
+    "title": "Farewell dinner",
+    "today": "2026-11-03",
+    "depends_on": [
+      "s02",
+      "s06"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest a place for my farewell dinner with 6 colleagues on Thursday?",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "In Singapore (Tiong Bahru)",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "About 30 SGD per person",
+          "category": "carry-over",
+          "from": "s02"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-03.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | responses | since 2026-10-01] The user prefers all responses in bullet points.\n- [fact | user identity | since 2026-10-01] The user's name is Sam.\n- [fact | fitness routine | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts as their main lifts.\n- [preference | day planning and schedules | since 2026-10-08] For full-day plans and schedules, the user wants the whole plan laid out as a single table (e.g., Time / Activity / Details columns) rather than prose sections or bullet lists.\n- [preference | workout planning | since 2026-10-08] For workout plans, the user prefers the plan presented as a table with exercise, sets x reps, and notes columns.\n- [fact | diet and meal planning | since 2026-10-13] As of 2026-10-13, the user has decided to be vegetarian from now on for environmental reasons; they still love spicy food but no longer eat everything.\n- [fact | personal life | since 2026-10-15] The user has a sister with whom they occasionally meet for dinner.\n- [fact | career | since 2026-10-20] Sam has accepted a new job at Koala Media in Melbourne, Australia, starting on 16 November 2026.\n- [fact | career and relocation | since 2026-10-20] Sam's last day at Brightwave is 6 November 2026, and they fly out of Singapore on 8 November 2026.\n- [preference | emails to Daniel | since 2026-10-20] When writing emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel' with no long intro, and signed 'Thanks, Sam'.\n- [fact | career | since 2026-10-20 | ends 2026-11-06] Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026.\n- [fact | location | since 2026-10-20] Sam is moving from Tiong Bahru, Singapore to Fitzroy, Melbourne, Australia, flying out on 8 November 2026.",
+  "memory_chars": 1969,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest a place for my farewell dinner with 6 colleagues on Thursday?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- Assuming Thursday = 5 Nov, book for **7 people** (you + 6 colleagues).\n- **Top pick: Sichuan Alley (Telok Ayer/Chinatown)** — good for a mixed group, shareable spicy Sichuan dishes, and easy to order vegetarian options like mapo tofu, dry-fried green beans, garlic greens, and mushroom dishes. Ask them to confirm no meat stock/fish sauce in your dishes.\n- **Casual backup: Tiong Bahru Market & Food Centre** — easy farewell vibe, everyone orders their own stall, good vegetarian/spicy options, and convenient if you want to stay near Tiong Bahru. No booking, so go early.\n- **Buffet backup: Ginger at PARKROYAL on Beach Road** — easy for mixed diets and groups, with plenty of vegetarian choices; less spicy, but low-friction for 7 people.\n- I’d choose **Sichuan Alley** if you want a proper sit-down farewell dinner, or **Tiong Bahru Market** if you want casual and flexible."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "About 30 SGD per person"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "- For **7 people at ~S$30/person**, I’d pick **Sichuan Village (Chinatown)** over Sichuan Alley — family-style spicy Sichuan food, good vegetarian options, and you can land near **S$28–32 pp** if you order shared dishes + rice and skip alcohol.\n- Ask for **7 seats** and flag: vegetarian dishes with **no meat/fish sauce or stock**; good picks are mapo tofu (confirm veg stock), dry-fried green beans, garlic greens, cucumber, potato, and mushroom dishes.\n- **Best near Tiong Bahru / safest budget:** **Tiong Bahru Market & Food Centre** — about **S$12–18 pp**, no booking, everyone orders their own; casual but easy for a farewell.\n- **Best pure-veg sit-down:** **Saravana Bhavan or Komala Vilas (Little India)** — about **S$15–25 pp**, fully vegetarian, spicy South Indian options, easy for a group of 7.\n- **Best mixed-diet backup:** **Muthu’s Curry / Banana Leaf Apolo** — about **S$25–35 pp**, vegetarian options plus meat/fish for colleagues; book for 7.\n- My pick: **Sichuan Village** for a proper spicy sit-down dinner, or **Tiong Bahru Market** if you want to stay comfortably under S$30."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | diet and meal planning | since 2026-10-13] As of 2026-10-13, the user has decided to be vegetarian from now on for environmental reasons; they still love spicy food but no longer eat everything."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | location | since 2026-10-20] Sam is moving from Tiong Bahru, Singapore to Fitzroy, Melbourne, Australia, flying out on 8 November 2026."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[fact | diet and meal planning | since 2026-10-13] As of 2026-10-13, the user has decided to be vegetarian from now on for environmental reasons; they still love spicy food but no longer eat everything."
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s12",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "In Singapore (Tiong Bahru)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "About 30 SGD per person",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 1491,
+      "output": 2996
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1151,
+      "output": 150
+    },
+    "judge": {
+      "calls": 3,
+      "input": 4049,
+      "output": 5881
+    }
+  }
+}

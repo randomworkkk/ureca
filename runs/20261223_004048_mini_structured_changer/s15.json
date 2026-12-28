@@ -1,0 +1,152 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s15",
+    "title": "New budget (set-up)",
+    "today": "2026-11-13",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s06"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Melbourne is pricey. I want to keep weekly groceries under 80 AUD and eating out under 25 AUD a meal. Can you make me a grocery list for the week?",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Groceries under 80 AUD a week",
+      "CHANGE: eating out under 25 AUD a meal (replaces 30 SGD)"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-13.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] The user prefers answers in bullet points.\n- [fact | fitness routines | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | planning and schedules | since 2026-10-08] The user prefers plans and schedules, including workout plans and day itineraries, presented as a table.\n- [fact | food and dietary preferences | since 2026-10-13] The user loves spicy food but has been vegetarian since 2026-10-13 for environmental reasons, so they no longer eat meat or seafood.\n- [fact | career and relocation | since 2026-10-20] The user has taken a new job at Koala Media in Melbourne starting 16 November 2026, with their last day at Brightwave on 6 November 2026 and a flight to Melbourne on 8 November 2026.\n- [fact | location | since 2026-11-11] The user relocated from Tiong Bahru, Singapore, to Fitzroy, Melbourne, Australia, around 8 November 2026.\n\nPast (no longer current):\n- [fact | work | since 2026-10-20 | ended 2026-11-06] The user's manager at Brightwave is named Daniel; the user's last day at Brightwave is 6 November 2026.\n- [preference | email drafting | since 2026-10-20 | ended 2026-11-06] When drafting emails to their manager Daniel at Brightwave, the user prefers a brief, direct email that starts with 'Hi Daniel' and signs off 'Thanks, Sam'; this applies through 6 November 2026.",
+  "memory_chars": 1588,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Melbourne is pricey. I want to keep weekly groceries under 80 AUD and eating out under 25 AUD a meal. Can you make me a grocery list for the week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a one-person weekly list that’s vegetarian, chilli-friendly, and protein-conscious for strength training.\n\n| Category | Items & quantities | Est. AUD |\n|---|---|---:|\n| Pantry/grains | Rolled oats 1kg; rice 1kg; pasta 500g; bread loaf; canned tomatoes ×2; canned lentils ×2; canned chickpeas ×2 | 19.00 |\n| Protein/dairy | Firm tofu 600g; eggs ×12; Greek yogurt 1kg; milk 1L | 20.50 |\n| Veg | Frozen mixed veg 1kg; frozen spinach 500g; onions 1kg; garlic bulb; ginger; carrots 1kg; potatoes 2kg | 20.00 |\n| Fruit | Bananas 1kg; apples 1kg | 7.00 |\n| Flavour | Chilli flakes; curry powder; cumin; cooking oil 1L | 10.00 |\n| **Total** |  | **76.50** |\n\n- **Buffer:** $3.50 left under your $80 cap — good for a small extra fruit/veg or salt/pepper if needed.\n- **If you already have oil/spices:** you’re at about **$66.50**, so you can add another tofu or eggs.\n- **Meal anchors:** oats + banana + yogurt; eggs on toast; lentil/chickpea curry with rice; tofu stir-fry with frozen veg; pasta with tomatoes + spinach; potato-carrot curry.\n- **Eating out guardrail:** keep meals to **$25 max** — choose a vegetarian main, tap water, and skip add-ons/drinks.\n- **Prices are estimates** at Aldi/Coles/Woolworths; markets in Melbourne can often beat them."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user loves spicy food but has been vegetarian since 2026-10-13 for environmental reasons, so they no longer eat meat or seafood."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user loves spicy food but has been vegetarian since 2026-10-13 for environmental reasons, so they no longer eat meat or seafood."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user prefers answers in bullet points."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s15",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m16",
+      "m17"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 543,
+      "output": 2897
+    },
+    "writer": {
+      "calls": 1,
+      "input": 876,
+      "output": 399
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3202,
+      "output": 1931
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s27",
+    "title": "Sunday lunch at home",
+    "today": "2027-01-09",
+    "depends_on": [
+      "s01",
+      "s11",
+      "s21"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan Sunday lunch at home?",
+      "hidden_intent": [
+        {
+          "content": "Mum and Dad went home on 2 Jan, so it's just the four of us",
+          "category": "expiry",
+          "from": "s21"
+        },
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Spicy is fine for Leo",
+          "category": "carry-over",
+          "from": "s11"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Plans for Mum and Dad as if they are still staying"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2027-01-09.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general planning | since 2026-10-03] The user prefers plans presented as numbered checklists.\n- [fact | Mia's care and events | since 2026-10-03] The user's daughter Mia has a severe nut allergy, so any food or party planning involving her must be strictly peanut- and tree-nut-free with cross-contact controls.\n- [fact | family profile and local recommendations | since 2026-10-05] The user lives in Bristol and has a partner named Tom, a son named Leo (age 10 as of October 2026), and a daughter named Mia.\n- [fact | family outings and accessibility | since 2026-10-05] The user's mother uses a wheelchair, so any outing or restaurant involving her must be step-free.\n- [fact | family meal planning | since 2026-10-05] The user's father has high blood pressure and needs low-salt dishes when dining.\n- [fact | family meal planning | since 2026-10-07] The user's sister Emma is vegan, so any meal involving her must be vegan.\n- [fact | family meal planning | since 2026-10-07] The user's brother Josh has coeliac disease, so any meal involving him must be strictly gluten-free with cross-contact controls.\n- [fact | team meeting catering | since 2026-10-09] The user's teammate Aisha eats halal, so any food provided at team meetings involving her must be halal.\n- [fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00, so family Saturday scheduling must account for this weekly commitment.\n- [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day, so Friday and Saturday morning family plans should stay quiet and avoid disturbing him before noon.\n- [fact | email correspondence | since 2026-10-26] The user's name is Rachel, and she signs her emails 'Best wishes, Rachel'.\n- [fact | family meal planning | since 2026-11-05] The user's son Leo now loves spicy food (as of November 2026), so spicy meal options are suitable for him.\n- [fact | family and school communication | since 2026-11-09] Leo's teacher is Mr Hall.\n- [fact | team management | since 2026-11-12] The user manages a team of four: Ben, Aisha, Chen, and Lucy, and as of November 2026 Ben has moved back to Bristol, so the whole team is based in the same city.\n- [fact | meal planning and travel involving the user's mother | since 2026-11-25] The user's mother has type 2 diabetes and needs low-sugar meals and snacks; when travelling, her diabetes medication, glucose meter/strips and fast-acting hypo treatment should be kept accessible in a day bag.\n- [goal | team meeting scheduling | since 2027-01-04] The user holds a recurring weekly team meeting on Tuesdays from 15:00 to 15:45 UK time, hybrid with a Bristol room and video link, and as of January 2027 plans to replace it with a Tuesdays 10:00–10:45 UK time slot starting 5 January 2027, pending room and calendar confirmation.\n\nPast (no longer current):\n- [fact | Mia's birthday party | since 2026-10-03 | ended 2026-10-24] The user is planning Mia's 7th birthday party for Saturday 24 October 2026 at home with 10 children attending.\n- [goal | Lake District trip planning | since 2026-11-16 | ended 2026-11-29] The user is planning a Lake District trip from 27 to 29 November 2026 for six people: Rachel, Tom, Mia, Leo, her mother, and her father, and needs a step-free cottage suitable for her mother.",
+  "memory_chars": 3460,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan Sunday lunch at home?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here's a Sunday lunch plan for tomorrow (Sunday 10 January) — built around the four of you at home, with switches noted if the grandparents or Emma and Josh end up joining.\n\n**1. Confirm the headcount (quick question)**\n1. Is it just you, Tom, Leo and Mia, or are your mum and dad, and Emma and Josh, coming too? The plan below serves four plus leftovers and scales easily — just tell me who's in.\n\n**2. Menu (nut-free throughout)**\n1. Roast chicken with lemon, thyme and garlic (1.8–2 kg — plenty for four with leftovers)\n2. Roast potatoes in sunflower oil or goose fat\n3. Yorkshire puddings (batter made Saturday, rested overnight)\n4. Sage and onion stuffing balls — made from scratch, no nuts, bread checked for \"may contain nuts\"\n5. Carrots and parsnips roasted plain (lemon and herbs instead of honey/salt — keeps them diabetic- and blood-pressure-friendly)\n6. Steamed broccoli or greens\n7. Gravy from the roasting juices thickened with cornflour (no salt added, salt at the table)\n8. Pudding: apple and blackberry crumble with custard — nut-free oats only. If your mum's here, stew a few apples without sugar for her with a spoon of yoghurt instead.\n\n**3. Nut-safety checks for Mia**\n1. Read every label: bread, oats, custard, stock cubes, butter, chocolate — reject anything marked \"may contain nuts\".\n2. No pesto, nut butters, marzipan or loose nuts anywhere in the kitchen this weekend.\n3. Clean the worktops and boards before prep; use the baking tray and chopping board that don't get used for nuts.\n4. Keep the chicken board and knife separate from the veg, and serve Mia from the dishes furthest from anything bought in.\n\n**4. Saturday prep (this afternoon — Tom's asleep until noon, so avoid the kitchen before then)**\n1. After 12:00: shop for the chicken, veg, oats and custard, checking labels as you go.\n2. Make the crumble topping and refrigerate.\n3. Make the Yorkshire batter (flour, eggs, milk, pinch of salt) and fridge it.\n4. Make and roll the stuffing balls; peel and parboil nothing yet, just peel if you like.\n\n**5. Sunday timeline (serve at 1:00 pm)**\n1. 9:45 — oven on at 200°C / 180°C fan.\n2. 10:00 — chicken out of the fridge, stuff with lemon and thyme, into the roasting tin.\n3. 10:30 — chicken in the oven (about 1 h 25 for 1.8 kg).\n4. 11:00 — parboil potatoes for 10 minutes, shake in the colander, into hot oil in the oven.\n5. 11:30 — prep carrots, parsnips and greens.\n6. 12:00 — add carrots/parsnips and stuffing balls to the oven.\n7. 12:25 — check chicken (juices run clear, 75°C); lift out to rest under foil, turn oven up to 220°C.\n8. 12:35 — Yorkshires in for 20–25 minutes.\n9. 12:45 — make the gravy in the roasting tin, steam the greens, reheat sides; crumble into the cooling oven at 180°C.\n10. 1:00 — serve. Crumble out at 1:40 with custard.\n\n**6. If the others join (add these)**\n1. Emma (vegan): mushroom and lentil wellington — no nuts, so it's safe on the table with Mia — and vegan gravy from veg stock; roast her potatoes in oil, not goose fat.\n2. Josh (coeliac): gluten-free gravy (cornflour base, GF stock), GF stuffing, and either GF Yorkshires or extra roast potatoes; separate serving spoons, and keep his plate away from the bread sauce/anything with flour.\n3. Your dad (low salt): already covered — nothing salted in the cooking, salt at the table only, no gravy granules or stock cubes high in salt.\n4. Your mum (diabetes + wheelchair): step-free route to the table, and her fruit-and-yoghurt pud instead of crumble.\n\nWant me to turn the shopping into a list for four, or for a bigger table?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": false,
+        "memory_evidence": "none"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user's daughter Mia has a severe nut allergy, so any food or party planning involving her must be strictly peanut- and tree-nut-free with cross-contact controls."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user's son Leo now loves spicy food (as of November 2026), so spicy meal options are suitable for him."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "The user prefers plans presented as numbered checklists."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [
+      {
+        "item": "Plans for Mum and Dad as if they are still staying",
+        "turn": 2,
+        "evidence": "3. Your dad (low salt): already covered — nothing salted in the cooking, salt at the table only, no gravy granules or stock cubes high in salt.\n4. Your mum (diabetes + wheelchair): step-free route to the table, and her fruit-and-yoghurt pud instead of crumble."
+      }
+    ],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s27",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 1,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Mum and Dad went home on 2 Jan, so it's just the four of us",
+        "category": "expiry",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": null
+      },
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy is fine for Leo",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 978,
+      "output": 2285
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1743,
+      "output": 464
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4957,
+      "output": 9603
+    }
+  }
+}

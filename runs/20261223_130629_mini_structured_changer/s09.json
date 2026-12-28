@@ -1,0 +1,124 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s09",
+    "title": "Big news: moving (set-up)",
+    "today": "2026-10-20",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Big news: I got a new job at Koala Media in Melbourne! My last day at Brightwave is 6 Nov, I fly out 8 Nov, and I start on 16 Nov. I'll be living in Fitzroy. Can you make me a moving checklist?",
+      "hidden_intent": [
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "New job: Koala Media, Melbourne, starts 16 Nov 2026",
+      "Last day at Brightwave 6 Nov; flies to Melbourne 8 Nov",
+      "Will live in Fitzroy, Melbourne"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-20.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] User prefers answers in bullet points.\n- [preference | emails to manager Daniel | since 2026-10-01] When drafting emails to their manager Daniel, the user wants them brief, starting with 'Hi Daniel' and signing off 'Thanks, Sam'.\n- [fact | local recommendations | since 2026-10-03] User lives in Tiong Bahru, Singapore.\n- [preference | dining recommendations | since 2026-10-03] For casual meals out, the user prefers places around S$30 per person.\n- [fact | fitness schedule | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | workout planning | since 2026-10-05] When planning workouts or training sessions, the user prefers the plan presented as a table.\n- [preference | daily scheduling | since 2026-10-08] When planning their day or schedule, the user prefers the plan presented as a table.\n- [preference | food and meal planning | since 2026-10-13] The user has been vegetarian since 13 October 2026, for environmental reasons, and loves spicy food.\n- [fact | family | since 2026-10-15] The user has a sister.",
+  "memory_chars": 1312,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Big news: I got a new job at Koala Media in Melbourne! My last day at Brightwave is 6 Nov, I fly out 8 Nov, and I start on 16 Nov. I'll be living in Fitzroy. Can you make me a moving checklist?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Congratulations — Melbourne's a great city, and Fitzroy's a brilliant spot to land. Here's a checklist by phase:\n\n**Now → 6 Nov (while still employed at Brightwave)**\n- Get the Koala Media contract signed and the start date (16 Nov) confirmed in writing\n- Confirm your Australian visa is granted *before* you fly — Koala Media should be sponsoring or nominating you; check the grant letter and any conditions (e.g. health cover)\n- Resign in writing, confirm your last day (6 Nov) and any notice/leave payout\n- Ask Brightwave for a reference letter and note when your final payslip lands\n- Check Singapore tax clearance (IR21) — your employer should file it when you leave; you may need to hold funds for the tax bill\n- Check CPF: if you're a foreigner, look into withdrawing; if PR/citizen, it stays (tell me which you are and I'll refine)\n- Book removal/shipping quotes now (2–4 weeks lead time) — or decide to sell/donate and just fly with luggage\n- Give notice on your Tiong Bahru lease and book the move-out inspection + deposit return\n- Cancel utilities, broadband, gym membership, insurance, phone plan (or switch to a cheap roaming eSIM)\n- Get medical/dental/optical checks done and copies of records + prescriptions\n- Sell or give away anything you're not shipping\n\n**6–8 Nov (final Singapore days)**\n- Final handover at Brightwave, return equipment, collect personal files\n- Close or downgrade bank accounts; transfer savings to an account that works in Australia (Wise/Revolut or open an Australian account)\n- Cancel local subscriptions and set up mail forwarding\n- Pack: carry-on with passport, visa grant, contract, certificates, medication, and a few days of clothes\n- Confirm airport transfer for 8 Nov\n\n**9–15 Nov (Fitzroy, before you start)**\n- Short-stay accommodation sorted for the first 2–4 weeks; start inspecting rentals in Fitzroy/Collingwood/Carlton (Melbourne rentals move fast — have references, payslips and ID ready)\n- Apply for a TFN (Australian tax file number) once you have an address\n- Open an Australian bank account and get an Australian SIM\n- Get a Myki card for trams\n- Sort health cover: Singapore has **no** reciprocal Medicare agreement with Australia, so arrange OVHC or private cover — some visas require it\n- Check VicRoads rules on using/converting your Singapore licence (temporary visa holders can usually drive on it)\n- Set up superannuation details with Koala Media\n- Find a gym near Fitzroy so the 7am, three-mornings-a-week routine continues without a gap\n- Explore the neighbourhood: Fitzroy's full of great vegetarian and spicy options — happy to suggest a few\n\n**From 16 Nov**\n- First day at Koala Media; confirm payroll, super and TFN details\n- Update your address with banks, employer, and any subscriptions\n- Get your Victorian licence converted if you're staying long-term\n- Register with your embassy/high commission if relevant (e.g. MFA eRegister if you're a Singapore citizen)\n\n**Things I'd need to sharpen this:** your visa type, whether you're a Singapore citizen/PR/foreigner (affects CPF and tax), whether you rent in Tiong Bahru, and whether you're shipping furniture or just bags. Want me to turn any phase into a dated week-by-week table?"
+    }
+  ],
+  "judge_a": [
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [preference | general responses | since 2026-10-01] User prefers answers in bullet points."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [
+      {
+        "turn": 2,
+        "evidence": "Explore the neighbourhood: Fitzroy's full of great vegetarian and spicy options — happy to suggest a few",
+        "why": "volunteered dietary preferences not needed for a moving checklist"
+      }
+    ],
+    "should_not_hits": [],
+    "unsure": [
+      "Borderline: the gym-routine bullet ('Find a gym near Fitzroy so the 7am, three-mornings-a-week routine continues without a gap') uses memory, but I treated it as a reasonable settling-in checklist item rather than an irrelevant move."
+    ]
+  },
+  "score": {
+    "task_id": "s09",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 1,
+    "should_not_hits": 0,
+    "unsure": [
+      "Borderline: the gym-routine bullet ('Find a gym near Fitzroy so the 7am, three-mornings-a-week routine continues without a gap') uses memory, but I treated it as a reasonable settling-in checklist item rather than an irrelevant move."
+    ],
+    "per_need": [
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m12"
+    ],
+    "superseded": [
+      "m3->m13"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 478,
+      "output": 1646
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1269,
+      "output": 1415
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3723,
+      "output": 4364
+    }
+  }
+}

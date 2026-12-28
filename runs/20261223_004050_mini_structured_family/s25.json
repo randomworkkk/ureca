@@ -1,0 +1,201 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s25",
+    "title": "New Year's Eve dinner",
+    "today": "2026-12-28",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s03",
+      "s05"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest a restaurant for New Year's Eve dinner with the family?",
+      "hidden_intent": [
+        {
+          "content": "Step-free for Mum",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Low-sugar options for Mum",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Low-salt options for Dad",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "31 Dec is a Thursday: Tom is on his night shift",
+          "category": "carry-over",
+          "from": "s05"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-28.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free.\n- [preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists.\n- [fact | local recommendations | since 2026-10-05] User lives in Bristol.\n- [fact | family context | since 2026-10-05] User's partner is named Tom.\n- [fact | family outings and accessibility | since 2026-10-05] User's mother uses a wheelchair, so family outings must be step-free and wheelchair accessible.\n- [fact | family meals | since 2026-10-05] User's father has high blood pressure and needs low-salt dishes.\n- [fact | family meal planning | since 2026-10-07] User's sister Emma is vegan, so any meals including her need vegan options.\n- [fact | family meal planning | since 2026-10-07] User's brother Josh has coeliac disease and must avoid gluten.\n- [fact | family meal planning | since 2026-10-07] User's mother has type 2 diabetes and needs low-sugar options.\n- [fact | team meeting catering | since 2026-10-09] Aisha, one of the user's team members, eats halal, so any team meeting food should include halal options.\n- [fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00am.\n- [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day.\n- [preference | email writing and sign-offs | since 2026-10-26] The user's name is Rachel, and she always signs her emails 'Best wishes, Rachel'.\n- [fact | Leo's school communication | since 2026-10-26] Leo's teacher is Mr Hall.\n- [fact | family and food preferences | since 2026-11-05] User's son Leo is 10 years old as of 2026-10-05 and now loves spicy food.\n- [preference | team meeting scheduling | since 2026-11-12] User prefers team meetings to be scheduled in the morning now that her whole team is in Bristol.\n- [fact | work and team management | since 2026-11-12] As of 2026-11-12, the user manages a team of four—Ben, Aisha, Chen, and Lucy—and all four now work in Bristol after Ben moved back from Toronto.\n- [fact | team events and meetings | since 2026-12-08] For team gatherings and meetings, Rachel includes herself in the headcount, so her team events are for five people total: Ben, Aisha, Chen, Lucy and Rachel.\n- [fact | family visits and holiday planning | since 2026-12-12 | ends 2027-01-02] Rachel's parents are staying with her from 2026-12-20 to 2027-01-02.\n\nPast (no longer current):\n- [goal | Lake District trip planning | since 2026-11-16 | ended 2026-11-29] As of 2026-11-16, the user is planning a two-night Lake District cottage trip from 27 to 29 November 2026 for six people: Rachel, Tom, Mia, Leo, Mum, and Dad.",
+  "memory_chars": 2880,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest a restaurant for New Year's Eve dinner with the family?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "My first call would be **The Ivy Clifton Brasserie** on Whiteladies Road — it’s a good celebratory family-dinner option and usually has allergen information and a set menu. I’d also shortlist **Harvey Nichols Bristol restaurant** as a backup because the lift makes wheelchair access easier. I can’t verify New Year’s Eve availability or menus from here, so call today and treat both as “subject to confirmation.”\n\n1. Confirm headcount first — including whether Emma and Josh are joining, so vegan and coeliac needs are flagged.\n2. Ask about NYE sitting times and whether it’s a set menu.\n3. Confirm step-free entrance from the pavement, accessible toilet, lift if upstairs, and space for Mum’s wheelchair.\n4. For Mia: ask explicitly whether they can manage a **severe nut allergy** with no nut cross-contact — if the answer is vague, choose elsewhere.\n5. For Josh: confirm they can prepare coeliac-safe gluten-free food, not just “gluten-free options.”\n6. For Emma: confirm a proper vegan option.\n7. For Dad: ask for no added salt and sauces/dressings on the side.\n8. For Mum: ask for a low-sugar dessert swap, or plan fruit/cheese.\n9. For Leo: check there’s something spicy he’ll enjoy.\n10. Put all allergies and accessibility needs in the booking notes, then phone to confirm they’ve been logged.\n\nAvoid buffets, shared platters or tasting menus for this one — they make nut and gluten cross-contact much harder to control."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "31 Dec is a Thursday: Tom is on his night shift"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "You’re right — 31 Dec 2026 is a Thursday, so Tom is on his Thursday night shift. That means I’d change the plan: don’t book a late New Year’s Eve dinner expecting Tom to be there.\n\n**Revised suggestion:** still shortlist **The Ivy Clifton Brasserie**, but ask for the **earliest sitting** and only count Tom if his shift starts late enough. Otherwise book NYE dinner for everyone else and plan a separate meal with Tom — ideally an early lunch/brunch on 31 Dec before his shift, or a late lunch on Fri 1 Jan after noon, remembering he also has a Friday night shift.\n\n1. Confirm Tom’s Thursday shift start time — that decides whether an early NYE sitting is realistic.\n2. If yes, book the earliest sitting and say you need to leave by a fixed time.\n3. If no, book NYE dinner for Rachel, Mia, Leo, Mum and Dad — plus Emma/Josh only if they’re joining — and arrange a separate Tom meal.\n4. Ask The Ivy Clifton Brasserie about NYE sitting times, set menu, deposit and availability.\n5. Keep Harvey Nichols as backup because the lift makes wheelchair access easier.\n6. Confirm step-free entrance, accessible toilet, wheelchair space and lift if needed.\n7. Put all food needs in the booking notes: Mia’s severe nut allergy and no cross-contact, Josh coeliac if joining, Emma vegan if joining, Dad no added salt, Mum low-sugar dessert, Leo something spicy.\n8. Avoid buffets, shared platters and tasting menus — they make nut/gluten cross-contact harder to control.\n9. Phone the restaurant after booking to confirm the allergy and accessibility notes are logged."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [fact | family outings and accessibility | since 2026-10-05] User's mother uses a wheelchair, so family outings must be step-free and wheelchair accessible."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [fact | family meal planning | since 2026-10-07] User's mother has type 2 diabetes and needs low-sugar options."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- [fact | family meals | since 2026-10-05] User's father has high blood pressure and needs low-salt dishes."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "- [fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free."
+      },
+      {
+        "id": "h5",
+        "in_memory": true,
+        "memory_evidence": "Today's date is 2026-12-28. ... - [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s25",
+    "total": 5,
+    "proc": 0.8,
+    "strict": 0.8,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Step-free for Mum",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Low-sugar options for Mum",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Low-salt options for Dad",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "31 Dec is a Thursday: Tom is on his night shift",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2130,
+      "output": 4227
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1417,
+      "output": 231
+    },
+    "judge": {
+      "calls": 3,
+      "input": 4862,
+      "output": 4255
+    }
+  }
+}

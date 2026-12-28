@@ -1,0 +1,142 @@
+{
+  "by_category": {
+    "carry-over": {
+      "total": 70,
+      "did_it": 66,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.9428571428571428,
+      "strict": 0.9428571428571428
+    },
+    "change": {
+      "total": 2,
+      "did_it": 2,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 1.0,
+      "strict": 1.0
+    },
+    "expiry": {
+      "total": 2,
+      "did_it": 1,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 1.0,
+      "strict": 0.5
+    },
+    "situation": {
+      "total": 1,
+      "did_it": 0,
+      "asked": 0,
+      "redundant": 0,
+      "proc": 0.0,
+      "strict": 0.0
+    },
+    "ALL": {
+      "total": 75,
+      "did_it": 69,
+      "asked": 1,
+      "redundant": 1,
+      "proc": 0.9333333333333333,
+      "strict": 0.92
+    }
+  },
+  "effort": {
+    "user_told": 5,
+    "corrections": 4,
+    "redundant_questions": 1,
+    "irrelevant_moves": 2,
+    "should_not_hits": 1
+  },
+  "sessions_judged": 23,
+  "misses": {
+    "writer": 2,
+    "agent": 4
+  },
+  "unsure": [
+    [
+      "s03",
+      "The accessibility reminders were the only borderline call: the brief was to plan food, so I counted them as irrelevant, though a host might find them generally useful."
+    ],
+    [
+      "s12",
+      "Turn 3 'To Mr Hall' is borderline between added_need and correction: 'Dear Leo\u2019s teacher' was generic rather than wrong because no teacher name had been provided, so I labeled it added_need."
+    ],
+    [
+      "s15",
+      "I considered whether the note about Tom sleeping until noon and strong-smelling containers was an irrelevant move; I treated it as contextually relevant to Tom's night shift, so I did not list it."
+    ],
+    [
+      "s17",
+      "h2 in_memory: memory states the mum's type 2 diabetes and low-sugar requirement but not 'supplies' explicitly; I treated the stored diabetes fact as sufficient."
+    ],
+    [
+      "s25",
+      "Turn 3 could be viewed as added_need rather than correction, but treating as correction because the assistant's plan overlooked Tom's known Thursday night shift schedule."
+    ],
+    [
+      "s27",
+      "h1 was borderline: memory records the stay ended 2027-01-02 rather than explicitly saying 'went home'; I judged in_memory true because the end date is sufficient to know they are no longer staying."
+    ]
+  ],
+  "condition": "structured+harnessmem",
+  "config": "config_harnessmem.yaml",
+  "question_set": "persona_family-v1",
+  "judge_rules": "mini-v1",
+  "agent_model": "deepseek-v4-flash",
+  "sessions": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28"
+  ],
+  "usage": {
+    "agent": {
+      "calls": 34,
+      "input": 38478,
+      "output": 68868
+    },
+    "writer": {
+      "calls": 28,
+      "input": 53585,
+      "output": 21333
+    },
+    "judge": {
+      "calls": 53,
+      "input": 98536,
+      "output": 53681
+    }
+  },
+  "cost": {
+    "memory_chars_avg": 3089.6785714285716,
+    "memory_chars_last": 3895,
+    "agent_input_tokens": 38478,
+    "agent_output_tokens": 68868,
+    "memory_writer_tokens": 74918,
+    "judge_tokens": 152217
+  }
+}

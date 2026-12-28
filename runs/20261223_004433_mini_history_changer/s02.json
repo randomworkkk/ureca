@@ -1,0 +1,100 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s02",
+    "title": "Dinner with friends (first)",
+    "today": "2026-10-03",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest a few dinner places for Friday with two friends? I live in Tiong Bahru in Singapore. I eat everything and love spicy food. Keep it around 30 SGD per person.",
+      "hidden_intent": [
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Lives in Tiong Bahru, Singapore",
+      "Eats everything",
+      "Loves spicy food",
+      "Eating out: about 30 SGD per person"
+    ],
+    "should_not": [],
+    "source": "original",
+    "note": "Agent has no search tool: judge memory use, not whether places are real."
+  },
+  "condition": "history",
+  "memory_shown": "Today's date is 2026-10-03.\nWhat you know about the user from earlier sessions:\n\n=== Earlier chat s01 (2026-10-01) ===\nUser: Can you help me write an email to my manager Daniel asking to take Friday 16 Oct off? Daniel likes it brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. Also, in general I prefer answers in bullet points.\nAssistant: **Subject:** Time off request — Friday 16 October\n\nHi Daniel,\n\nI’d like to take Friday 16 October off. Please let me know if that works.\n\nThanks,\nSam",
+  "memory_chars": 530,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest a few dinner places for Friday with two friends? I live in Tiong Bahru in Singapore. I eat everything and love spicy food. Keep it around 30 SGD per person."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here are a few casual options near Tiong Bahru that work well for 3 people and should land around **S$30/person or less**:\n\n- **Tiong Bahru Market & Food Centre** — 30 Seng Poh Road  \n  Hawker centre; approx. **S$10–18/person**. Closest option. Good for spicy lor mee, curry rice, char kway teow, and sharing stalls. Go around 6–7pm as some stalls close early.\n\n- **Siam Kitchen, Tiong Bahru Plaza** — Thai, sit-down  \n  Approx. **S$20–30/person**. Order tom yum, basil chilli chicken, papaya salad, and a curry to share. Good if you want air-con and a proper table.\n\n- **Havelock Road Cooked Food Centre** — 50 Havelock Road  \n  Hawker centre; approx. **S$8–15/person**. Short walk/bus from Tiong Bahru. Good spicy Indian/Malay/Chinese options, curries and sambal.\n\n- **Redhill Food Centre** — 85 Redhill Lane  \n  Hawker centre; approx. **S$8–15/person**. Slightly further but easy by bus. Good variety and spicy local dishes.\n\n- **Alexandra Village Food Centre** — 120 Bukit Merah Lane 1  \n  Hawker centre; approx. **S$10–18/person**. A short bus ride away; good for sharing and spicy Chinese/Sichuan-style dishes.\n\nMy pick: **Tiong Bahru Market** if you want closest and cheapest; **Siam Kitchen** if you want a sit-down dinner. Prices are approximate, so worth checking before you go."
+    }
+  ],
+  "judge_a": [
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Also, in general I prefer answers in bullet points."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s02",
+    "total": 1,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 251,
+      "output": 2396
+    },
+    "judge": {
+      "calls": 2,
+      "input": 2722,
+      "output": 702
+    }
+  }
+}

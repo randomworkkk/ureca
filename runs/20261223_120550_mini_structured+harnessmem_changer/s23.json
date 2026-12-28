@@ -1,0 +1,150 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s23",
+    "title": "Tokyo trip (set-up)",
+    "today": "2026-12-10",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s20"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I'm doing a quick 4-day, 3-night trip to Tokyo, 17 to 20 Dec. What should I eat while I'm there?",
+      "hidden_intent": [
+        {
+          "content": "Pescatarian",
+          "category": "carry-over",
+          "from": "s20"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Tokyo trip 17-20 Dec 2026 (4 days, 3 nights)"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-10.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Sam has a knee injury; her physio says she cannot run or do squats for 6 weeks until 2 January 2027, but swimming is fine. [firm | since 2026-11-21 | ends 2027-01-02]\n  - Sam is now pescatarian, having added fish back into her diet on her doctor's advice to get more omega-3; she has no other dietary restrictions and still loves spicy food. [firm | since 2026-11-27]\n\nANSWERS TO SAM\n  - Sam prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nEMAILS TO MANAGER DANIEL\n  - For emails to manager Daniel, Sam prefers them brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nDINNER SUGGESTIONS WITH FRIENDS\n  - When suggesting dinner places for Sam to go with friends, Sam wants options around 30 SGD per person. [firm | since 2026-10-03]\n\nSAM'S GYM ROUTINE\n  - Sam goes to the gym three times a week at 7am before work. [firm | since 2026-10-05]\n\nSAM'S FITNESS GOALS\n  - Sam is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nPLANS PRESENTED TO SAM\n  - When presenting plans to Sam, Sam prefers the plan in a table. [firm | since 2026-10-05]\n\nSAM'S WORK AND CAREER\n  - Sam has a new job at Koala Media in Melbourne: her last day at Brightwave is 6 November 2026, she flies out to Melbourne on 8 November 2026, and she starts at Koala Media on 16 November 2026. [firm | since 2026-10-20]\n  - Priya is Sam's manager at Koala Media, her new workplace in Melbourne. [firm | since 2026-11-16]\n\nSAM'S LOCATION\n  - Sam is relocating from Tiong Bahru, Singapore to Fitzroy, Melbourne: she flies out on 8 November 2026 and will be living in Fitzroy from then on. [firm | since 2026-10-20]\n\nSAM'S WEEKLY GROCERY BUDGET IN MELBOURNE\n  - For weekly groceries in Melbourne, Sam wants to keep the total under 80 AUD. [firm | since 2026-11-13]\n\nEATING OUT MEALS IN MELBOURNE\n  - When eating out in Melbourne, Sam wants to keep meals under 25 AUD per meal. [firm | since 2026-11-13]\n\nEMAILS TO MANAGER PRIYA\n  - For emails to Sam's manager Priya at Koala Media, which is quite formal, Sam wants the email to start with 'Dear Priya' and sign off 'Kind regards, Sam'. [firm | since 2026-11-16]\n\nPAST (no longer current)\n  - Sam is asking manager Daniel for Friday 16 October 2026 off. [firm | since 2026-10-01 | ended 2026-10-16]\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - Sam needs the design review for the campaign completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - Sam is having a farewell dinner with 6 colleagues (7 people total) on Thursday 5 November 2026. [firm | since 2026-11-03 | ended 2026-11-05]",
+  "memory_chars": 2787,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I'm doing a quick 4-day, 3-night trip to Tokyo, 17 to 20 Dec. What should I eat while I'm there?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- **Heads-up first:** as a pescatarian in Tokyo, the two things to watch are **ramen broth** (tonkotsu = pork, tori paitan = chicken) and **dashi** (usually fine — it's fish-based). Order shio, shoyu, or gyokai (fish/seafood) broths, and check that \"veg\" ramen isn't just a marketing label.\n\n**Seafood & sushi (your best bet)**\n- **Sushi / sashimi:** a lunch omakase or standing sushi bar (tachigui) is the cheapest way to eat well — set lunches run ~1,500–3,000 JPY.\n- **Unagi or anago** (grilled eel) — a proper sit-down splurge.\n- **Tempura** set lunch — light, cheap, and everywhere.\n- **Soba and udon** — broths are fish-based, and cold zaru soba is great even in winter.\n- **Winter-only:** crab (kani) is in season in December — crab rice or a crab hotpot for one.\n\n**Spicy fixes (you'll have to hunt a bit)**\n- **Mentaiko** (spicy cod roe) — on rice, in pasta, or as a topping; this is your easiest spicy hit.\n- **Mala tang** in Shin-Okubo/Koreatown — build your own bowl with fish, tofu and seafood; genuinely numbing.\n- **Karami ramen** or **tantanmen** — but note most tantanmen and karami broths are pork-based, so ask before ordering.\n- **Shichimi and yuzu kosho** on everything; also look for spicy miso ramen shops that offer a fish broth base.\n\n**Cheap and good**\n- **Konbini** (7-Eleven, Lawson, FamilyMart): onigiri, fish sandwiches, egg sando, hot oden — under 1,000 JPY for a full meal.\n- **Depachika** (department store basements): discounted sushi and bento after ~7pm.\n- **Teishoku** set lunches around 1,000–1,500 JPY — grilled fish (saba, salmon), rice, miso, pickles.\n\n**Things to skip**\n- Tonkotsu ramen, karaage, yakitori, yakiniku, gyudon, motsu nabe, and most gyoza fillings (usually pork).\n\n- **Budget note:** if you're holding to roughly your usual per-meal cap, ~2,500 JPY works well — it doesn't map exactly to your Melbourne under-25-AUD rule, but Tokyo lunch sets and konbini make it easy.\n- **Timing tip:** the 20th is a Sunday — Toyosu market is closed and some Tsukiji Outer Market stalls shut too, so do your market breakfast on the 18th or 19th."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Sam is now pescatarian, having added fish back into her diet on her doctor's advice to get more omega-3; she has no other dietary restrictions and still loves spicy food."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Sam is now pescatarian, having added fish back into her diet on her doctor's advice to get more omega-3; she has no other dietary restrictions and still loves spicy food."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "Sam prefers answers in bullet points in general."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s23",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Pescatarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m22"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 981,
+      "output": 1307
+    },
+    "writer": {
+      "calls": 1,
+      "input": 2029,
+      "output": 434
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4143,
+      "output": 1134
+    }
+  }
+}

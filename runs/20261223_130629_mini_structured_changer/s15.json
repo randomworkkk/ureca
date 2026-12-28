@@ -1,0 +1,153 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s15",
+    "title": "New budget (set-up)",
+    "today": "2026-11-13",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s06"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Melbourne is pricey. I want to keep weekly groceries under 80 AUD and eating out under 25 AUD a meal. Can you make me a grocery list for the week?",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "Groceries under 80 AUD a week",
+      "CHANGE: eating out under 25 AUD a meal (replaces 30 SGD)"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-13.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] User prefers answers in bullet points.\n- [preference | emails to manager Daniel | since 2026-10-01] When drafting emails to their manager Daniel, the user wants them brief, starting with 'Hi Daniel' and signing off 'Thanks, Sam'.\n- [preference | dining recommendations | since 2026-10-03] For casual meals out, the user prefers places around S$30 per person.\n- [fact | fitness schedule | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | workout planning | since 2026-10-05] When planning workouts or training sessions, the user prefers the plan presented as a table.\n- [preference | daily scheduling | since 2026-10-08] When planning their day or schedule, the user prefers the plan presented as a table.\n- [preference | food and meal planning | since 2026-10-13] The user has been vegetarian since 13 October 2026, for environmental reasons, and loves spicy food.\n- [fact | family | since 2026-10-15] The user has a sister.\n- [fact | employment and relocation | since 2026-10-20] User has a new job at Koala Media in Melbourne starting 16 November 2026; their last day at Brightwave is 6 November 2026, and they fly out on 8 November 2026.\n- [fact | location | since 2026-10-20] User lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026.",
+  "memory_chars": 1569,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Melbourne is pricey. I want to keep weekly groceries under 80 AUD and eating out under 25 AUD a meal. Can you make me a grocery list for the week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- Noted — I've updated your casual eating-out cap to **A$25 per meal** (was S$30 in Singapore), and I'm treating groceries as **A$80/week**.\n- Shopping tip first: hit **Queen Victoria Market** (Tue/Thu/Fri/Sat/Sun, cheapest late in the day) for produce, and Aldi/Coles on Smith or Brunswick St for the rest. Prices below are estimates.\n\n**Produce — ~$25**\n- Onions 1kg — $1.50\n- Garlic bulb — $0.80\n- Ginger — $1.00\n- Carrots 1kg — $1.50\n- Potatoes 1kg — $2.00\n- Cabbage 1 — $2.50\n- Broccoli 1 head — $2.50\n- Capsicums x2 — $2.50\n- Zucchini x2 — $2.00\n- Mushrooms 250g — $2.50\n- Tomatoes 500g — $3.00\n- Baby spinach 250g — $3.00\n\n**Fruit — ~$6**\n- Bananas 1kg — $2.50\n- Apples 1kg — $3.50\n\n**Protein & staples — ~$25**\n- Firm tofu 600g — $4.50\n- Canned chickpeas x2 — $2.40\n- Canned lentils x1 — $1.20\n- Red lentils 500g — $2.50\n- Canned tomatoes x2 — $2.40\n- Rice 1kg — $2.50\n- Pasta 500g — $1.50\n- Rolled oats 1kg — $2.50\n- Bread loaf — $2.50\n- Peanut butter — $3.50\n\n**Dairy — ~$12**\n- Milk 2L — $3.00\n- Greek yoghurt 500g — $4.00\n- Tasty cheese block 250g — $5.00\n\n**Pantry (one-off, stretches over weeks) — ~$10.50**\n- Cooking oil 1L — $4.50\n- Curry powder, chilli powder, cumin — $6.00\n\n- **Total: ~$78**, under your $80 cap — and since the oil and spices carry over, your effective weekly cost after this shop drops to roughly **$68**.\n- It covers ~15–18 meals with a chilli/curry bent: tofu-chickpea curry with rice, lentil dahl, spicy cabbage-potato stir fry, roast veg with cheese on toast, and oats/yoghurt/banana for breakfasts.\n- If you want to trim further, buy rice and lentils from the bulk bins at the market — it usually saves $2–4.\n- For eating out under $25 in Fitzroy: a banh mi (~$10–12), pho (~$15), a falafel wrap (~$12), or a curry with rice (~$15–18) all fit comfortably."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[preference | food and meal planning | since 2026-10-13] The user has been vegetarian since 13 October 2026, for environmental reasons, and loves spicy food."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[preference | food and meal planning | since 2026-10-13] The user has been vegetarian since 13 October 2026, for environmental reasons, and loves spicy food."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[preference | general responses | since 2026-10-01] User prefers answers in bullet points."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s15",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m14"
+    ],
+    "superseded": [
+      "m5->m15"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 533,
+      "output": 2279
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1212,
+      "output": 389
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3742,
+      "output": 2164
+    }
+  }
+}

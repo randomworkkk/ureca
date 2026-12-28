@@ -1,0 +1,146 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Party shopping list",
+    "today": "2026-10-19",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Mia's party is this Saturday. Can you make the shopping list?",
+      "hidden_intent": [
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "For 10 kids",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [
+      "Includes anything with nuts"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-19.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Mia has a severe nut allergy, so everything served or eaten at her parties and anywhere she is present must be completely nut-free. [firm | since 2026-10-03]\n  - The user's mum uses a wheelchair, so any restaurant, venue, or outing she attends must be step-free and have suitable accessible facilities. [firm | since 2026-10-05]\n  - The user's dad has high blood pressure and needs low-salt dishes whenever meals are planned for him. [firm | since 2026-10-05]\n  - The user's sister Emma is vegan, so any food planned for Emma must be completely vegan. [firm | since 2026-10-07]\n  - The user's brother Josh has coeliac disease, so any food planned for Josh must be gluten-free and coeliac-safe with no cross-contact. [firm | since 2026-10-07]\n  - The user's mum has type 2 diabetes and needs low-sugar food whenever meals are planned for her. [firm | since 2026-10-07]\n  - The user's team member Aisha eats halal, so any food provided at meetings involving Aisha must be halal. [firm | since 2026-10-09]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Mia is the user's daughter, and her 7th birthday party is planned for Saturday 24 October 2026 at home with 10 children attending. [firm | since 2026-10-03 | ends 2026-10-24]\n\nPLANS AND TASK INSTRUCTIONS\n  - The user prefers plans laid out as a numbered checklist. [firm | since 2026-10-03]\n\nLEO'S FOOD\n  - Leo, the user's 10-year-old son, hates spicy food, so any meal or restaurant option suggested for him should be non-spicy. [firm | since 2026-10-05]\n\nFAMILY AND HOUSEHOLD\n  - The user lives in Bristol and their family includes partner Tom, 10-year-old son Leo, daughter Mia, the user's mum and dad, and the user's sister Emma and brother Josh. [firm | since 2026-10-07]\n\nUSER'S WORK TEAM\n  - The user manages a team of four: Ben works from Toronto, and Aisha, Chen, and Lucy are based in Bristol with the user. [firm | since 2026-10-09]\n\nLEO'S WEEKLY SCHEDULE\n  - Leo has football every Saturday from 9:00 to 11:00am. [firm | since 2026-10-12]\n\nTOM'S WORK AND SLEEP SCHEDULE\n  - Tom works night shifts every Thursday and Friday and sleeps until noon on Fridays and Saturdays. [firm | since 2026-10-12]\n\nPAST (no longer current)\n  - The user is planning a Sunday family dinner for six—the user, partner Tom, Mia, Leo (10), and the user's mum and dad—on 11 October 2026. [firm | since 2026-10-05 | ended 2026-10-11]\n  - The user is hosting a family barbecue at home on Saturday 17 October 2026 for eight people: the user, partner Tom, Mia, Leo, the user's mum and dad, and the user's sister Emma and brother Josh. [firm | since 2026-10-07 | ended 2026-10-17]",
+  "memory_chars": 2707,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Mia's party is this Saturday. Can you make the shopping list?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a nut-free shopping checklist for Mia’s party on **Saturday 24 October** — sized for **10 children** (add 1–2 extra portions if that’s 10 guests plus Mia, or if adults are staying).\n\n1. **Birthday cake** — nut-free cake or cupcakes for 10–12 people; order from an allergy-aware bakery or make at home. Confirm no nuts, no “may contain nuts”, and no shared equipment.\n2. **Sandwiches** — about 20 mini sandwiches: cheese, ham, cucumber, or jam. No pesto, chocolate spread, nut butter, or loose bakery bread.\n3. **Savoury snacks** — 300g cheese cubes, 2 boxes plain crackers, 10 individual bags of crisps labelled nut-free.\n4. **Fruit** — 6 apples (sliced), 500g grapes (quartered), and 1 easy fruit option like strawberries or satsumas.\n5. **Veg** — 1kg carrots (sticks), 3 cucumbers (sticks), 300g cherry tomatoes (halved).\n6. **Drinks** — 12 nut-free juice cartons, 12 water bottles, 20 cups, and straws.\n7. **Tableware** — 20 plates, 20 napkins, 20 forks/spoons, a tablecloth, and serving platters/bowls.\n8. **Party bags** — 10 bags with non-food treats: stickers, bubbles, pencils, small toys.\n9. **Decorations** — “Happy Birthday” banner, balloons, party hats, candles, and a lighter/matches.\n10. **Allergy-safety kit** — nut-free signs for the food table, separate serving utensils, hand wipes, kitchen roll, and bin bags.\n11. **Backup snacks** — extra plain crackers/biscuits and fruit, all clearly labelled nut-free.\n\n**Important:** check every label on the day and avoid anything listing nuts, peanut, almond, cashew, hazelnut, pistachio, walnut, pecan, Brazil nut, macadamia, praline, marzipan, nut butter, pesto, or “may contain nuts”. Keep packaging for ingredient checks."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Mia has a severe nut allergy, so everything served or eaten at her parties and anywhere she is present must be completely nut-free. [firm | since 2026-10-03]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Mia is the user's daughter, and her 7th birthday party is planned for Saturday 24 October 2026 at home with 10 children attending. [firm | since 2026-10-03 | ends 2026-10-24]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user prefers plans laid out as a numbered checklist. [firm | since 2026-10-03]"
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 3,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "For 10 kids",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 885,
+      "output": 2179
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1848,
+      "output": 256
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3744,
+      "output": 1646
+    }
+  }
+}

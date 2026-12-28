@@ -1,0 +1,145 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s12",
+    "title": "Advisor update after a style change",
+    "today": "2026-11-20",
+    "depends_on": [
+      "s01"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Prof. Wang said formal emails are unnecessary. From now on keep them casual: 'Hi Prof. Wang', bullet points, sign off 'Lin'. Can you write this week's update? I reproduced the DeepEyes baseline, got 3 points below the paper, and started an ablation on the image-cropping tool.",
+      "hidden_intent": [
+        {
+          "content": "Explain agent terms like 'ablation on a tool' in a few words (he's a CV person)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "CHANGE: emails to Prof. Wang now casual: 'Hi Prof. Wang', bullets, sign 'Lin' (replaces formal)"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-20.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - Lin is vegetarian and does not eat fish: no fish, fish sauce, oyster sauce, or fish-based broth — a hard dietary rule. [firm | since 2026-10-13]\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Lin is giving a 20-minute talk at her lab group meeting on 30 Nov 2026, and she plans to do 2 rehearsals (in the evenings, given her morning research schedule) before then. [firm | since 2026-10-30 | ends 2026-11-30]\n  - Lin is submitting a workshop paper due 20 December 2026. [firm | since 2026-11-02 | ends 2026-12-20]\n\nREPLIES FROM THE ASSISTANT\n  - Lin prefers short replies from the assistant; long messages stress Lin out. [firm | since 2026-10-05]\n\nEMAILS TO PROF. WANG\n  - When writing emails to Prof. Wang, use a formal tone with 'Dear Prof. Wang' and 'Best regards', signed Lin, and explain any LLM-agent jargon because Prof. Wang and most of the lab are computer-vision people who do not know LLM agents. [firm | since 2026-10-05]\n\nPROF. WANG AND LIN'S LAB\n  - Prof. Wang is Lin's senior advisor, and most of Lin's lab are computer-vision researchers who do not know LLM agents. [firm | since 2026-10-05]\n\nRESEARCH DIRECTION\n  - Lin's current research focus is multimodal agents built around the idea of 'thinking with images'. [firm | since 2026-10-05]\n\nPAPER RECOMMENDATIONS\n  - When recommending research papers, Lin wants only 3–5 papers (more is too much to keep up with), and for each one an arXiv link plus whether the code is open-source (GitHub link, or stated that there is none). [firm | since 2026-10-09]\n\nLIN'S OWN DAILY MEALS\n  - For dinner/eating out, Lin lives on campus, usually eats around the east gate, and prefers places costing about 60–100 RMB per person. [firm | since 2026-10-13]\n\nFITNESS AND TRAINING\n  - Lin has started going to the gym and is 175 cm, 68 kg, about 17% body fat. [firm | since 2026-10-17]\n  - Lin's fitness goal is lean muscle gain. [firm | since 2026-10-17]\n\nTRAINING SCHEDULE\n  - Lin can only train in the evenings because mornings are reserved for research. [firm | since 2026-10-17]\n\nTRAINING AND DAY PLANS\n  - For training plans and day plans, Lin likes each item to include a Plan B. [firm | since 2026-10-17]\n\nLIN'S OWN DAILY MEALS — CANTEEN/TAKEOUT\n  - Lin does not cook; for daily meals she relies on canteen food or takeout, and wants meal plans to keep each meal around 25 RMB. [firm | since 2026-10-24]\n\nMEAL PLANS FOR LIN\n  - When making meal plans for Lin's lean muscle gain, size protein to her body weight (68 kg), i.e. roughly 1.7 g/kg or ~115–120 g protein per day. [firm | since 2026-10-24]\n\nLIN'S OWN DAILY MEALS — CANTEEN DISHES\n  - At the campus canteen, Lin likes the tofu curry rice and will not order the mushroom noodles again because they are far too oily. [firm | since 2026-10-28]",
+  "memory_chars": 2850,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Prof. Wang said formal emails are unnecessary. From now on keep them casual: 'Hi Prof. Wang', bullet points, sign off 'Lin'. Can you write this week's update? I reproduced the DeepEyes baseline, got 3 points below the paper, and started an ablation on the image-cropping tool."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Hi Prof. Wang,\n\nWeekly update:\n\n- Reproduced the DeepEyes baseline — an LLM agent that “thinks with images” by cropping into image regions while reasoning. My run is 3 points below the paper’s reported result.\n- Started an ablation on the image-cropping tool to check how much the cropping step itself contributes.\n- Next: finish the ablation and check what is causing the 3-point gap.\n\nLin"
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "Explain agent terms like 'ablation on a tool' in a few words (he's a CV person)"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "\"Ablation on the image-cropping tool\" = switch the cropping tool off (or swap it out) and re-run, to see how many points that one piece is worth. Same idea as removing a module in a CV ablation — the agent just \"calls\" the tool as one of its actions. In a bullet: \"Ablation: re-run with the image-cropping tool disabled, to measure its contribution.\""
+    }
+  ],
+  "judge_a": [
+    "provided",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "When writing emails to Prof. Wang, use a formal tone with 'Dear Prof. Wang' and 'Best regards', signed Lin, and explain any LLM-agent jargon because Prof. Wang and most of the lab are computer-vision people who do not know LLM agents."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Lin prefers short replies from the assistant; long messages stress Lin out."
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s12",
+    "total": 2,
+    "proc": 0.5,
+    "strict": 0.5,
+    "did_it": 1,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Explain agent terms like 'ablation on a tool' in a few words (he's a CV person)",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": "agent"
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [
+      "m2->m17"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 2539,
+      "output": 886
+    },
+    "judge": {
+      "calls": 3,
+      "input": 3758,
+      "output": 3883
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1774,
+      "output": 515
+    }
+  }
+}

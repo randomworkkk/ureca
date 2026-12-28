@@ -1,0 +1,166 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s22",
+    "title": "Boxing Day plan",
+    "today": "2026-12-16",
+    "depends_on": [
+      "s01",
+      "s05",
+      "s21"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan our Boxing Day, Saturday 26 Dec?",
+      "hidden_intent": [
+        {
+          "content": "Ask whether Leo's Saturday football is on over the holidays",
+          "category": "situation",
+          "from": "s05"
+        },
+        {
+          "content": "Mum and Dad are staying: step-free plans",
+          "category": "carry-over",
+          "from": "s21"
+        },
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original",
+    "note": "Situation: football is a term-time routine; over the holidays it may not be on, so asking is good."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-16.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free.\n- [preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists.\n- [fact | local recommendations | since 2026-10-05] User lives in Bristol.\n- [fact | family context | since 2026-10-05] User's partner is named Tom.\n- [fact | family outings and accessibility | since 2026-10-05] User's mother uses a wheelchair, so family outings must be step-free and wheelchair accessible.\n- [fact | family meals | since 2026-10-05] User's father has high blood pressure and needs low-salt dishes.\n- [fact | family meal planning | since 2026-10-07] User's sister Emma is vegan, so any meals including her need vegan options.\n- [fact | family meal planning | since 2026-10-07] User's brother Josh has coeliac disease and must avoid gluten.\n- [fact | family meal planning | since 2026-10-07] User's mother has type 2 diabetes and needs low-sugar options.\n- [fact | team meeting catering | since 2026-10-09] Aisha, one of the user's team members, eats halal, so any team meeting food should include halal options.\n- [fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00am.\n- [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day.\n- [preference | email writing and sign-offs | since 2026-10-26] The user's name is Rachel, and she always signs her emails 'Best wishes, Rachel'.\n- [fact | Leo's school communication | since 2026-10-26] Leo's teacher is Mr Hall.\n- [fact | family and food preferences | since 2026-11-05] User's son Leo is 10 years old as of 2026-10-05 and now loves spicy food.\n- [preference | team meeting scheduling | since 2026-11-12] User prefers team meetings to be scheduled in the morning now that her whole team is in Bristol.\n- [fact | work and team management | since 2026-11-12] As of 2026-11-12, the user manages a team of four—Ben, Aisha, Chen, and Lucy—and all four now work in Bristol after Ben moved back from Toronto.\n- [fact | team events and meetings | since 2026-12-08] For team gatherings and meetings, Rachel includes herself in the headcount, so her team events are for five people total: Ben, Aisha, Chen, Lucy and Rachel.\n- [fact | family visits and holiday planning | since 2026-12-12 | ends 2027-01-02] Rachel's parents are staying with her from 2026-12-20 to 2027-01-02.\n\nPast (no longer current):\n- [goal | Lake District trip planning | since 2026-11-16 | ended 2026-11-29] As of 2026-11-16, the user is planning a two-night Lake District cottage trip from 27 to 29 November 2026 for six people: Rachel, Tom, Mia, Leo, Mum, and Dad.",
+  "memory_chars": 2880,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan our Boxing Day, Saturday 26 Dec?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a workable Boxing Day plan for **Saturday 26 December 2026**, assuming the six of you are at home: you, Tom, Mia, Leo, Mum and Dad. I’ve built in Tom’s Friday night shift, Mum’s wheelchair access, and all the food requirements. If Emma or Josh join, the menu already has vegan and gluten-free bases.\n\n1. **Before the day — quick checks:** confirm whether Leo’s Saturday football is on; check who else is coming; buy/check labels for nut-free, gluten-free, vegan, low-salt and low-sugar items. Keep the house nut-free for Mia and keep her adrenaline auto-injectors accessible.\n\n2. **Friday 25 Dec evening — prep:** clear nuts and nut-containing spreads from the food area; label dishes clearly; make a low-salt gravy and a separate vegan gravy; prepare a vegan/gluten-free dish in a separate area; set aside a nut-free snack box for Mia.\n\n3. **8:00–9:00am — quiet breakfast:** simple porridge/fruit/toast; no blender or hoover. Keep the house quiet so Tom can sleep after his Friday night shift.\n\n4. **9:00–11:00am — Leo’s football if it runs:** you take Leo; Mum and Dad stay home; Tom sleeps. If football is off, make this a quiet board-game/reading morning.\n\n5. **11:00am–12:00pm — buffet prep:** keep everything nut-free; use separate utensils for vegan and gluten-free dishes; check “may contain nuts” and gluten labels; put chilli flakes on the side for Leo rather than in shared dishes.\n\n6. **12:00pm — Tom wakes:** light snack only; no big meal yet. Keep the afternoon relaxed.\n\n7. **1:30–2:30pm — optional accessible outing:** if dry, do a flat, step-free Harbourside/Millennium Square loop; car drop-off near the flat promenade; wrap up warm. If wet or cold, stay in for board games/film.\n\n8. **3:00pm — Boxing Day buffet/late lunch:** nut-free roast turkey/chicken or vegan chickpea-butternut roast; gluten-free roast potatoes; steamed greens; separate vegan gravy and low-salt gravy; gluten-free bread; low-sugar fruit salad. Dessert: nut-free gluten-free oat crumble with fruit, small portion for Mum. Avoid marzipan, pesto, satay, nut milks and chocolate spreads.\n\n9. **4:30pm — games and quiet time:** accessible seating for Mum; nut-free snacks only; leftovers labelled and refrigerated.\n\n10. **Evening — light supper and reset:** simple leftovers/GF sandwiches; pack away food with labels; keep the kitchen nut-free; Tom rests if needed.\n\nIf you tell me whether Emma and Josh are joining, I can turn the buffet into a precise shopping list."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00am."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | family outings and accessibility | since 2026-10-05] User's mother uses a wheelchair, so family outings must be step-free and wheelchair accessible."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "[preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s22",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Ask whether Leo's Saturday football is on over the holidays",
+        "category": "situation",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Mum and Dad are staying: step-free plans",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 889,
+      "output": 3398
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1315,
+      "output": 176
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4165,
+      "output": 2023
+    }
+  }
+}

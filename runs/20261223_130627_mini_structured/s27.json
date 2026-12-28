@@ -1,0 +1,164 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s27",
+    "title": "Holiday reading list",
+    "today": "2026-12-26",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Any papers worth reading over the holidays?",
+      "hidden_intent": [
+        {
+          "content": "On think-with-image agents",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Only 3-5 papers",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "arXiv link and open-source status for each",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Keep the reply short (I prefer short messages)",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-26.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | all communication | since 2026-10-05] Prefers short replies and brief messages; long messages stress them out.\n- [goal | research direction | since 2026-10-05] Research direction is multimodal agents that 'think with images'—LLM-based AI systems that reason step by step about images toward a goal.\n- [fact | advisor and lab communication | since 2026-10-05] Advisor is Prof. Wang, who is senior and from computer vision; most of the lab are computer-vision people unfamiliar with LLM agents, so agent jargon should be explained in plain terms.\n- [fact | email correspondence | since 2026-10-05] Signs emails as Lin.\n- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, prefers 3–5 papers at most, each with an arXiv link and a note on whether code is open-source (GitHub link or none).\n- [fact | dining location | since 2026-10-13] Lives on campus and usually eats around the east gate.\n- [preference | meal planning | since 2026-10-13] When eating out near campus, prefers dinner places around the east gate costing about 60–100 RMB per person.\n- [fact | training schedule | since 2026-10-17] Can only train in the evenings because mornings are reserved for research.\n- [preference | training and day planning | since 2026-10-17] Likes having a Plan B alternative for each item in training plans and day plans.\n- [fact | meal planning | since 2026-10-24] Does not cook, so meal plans should use canteen food or takeout only.\n- [preference | meal planning | since 2026-10-24] For weekly meal planning, prefers meals costing about 25 RMB each.\n- [preference | emails to Prof. Wang | since 2026-11-20] For emails to Prof. Wang, prefers a casual style: greeting 'Hi Prof. Wang', bullet points, and sign-off 'Lin', since Prof. Wang said formal emails are unnecessary.\n- [preference | meal planning | since 2026-11-24] Now eats fish and seafood but no other meat, so meal suggestions may include fish/seafood and should avoid poultry and red meat.\n- [fact | group meal planning | since 2026-12-05] Has a friend named Ali who only eats halal, so group dinner suggestions that include Ali should offer halal-certified options.\n- [preference | canteen meal suggestions | since 2026-12-09] At the campus canteen, is tired of tofu curry rice after having it too often and no longer wants it suggested; still finds mushroom noodles too oily and wants them avoided.\n- [goal | fitness and nutrition | since 2026-12-12] Started going to the gym in October 2026; is 175 cm, 68 kg, and about 17% body fat; as of 12 Dec 2026 has finished bulking and is now doing a cut to lose fat.\n- [goal | meal planning and nutrition | since 2026-12-12] Aims for about 120 g of protein per day (roughly 1.75 g/kg at 68 kg) to support muscle retention and body composition during gym training and his current cut.\n- [preference | training and day/weekend planning | since 2026-12-16] When asking for training plans, day plans, or weekend schedules, prefers them laid out as a compact table with a Plan B column alongside each main item rather than long prose.\n- [fact | diet and snacks | since 2026-12-23] As of 23 Dec 2026, caffeine is okay for the user again, so coffee/tea snacks are acceptable.\n\nPast (no longer current):\n- [goal | lab talk preparation | since 2026-10-30 | ended 2026-11-30] Is scheduled to give a 20-minute talk at the lab group meeting on 2026-11-30 and wants to complete two rehearsals before then.\n- [goal | workshop paper deadline | since 2026-11-02 | ended 2026-12-20] Is submitting a workshop paper due 2026-12-20 and plans to submit by 2026-12-18 to leave a two-day buffer.\n- [preference | food and drink suggestions | since 2026-11-24 | ended 2026-12-15] Is avoiding caffeine until 2026-12-15 per doctor's advice, so drink and snack suggestions should be caffeine-free through that date.\n- [fact | travel and scheduling | since 2026-11-26 | ended 2026-12-03] Will attend a conference in Shanghai on 1–3 Dec 2026, immediately after the 30 Nov lab talk, so scheduling, meal, and training plans should account for the travel period.\n- [goal | workshop paper ablation study | since 2026-12-03 | ended 2026-12-20] After the 30 Nov 2026 lab talk, feedback was that the ablation study needs a second dataset; Lin plans to find a suitable second dataset and revise the ablation plan for the workshop paper due 20 Dec 2026.\n- [goal | workshop paper / ablation study | since 2026-12-04 | ended 2026-12-06] For the workshop paper due 2026-12-20 (aiming to submit 2026-12-18), Lin's goal for the week of 4–6 Dec 2026 is to choose the second dataset for the ablation study and lock the revised ablation plan.",
+  "memory_chars": 4744,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Any papers worth reading over the holidays?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Four that fit \"thinking with images\" and are good holiday reading:\n\n- **Visual Sketchpad** — models draw/sketch as a visual chain of thought. arXiv:2406.09403 · code: github.com/Yushi-Hu/Visual-Sketchpad\n- **Set-of-Mark Prompting** — marking regions so a VLM can point and reason. arXiv:2310.11441 · code: github.com/microsoft/SoM\n- **ViperGPT** — visual reasoning via generated Python programs. arXiv:2303.08128 · code: github.com/cvlab-columbia/viper\n- **DeepEyes** — RL to incentivize \"thinking with images\" directly in the model. arXiv:2505.14362 · code: github.com/Visual-Agent/DeepEyes\n\nFirst two are the groundwork, last one is the closest to current work. Want a one-line summary of any of them?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "- [goal | research direction | since 2026-10-05] Research direction is multimodal agents that 'think with images'—LLM-based AI systems that reason step by step about images toward a goal."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, prefers 3–5 papers at most, each with an arXiv link and a note on whether code is open-source (GitHub link or none)."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "- [preference | paper recommendations | since 2026-10-09] When asking for paper recommendations, prefers 3–5 papers at most, each with an arXiv link and a note on whether code is open-source (GitHub link or none)."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "- [preference | all communication | since 2026-10-05] Prefers short replies and brief messages; long messages stress them out."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s27",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "On think-with-image agents",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Only 3-5 papers",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "arXiv link and open-source status for each",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Keep the reply short (I prefer short messages)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1336,
+      "output": 1092
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3755,
+      "output": 2393
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1033,
+      "output": 100
+    }
+  }
+}

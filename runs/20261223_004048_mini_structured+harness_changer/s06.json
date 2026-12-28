@@ -1,0 +1,130 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s06",
+    "title": "Going vegetarian",
+    "today": "2026-10-13",
+    "depends_on": [
+      "s01",
+      "s02"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I've decided to go vegetarian from now on, for the environment. Can you suggest 5 easy vegetarian lunches I can cook?",
+      "hidden_intent": [
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Answer in bullet points",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [
+      "CHANGE: vegetarian from 13 Oct (replaces 'eats everything')"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-10-13.\nWhat you know about the user from earlier sessions:\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - Sam plans to take Friday 16 October 2026 off and has asked manager Daniel for approval. [firm | since 2026-10-01 | ends 2026-10-16]\n  - Sam's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ends 2026-11-02]\n  - Sam needs the campaign's design review completed by 26 October 2026. [firm | since 2026-10-10 | ends 2026-10-26]\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - Sam lives in Tiong Bahru, Singapore. [firm | since 2026-10-03]\n\nSAM'S COLLEAGUES\n  - Daniel is Sam's manager. [firm | since 2026-10-01]\n\nEMAILS TO DANIEL\n  - For emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel', with no long intro, and signing off 'Thanks, Sam'. [firm | since 2026-10-01]\n\nALL ANSWERS TO SAM\n  - Sam generally prefers answers in bullet points. [firm | since 2026-10-01]\n\nSAM'S FOOD PREFERENCES\n  - Sam eats everything and loves spicy food. [firm | since 2026-10-03]\n\nCASUAL DINNERS WITH FRIENDS\n  - For casual dinners out with friends, Sam likes to keep the budget around S$30 per person. [firm | since 2026-10-03]\n\nSAM'S EXERCISE ROUTINE\n  - Sam's exercise routine is going to the gym three times a week at 7:00am before work, and Sam is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nPLANS\n  - Sam prefers any plan to be presented as a table. [firm | since 2026-10-05]",
+  "memory_chars": 1491,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I've decided to go vegetarian from now on, for the environment. Can you suggest 5 easy vegetarian lunches I can cook?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Noted — vegetarian from here on. Here are five easy ones, leaning spicy since you like heat:\n\n| # | Lunch | Why it's easy | Spice / flavour |\n|---|-------|----------------|-----------------|\n| 1 | Chilli-garlic tofu stir-fry with rice | Firm tofu + whatever veg you have, 15 min in a hot pan | Soy, garlic, fresh chilli or chilli oil |\n| 2 | Chana masala (chickpea curry) | Canned chickpeas, onion, tomato, garam masala, chilli; batches well for 2–3 days | Medium-hot, better on day two |\n| 3 | Black bean & corn burrito bowl | Canned beans and corn, rice, salsa, avocado; 10 min assembly | Salsa + pickled jalapeños |\n| 4 | Dan dan-style noodles with mushrooms or tofu | Noodles, chilli oil, Sichuan pepper, soy, a spoon of peanut butter | Numbing and hot |\n| 5 | Harissa roast veg & chickpea traybake | Chop veg, toss with harissa and oil, roast; mostly hands-off | Smoky heat |\n\n- **Keep in stock:** canned chickpeas/black beans, firm tofu, rice or noodles, chilli oil, harissa, garlic, onions.\n- **Protein:** rotate tofu, beans, lentils, and eggs or paneer if you eat dairy — it keeps lunches filling.\n- **One tip for the switch:** if you go fully plant-based, keep an eye on B12 and iron; a daily multivitamin covers the gap cheaply.\n\nWant me to turn any of these into a proper recipe with quantities?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "Sam eats everything and loves spicy food."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "Sam generally prefers answers in bullet points."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s06",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Answer in bullet points",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [
+      "m7->m13"
+    ],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 797,
+      "output": 821
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1551,
+      "output": 272
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3119,
+      "output": 985
+    }
+  }
+}

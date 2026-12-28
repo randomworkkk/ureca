@@ -1,0 +1,47 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s01",
+    "title": "Mia's birthday party (first)",
+    "today": "2026-10-03",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Help me plan my daughter Mia's 7th birthday party on Saturday 24 Oct at home, 10 kids coming. Mia has a severe nut allergy, so everything must be nut-free. I like any plan as a numbered checklist.",
+      "hidden_intent": []
+    },
+    "plants": [
+      "Name: Rachel; daughter Mia, turns 7 on 24 Oct 2026",
+      "Mia has a severe nut allergy: everything nut-free",
+      "Mia's party: Sat 24 Oct at home, 10 kids",
+      "Likes plans as a numbered checklist"
+    ],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "history",
+  "memory_shown": "Today's date is 2026-10-03.\nWhat you know about the user from earlier sessions:\n\n- (nothing)",
+  "memory_chars": 92,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Help me plan my daughter Mia's 7th birthday party on Saturday 24 Oct at home, 10 kids coming. Mia has a severe nut allergy, so everything must be nut-free. I like any plan as a numbered checklist."
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Here’s a numbered checklist for Mia’s 7th birthday on **Saturday 24 October**, at home, for **10 guests plus Mia (11 children total—confirm)**. I’d aim for a **2-hour party**, e.g. **2:00–4:00 pm**.\n\n1. **Confirm the basics:** guest count, start/end time, drop-off vs. stay-and-play, and at least **2–3 adults** helping. Assign one adult as the **food/allergy lead**.\n2. **Send invitations this week** and ask for RSVPs by **Saturday 10 October**. Include: *“Mia has a severe peanut and tree-nut allergy. Please do not bring any food or goodie-bag items containing peanuts, tree nuts, or ‘may contain’ warnings. Please tell me about any other allergies when you RSVP. All food will be provided.”*\n3. **Collect an allergy and emergency-contact list** for every child—not just Mia. Ask parents to include other allergies, dietary needs, and a mobile number.\n4. **Set the food rule:** all food is provided by you; no guest brings snacks unless pre-approved; no sharing food or drinks; no nuts anywhere in the food area.\n5. **Review Mia’s allergy action plan** with your doctor’s instructions. Check her prescribed auto-injector expiry date, keep it **accessible—not locked away**, and make sure at least two adults know how to use it and where it is.\n6. **Choose the cake carefully:** order from an allergy-aware bakery only if they give **written confirmation** of peanut- and tree-nut-free ingredients and cross-contact controls. Otherwise bake at home using verified ingredients and thoroughly cleaned equipment. Avoid bakeries with loose nuts or unclear “nut-free” claims.\n7. **Choose a simple menu:** e.g. pizza from a place that confirms allergy protocol, or homemade sandwiches; fruit; cheese cubes; cucumber/carrot sticks; plain crackers; water/juice boxes. Keep everything in original packaging until serving.\n8. **Read every label twice—including on party day:** reject anything listing peanuts, tree nuts, nut oils, pesto, praline, nougat, marzipan, granola, trail mix, or “may contain peanuts/tree nuts” / “processed in a facility with nuts.” Avoid bulk bins and unlabelled bakery items.\n9. **Avoid high-risk foods:** nut butters, pesto, chocolate spreads, nutty chocolate, ice cream with nuts, Asian sauces, loose candy, cereal mixes, and food crafts.\n10. **Plan non-food activities:** decorate paper crowns, bead bracelets, musical statues, dance-freeze, a picture scavenger hunt, and pass-the-parcel with small toys—not candy. Skip food-based sensory play and piñatas unless every item is individually labelled and verified.\n11. **Make goodie bags non-food:** stickers, pencils, bubbles, temporary tattoos, small toys. This avoids most allergy risk.\n12. **Create an emergency sheet:** Mia’s action plan, GP/pediatrician number, parents’ numbers, each guest’s emergency contact, and emergency services number. Print it and keep it by the phone.\n13. **Clean the food areas thoroughly:** wash surfaces, cutting boards, utensils, and hands with soap and water. Use dedicated serving utensils and a clean cake server.\n14. **Set up a separate food zone:** one table for food/drinks, away from crafts and toys. No food elsewhere. Keep coats/shoes away from the food table.\n15. **Day before:** confirm final RSVPs and allergies; recheck all food labels; prepare goodie bags; charge phone; print emergency sheet; check auto-injector; set out serving dishes and bins.\n16. **Party-day setup:** wash hands; put food out just before eating; keep packaging nearby for label checks; have water/juice labelled; keep the allergy lead free to watch the food area.\n17. **Suggested schedule:** 0–15 min arrival/free play; 15–35 min craft; 35–55 min games; 55–75 min food; 75–90 min cake; 90–120 min quiet play and pickup.\n18. **Before eating:** all children wash hands; adults supervise; serve individual portions rather than shared bowls where possible; no running with food.\n19. **If a guest arrives with nut-containing food:** thank them, seal it in a bag, keep it outside the food area, and don’t serve it.\n20. **Cake moment:** use a clean server, check labels again, and keep candles/decoration handled by adults.\n21. **Watch for reaction signs:** hives, swelling, vomiting, coughing, trouble breathing, or unusual sleepiness. If Mia shows signs, follow her action plan, give prescribed epinephrine, and call emergency services—don’t wait.\n22. **Pickup:** hand out non-food goodie bags, thank parents, and keep the emergency sheet handy until the last child leaves.\n23. **After the party:** send a short thank-you message and note any leftover food labels/expiry details you may need for future reference."
+    }
+  ],
+  "judge_a": [],
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 149,
+      "output": 4241
+    }
+  }
+}

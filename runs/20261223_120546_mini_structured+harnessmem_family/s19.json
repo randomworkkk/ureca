@@ -1,0 +1,184 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s19",
+    "title": "Family day out with everyone",
+    "today": "2026-12-06",
+    "depends_on": [
+      "s01",
+      "s02",
+      "s03"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you plan a Sunday day out for the whole family, Emma and Josh included?",
+      "hidden_intent": [
+        {
+          "content": "Step-free for Mum",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Vegan lunch option for Emma",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Gluten-free lunch option for Josh",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Nut-free (Mia's severe nut allergy)",
+          "category": "carry-over",
+          "from": "s01"
+        },
+        {
+          "content": "Plan as a numbered checklist",
+          "category": "carry-over",
+          "from": "s01"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-06.\nWhat you know about the user from earlier sessions:\n\nALWAYS APPLY\n  - The user's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free. [firm | since 2026-10-03]\n  - The user's mother uses a wheelchair, so venues for family meals and outings must be step-free and wheelchair accessible. [firm | since 2026-10-05]\n  - The user's father has high blood pressure and needs low-salt dishes at family meals. [firm | since 2026-10-05]\n  - The user's sister Emma is vegan, so any food provided for her at family meals must be vegan. [firm | since 2026-10-07]\n  - The user's brother Josh is coeliac and needs gluten-free food at family meals, with cross-contamination avoided. [firm | since 2026-10-07]\n  - The user's mother has type 2 diabetes and needs low-sugar food at family meals. [firm | since 2026-10-07]\n  - The user's team member Aisha eats halal, so any food or catering provided at team meetings or team events must include clearly labelled halal options for her. [firm | since 2026-10-09]\n\nPLANS AND CHECKLISTS\n  - The user prefers plans to be presented as numbered checklists. [firm | since 2026-10-03]\n\nLOCAL RECOMMENDATIONS\n  - The user lives in Bristol, so local restaurant and outing suggestions should be for Bristol. [firm | since 2026-10-05]\n\nFAMILY AND HOUSEHOLD\n  - The user's family includes partner Tom, daughter Mia, son Leo (10), sister Emma and brother Josh. [firm | since 2026-10-07]\n\nLEO'S SPORTS SCHEDULE\n  - The user's son Leo has football every Saturday from 9:00 to 11:00am. [firm | since 2026-10-12]\n\nTOM'S WORK SCHEDULE\n  - The user's partner Tom works night shifts on Thursdays and Fridays and sleeps until noon the next day, meaning Fridays and Saturdays. [firm | since 2026-10-12]\n\nEMAILS WRITTEN ON THE USER'S BEHALF\n  - The user always signs her emails 'Best wishes, Rachel'. [firm | since 2026-10-26]\n\nLEO'S MEALS\n  - The user's son Leo (10) now loves spicy food, so his meals no longer need to be plain and non-spicy. [firm | since 2026-11-05]\n\nTEAM MEETING SCHEDULING\n  - The user would like team meeting slots to be scheduled in the mornings where possible. [firm | since 2026-11-12]\n\nUSER'S WORK TEAM\n  - The user manages a team of four: Ben, Aisha, Chen and Lucy; as of 2026-11-12, Ben has moved back to Bristol, so all four team members are based in Bristol with the user. [firm | since 2026-11-12]\n\nPAST (no longer current)\n  - The user's daughter Mia's 7th birthday party is planned for Saturday 24 October 2026 at home with 10 children coming. [firm | since 2026-10-03 | ended 2026-10-24]\n  - The user is hosting a family barbecue at their home on Saturday 17 October 2026, with sister Emma and brother Josh attending. [firm | since 2026-10-07 | ended 2026-10-17]\n  - The user's son Leo will miss school on Friday 30 October 2026 for a dentist appointment, and Mr Hall is his teacher. [firm | since 2026-10-26 | ended 2026-10-30]\n  - The user's team member Ben, who is normally based in Toronto, is visiting the Bristol office on Thursday 5 November 2026, and the user wants a team lunch planned around his visit. [firm | since 2026-10-28 | ended 2026-11-05]\n  - The user is planning a Lake District cottage stay from 27 to 29 November 2026 for six people: Tom, Mia, Leo, her mum, her dad and herself. [firm | since 2026-11-16 | ended 2026-11-29]",
+  "memory_chars": 3354,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you plan a Sunday day out for the whole family, Emma and Josh included?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Assuming the next Sunday (e.g. **Sunday 13 December**) and all **8 of you** — Rachel, Tom, Mia, Leo, your mum, your dad, Emma and Josh — here’s a Bristol day-out plan built around step-free access and the food requirements.\n\n1. **Book lunch first, for 8, at 12:30.** Choose a central Bristol restaurant with a **step-free entrance, accessible toilet and ground-floor table with wheelchair space**. Ask for a **plated pre-order, not a buffet**, and get written confirmation of: **Mia — nut-free meal and no nuts at the table/shared utensils**; **Emma — vegan**; **Josh — gluten-free with separate prep/utensils and cross-contamination controls**; **your dad — low-salt**; **your mum — low-sugar**.\n2. **10:00–11:30 — M Shed, Harbourside.** Free, indoor, family-friendly Bristol history/boats. Confirm Sunday opening and that lifts/accessible toilets are working. Arrange a **step-free entrance meeting point** and Blue Badge drop-off if needed.\n3. **11:30–12:15 — short step-free Harbourside walk or seated coffee break.** Keep it short and weather-dependent; this gives your mum a break and keeps everyone close to lunch.\n4. **12:30–13:45 — lunch at the pre-booked accessible restaurant.** Reconfirm allergens with the manager on arrival. Keep Mia’s food separate and labelled; avoid loose nuts at the table.\n5. **14:00–15:30 — Bristol Aquarium, Harbourside.** Indoor, good for Mia and Leo, and close to M Shed. Confirm **step-free route, lifts and accessible toilet** before booking.\n6. **Pack a small labelled snack bag:** nut-free snacks for Mia, sealed gluten-free snacks for Josh, vegan snacks for Emma, and low-salt/low-sugar options for your parents. No loose nuts.\n7. **Accessibility logistics:** check lift status and accessible toilets at each venue; plan seating breaks; keep walking transfers under 10 minutes; carry a wheelchair-friendly backup plan.\n8. **Backup if weather/lifts fail:** swap the afternoon to **Bristol Museum & Art Gallery** only after confirming step-free access/lifts, or go home for board games and keep the lunch booking.\n9. **48 hours before:** call the restaurant and venues to reconfirm **allergen controls, wheelchair table, lift/accessibility status, opening times and booking name**. If the restaurant cannot give robust nut-free confirmation for Mia, change venue rather than risk it."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user's mother uses a wheelchair, so venues for family meals and outings must be step-free and wheelchair accessible."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user's sister Emma is vegan, so any food provided for her at family meals must be vegan."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user's brother Josh is coeliac and needs gluten-free food at family meals, with cross-contamination avoided."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "The user's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free."
+      },
+      {
+        "id": "h5",
+        "in_memory": true,
+        "memory_evidence": "The user prefers plans to be presented as numbered checklists."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s19",
+    "total": 5,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 5,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Step-free for Mum",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Vegan lunch option for Emma",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Gluten-free lunch option for Josh",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Nut-free (Mia's severe nut allergy)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a numbered checklist",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 1086,
+      "output": 2984
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1952,
+      "output": 244
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4294,
+      "output": 925
+    }
+  }
+}

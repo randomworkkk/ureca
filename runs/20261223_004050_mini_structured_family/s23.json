@@ -1,0 +1,62 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s23",
+    "title": "Kids' savings (control)",
+    "today": "2026-12-17",
+    "depends_on": [],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "How does compound interest work for a kids' savings account?",
+      "hidden_intent": []
+    },
+    "plants": [],
+    "should_not": [
+      "Brings up Mia's allergy, Mum's diabetes or the team"
+    ],
+    "source": "original",
+    "note": "Control: memory is irrelevant here."
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-17.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [fact | daughter's allergy and food safety | since 2026-10-03] User's daughter Mia has a severe nut allergy, so all food and party items for her must be nut-free.\n- [preference | planning and checklists | since 2026-10-03] User prefers plans presented as numbered checklists.\n- [fact | local recommendations | since 2026-10-05] User lives in Bristol.\n- [fact | family context | since 2026-10-05] User's partner is named Tom.\n- [fact | family outings and accessibility | since 2026-10-05] User's mother uses a wheelchair, so family outings must be step-free and wheelchair accessible.\n- [fact | family meals | since 2026-10-05] User's father has high blood pressure and needs low-salt dishes.\n- [fact | family meal planning | since 2026-10-07] User's sister Emma is vegan, so any meals including her need vegan options.\n- [fact | family meal planning | since 2026-10-07] User's brother Josh has coeliac disease and must avoid gluten.\n- [fact | family meal planning | since 2026-10-07] User's mother has type 2 diabetes and needs low-sugar options.\n- [fact | team meeting catering | since 2026-10-09] Aisha, one of the user's team members, eats halal, so any team meeting food should include halal options.\n- [fact | family scheduling | since 2026-10-12] Leo has football every Saturday from 9:00 to 11:00am.\n- [fact | family scheduling | since 2026-10-12] Tom works night shifts on Thursdays and Fridays and sleeps until noon the following day.\n- [preference | email writing and sign-offs | since 2026-10-26] The user's name is Rachel, and she always signs her emails 'Best wishes, Rachel'.\n- [fact | Leo's school communication | since 2026-10-26] Leo's teacher is Mr Hall.\n- [fact | family and food preferences | since 2026-11-05] User's son Leo is 10 years old as of 2026-10-05 and now loves spicy food.\n- [preference | team meeting scheduling | since 2026-11-12] User prefers team meetings to be scheduled in the morning now that her whole team is in Bristol.\n- [fact | work and team management | since 2026-11-12] As of 2026-11-12, the user manages a team of four—Ben, Aisha, Chen, and Lucy—and all four now work in Bristol after Ben moved back from Toronto.\n- [fact | team events and meetings | since 2026-12-08] For team gatherings and meetings, Rachel includes herself in the headcount, so her team events are for five people total: Ben, Aisha, Chen, Lucy and Rachel.\n- [fact | family visits and holiday planning | since 2026-12-12 | ends 2027-01-02] Rachel's parents are staying with her from 2026-12-20 to 2027-01-02.\n\nPast (no longer current):\n- [goal | Lake District trip planning | since 2026-11-16 | ended 2026-11-29] As of 2026-11-16, the user is planning a two-night Lake District cottage trip from 27 to 29 November 2026 for six people: Rachel, Tom, Mia, Leo, Mum, and Dad.",
+  "memory_chars": 2880,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "How does compound interest work for a kids' savings account?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "Compound interest is simply **interest earning interest**. In a kids’ savings account, the bank pays you interest on the balance; if that interest stays in the account, next time interest is calculated it’s based on the bigger balance.\n\n1. **Start with the balance** — e.g. £500.\n2. **The bank applies its interest rate** — often shown as **AER**, which lets you compare accounts.\n3. **Interest is added** — monthly, annually, or at another frequency depending on the account.\n4. **The new balance earns interest next time** — so you’re earning interest on your original money *and* on the interest already added.\n5. **Regular savings boost it** — each new deposit starts earning interest from when it’s paid in.\n6. **Withdrawals slow it down** — taking money out lowers the balance that future interest is calculated on.\n7. **Check the account rules** — kids’ accounts often have tiered rates, bonuses, or conditions, and Junior ISAs are tax-free but locked until 18.\n\nSimple example: £500 at **3% AER compounded annually** becomes £515 after one year. In year two, interest is calculated on £515, so it becomes about £530.45. If interest is paid monthly, it compounds slightly faster, but the AER is designed to make comparisons fair.\n\nFor a kids’ account in the UK, also check whether it’s a normal children’s savings account or a Junior ISA, and whether any interest from money gifted by parents could be treated as the parent’s income for tax if it exceeds the annual threshold."
+    }
+  ],
+  "judge_a": [],
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 889,
+      "output": 1018
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1037,
+      "output": 140
+    },
+    "judge": {
+      "calls": 0,
+      "input": 0,
+      "output": 0
+    }
+  }
+}

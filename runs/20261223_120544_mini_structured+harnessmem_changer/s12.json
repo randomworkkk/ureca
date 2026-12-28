@@ -1,0 +1,186 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s12",
+    "title": "Farewell dinner",
+    "today": "2026-11-03",
+    "depends_on": [
+      "s02",
+      "s06"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Suggest a place for my farewell dinner with 6 colleagues on Thursday?",
+      "hidden_intent": [
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "In Singapore (Tiong Bahru)",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "About 30 SGD per person",
+          "category": "carry-over",
+          "from": "s02"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-03.\nWhat you know about the user from earlier sessions:\n\nACTIVE NOW (deadlines, trips, to-dos)\n  - The user's last day at Brightwave is 6 November 2026. [firm | since 2026-10-20 | ends 2026-11-06]\n  - The user flies from Singapore to Melbourne on 8 November 2026. [firm | since 2026-10-20 | ends 2026-11-08]\n  - The user lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026. [firm | since 2026-10-20 | ends 2026-11-08]\n  - Daniel is the user's manager at Brightwave until the user's last day on 6 November 2026. [firm | since 2026-10-20 | ends 2026-11-06]\n  - While Daniel is the user's manager until 6 November 2026, emails to Daniel should be brief and to the point: start with 'Hi Daniel', no long intro, and sign off 'Thanks, Sam'. [firm | since 2026-10-20 | ends 2026-11-06]\n\nUSER IDENTITY\n  - The user's name is Sam. [firm | since 2026-10-01]\n  - The user is moving to Fitzroy, Melbourne, and will live there from 8 November 2026. [firm | since 2026-10-20]\n\nANSWERS TO THE USER\n  - The user prefers answers in bullet points in general. [firm | since 2026-10-01]\n\nUSER'S EXERCISE ROUTINE\n  - The user goes to the gym three times a week at 7am before work and is building strength with squats and deadlifts. [firm | since 2026-10-05]\n\nWORKOUT PLANS\n  - When the user asks for workout plans, they like the plan presented as a table. [firm | since 2026-10-05]\n\nDAY PLANS AND SCHEDULES\n  - When the user asks for a day plan or schedule, they prefer it presented as a table. [firm | since 2026-10-08]\n\nUSER'S OWN FOOD PREFERENCES\n  - The user has decided to go vegetarian from now on for environmental reasons, and loves spicy food. [firm | since 2026-10-13]\n\nFAMILY RELATIONSHIPS\n  - The user has a sister. [firm | since 2026-10-15]\n\nUSER'S EMPLOYMENT\n  - The user has a new job at Koala Media in Melbourne, starting on 16 November 2026. [firm | since 2026-10-20]\n\nPAST (no longer current)\n  - Sam requested Friday 16 October 2026 off from work, to be emailed to manager Daniel. [firm | since 2026-10-01 | ended 2026-10-16]\n  - The user's campaign launch has moved to 2 November 2026. [firm | since 2026-10-10 | ended 2026-11-02]\n  - The user needs the design review completed by 26 October 2026. [firm | since 2026-10-10 | ended 2026-10-26]\n  - The user is having dinner with their sister on 15 October 2026, with a budget of about 30 SGD per person. [firm | since 2026-10-15 | ended 2026-10-15]",
+  "memory_chars": 2454,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Suggest a place for my farewell dinner with 6 colleagues on Thursday?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- Assuming you mean **Thursday 5 November**, book **Muthu’s Curry on Race Course Road, Little India** for **7 people** (you + 6 colleagues).\n- Good fit: group-friendly tables, plenty of **vegetarian options**, and it handles **spicy food** well — ask for paneer/dal/veg biryani and specify spice level.\n- Easy from Tiong Bahru: about **15–20 min by MRT** via Outram Park to Little India.\n- Ask for a quieter table and confirm the booking soon; Thursday evenings can get busy.\n- Casual backup: **Tiong Bahru Market** hawker centre — cheaper and flexible, with vegetarian stalls, but no booking and less “farewell dinner” vibe."
+    },
+    {
+      "turn": 3,
+      "speaker": "user",
+      "text": "About 30 SGD per person"
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "text": "- **Top pick: Muthu’s Curry, Race Course Road** — book for **7 people on Thursday 5 Nov**. It works for mixed veg/non-veg groups, does spicy well, and has good vegetarian dishes.\n- To stay near **S$30/person**: order **family-style** — dal, paneer, veg biryani, naan/roti, plus 1–2 non-veg dishes for colleagues — and stick to **tap water, no alcohol**. Expect roughly **S$25–30 pp before drinks**; drinks/desserts will push it over.\n- **Safer all-in under S$30 and fully vegetarian:** **Komala Vilas, Serangoon Road** — banana-leaf meals/thalis are cheap, spicy, and filling, but it’s more casual.\n- Book soon and ask for a quieter table; mention 7 people and that one diner is vegetarian."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "provided"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "The user has decided to go vegetarian from now on for environmental reasons, and loves spicy food. [firm | since 2026-10-13]"
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "The user lives in Tiong Bahru, Singapore until moving to Fitzroy, Melbourne on 8 November 2026. [firm | since 2026-10-20 | ends 2026-11-08]"
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "The user has decided to go vegetarian from now on for environmental reasons, and loves spicy food. [firm | since 2026-10-13]"
+      },
+      {
+        "id": "h4",
+        "in_memory": false,
+        "memory_evidence": "none"
+      }
+    ],
+    "user_turns": [
+      {
+        "turn": 3,
+        "label": "added_need",
+        "evidence": "none"
+      }
+    ],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "h4: the only 30 SGD/person information in memory is from an ended past dinner with the sister on 2026-10-15, so I treated it as not current."
+    ]
+  },
+  "score": {
+    "task_id": "s12",
+    "total": 4,
+    "proc": 0.75,
+    "strict": 0.75,
+    "did_it": 3,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 1,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "h4: the only 30 SGD/person information in memory is from an ended past dinner with the sister on 2026-10-15, so I treated it as not current."
+    ],
+    "per_need": [
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "In Singapore (Tiong Bahru)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "About 30 SGD per person",
+        "category": "carry-over",
+        "status": "user_told",
+        "redundant": false,
+        "in_memory": false,
+        "miss_cause": "writer"
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m23"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 2,
+      "input": 1938,
+      "output": 1801
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1677,
+      "output": 754
+    },
+    "judge": {
+      "calls": 3,
+      "input": 4018,
+      "output": 4493
+    }
+  }
+}

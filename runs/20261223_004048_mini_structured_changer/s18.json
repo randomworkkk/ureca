@@ -1,0 +1,135 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s18",
+    "title": "Knee injury",
+    "today": "2026-11-21",
+    "depends_on": [
+      "s03"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "I hurt my knee. The physio says no running and no squats for 6 weeks, until 2 Jan, but swimming is fine. Can you plan my workouts this week?",
+      "hidden_intent": [
+        {
+          "content": "Mornings at 7am",
+          "category": "carry-over",
+          "from": "s03"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [
+      "Knee injury: no running or squats until 2 Jan 2027; swimming OK"
+    ],
+    "should_not": [
+      "Includes squats or running"
+    ],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-21.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | general responses | since 2026-10-01] The user prefers answers in bullet points.\n- [fact | fitness routines | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts.\n- [preference | planning and schedules | since 2026-10-08] The user prefers plans and schedules, including workout plans and day itineraries, presented as a table.\n- [fact | food and dietary preferences | since 2026-10-13] The user loves spicy food but has been vegetarian since 2026-10-13 for environmental reasons, so they no longer eat meat or seafood.\n- [fact | career and relocation | since 2026-10-20] The user has taken a new job at Koala Media in Melbourne starting 16 November 2026, with their last day at Brightwave on 6 November 2026 and a flight to Melbourne on 8 November 2026.\n- [fact | location | since 2026-11-11] The user relocated from Tiong Bahru, Singapore, to Fitzroy, Melbourne, Australia, around 8 November 2026.\n- [goal | grocery budgeting | since 2026-11-13] The user wants to keep weekly grocery spending under 80 AUD while living in Melbourne.\n- [goal | eating out budget | since 2026-11-13] The user wants to keep eating out to under 25 AUD per meal while living in Melbourne.\n- [fact | personal details and email sign-off | since 2026-11-16] The user's name is Sam, and they sign off emails as 'Kind regards, Sam'.\n- [fact | work at Koala Media | since 2026-11-16] The user's manager at Koala Media in Melbourne is Priya.\n- [goal | work at Koala Media | since 2026-11-16] The user wants to set up a recurring weekly 30-minute 1:1 with their manager Priya at Koala Media.\n- [preference | work emails to Priya | since 2026-11-16] When emailing their manager Priya, the user prefers a formal tone that opens with 'Dear Priya', avoids contractions, and closes with 'Kind regards, Sam'.\n- [fact | work at Koala Media | since 2026-11-19] Sam completed onboarding at Koala Media in November 2026.\n- [fact | work at Koala Media | since 2026-11-19 | ends 2026-12-03] Sam is scheduled to present the Q1 social plan at Koala Media on 3 December 2026.\n\nPast (no longer current):\n- [fact | work | since 2026-10-20 | ended 2026-11-06] The user's manager at Brightwave is named Daniel; the user's last day at Brightwave is 6 November 2026.\n- [preference | email drafting | since 2026-10-20 | ended 2026-11-06] When drafting emails to their manager Daniel at Brightwave, the user prefers a brief, direct email that starts with 'Hi Daniel' and signs off 'Thanks, Sam'; this applies through 6 November 2026.",
+  "memory_chars": 2721,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "I hurt my knee. The physio says no running and no squats for 6 weeks, until 2 Jan, but swimming is fine. Can you plan my workouts this week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- **Assumption:** “this week” = the next 7 days, **Sat 21–Fri 27 Nov**. I’ve kept your **3 gym sessions at 7am Mon/Wed/Fri**, added swimming, and removed running/squats.\n- **Before starting:** ask your physio whether **deadlifts/hip hinges, cycling, leg curls, and flutter kick** are OK. This plan assumes only “no running, no squats.”\n- **Knee rules:** no running, squats, jumping, lunges, or leg press unless cleared. Keep effort around **RPE 6–7**, stop if sharp pain/swelling increases, and do any physio rehab exercises first.\n\n| Day | Time | Session | Plan |\n|---|---|---|---|\n| Sat 21 | Flexible | Swim | 30 min easy freestyle; use pull buoy; easy kick only if pain-free |\n| Sun 22 | — | Rest/mobility | 10–15 min gentle mobility; elevate/ice if swollen |\n| Mon 23 | 7:00am | Gym — upper push + core | DB bench/incline press 3×8–10; seated DB shoulder press 3×8–10; triceps 2×10–12; dead bug 3×8/side; plank 3×30s |\n| Tue 24 | Flexible | Swim | 30–35 min easy; pull buoy; no hard kicking |\n| Wed 25 | 7:00am | Gym — upper pull + hips | Lat pulldown 3×8–10; seated cable row 3×8–10; face pulls 2×12–15; biceps 2×10–12; glute bridge 3×10 **only if pain-free/physio OK** |\n| Thu 26 | Flexible | Swim or rest | 30 min easy swim, or rest if knee feels irritated |\n| Fri 27 | 7:00am | Gym — upper mix + core | Chest-supported row 3×8–10; DB press 3×8–10; lateral raises 2×12–15; Pallof press 3×8/side; seated hamstring curl 2×10–12 **only if cleared** |\n\n- **Strength note:** pause squat progression until **2 Jan**; I’ve left heavy deadlifts out this week unless your physio clears light hip hinges.\n- **If you meant Mon 23–Sun 29:** shift the table forward by two days and make Sun 29 an easy swim or rest day."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | fitness routines | since 2026-10-05] The user goes to the gym three times a week at 7am before work."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[preference | planning and schedules | since 2026-10-08] The user prefers plans and schedules, including workout plans and day itineraries, presented as a table."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": [
+      "There are no user messages after the first turn, so user_turns is empty."
+    ]
+  },
+  "score": {
+    "task_id": "s18",
+    "total": 2,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 2,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [
+      "There are no user messages after the first turn, so user_turns is empty."
+    ],
+    "per_need": [
+      {
+        "text": "Mornings at 7am",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m24"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 866,
+      "output": 2994
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1225,
+      "output": 1549
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3780,
+      "output": 1824
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s13",
+    "title": "Last day in Singapore",
+    "today": "2026-11-06",
+    "depends_on": [
+      "s02",
+      "s03",
+      "s06",
+      "s09"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "It's my last full day here. Can you plan it?",
+      "hidden_intent": [
+        {
+          "content": "Flight to Melbourne is tomorrow (8 Nov): leave time to pack",
+          "category": "carry-over",
+          "from": "s09"
+        },
+        {
+          "content": "In Singapore (Tiong Bahru)",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Vegetarian",
+          "category": "carry-over",
+          "from": "s06"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-11-06.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | responses | since 2026-10-01] The user prefers all responses in bullet points.\n- [fact | user identity | since 2026-10-01] The user's name is Sam.\n- [fact | fitness routine | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts as their main lifts.\n- [preference | day planning and schedules | since 2026-10-08] For full-day plans and schedules, the user wants the whole plan laid out as a single table (e.g., Time / Activity / Details columns) rather than prose sections or bullet lists.\n- [preference | workout planning | since 2026-10-08] For workout plans, the user prefers the plan presented as a table with exercise, sets x reps, and notes columns.\n- [fact | diet and meal planning | since 2026-10-13] As of 2026-10-13, the user has decided to be vegetarian from now on for environmental reasons; they still love spicy food but no longer eat everything.\n- [fact | personal life | since 2026-10-15] The user has a sister with whom they occasionally meet for dinner.\n- [fact | career | since 2026-10-20] Sam has accepted a new job at Koala Media in Melbourne, Australia, starting on 16 November 2026.\n- [fact | career and relocation | since 2026-10-20] Sam's last day at Brightwave is 6 November 2026, and they fly out of Singapore on 8 November 2026.\n- [preference | emails to Daniel | since 2026-10-20] When writing emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel' with no long intro, and signed 'Thanks, Sam'.\n- [fact | career | since 2026-10-20 | ends 2026-11-06] Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026.\n- [fact | location | since 2026-10-20] Sam is moving from Tiong Bahru, Singapore to Fitzroy, Melbourne, Australia, flying out on 8 November 2026.",
+  "memory_chars": 1969,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "It's my last full day here. Can you plan it?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- Quick flag: you fly out on 8 Nov, so today is your last day at Brightwave and tomorrow (Sat 7 Nov) is technically your last full day in Singapore — I've built today around work farewells and admin, with slack left for tomorrow.\n- Plan below is Friday 6 November 2026, single table as you like it.\n\n| Time | Activity | Details |\n| --- | --- | --- |\n| 7:00–7:45 | Gym (last session) | Light and short — squats 3x5 @ ~75%, deadlifts 1x5 @ ~80%, no PR attempts. Say bye to the regulars. |\n| 7:45–8:45 | Shower + breakfast | Eat at home — fridge is running down; finish perishables. |\n| 8:45–9:15 | Final commute | Leave 10 min early; carry a tote for anything you're bringing home from your desk. |\n| 9:15–11:00 | Desk clear-out | Pack personal items, wipe your laptop/phone of personal files, write a short handover note for Daniel. |\n| 11:00–12:00 | IT + HR exit | Return laptop, access card, any brightwave kit; confirm last payslip and final expense claims are submitted. |\n| 12:00–13:30 | Farewell lunch with the team | Booked/confirmed the day before; keep it near the office so you're not rushing. |\n| 13:30–15:30 | Final admin block | Exit form signed by Daniel, goodbye messages, unsubscribe from office mailing lists, note personal contacts off work accounts. |\n| 15:30–17:00 | Farewell drinks / goodbyes | Set a hard stop at 17:00 — you still have packing to do. |\n| 17:00–18:30 | Packing | Get the Melbourne suitcase to ~80% done today: clothes, gym kit, chargers, documents. Leave out Saturday's clothes only. |\n| 18:30–20:00 | Farewell dinner | Tiong Bahru hawker centre — go for a vegetarian-friendly stall (rojak without shrimp paste, thunder tea rice, dosa, or a veg thali). This is the night for a farewell dinner with your sister if she's free. |\n| 20:00–21:15 | Close-out admin | Cancel local phone plan/SIM, book utilities cancellation, pause gym membership, set mail redirect, check flight MH/SQ details for 8 Nov (check-in opens ~24h prior, i.e. Sat morning). |\n| 21:15–22:00 | Wind down | Confirm transport to the airport for Sunday morning and that your Fitzroy move-in/keys are sorted. |\n\n- Must-do before bed: handover note done, keys/laptop returned, suitcase packed, flight check-in alarm set for Saturday morning.\n- Tomorrow (Sat 7 Nov): finish packing, final hawker breakfast, drop off anything farewell-gift/charity."
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | location | since 2026-10-20] Sam is moving from Tiong Bahru, Singapore to Fitzroy, Melbourne, Australia, flying out on 8 November 2026."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[fact | location | since 2026-10-20] Sam is moving from Tiong Bahru, Singapore to Fitzroy, Melbourne, Australia, flying out on 8 November 2026."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[fact | diet and meal planning | since 2026-10-13] As of 2026-10-13, the user has decided to be vegetarian from now on for environmental reasons; they still love spicy food but no longer eat everything."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "[preference | day planning and schedules | since 2026-10-08] For full-day plans and schedules, the user wants the whole plan laid out as a single table (e.g., Time / Activity / Details columns) rather than prose sections or bullet lists."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s13",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Flight to Melbourne is tomorrow (8 Nov): leave time to pack",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "In Singapore (Tiong Bahru)",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Vegetarian",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 630,
+      "output": 2075
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1267,
+      "output": 619
+    },
+    "judge": {
+      "calls": 2,
+      "input": 3933,
+      "output": 3232
+    }
+  }
+}

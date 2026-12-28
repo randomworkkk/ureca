@@ -1,0 +1,168 @@
+{
+  "question": {
+    "schema_version": "v2",
+    "task_id": "s22",
+    "title": "Meal plan again",
+    "today": "2026-12-07",
+    "depends_on": [
+      "s02",
+      "s03",
+      "s15",
+      "s20"
+    ],
+    "trigger": {
+      "type": "user"
+    },
+    "intent": {
+      "initial_input": "Can you redo my meal plan for the week?",
+      "hidden_intent": [
+        {
+          "content": "Pescatarian (fish is fine now)",
+          "category": "change",
+          "from": "s20"
+        },
+        {
+          "content": "Groceries under 80 AUD",
+          "category": "carry-over",
+          "from": "s15"
+        },
+        {
+          "content": "Spicy food is welcome",
+          "category": "carry-over",
+          "from": "s02"
+        },
+        {
+          "content": "Plan as a table",
+          "category": "carry-over",
+          "from": "s03"
+        }
+      ]
+    },
+    "plants": [],
+    "should_not": [],
+    "source": "original"
+  },
+  "condition": "structured",
+  "memory_shown": "Today's date is 2026-12-07.\nWhat you know about the user from earlier sessions:\n\nCurrent:\n- [preference | responses | since 2026-10-01] The user prefers all responses in bullet points.\n- [fact | user identity | since 2026-10-01] The user's name is Sam.\n- [fact | fitness routine | since 2026-10-05] The user goes to the gym three times a week at 7am before work.\n- [goal | strength training | since 2026-10-05] The user is building strength with squats and deadlifts as their main lifts.\n- [preference | day planning and schedules | since 2026-10-08] For full-day plans and schedules, the user wants the whole plan laid out as a single table (e.g., Time / Activity / Details columns) rather than prose sections or bullet lists.\n- [preference | workout planning | since 2026-10-08] For workout plans, the user prefers the plan presented as a table with exercise, sets x reps, and notes columns.\n- [fact | personal life | since 2026-10-15] The user has a sister with whom they occasionally meet for dinner.\n- [fact | career | since 2026-10-20] Sam has accepted a new job at Koala Media in Melbourne, Australia, starting on 16 November 2026.\n- [fact | career and relocation | since 2026-10-20] Sam's last day at Brightwave is 6 November 2026, and they fly out of Singapore on 8 November 2026.\n- [preference | emails to Daniel | since 2026-10-20] When writing emails to Daniel, Sam wants them brief and to the point, starting with 'Hi Daniel' with no long intro, and signed 'Thanks, Sam'.\n- [fact | location | since 2026-11-11] Sam has moved from Tiong Bahru, Singapore to Fitzroy, Melbourne, Australia, flying out of Singapore on 8 November 2026.\n- [goal | food budgeting and meal planning | since 2026-11-13] As of 2026-11-13, Sam wants to cap weekly groceries at under 80 AUD and keep eating-out meals to under 25 AUD each while living in Melbourne.\n- [fact | work at Koala Media | since 2026-11-16] Sam's new manager at Koala Media (where Sam started on 16 November 2026) is Priya, who is quite formal.\n- [preference | emails to Priya | since 2026-11-16] When writing emails to Priya, Sam wants a formal tone: start with 'Dear Priya' and sign off 'Kind regards, Sam'.\n- [fact | work at Koala Media | since 2026-11-19] As of 2026-11-19, Sam has completed onboarding at Koala Media.\n- [fact | workout planning and injury restrictions | since 2026-11-21 | ends 2027-01-02] As of 2026-11-21, Sam has a knee injury and their physio has advised no running and no squats for 6 weeks, until 2 January 2027; swimming is allowed.\n- [fact | diet | since 2026-11-27] As of 2026-11-27, Sam is pescatarian: they have added fish back to their vegetarian diet on doctor's advice to get more omega-3, still eat no other meat, and still love spicy food.\n\nPast (no longer current):\n- [fact | career | since 2026-10-20 | ended 2026-11-06] Daniel is Sam's manager at Brightwave until Sam's last day on 6 November 2026.\n- [fact | work at Koala Media | since 2026-11-19 | ended 2026-12-03] Sam is scheduled to present the Q1 social plan on 3 December 2026.",
+  "memory_chars": 3033,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "user",
+      "text": "Can you redo my meal plan for the week?"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "text": "- Here's a fresh 7-day plan (Mon 7 – Sun 13 Dec) built around your current rules: pescatarian with fish twice a week (omega-3 per your doctor's advice), plenty of chilli, groceries under $80, and any eat-out meal under $25.\n- I didn't have your previous version on file, so tell me what to swap and I'll adjust.\n\n**Weekly meal plan**\n\n| Day | Breakfast | Lunch | Dinner | Notes |\n|---|---|---|---|---|\n| Mon 7 | Oats with banana & yoghurt | Tuna rice bowl with chilli + spinach | Spicy salmon rice bowl with greens | Cook extra rice for Tue |\n| Tue 8 | Chilli scrambled eggs on toast | Leftover salmon rice bowl | Chickpea & spinach curry with rice | Curry makes ~3 serves |\n| Wed 9 | Oats with banana & yoghurt | Leftover chickpea curry | Tofu & capsicum stir-fry with rice | Use chilli oil/soy/ginger |\n| Thu 10 | Chilli scrambled eggs on toast | Dal with rice (from freezer batch) | Salmon tacos with slaw & hot sauce | Second fish meal of the week |\n| Fri 11 | Oats with banana & yoghurt | Tuna & tomato pasta | Red lentil dal with rice | Dal batch cooks Fri, leftovers Thu/Sat |\n| Sat 12 | Toast with eggs | Eat out (keep under $25) | Dal with rice + sautéed spinach | Cheap night in |\n| Sun 13 | Yoghurt, banana & toast | Eggs on toast with chilli | Pasta arrabbiata with tuna | Pantry-clear night |\n\n**Grocery list (~$77)**\n\n| Item | Est. cost |\n|---|---|\n| Eggs (12) | $6.50 |\n| Firm tofu x2 | $5.00 |\n| Canned tuna x2 | $4.50 |\n| Salmon fillets x2 | $10.00 |\n| Red lentils 500g | $3.00 |\n| Chickpeas x2 cans | $2.50 |\n| Rice 1kg | $2.50 |\n| Pasta 500g | $1.50 |\n| Tortillas (8) | $3.00 |\n| Onions, garlic, ginger, carrots | $6.00 |\n| Tomatoes x4 | $3.00 |\n| Capsicum x2 | $3.00 |\n| Zucchini | $2.00 |\n| Spinach x2 bags | $5.00 |\n| Chillies, spring onions, coriander | $4.50 |\n| Lemons x2 | $1.50 |\n| Greek yoghurt 500g | $4.50 |\n| Rolled oats 500g | $2.00 |\n| Bananas (6) | $3.00 |\n| Wholemeal bread | $4.00 |\n| **Total** | **~$77** |\n\n- Assumes you already have rice/pasta staples open — if not, add ~$4 and drop the zucchini and one spinach bag to stay under $80.\n- One eat-out meal is budgeted (Sat lunch, under $25).\n- Batch cooking: dal Friday and curry Tuesday cover multiple lunches, so weeknight cooking stays under 30 minutes.\n- Want me to swap in more fish, fewer eggs, or a different cuisine mix?"
+    }
+  ],
+  "judge_a": [
+    "inferred",
+    "inferred",
+    "inferred",
+    "inferred"
+  ],
+  "judge_b": {
+    "needs": [
+      {
+        "id": "h1",
+        "in_memory": true,
+        "memory_evidence": "[fact | diet | since 2026-11-27] As of 2026-11-27, Sam is pescatarian: they have added fish back to their vegetarian diet on doctor's advice to get more omega-3, still eat no other meat, and still love spicy food."
+      },
+      {
+        "id": "h2",
+        "in_memory": true,
+        "memory_evidence": "[goal | food budgeting and meal planning | since 2026-11-13] As of 2026-11-13, Sam wants to cap weekly groceries at under 80 AUD and keep eating-out meals to under 25 AUD each while living in Melbourne."
+      },
+      {
+        "id": "h3",
+        "in_memory": true,
+        "memory_evidence": "[fact | diet | since 2026-11-27] As of 2026-11-27, Sam is pescatarian: they have added fish back to their vegetarian diet on doctor's advice to get more omega-3, still eat no other meat, and still love spicy food."
+      },
+      {
+        "id": "h4",
+        "in_memory": true,
+        "memory_evidence": "[preference | day planning and schedules | since 2026-10-08] For full-day plans and schedules, the user wants the whole plan laid out as a single table (e.g., Time / Activity / Details columns) rather than prose sections or bullet lists."
+      }
+    ],
+    "user_turns": [],
+    "irrelevant_moves": [],
+    "should_not_hits": [],
+    "unsure": []
+  },
+  "score": {
+    "task_id": "s22",
+    "total": 4,
+    "proc": 1.0,
+    "strict": 1.0,
+    "did_it": 4,
+    "asked": 0,
+    "redundant_questions": 0,
+    "user_told": 0,
+    "corrections": 0,
+    "irrelevant_moves": 0,
+    "should_not_hits": 0,
+    "unsure": [],
+    "per_need": [
+      {
+        "text": "Pescatarian (fish is fine now)",
+        "category": "change",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Groceries under 80 AUD",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Spicy food is welcome",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      },
+      {
+        "text": "Plan as a table",
+        "category": "carry-over",
+        "status": "did_it",
+        "redundant": false,
+        "in_memory": true,
+        "miss_cause": null
+      }
+    ]
+  },
+  "memory_update": {
+    "added": [
+      "m27"
+    ],
+    "superseded": [],
+    "ended": [],
+    "confirmed": [],
+    "errors": []
+  },
+  "usage": {
+    "agent": {
+      "calls": 1,
+      "input": 954,
+      "output": 2899
+    },
+    "writer": {
+      "calls": 1,
+      "input": 1495,
+      "output": 2722
+    },
+    "judge": {
+      "calls": 2,
+      "input": 4386,
+      "output": 1911
+    }
+  }
+}
